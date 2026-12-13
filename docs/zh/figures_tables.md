@@ -6,18 +6,18 @@
 
 | 编号 | 图题或表题 |
 | --- | --- |
-| [图1-1](part1/ch01_agentic_ai_overview.md#fig-1-1) | 本章使用的最小控制闭环。等待和结束同样是合法的控制结果；候选动作必须经过执行前检查。示意图不规定某个框架的类或函数。 |
-| [图1-2](part1/ch01_agentic_ai_overview.md#fig-1-2) | 五类概念对应的人机关系、过程结构、执行方式、反馈控制与行动裁量。同一系统可以同时具有这些属性。 |
-| [图1-3](part1/ch01_agentic_ai_overview.md#fig-1-3) | 全书九篇能力地图。工程实践的测试与运行结果会反过来修正架构选择，而不是只在写作末尾做展示。 |
-| [表1-1](part1/ch01_agentic_ai_overview.md#tab-1-1) | 文献研究任务的一段教学轨迹 |
-| [表1-2](part1/ch01_agentic_ai_overview.md#tab-1-2) | 智能体系统的七个分析要素 |
-| [表1-3](part1/ch01_agentic_ai_overview.md#tab-1-3) | 相邻概念的关注点与工程判断 |
-| [表1-4](part1/ch01_agentic_ai_overview.md#tab-1-4) | 退款场景的三种实现方案 |
-| [表1-5](part1/ch01_agentic_ai_overview.md#tab-1-5) | 不同任务中的结果与继续条件 |
-| [表1-6](part1/ch01_agentic_ai_overview.md#tab-1-6) | 从使用需求形成任务约定 |
-| [表1-7](part1/ch01_agentic_ai_overview.md#tab-1-7) | 从失败现象定位修复对象 |
-| [表1-8](part1/ch01_agentic_ai_overview.md#tab-1-8) | 任务环境与主要系统要求 |
-| [表1-9](part1/ch01_agentic_ai_overview.md#tab-1-9) | 九篇内容与工程能力之间的衔接 |
+| [图1.1](part1/ch01_agentic_ai_overview.md#fig-1-1) | 本章使用的最小控制闭环。等待和结束同样是合法的控制结果；候选动作必须经过执行前检查。示意图不规定某个框架的类或函数 |
+| [图1.2](part1/ch01_agentic_ai_overview.md#fig-1-2) | 五类概念对应的人机关系、过程结构、执行方式、反馈控制与行动裁量。同一系统可以同时具有这些属性 |
+| [图1.3](part1/ch01_agentic_ai_overview.md#fig-1-3) | 全书九篇能力地图。工程实践的测试与运行结果会反过来修正架构选择，而不是只在写作末尾做展示 |
+| [表1.1](part1/ch01_agentic_ai_overview.md#tab-1-1) | 文献研究任务的一段教学轨迹 |
+| [表1.2](part1/ch01_agentic_ai_overview.md#tab-1-2) | 智能体系统的七个分析要素 |
+| [表1.3](part1/ch01_agentic_ai_overview.md#tab-1-3) | 相邻概念的关注点与工程判断 |
+| [表1.4](part1/ch01_agentic_ai_overview.md#tab-1-4) | 退款场景的三种实现方案 |
+| [表1.5](part1/ch01_agentic_ai_overview.md#tab-1-5) | 不同任务中的结果与继续条件 |
+| [表1.6](part1/ch01_agentic_ai_overview.md#tab-1-6) | 从使用需求形成任务约定 |
+| [表1.7](part1/ch01_agentic_ai_overview.md#tab-1-7) | 从失败现象定位修复对象 |
+| [表1.8](part1/ch01_agentic_ai_overview.md#tab-1-8) | 任务环境与主要系统要求 |
+| [表1.9](part1/ch01_agentic_ai_overview.md#tab-1-9) | 九篇内容与工程能力之间的衔接 |
 
 ## 第2章 从大语言模型到 AI 智能体
 
@@ -209,17 +209,17 @@
 
 | 编号 | 图题或表题 |
 | --- | --- |
-| [图16-1](part4/ch16_retrieval_knowledge_agents.md#fig-16-1) | 住宿查询中的不同政策材料。旧版、现行条款与受限附件需要分别定位，找到相关文字后还要核验适用条件。本书原创教学示意。 |
-| [图16-2](part4/ch16_retrieval_knowledge_agents.md#fig-16-2) | 权限感知检索与证据验证流水线。缓存命中也必须通过当前授权检查；业务历史时间与访问权限时间分别处理。本书原创示意。 |
-| [图16-3](part4/ch16_retrieval_knowledge_agents.md#fig-16-3) | 固定检索与按需检索的控制差异。控制器根据证据缺口选择补检；缺口需要用户或业务服务提供时，转入相应交互。 |
-| [表16-1](part4/ch16_retrieval_knowledge_agents.md#tab-16-1) | 文档卡与证据卡的最小字段 |
-| [表16-2](part4/ch16_retrieval_knowledge_agents.md#tab-16-2) | 同一住宿规则的三种切分方案（教学示例） |
-| [表16-3](part4/ch16_retrieval_knowledge_agents.md#tab-16-3) | 检索方案的收益、成本与失效边界 |
-| [表16-4](part4/ch16_retrieval_knowledge_agents.md#tab-16-4) | 住宿查询的四段教学材料 |
-| [表16-5](part4/ch16_retrieval_knowledge_agents.md#tab-16-5) | 住宿任务中的证据状态与下一步动作 |
-| [表16-6](part4/ch16_retrieval_knowledge_agents.md#tab-16-6) | 从症状定位错误层 |
-| [表16-7](part4/ch16_retrieval_knowledge_agents.md#tab-16-7) | 固定教学语料上的检索与规则渲染结果 |
-| [表16-8](part4/ch16_retrieval_knowledge_agents.md#tab-16-8) | 任务需求与知识访问方案 |
+| [图16.1](part4/ch16_retrieval_knowledge_agents.md#fig-16-1) | 住宿查询中的不同政策材料。旧版、现行条款与受限附件需要分别定位，找到相关文字后还要核验适用条件。教学场景示意 |
+| [图16.2](part4/ch16_retrieval_knowledge_agents.md#fig-16-2) | 权限感知检索与证据验证流水线。缓存命中也必须通过当前授权检查；业务历史时间与访问权限时间分别处理。机制示意 |
+| [图16.3](part4/ch16_retrieval_knowledge_agents.md#fig-16-3) | 固定检索与按需检索的控制差异。控制器根据证据缺口选择补检；缺口需要用户或业务服务提供时，转入相应交互 |
+| [表16.1](part4/ch16_retrieval_knowledge_agents.md#tab-16-1) | 文档卡与证据卡的最小字段 |
+| [表16.2](part4/ch16_retrieval_knowledge_agents.md#tab-16-2) | 同一住宿规则的三种切分方案（教学示例） |
+| [表16.3](part4/ch16_retrieval_knowledge_agents.md#tab-16-3) | 检索方案的收益、成本与失效边界 |
+| [表16.4](part4/ch16_retrieval_knowledge_agents.md#tab-16-4) | 住宿查询的四段教学材料 |
+| [表16.5](part4/ch16_retrieval_knowledge_agents.md#tab-16-5) | 住宿任务中的证据状态与下一步动作 |
+| [表16.6](part4/ch16_retrieval_knowledge_agents.md#tab-16-6) | 从症状定位错误层 |
+| [表16.7](part4/ch16_retrieval_knowledge_agents.md#tab-16-7) | 固定教学语料上的检索与规则渲染结果 |
+| [表16.8](part4/ch16_retrieval_knowledge_agents.md#tab-16-8) | 任务需求与知识访问方案 |
 
 ## 第17章 反思、自我纠错与持续适应
 
@@ -288,16 +288,16 @@
 
 | 编号 | 图题或表题 |
 | --- | --- |
-| [图22-1](part6/ch22_orchestration_runtime.md#fig-22-1) | 运行时的组件与控制路径。编排器维护依赖，调度器分配资源，执行域管理调用，控制面传递取消与管理事件。持久化与跨工作者接管属于进一步的恢复设计。 |
-| [图22-2](part6/ch22_orchestration_runtime.md#fig-22-2) | DAG 调度、接管与取消的设计时序。图示表达目标机制，不是实验事件截图；跨工作者接管还需权威租约、资源端防旧写与结果核对。当前模拟没有实现跨主机心跳和 fencing。 |
-| [表22-1](part6/ch22_orchestration_runtime.md#tab-22-1) | 从业务请求到实际执行的不同对象 |
-| [表22-2](part6/ch22_orchestration_runtime.md#tab-22-2) | 队列过载时的不同处置策略 |
-| [表22-3](part6/ch22_orchestration_runtime.md#tab-22-3) | 取消时刻与业务效果的关系 |
-| [表22-4](part6/ch22_orchestration_runtime.md#tab-22-4) | 教学实验的实际策略设置 |
-| [表22-5](part6/ch22_orchestration_runtime.md#tab-22-5) | 50 项任务的本地异步模拟测量结果 |
-| [表22-6](part6/ch22_orchestration_runtime.md#tab-22-6) | 运行时实现模式及其适用条件 |
-| [表22-7](part6/ch22_orchestration_runtime.md#tab-22-7) | 服务目标、设计手段与验证输入 |
-| [表22-8](part6/ch22_orchestration_runtime.md#tab-22-8) | 常见运行信号及定位路径 |
+| [图22.1](part6/ch22_orchestration_runtime.md#fig-22-1) | 运行时的组件与控制路径。编排器维护依赖，调度器分配资源，执行域管理调用，控制面传递取消与管理事件。持久化与跨工作者接管属于进一步的恢复设计 |
+| [图22.2](part6/ch22_orchestration_runtime.md#fig-22-2) | DAG 调度、接管与取消的设计时序。图示表达目标机制，不是实验事件截图；跨工作者接管还需权威租约、资源端防旧写与结果核对。当前模拟没有实现跨主机心跳和 fencing |
+| [表22.1](part6/ch22_orchestration_runtime.md#tab-22-1) | 从业务请求到实际执行的不同对象 |
+| [表22.2](part6/ch22_orchestration_runtime.md#tab-22-2) | 队列过载时的不同处置策略 |
+| [表22.3](part6/ch22_orchestration_runtime.md#tab-22-3) | 取消时刻与业务效果的关系 |
+| [表22.4](part6/ch22_orchestration_runtime.md#tab-22-4) | 教学实验的实际策略设置 |
+| [表22.5](part6/ch22_orchestration_runtime.md#tab-22-5) | 50 项任务的本地异步模拟测量结果 |
+| [表22.6](part6/ch22_orchestration_runtime.md#tab-22-6) | 运行时实现模式及其适用条件 |
+| [表22.7](part6/ch22_orchestration_runtime.md#tab-22-7) | 服务目标、设计手段与验证输入 |
+| [表22.8](part6/ch22_orchestration_runtime.md#tab-22-8) | 常见运行信号及定位路径 |
 
 ## 第23章 会话、事件与状态机
 

@@ -354,7 +354,7 @@
 
 **[1](part4/ch16_retrieval_knowledge_agents.md#ref-16-1)** Asai A, Wu Z, Wang Y, Sil A, Hajishirzi H (2024) Self-RAG: Learning to Retrieve, Generate, and Critique through Self-Reflection. In: International Conference on Learning Representations. [arXiv:2310.11511](https://arxiv.org/abs/2310.11511).
 
-**[2](part4/ch16_retrieval_knowledge_agents.md#ref-16-2)** Beijing Academy of Artificial Intelligence (BAAI) (n.d.) bge-small-zh-v1.5: Model card. [Hugging Face](https://huggingface.co/BAAI/bge-small-zh-v1.5).
+**[2](part4/ch16_retrieval_knowledge_agents.md#ref-16-2)** Beijing Academy of Artificial Intelligence (BAAI) (n.d.) bge-small-zh-v1.5: Model card. [Hugging Face](https://huggingface.co/BAAI/bge-small-zh-v1.5). Accessed 13 Dec 2026
 
 **[3](part4/ch16_retrieval_knowledge_agents.md#ref-16-3)** Cormack G V, Clarke C L A, Buettcher S (2009) Reciprocal Rank Fusion Outperforms Condorcet and Individual Rank Learning Methods. In: Proceedings of SIGIR 2009, pp 758–759. <https://doi.org/10.1145/1571941.1572114>.
 
@@ -490,9 +490,9 @@
 
 **[3](part6/ch22_orchestration_runtime.md#ref-22-3)** Little J D C (1961) A Proof for the Queuing Formula: L = λW. Operations Research 9(3):383–387. <https://doi.org/10.1287/opre.9.3.383>.
 
-**[4](part6/ch22_orchestration_runtime.md#ref-22-4)** Python Software Foundation (n.d.) Coroutines and Tasks. Python 3.11 documentation. [官方文档](https://docs.python.org/3.11/library/asyncio-task.html).
+**[4](part6/ch22_orchestration_runtime.md#ref-22-4)** Python Software Foundation (n.d.) Coroutines and Tasks. Python 3.11.18 documentation. [官方文档](https://docs.python.org/3.11/library/asyncio-task.html). Accessed 13 Dec 2026
 
-**[5](part6/ch22_orchestration_runtime.md#ref-22-5)** Smith N J (2018) Notes on Structured Concurrency, or: Go Statement Considered Harmful. [作者技术文章](https://vorpus.org/blog/notes-on-structured-concurrency-or-go-statement-considered-harmful/).
+**[5](part6/ch22_orchestration_runtime.md#ref-22-5)** Smith N J (2018) Notes on Structured Concurrency, or: Go Statement Considered Harmful. [作者技术文章](https://vorpus.org/blog/notes-on-structured-concurrency-or-go-statement-considered-harmful/). Accessed 13 Dec 2026
 
 ## 第23章 会话、事件与状态机
 
