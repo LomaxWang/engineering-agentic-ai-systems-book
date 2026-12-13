@@ -102,18 +102,19 @@ The book website is built with MkDocs Material and provides Chinese and English 
 
 **[Open the online book →](https://datascale-ai.github.io/engineering-agentic-ai-systems-book/)**
 
-Local preview requires Python 3.11+ and uv:
+Use Python 3.12 and uv for local preview and validation with the same Python minor version as CI.
 
 ```bash
-uv sync --extra test
-uv run mkdocs serve
+uv sync --python 3.12 --extra test
+uv run --python 3.12 mkdocs serve
 ```
 
 Open the local URL printed in the terminal. Build the production site with strict checks:
 
 ```bash
-uv run pytest
-uv run mkdocs build --clean --strict
+uv run --python 3.12 --extra test pytest
+uv run --python 3.12 python scripts/book_catalog.py --check
+uv run --python 3.12 mkdocs build --clean --strict
 ```
 
 ## Who this book is for
@@ -131,7 +132,7 @@ Contributions to the manuscript, example code, and documentation site are welcom
 1. Open an Issue to describe chapter suggestions, factual errors, broken links, or problems with engineering examples. Discuss major structural changes before implementing them.
 2. Put Chinese manuscript content under `docs/zh/`, English translations under the corresponding paths in `docs/en/`, and runnable examples and engineering assets under `examples/`.
 3. Cite the source, version, and license for figures, code, datasets, and external references. Do not submit third-party material without permission or local planning documents.
-4. Before submitting, run `uv run pytest` and `uv run mkdocs build --clean --strict`. Describe the scope and verification results in the Pull Request.
+4. Run the Python 3.12 validation commands above before submitting. Describe the scope and verification results in the Pull Request.
 5. Make the Pull Request title and description identify the affected part or chapter. Call out changes to navigation, shared interfaces, or figure numbering.
 
 ## License

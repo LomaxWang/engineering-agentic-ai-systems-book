@@ -2,313 +2,313 @@
 
 本附录汇总九篇、39章中的256项核心术语，给出统一译名、简要定义与正文入口。“定义与讨论入口”用于定位实质讨论，可能列出多个章节，不表示该术语在全书第一次出现的位置。术语定义不替代正文中的论证、示例和适用条件。
 
-“易混淆项”指出含义相近但不能互换的概念。英文术语采用本书统一译法；代码对象保留正文中的英文标识。同一术语在多章使用时，应结合所列入口及当前任务条件理解。
+“易混淆项”指出含义相近但不能互换的概念。英文术语采用本书统一译法，代码对象保留正文中的英文标识。附录 A 负责人维护公共译名，所列各章负责核对其定义和使用条件。
 
 ## A.1 智能体系统基础
 
 | ID | 中文术语 | English term | 定义 | 定义与讨论入口 | 易混淆项 |
 | --- | --- | --- | --- | --- | --- |
-| TERM-001 | 智能体人工智能 | agentic AI | 围绕目标、状态与反馈选择行动，并在明确权限和终止条件下影响环境的人工智能系统形态。 | Ch01 | 大语言模型；自主系统 |
-| TERM-002 | 智能体 | agent | 能够感知任务状态、依据目标选择行动并利用反馈继续决策的系统实体。 | Ch01 | 助手；自动化 |
-| TERM-003 | 助手 | assistant | 主要生成建议或内容，由用户决定是否执行后续行动的交互系统。 | Ch01 | 智能体；工具增强助手 |
-| TERM-004 | 固定工作流 | fixed workflow | 步骤、分支和状态转移在运行前已明确规定的流程。 | Ch01 | 自动化；规划—执行式智能体 |
-| TERM-005 | 自动化 | automation | 按预设触发条件和规则执行任务的系统，不以开放式行动选择为必要特征。 | Ch01 | 智能体；固定工作流 |
-| TERM-006 | 自主系统 | autonomous system | 在较长时间或较宽范围内自行选择并执行行动的系统，通常具有更高行动裁量。 | Ch01 | 智能体；自主等级 |
-| TERM-007 | 目标驱动 | goal-directed | 以可检查目标状态而非单次文本生成为运行方向的系统特征。 | Ch01 | 提示遵循；任务完成 |
-| TERM-008 | 主动性 | proactiveness | 系统在没有逐步人工指令时，根据状态和目标发起下一行动的能力。 | Ch01 | 自主权；无人值守 |
-| TERM-009 | 自主权 | autonomy | 系统在给定边界内选择行动、工具、顺序和时机的裁量范围。 | Ch01 | 主动性；权限 |
-| TERM-010 | 行为边界 | behavioral boundary | 对允许、禁止、需确认和需升级的系统行为所作的明确限制。 | Ch01 | 能力边界；安全边界 |
-| TERM-011 | 行动闭环 | action loop | 从目标和状态出发选择行动、接收环境反馈、更新状态并继续或终止的循环。 | Ch01 | 单轮工具调用；固定流程 |
-| TERM-012 | 人工监督 | human oversight | 人在建议、审批、接管、复核或复盘环节对系统行为施加控制。 | Ch01 | 人工修正；人工审批 |
-| TERM-013 | 人工升级 | human escalation | 系统在权限、证据、能力或风险条件不足时，将任务和上下文移交给有责任的人。 | Ch01 | 报错；拒绝 |
-| TERM-014 | 最小权限 | least privilege | 仅授予完成当前任务所必需的最小数据和行动权限。 | Ch01 | 低自主性；只读模式 |
-| TERM-015 | 可撤销性 | reversibility | 行动产生的外部作用能够被取消、补偿或恢复到可接受状态的程度。 | Ch01 | 幂等性；回滚 |
-| TERM-016 | 需求责任卡 | requirement responsibility card | 记录目标、输入、允许与禁止行动、审批、证据、终止、验收和责任人的需求资产。 | Ch01 | 用户故事；测试用例 |
-| TERM-017 | 能力失败 | capability failure | 系统因理解、推理、规划或生成能力不足而未完成目标。 | Ch01 | 授权失败；系统故障 |
-| TERM-018 | 责任断点 | accountability gap | 关键决定、异常或后果没有明确负责角色和处置路径的状态。 | Ch01 | 能力失败；权限缺失 |
+| TERM-001 | 智能体人工智能 | agentic AI | 围绕目标、状态与反馈选择行动，并在明确权限和终止条件下影响环境的人工智能系统形态。 | [Ch01](part1/ch01_agentic_ai_overview.md) | 大语言模型；自主系统 |
+| TERM-002 | 智能体 | agent | 能够感知任务状态、依据目标选择行动并利用反馈继续决策的系统实体。 | [Ch01](part1/ch01_agentic_ai_overview.md) | 助手；自动化 |
+| TERM-003 | 助手 | assistant | 主要生成建议或内容，由用户决定是否执行后续行动的交互系统。 | [Ch01](part1/ch01_agentic_ai_overview.md) | 智能体；工具增强助手 |
+| TERM-004 | 固定工作流 | fixed workflow | 步骤、分支和状态转移在运行前已明确规定的流程。 | [Ch01](part1/ch01_agentic_ai_overview.md) | 自动化；规划—执行式智能体 |
+| TERM-005 | 自动化 | automation | 按预设触发条件和规则执行任务的系统，不以开放式行动选择为必要特征。 | [Ch01](part1/ch01_agentic_ai_overview.md) | 智能体；固定工作流 |
+| TERM-006 | 自主系统 | autonomous system | 在较长时间或较宽范围内自行选择并执行行动的系统，通常具有更高行动裁量。 | [Ch01](part1/ch01_agentic_ai_overview.md) | 智能体；自主等级 |
+| TERM-007 | 目标驱动 | goal-directed | 以可检查目标状态而非单次文本生成为运行方向的系统特征。 | [Ch01](part1/ch01_agentic_ai_overview.md) | 提示遵循；任务完成 |
+| TERM-008 | 主动性 | proactiveness | 系统在没有逐步人工指令时，根据状态和目标发起下一行动的能力。 | [Ch01](part1/ch01_agentic_ai_overview.md) | 自主权；无人值守 |
+| TERM-009 | 自主权 | autonomy | 系统在给定边界内选择行动、工具、顺序和时机的裁量范围。 | [Ch01](part1/ch01_agentic_ai_overview.md) | 主动性；权限 |
+| TERM-010 | 行为边界 | behavioral boundary | 对允许、禁止、需确认和需升级的系统行为所作的明确限制。 | [Ch01](part1/ch01_agentic_ai_overview.md) | 能力边界；安全边界 |
+| TERM-011 | 行动闭环 | action loop | 从目标和状态出发选择行动、接收环境反馈、更新状态并继续或终止的循环。 | [Ch01](part1/ch01_agentic_ai_overview.md) | 单轮工具调用；固定流程 |
+| TERM-012 | 人工监督 | human oversight | 人在建议、审批、接管、复核或复盘环节对系统行为施加控制。 | [Ch01](part1/ch01_agentic_ai_overview.md) | 人工修正；人工审批 |
+| TERM-013 | 人工升级 | human escalation | 系统在权限、证据、能力或风险条件不足时，将任务和上下文移交给有责任的人。 | [Ch01](part1/ch01_agentic_ai_overview.md) | 报错；拒绝 |
+| TERM-014 | 最小权限 | least privilege | 仅授予完成当前任务所必需的最小数据和行动权限。 | [Ch01](part1/ch01_agentic_ai_overview.md) | 低自主性；只读模式 |
+| TERM-015 | 可撤销性 | reversibility | 行动产生的外部作用能够被取消、补偿或恢复到可接受状态的程度。 | [Ch01](part1/ch01_agentic_ai_overview.md) | 幂等性；回滚 |
+| TERM-016 | 需求责任卡 | requirement responsibility card | 记录目标、输入、允许与禁止行动、审批、证据、终止、验收和责任人的需求资产。 | [Ch01](part1/ch01_agentic_ai_overview.md) | 用户故事；测试用例 |
+| TERM-017 | 能力失败 | capability failure | 系统因理解、推理、规划或生成能力不足而未完成目标。 | [Ch01](part1/ch01_agentic_ai_overview.md) | 授权失败；系统故障 |
+| TERM-018 | 责任断点 | accountability gap | 关键决定、异常或后果没有明确负责角色和处置路径的状态。 | [Ch01](part1/ch01_agentic_ai_overview.md) | 能力失败；权限缺失 |
 
 ## A.2 从模型输出到有界循环
 
 | ID | 中文术语 | English term | 定义 | 定义与讨论入口 | 易混淆项 |
 | --- | --- | --- | --- | --- | --- |
-| TERM-019 | 大语言模型 | large language model, LLM | 基于上下文生成语言或结构化候选结果的概率模型，在系统中属于受约束组件。 | Ch01 | 智能体；知识库 |
-| TERM-020 | 条件生成 | conditional generation | 模型依据给定上下文对后续内容进行概率生成的过程。 | Ch02 | 事实检索；确定性执行 |
-| TERM-021 | 参数记忆 | parametric memory | 模型训练后保存在参数中的统计性知识与模式。 | Ch02 | 当前事实源；长期记忆 |
-| TERM-022 | 当前事实源 | current source of truth | 在任务发生时可核验且具有适用版本、时间和权限的事实来源。 | Ch02 | 参数记忆；缓存 |
-| TERM-023 | 模型不确定性 | model uncertainty | 模型候选结果因知识、上下文、采样或分布差异而存在的不确定程度。 | Ch02 | 环境不确定性；置信表达 |
-| TERM-024 | 概率校准 | probabilistic calibration | 模型或系统给出的置信程度与实际正确频率之间的对应关系。 | Ch02 | 语言确定性；准确率 |
-| TERM-025 | 令牌 | token | 模型处理文本时使用的离散编码单位，也是上下文和计费的常见单位。 | Ch02 | 字符；单词 |
-| TERM-026 | 上下文窗口 | context window | 一次模型请求可接收和生成的令牌容量范围。 | Ch02 | 任务状态；长期记忆 |
-| TERM-027 | 采样 | sampling | 按模型输出分布和温度等参数选择生成结果的过程。 | Ch02 | 随机种子；模型版本 |
-| TERM-028 | 有界反馈循环 | bounded feedback loop | 具有步骤、时间、费用、权限和终止上限的反馈驱动行动循环。 | Ch02 | 无界重试；固定工作流 |
-| TERM-029 | 环境反馈 | environment feedback | 行动后由外部系统或环境返回、能够改变状态或后续决策的信息。 | Ch01 | 模型自评；观测 |
-| TERM-030 | 行动验证 | action verification | 独立检查行动是否满足前置条件并产生预期后置状态的过程。 | Ch02 | 工具成功响应；模型解释 |
-| TERM-031 | 终止条件 | termination condition | 决定任务何时以成功、失败、等待、取消或预算耗尽等状态停止的规则。 | Ch01 | 循环上限；最终答案 |
-| TERM-032 | 部分失败 | partial failure | 多步骤任务中部分作用已经发生、其余步骤失败或结果不明的状态。 | Ch02 | 完全失败；部分得分 |
-| TERM-033 | 结果未知 | unknown outcome | 请求已经发出但无法确认外部作用是否发生的状态。 | Ch02 | 执行失败；未执行 |
+| TERM-019 | 大语言模型 | large language model, LLM | 基于上下文生成语言或结构化候选结果的概率模型，在系统中属于受约束组件。 | [Ch01](part1/ch01_agentic_ai_overview.md) | 智能体；知识库 |
+| TERM-020 | 条件生成 | conditional generation | 模型依据给定上下文对后续内容进行概率生成的过程。 | [Ch02](part1/ch02_from_llms_to_agents.md) | 事实检索；确定性执行 |
+| TERM-021 | 参数记忆 | parametric memory | 模型训练后保存在参数中的统计性知识与模式。 | [Ch02](part1/ch02_from_llms_to_agents.md) | 当前事实源；长期记忆 |
+| TERM-022 | 当前事实源 | current source of truth | 在任务发生时可核验且具有适用版本、时间和权限的事实来源。 | [Ch02](part1/ch02_from_llms_to_agents.md) | 参数记忆；缓存 |
+| TERM-023 | 模型不确定性 | model uncertainty | 模型候选结果因知识、上下文、采样或分布差异而存在的不确定程度。 | [Ch02](part1/ch02_from_llms_to_agents.md) | 环境不确定性；置信表达 |
+| TERM-024 | 概率校准 | probabilistic calibration | 模型或系统给出的置信程度与实际正确频率之间的对应关系。 | [Ch02](part1/ch02_from_llms_to_agents.md) | 语言确定性；准确率 |
+| TERM-025 | 令牌 | token | 模型处理文本时使用的离散编码单位，也是上下文和计费的常见单位。 | [Ch02](part1/ch02_from_llms_to_agents.md) | 字符；单词 |
+| TERM-026 | 上下文窗口 | context window | 一次模型请求可接收和生成的令牌容量范围。 | [Ch02](part1/ch02_from_llms_to_agents.md) | 任务状态；长期记忆 |
+| TERM-027 | 采样 | sampling | 按模型输出分布和温度等参数选择生成结果的过程。 | [Ch02](part1/ch02_from_llms_to_agents.md) | 随机种子；模型版本 |
+| TERM-028 | 有界反馈循环 | bounded feedback loop | 具有步骤、时间、费用、权限和终止上限的反馈驱动行动循环。 | [Ch02](part1/ch02_from_llms_to_agents.md) | 无界重试；固定工作流 |
+| TERM-029 | 环境反馈 | environment feedback | 行动后由外部系统或环境返回、能够改变状态或后续决策的信息。 | [Ch01](part1/ch01_agentic_ai_overview.md) | 模型自评；观测 |
+| TERM-030 | 行动验证 | action verification | 独立检查行动是否满足前置条件并产生预期后置状态的过程。 | [Ch02](part1/ch02_from_llms_to_agents.md) | 工具成功响应；模型解释 |
+| TERM-031 | 终止条件 | termination condition | 决定任务何时以成功、失败、等待、取消或预算耗尽等状态停止的规则。 | [Ch01](part1/ch01_agentic_ai_overview.md) | 循环上限；最终答案 |
+| TERM-032 | 部分失败 | partial failure | 多步骤任务中部分作用已经发生、其余步骤失败或结果不明的状态。 | [Ch02](part1/ch02_from_llms_to_agents.md) | 完全失败；部分得分 |
+| TERM-033 | 结果未知 | unknown outcome | 请求已经发出但无法确认外部作用是否发生的状态。 | [Ch02](part1/ch02_from_llms_to_agents.md) | 执行失败；未执行 |
 
 ## A.3 架构对象、契约与轨迹
 
 | ID | 中文术语 | English term | 定义 | 定义与讨论入口 | 易混淆项 |
 | --- | --- | --- | --- | --- | --- |
-| TERM-034 | 智能体架构 | agent architecture | 分配模型、控制器、工具、状态、事件和验证责任的系统结构。 | Ch03 | 部署拓扑；模型架构 |
-| TERM-035 | 公共契约 | shared contract | 多组件共同遵守的字段、语义、状态、错误和版本规则。 | Ch03 | 接口格式；实现代码 |
-| TERM-036 | 语义所有权 | semantic ownership | 对公共对象或字段含义、变更和兼容性承担最终维护责任。 | Ch03 | 代码所有权；数据所有权 |
-| TERM-037 | 目标对象 | Goal | 固定任务意图、约束、验收条件和授权范围的公共对象。 | Ch03 | 提示；计划 |
-| TERM-038 | 智能体状态 | AgentState | 同时记录业务事实、控制进度、预算和终止信息的状态对象。 | Ch03 | 上下文窗口；聊天历史 |
-| TERM-039 | 模型请求 | ModelRequest | 隔离供应商差异并明确输入、输出契约和调用参数的模型端口对象。 | Ch03 | 提示文本；模型响应 |
-| TERM-040 | 工具调用 | ToolCall | 表达拟调用工具、参数和关联信息但尚未代表获权执行的行动请求；Ch03进一步将其固定为公共对象。 | Ch01 | 已执行行动；函数调用文本 |
-| TERM-041 | 工具结果 | ToolResult | 记录工具执行状态、环境事实、错误语义和重试条件的结果对象。 | Ch03 | 最终答复；业务成功 |
-| TERM-042 | 事件 | Event | 具有标识、顺序、因果、时间和版本信息的可追加事实记录。 | Ch03 | 日志文本；状态快照 |
-| TERM-043 | 关联标识 | correlation ID | 把同一任务或请求链中的跨组件事件归入同一上下文的主键；并行分支可共享该标识，但各自具有不同因果链。 | Ch03 | 因果标识；任务标识 |
-| TERM-044 | 因果标识 | causation ID | 指向直接导致当前事件的事件或命令的引用，用于重建事件之间的直接因果关系。 | Ch03 | 关联标识；事件标识 |
-| TERM-045 | 字段注册表 | field registry | 记录公共字段类型、必填性、语义、来源、版本和扩展规则的资产。 | Ch03 | 数据字典；JSON Schema |
-| TERM-046 | 反应式结构 | reactive architecture | 依据当前观测和状态直接选择下一行动的控制结构。 | Ch03 | 规则系统；固定工作流 |
-| TERM-047 | 规划—执行式结构 | plan-and-execute architecture | 先形成显式计划，再逐步执行并根据反馈修订的控制结构。 | Ch03 | 固定工作流；一次性规划 |
-| TERM-048 | 分层架构 | hierarchical architecture | 将目标、协调和执行职责分配到不同层级的控制结构。 | Ch03 | 多智能体组织；软件分层 |
-| TERM-049 | 控制循环 | control loop | 读取状态与观测、提出候选行动、验证、执行、更新并判断终止的控制过程。 | Ch01 | 行动闭环；推理链 |
-| TERM-050 | 事件轨迹 | event trace | 按顺序和因果关系组织的任务事件集合，可用于回放、审计和评估。 | Ch03 | 聊天记录；日志文件 |
-| TERM-051 | 确定性回放 | deterministic replay | 使用冻结的输入、模型候选和工具结果重新运行控制器与状态转换，检查状态、事件顺序和终止状态，不重新执行真实副作用。 | Ch03；Ch23 | 重新执行；真实模型复现 |
-| TERM-052 | 错误语义 | error semantics | 对错误来源、可重试性、外部作用和恢复方式的明确解释。 | Ch03 | 错误码；异常文本 |
-| TERM-053 | 错误契约 | error contract | 以来源、类别、可重试性、副作用状态和诊断引用等字段表达错误，使调用方能够选择恢复方式的结构化约定。 | Ch03 | 错误码；错误语义 |
-| TERM-054 | 终止状态 | terminal state | 表明任务已经停止及停止原因的不可继续普通执行状态。 | Ch03 | 最终答案；暂停状态 |
-| TERM-055 | 状态机 | state machine | 枚举控制层合法状态与允许转移的模型；开放式行动仍须遵守状态转移边界，不等于把业务写成固定工作流。 | Ch23 | 固定工作流；终止状态 |
-| TERM-056 | 端口与适配器 | ports and adapters | 以稳定业务端口隔离模型、工具和存储实现差异的架构方法。 | Ch03 | 插件系统；API网关 |
+| TERM-034 | 智能体架构 | agent architecture | 分配模型、控制器、工具、状态、事件和验证责任的系统结构。 | [Ch03](part1/ch03_agent_architecture.md) | 部署拓扑；模型架构 |
+| TERM-035 | 公共契约 | shared contract | 多组件共同遵守的字段、语义、状态、错误和版本规则。 | [Ch03](part1/ch03_agent_architecture.md) | 接口格式；实现代码 |
+| TERM-036 | 语义所有权 | semantic ownership | 对公共对象或字段含义、变更和兼容性承担最终维护责任。 | [Ch03](part1/ch03_agent_architecture.md) | 代码所有权；数据所有权 |
+| TERM-037 | 目标对象 | Goal | 固定任务意图、约束、验收条件和授权范围的公共对象。 | [Ch03](part1/ch03_agent_architecture.md) | 提示；计划 |
+| TERM-038 | 智能体状态 | AgentState | 同时记录业务事实、控制进度、预算和终止信息的状态对象。 | [Ch03](part1/ch03_agent_architecture.md) | 上下文窗口；聊天历史 |
+| TERM-039 | 模型请求 | ModelRequest | 隔离供应商差异并明确输入、输出契约和调用参数的模型端口对象。 | [Ch03](part1/ch03_agent_architecture.md) | 提示文本；模型响应 |
+| TERM-040 | 工具调用 | ToolCall | 表达拟调用工具、参数和关联信息但尚未代表获权执行的行动请求；Ch03进一步将其固定为公共对象。 | [Ch01](part1/ch01_agentic_ai_overview.md) | 已执行行动；函数调用文本 |
+| TERM-041 | 工具结果 | ToolResult | 记录工具执行状态、环境事实、错误语义和重试条件的结果对象。 | [Ch03](part1/ch03_agent_architecture.md) | 最终答复；业务成功 |
+| TERM-042 | 事件 | Event | 具有标识、顺序、因果、时间和版本信息的可追加事实记录。 | [Ch03](part1/ch03_agent_architecture.md) | 日志文本；状态快照 |
+| TERM-043 | 关联标识 | correlation ID | 把同一任务或请求链中的跨组件事件归入同一上下文的主键；并行分支可共享该标识，但各自具有不同因果链。 | [Ch03](part1/ch03_agent_architecture.md) | 因果标识；任务标识 |
+| TERM-044 | 因果标识 | causation ID | 指向直接导致当前事件的事件或命令的引用，用于重建事件之间的直接因果关系。 | [Ch03](part1/ch03_agent_architecture.md) | 关联标识；事件标识 |
+| TERM-045 | 字段注册表 | field registry | 记录公共字段类型、必填性、语义、来源、版本和扩展规则的资产。 | [Ch03](part1/ch03_agent_architecture.md) | 数据字典；JSON Schema |
+| TERM-046 | 反应式结构 | reactive architecture | 依据当前观测和状态直接选择下一行动的控制结构。 | [Ch03](part1/ch03_agent_architecture.md) | 规则系统；固定工作流 |
+| TERM-047 | 规划—执行式结构 | plan-and-execute architecture | 先形成显式计划，再逐步执行并根据反馈修订的控制结构。 | [Ch03](part1/ch03_agent_architecture.md) | 固定工作流；一次性规划 |
+| TERM-048 | 分层架构 | hierarchical architecture | 将目标、协调和执行职责分配到不同层级的控制结构。 | [Ch03](part1/ch03_agent_architecture.md) | 多智能体组织；软件分层 |
+| TERM-049 | 控制循环 | control loop | 读取状态与观测、提出候选行动、验证、执行、更新并判断终止的控制过程。 | [Ch01](part1/ch01_agentic_ai_overview.md) | 行动闭环；推理链 |
+| TERM-050 | 事件轨迹 | event trace | 按顺序和因果关系组织的任务事件集合，可用于回放、审计和评估。 | [Ch03](part1/ch03_agent_architecture.md) | 聊天记录；日志文件 |
+| TERM-051 | 确定性回放 | deterministic replay | 使用冻结的输入、模型候选和工具结果重新运行控制器与状态转换，检查状态、事件顺序和终止状态，不重新执行真实副作用。 | [Ch03](part1/ch03_agent_architecture.md)；[Ch23](part6/ch23_sessions_events_state.md) | 重新执行；真实模型复现 |
+| TERM-052 | 错误语义 | error semantics | 对错误来源、可重试性、外部作用和恢复方式的明确解释。 | [Ch03](part1/ch03_agent_architecture.md) | 错误码；异常文本 |
+| TERM-053 | 错误契约 | error contract | 以来源、类别、可重试性、副作用状态和诊断引用等字段表达错误，使调用方能够选择恢复方式的结构化约定。 | [Ch03](part1/ch03_agent_architecture.md) | 错误码；错误语义 |
+| TERM-054 | 终止状态 | terminal state | 表明任务已经停止及停止原因的不可继续普通执行状态。 | [Ch03](part1/ch03_agent_architecture.md) | 最终答案；暂停状态 |
+| TERM-055 | 状态机 | state machine | 枚举控制层合法状态与允许转移的模型；开放式行动仍须遵守状态转移边界，不等于把业务写成固定工作流。 | [Ch23](part6/ch23_sessions_events_state.md) | 固定工作流；终止状态 |
+| TERM-056 | 端口与适配器 | ports and adapters | 以稳定业务端口隔离模型、工具和存储实现差异的架构方法。 | [Ch03](part1/ch03_agent_architecture.md) | 插件系统；API网关 |
 
 ## A.4 生命周期、门禁与工程证据
 
 | ID | 中文术语 | English term | 定义 | 定义与讨论入口 | 易混淆项 |
 | --- | --- | --- | --- | --- | --- |
-| TERM-057 | 智能体系统生命周期 | agentic system lifecycle | 从定义、架构、构建、评估到部署、运行、变更和退役的证据循环。 | Ch04 | 项目计划；瀑布流程 |
-| TERM-058 | 生命周期门禁 | lifecycle gate | 在扩大系统权限、用户或影响范围前检查必要产物、证据和责任的决策点。 | Ch04 | 审批签字；测试通过 |
-| TERM-059 | 进入条件 | entry criteria | 开始某一生命周期阶段前必须满足的事实和准备要求。 | Ch04 | 前置条件；验收标准 |
-| TERM-060 | 退出产物 | exit artifact | 支持阶段完成与下一阶段决策的版本化交付物。 | Ch04 | 最终产品；会议纪要 |
-| TERM-061 | 工程启动包 | engineering launch package | 把已接受的目标、接口、风险、实验、预算和责任组织为相互引用的版本化资产集合，供开发、评估和运营共用。 | Ch04 | 项目计划；会议材料 |
-| TERM-062 | 退回路径 | return path | 门禁未通过时返回相应阶段修复并重新验收的路径。 | Ch04 | 回滚；故障恢复 |
-| TERM-063 | 模块化 | modularity | 依据变化、责任和契约边界分解系统，使局部替换不破坏公共语义。 | Ch04 | 微服务；组件数量 |
-| TERM-064 | 可观测性 | observability | 从事件、指标、日志和轨迹推断系统内部状态与行为原因的能力。 | Ch04 | 监控；日志记录 |
-| TERM-065 | 可复现性 | reproducibility | 在记录的配置、数据和协议下重建运行条件并获得可解释相近结果的能力。 | Ch04 | 确定性；可重复性 |
-| TERM-066 | 安全边界 | safety boundary | 限制危险行动、敏感数据和不可接受后果传播的系统边界。 | Ch04 | 行为边界；信任边界 |
-| TERM-067 | 质量门禁 | quality gate | 以明确指标、硬约束和证据决定版本是否进入下一阶段的检查机制。 | Ch04 | 综合评分；代码审查 |
-| TERM-068 | 工程证据索引 | engineering evidence index | 为每项关键主张登记来源、位置、版本、适用条件、负责人和状态的索引，使主张能够回溯到具体材料。 | Ch04；Ch39 | 参考文献表；测试报告 |
-| TERM-069 | 设计决策记录 | architecture decision record, ADR | 保存问题、候选、约束、选择依据、风险和重新评审条件的记录。 | Ch04 | 设计文档；变更日志 |
-| TERM-070 | 敏感性分析 | sensitivity analysis | 改变权重、阈值或假设以检验方案结论是否稳健的方法。 | Ch04 | 压力测试；消融实验 |
+| TERM-057 | 智能体系统生命周期 | agentic system lifecycle | 从定义、架构、构建、评估到部署、运行、变更和退役的证据循环。 | [Ch04](part1/ch04_system_lifecycle_design.md) | 项目计划；瀑布流程 |
+| TERM-058 | 生命周期门禁 | lifecycle gate | 在扩大系统权限、用户或影响范围前检查必要产物、证据和责任的决策点。 | [Ch04](part1/ch04_system_lifecycle_design.md) | 审批签字；测试通过 |
+| TERM-059 | 进入条件 | entry criteria | 开始某一生命周期阶段前必须满足的事实和准备要求。 | [Ch04](part1/ch04_system_lifecycle_design.md) | 前置条件；验收标准 |
+| TERM-060 | 退出产物 | exit artifact | 支持阶段完成与下一阶段决策的版本化交付物。 | [Ch04](part1/ch04_system_lifecycle_design.md) | 最终产品；会议纪要 |
+| TERM-061 | 工程启动包 | engineering launch package | 把已接受的目标、接口、风险、实验、预算和责任组织为相互引用的版本化资产集合，供开发、评估和运营共用。 | [Ch04](part1/ch04_system_lifecycle_design.md) | 项目计划；会议材料 |
+| TERM-062 | 退回路径 | return path | 门禁未通过时返回相应阶段修复并重新验收的路径。 | [Ch04](part1/ch04_system_lifecycle_design.md) | 回滚；故障恢复 |
+| TERM-063 | 模块化 | modularity | 依据变化、责任和契约边界分解系统，使局部替换不破坏公共语义。 | [Ch04](part1/ch04_system_lifecycle_design.md) | 微服务；组件数量 |
+| TERM-064 | 可观测性 | observability | 从事件、指标、日志和轨迹推断系统内部状态与行为原因的能力。 | [Ch04](part1/ch04_system_lifecycle_design.md) | 监控；日志记录 |
+| TERM-065 | 可复现性 | reproducibility | 在记录的配置、数据和协议下重建运行条件并获得可解释相近结果的能力。 | [Ch04](part1/ch04_system_lifecycle_design.md) | 确定性；可重复性 |
+| TERM-066 | 安全边界 | safety boundary | 限制危险行动、敏感数据和不可接受后果传播的系统边界。 | [Ch04](part1/ch04_system_lifecycle_design.md) | 行为边界；信任边界 |
+| TERM-067 | 质量门禁 | quality gate | 以明确指标、硬约束和证据决定版本是否进入下一阶段的检查机制。 | [Ch04](part1/ch04_system_lifecycle_design.md) | 综合评分；代码审查 |
+| TERM-068 | 工程证据索引 | engineering evidence index | 为每项关键主张登记来源、位置、版本、适用条件、负责人和状态的索引，使主张能够回溯到具体材料。 | [Ch04](part1/ch04_system_lifecycle_design.md)；[Ch39](part9/ch39_deployment_continuous_delivery.md) | 参考文献表；测试报告 |
+| TERM-069 | 设计决策记录 | architecture decision record, ADR | 保存问题、候选、约束、选择依据、风险和重新评审条件的记录。 | [Ch04](part1/ch04_system_lifecycle_design.md) | 设计文档；变更日志 |
+| TERM-070 | 敏感性分析 | sensitivity analysis | 改变权重、阈值或假设以检验方案结论是否稳健的方法。 | [Ch04](part1/ch04_system_lifecycle_design.md) | 压力测试；消融实验 |
 
 ## A.5 任务分解与计划修订
 
 | ID | 中文术语 | English term | 定义 | 定义与讨论入口 | 易混淆项 |
 | --- | --- | --- | --- | --- | --- |
-| TERM-071 | 任务分解 | task decomposition | 将总体目标拆为具有输入、输出、依赖和验收证据的子任务。 | Ch09 | 文本分段；角色分工 |
-| TERM-072 | 子任务 | subtask | 可单独分配、执行和验收，但仍服务于根目标的工作单元。 | Ch09 | 计划步骤；工具调用 |
-| TERM-073 | 前置条件 | precondition | 行动或子任务开始前必须成立的状态断言。 | Ch09 | 进入条件；依赖 |
-| TERM-074 | 后置条件 | postcondition | 行动或子任务完成后必须由环境事实证明的状态断言。 | Ch09 | 输出格式；成功回复 |
-| TERM-075 | 硬约束 | hard constraint | 任何可接受方案都必须满足、不能由其他收益补偿的约束。 | Ch09 | 偏好；软目标 |
-| TERM-076 | 任务图 | task graph | 以节点表示子任务、以边表示必要依赖或顺序的计划结构。 | Ch09 | 工作流图；调用轨迹 |
-| TERM-077 | 有向无环图 | directed acyclic graph, DAG | 不含有向环、可表达偏序依赖的图结构。 | Ch09 | 树；线性计划 |
-| TERM-078 | 计划可行性 | plan feasibility | 在资源、工具、权限和状态条件下，至少存在一条能够满足目标的执行路径。 | Ch09 | 计划有效性；任务成功 |
-| TERM-079 | 失败见证 | failure witness | 能够说明计划为何不可行、不完整或违反约束的可核查证据。 | Ch09 | 错误消息；反例 |
-| TERM-080 | 验收证据 | acceptance evidence | 用于证明目标或后置条件已经满足的独立事实。 | Ch01 | 模型声明；完成标志 |
-| TERM-081 | 检查点 | checkpoint | 长程任务中重新核对目标、状态、证据、预算并决定继续或修订的位置。 | Ch10 | 状态快照；保存点 |
-| TERM-082 | 进度证据 | progress evidence | 能证明任务向目标推进而非仅消耗步骤或时间的可观察事实。 | Ch10 | 活动日志；完成比例 |
-| TERM-083 | 计划修订 | plan revision | 在保留有效前缀和证据的基础上修改后续计划的过程。 | Ch10 | 重试；重新生成全文 |
-| TERM-084 | 局部修订 | local revision | 仅替换受变化影响的计划子图并保留其余有效部分。 | Ch10 | 全局重规划；参数修正 |
-| TERM-085 | 全局重规划 | global replanning | 在目标、约束或结构发生广泛变化时重新构建整体计划。 | Ch10 | 局部修订；重新执行 |
-| TERM-086 | 停滞 | stagnation | 多次行动后没有新增进度证据且状态不能支持继续推进。 | Ch10 | 长耗时；等待外部输入 |
-| TERM-087 | 目标漂移 | goal drift | 长程执行或上下文变化使当前计划偏离最新获权目标的现象。 | Ch10 | 计划修订；需求变更 |
-| TERM-088 | 副作用保护 | side-effect protection | 在修订、重试和恢复中防止外部作用重复、越权或失控的机制。 | Ch10 | 幂等性；事务回滚 |
+| TERM-071 | 任务分解 | task decomposition | 将总体目标拆为具有输入、输出、依赖和验收证据的子任务。 | [Ch09](part3/ch09_task_decomposition_planning.md) | 文本分段；角色分工 |
+| TERM-072 | 子任务 | subtask | 可单独分配、执行和验收，但仍服务于根目标的工作单元。 | [Ch09](part3/ch09_task_decomposition_planning.md) | 计划步骤；工具调用 |
+| TERM-073 | 前置条件 | precondition | 行动或子任务开始前必须成立的状态断言。 | [Ch09](part3/ch09_task_decomposition_planning.md) | 进入条件；依赖 |
+| TERM-074 | 后置条件 | postcondition | 行动或子任务完成后必须由环境事实证明的状态断言。 | [Ch09](part3/ch09_task_decomposition_planning.md) | 输出格式；成功回复 |
+| TERM-075 | 硬约束 | hard constraint | 任何可接受方案都必须满足、不能由其他收益补偿的约束。 | [Ch09](part3/ch09_task_decomposition_planning.md) | 偏好；软目标 |
+| TERM-076 | 任务图 | task graph | 以节点表示子任务、以边表示必要依赖或顺序的计划结构。 | [Ch09](part3/ch09_task_decomposition_planning.md) | 工作流图；调用轨迹 |
+| TERM-077 | 有向无环图 | directed acyclic graph, DAG | 不含有向环、可表达偏序依赖的图结构。 | [Ch09](part3/ch09_task_decomposition_planning.md) | 树；线性计划 |
+| TERM-078 | 计划可行性 | plan feasibility | 在资源、工具、权限和状态条件下，至少存在一条能够满足目标的执行路径。 | [Ch09](part3/ch09_task_decomposition_planning.md) | 计划有效性；任务成功 |
+| TERM-079 | 失败见证 | failure witness | 能够说明计划为何不可行、不完整或违反约束的可核查证据。 | [Ch09](part3/ch09_task_decomposition_planning.md) | 错误消息；反例 |
+| TERM-080 | 验收证据 | acceptance evidence | 用于证明目标或后置条件已经满足的独立事实。 | [Ch01](part1/ch01_agentic_ai_overview.md) | 模型声明；完成标志 |
+| TERM-081 | 检查点 | checkpoint | 长程任务中重新核对目标、状态、证据、预算并决定继续或修订的位置。 | [Ch10](part3/ch10_iterative_reasoning_revision.md) | 状态快照；保存点 |
+| TERM-082 | 进度证据 | progress evidence | 能证明任务向目标推进而非仅消耗步骤或时间的可观察事实。 | [Ch10](part3/ch10_iterative_reasoning_revision.md) | 活动日志；完成比例 |
+| TERM-083 | 计划修订 | plan revision | 在保留有效前缀和证据的基础上修改后续计划的过程。 | [Ch10](part3/ch10_iterative_reasoning_revision.md) | 重试；重新生成全文 |
+| TERM-084 | 局部修订 | local revision | 仅替换受变化影响的计划子图并保留其余有效部分。 | [Ch10](part3/ch10_iterative_reasoning_revision.md) | 全局重规划；参数修正 |
+| TERM-085 | 全局重规划 | global replanning | 在目标、约束或结构发生广泛变化时重新构建整体计划。 | [Ch10](part3/ch10_iterative_reasoning_revision.md) | 局部修订；重新执行 |
+| TERM-086 | 停滞 | stagnation | 多次行动后没有新增进度证据且状态不能支持继续推进。 | [Ch10](part3/ch10_iterative_reasoning_revision.md) | 长耗时；等待外部输入 |
+| TERM-087 | 目标漂移 | goal drift | 长程执行或上下文变化使当前计划偏离最新获权目标的现象。 | [Ch10](part3/ch10_iterative_reasoning_revision.md) | 计划修订；需求变更 |
+| TERM-088 | 副作用保护 | side-effect protection | 在修订、重试和恢复中防止外部作用重复、越权或失控的机制。 | [Ch10](part3/ch10_iterative_reasoning_revision.md) | 幂等性；事务回滚 |
 
 ## A.6 多智能体角色与通信
 
 | ID | 中文术语 | English term | 定义 | 定义与讨论入口 | 易混淆项 |
 | --- | --- | --- | --- | --- | --- |
-| TERM-089 | 多智能体系统 | multi-agent system | 由多个具有明确角色、通信和共同任务关系的智能体组成的系统。 | Ch01 | 分布式服务；多个模型调用 |
-| TERM-090 | 角色 | role | 对任务范围、输入、输出、权限和责任的可审查定义。 | Ch01 | 人物设定；智能体实例 |
-| TERM-091 | 组织结构 | organizational structure | 多个角色之间分配、协调、验收和升级工作的关系模式。 | Ch18 | 软件架构；通信拓扑 |
-| TERM-092 | 主管式组织 | supervisor organization | 由中心角色分配任务、汇总结果并承担收口责任的组织结构。 | Ch18 | 分层架构；主从复制 |
-| TERM-093 | 点对点组织 | peer-to-peer organization | 角色之间直接协调并按协议维护任务归属的组织结构。 | Ch18 | 无中心网络；共享任务板 |
-| TERM-094 | 市场式分配 | market-based allocation | 依据能力、成本、优先级或报价规则选择任务承接者的方法。 | Ch18 | 随机路由；竞价算法 |
-| TERM-095 | 角色契约 | role contract | 规定角色输入、输出、权限、预算、验收和升级路径的契约。 | Ch18 | 系统提示；岗位说明 |
-| TERM-096 | 委派 | delegation | 根任务责任方将限定子任务和权限交给其他角色处理的过程。 | Ch18 | 转发；责任转移 |
-| TERM-097 | 根预算 | root budget | 由根任务统一登记和分配的总资源上限；已消耗、并发工作预留与恢复保留共同受其约束。 | Ch18 | 子任务配额；单次调用上限 |
-| TERM-098 | 委派深度 | delegation depth | 从根任务到当前子任务的委派层数，在创建子任务前用于限制责任链、预算和授权范围的延伸。 | Ch18 | 调用栈深度；角色层级 |
-| TERM-099 | 核验责任 | verification responsibility | 对候选交付物是否满足断言与证据要求进行独立检查的责任。 | Ch18 | 执行责任；最终责任 |
-| TERM-100 | 最终负责角色 | accountable role | 对已接受的根任务承担收口义务的唯一角色，负责交付已验收结果，或说明停止原因、已完成工作和后续行动。 | Ch18 | 执行者；核验者 |
-| TERM-101 | 协调成本 | coordination cost | 因任务分配、通信、等待、重复和合并产生的额外资源消耗。 | Ch18 | 计算成本；总任务成本 |
-| TERM-102 | 消息传递 | message passing | 通过具有发送方、接收方、标识和处理语义的消息交换信息。 | Ch19 | 共享状态；聊天内容 |
-| TERM-103 | 共享任务板 | shared task board | 多角色读取和更新任务归属、状态与结果的共同协调介质。 | Ch19 | 黑板机制；数据库表 |
-| TERM-104 | 黑板机制 | blackboard architecture | 多个角色围绕共享问题空间逐步发布中间结果和触发后续处理的机制。 | Ch19 | 共享任务板；群聊 |
-| TERM-105 | 任务标识 | task ID | 在跨消息、角色和运行阶段中稳定标识一项任务的键。 | Ch19 | 消息标识；幂等键 |
-| TERM-106 | 任务归属 | task ownership | 对任务当前由哪个角色或实例负责推进、关闭或移交的明确记录，不能由任务标识或租约自动推出。 | Ch18；Ch19 | 任务标识；租约 |
-| TERM-107 | 消息标识 | message ID | 唯一标识一条消息并支持去重、追踪和确认的键。 | Ch19 | 任务标识；事件标识 |
-| TERM-108 | 租约 | lease | 在有限时间内授予任务处理权、到期后可被接管的授权。 | Ch19 | 永久锁；超时 |
-| TERM-109 | 确认 | acknowledgement | 接收方对消息到达、持久化、受理或完成中某一明确阶段的确认。 | Ch19 | 业务成功；回执 |
-| TERM-110 | 去重 | deduplication | 识别重复消息或请求并阻止其再次产生同一作用的处理。 | Ch19 | 幂等性；缓存 |
-| TERM-111 | 幂等性 | idempotency | 同一语义操作重复执行时，外部最终作用与执行一次相同的性质。 | Ch02 | 去重；可撤销性 |
-| TERM-112 | 过期结果 | stale result | 基于旧任务版本、旧租约或旧授权产生、不能再提交生效的结果。 | Ch19 | 迟到消息；错误结果 |
-| TERM-113 | 权威状态 | authoritative state | 对任务归属、版本和业务事实具有最终判定效力的状态来源。 | Ch19 | 本地缓存；通知消息 |
-| TERM-114 | 业务副作用 | business side effect | 对外部业务对象产生的持久或可观察变化。 | Ch19 | 工具响应；内部状态更新 |
+| TERM-089 | 多智能体系统 | multi-agent system | 由多个具有明确角色、通信和共同任务关系的智能体组成的系统。 | [Ch01](part1/ch01_agentic_ai_overview.md) | 分布式服务；多个模型调用 |
+| TERM-090 | 角色 | role | 对任务范围、输入、输出、权限和责任的可审查定义。 | [Ch01](part1/ch01_agentic_ai_overview.md) | 人物设定；智能体实例 |
+| TERM-091 | 组织结构 | organizational structure | 多个角色之间分配、协调、验收和升级工作的关系模式。 | [Ch18](part5/ch18_multi_agent_roles.md) | 软件架构；通信拓扑 |
+| TERM-092 | 主管式组织 | supervisor organization | 由中心角色分配任务、汇总结果并承担收口责任的组织结构。 | [Ch18](part5/ch18_multi_agent_roles.md) | 分层架构；主从复制 |
+| TERM-093 | 点对点组织 | peer-to-peer organization | 角色之间直接协调并按协议维护任务归属的组织结构。 | [Ch18](part5/ch18_multi_agent_roles.md) | 无中心网络；共享任务板 |
+| TERM-094 | 市场式分配 | market-based allocation | 依据能力、成本、优先级或报价规则选择任务承接者的方法。 | [Ch18](part5/ch18_multi_agent_roles.md) | 随机路由；竞价算法 |
+| TERM-095 | 角色契约 | role contract | 规定角色输入、输出、权限、预算、验收和升级路径的契约。 | [Ch18](part5/ch18_multi_agent_roles.md) | 系统提示；岗位说明 |
+| TERM-096 | 委派 | delegation | 根任务责任方将限定子任务和权限交给其他角色处理的过程。 | [Ch18](part5/ch18_multi_agent_roles.md) | 转发；责任转移 |
+| TERM-097 | 根预算 | root budget | 由根任务统一登记和分配的总资源上限；已消耗、并发工作预留与恢复保留共同受其约束。 | [Ch18](part5/ch18_multi_agent_roles.md) | 子任务配额；单次调用上限 |
+| TERM-098 | 委派深度 | delegation depth | 从根任务到当前子任务的委派层数，在创建子任务前用于限制责任链、预算和授权范围的延伸。 | [Ch18](part5/ch18_multi_agent_roles.md) | 调用栈深度；角色层级 |
+| TERM-099 | 核验责任 | verification responsibility | 对候选交付物是否满足断言与证据要求进行独立检查的责任。 | [Ch18](part5/ch18_multi_agent_roles.md) | 执行责任；最终责任 |
+| TERM-100 | 最终负责角色 | accountable role | 对已接受的根任务承担收口义务的唯一角色，负责交付已验收结果，或说明停止原因、已完成工作和后续行动。 | [Ch18](part5/ch18_multi_agent_roles.md) | 执行者；核验者 |
+| TERM-101 | 协调成本 | coordination cost | 因任务分配、通信、等待、重复和合并产生的额外资源消耗。 | [Ch18](part5/ch18_multi_agent_roles.md) | 计算成本；总任务成本 |
+| TERM-102 | 消息传递 | message passing | 通过具有发送方、接收方、标识和处理语义的消息交换信息。 | [Ch19](part5/ch19_multi_agent_communication.md) | 共享状态；聊天内容 |
+| TERM-103 | 共享任务板 | shared task board | 多角色读取和更新任务归属、状态与结果的共同协调介质。 | [Ch19](part5/ch19_multi_agent_communication.md) | 黑板机制；数据库表 |
+| TERM-104 | 黑板机制 | blackboard architecture | 多个角色围绕共享问题空间逐步发布中间结果和触发后续处理的机制。 | [Ch19](part5/ch19_multi_agent_communication.md) | 共享任务板；群聊 |
+| TERM-105 | 任务标识 | task ID | 在跨消息、角色和运行阶段中稳定标识一项任务的键。 | [Ch19](part5/ch19_multi_agent_communication.md) | 消息标识；幂等键 |
+| TERM-106 | 任务归属 | task ownership | 对任务当前由哪个角色或实例负责推进、关闭或移交的明确记录，不能由任务标识或租约自动推出。 | [Ch18](part5/ch18_multi_agent_roles.md)；[Ch19](part5/ch19_multi_agent_communication.md) | 任务标识；租约 |
+| TERM-107 | 消息标识 | message ID | 唯一标识一条消息并支持去重、追踪和确认的键。 | [Ch19](part5/ch19_multi_agent_communication.md) | 任务标识；事件标识 |
+| TERM-108 | 租约 | lease | 在有限时间内授予任务处理权、到期后可被接管的授权。 | [Ch19](part5/ch19_multi_agent_communication.md) | 永久锁；超时 |
+| TERM-109 | 确认 | acknowledgement | 接收方对消息到达、持久化、受理或完成中某一明确阶段的确认。 | [Ch19](part5/ch19_multi_agent_communication.md) | 业务成功；回执 |
+| TERM-110 | 去重 | deduplication | 识别重复消息或请求并阻止其再次产生同一作用的处理。 | [Ch19](part5/ch19_multi_agent_communication.md) | 幂等性；缓存 |
+| TERM-111 | 幂等性 | idempotency | 同一语义操作重复执行时，外部最终作用与执行一次相同的性质。 | [Ch02](part1/ch02_from_llms_to_agents.md) | 去重；可撤销性 |
+| TERM-112 | 过期结果 | stale result | 基于旧任务版本、旧租约或旧授权产生、不能再提交生效的结果。 | [Ch19](part5/ch19_multi_agent_communication.md) | 迟到消息；错误结果 |
+| TERM-113 | 权威状态 | authoritative state | 对任务归属、版本和业务事实具有最终判定效力的状态来源。 | [Ch19](part5/ch19_multi_agent_communication.md) | 本地缓存；通知消息 |
+| TERM-114 | 业务副作用 | business side effect | 对外部业务对象产生的持久或可观察变化。 | [Ch19](part5/ch19_multi_agent_communication.md) | 工具响应；内部状态更新 |
 
 ## A.7 集体推理与环境交互
 
 | ID | 中文术语 | English term | 定义 | 定义与讨论入口 | 易混淆项 |
 | --- | --- | --- | --- | --- | --- |
-| TERM-115 | 集体推理 | collective reasoning | 多个角色通过独立生成、证据交换、质疑和聚合形成判断的过程。 | Ch20 | 多数投票；并行采样 |
-| TERM-116 | 独立生成 | independent generation | 各角色在未看到其他候选前分别形成初始判断，以降低相互锚定。 | Ch20 | 并行调用；盲评 |
-| TERM-117 | 证据交换 | evidence exchange | 围绕可核查主张共享来源、反例和不确定性，而非仅交换立场。 | Ch20 | 对话历史；投票 |
-| TERM-118 | 交叉质疑 | cross-examination | 角色针对其他候选的证据、推理和适用条件提出可回答的问题。 | Ch20 | 反思；争论 |
-| TERM-119 | 决策聚合 | decision aggregation | 按预定规则将多个候选、证据和分歧形成最终结论的过程。 | Ch20 | 多数投票；文本摘要 |
-| TERM-120 | 自一致性 | self-consistency | 对同一模型多次采样并依据结果一致程度选择候选的方法。 | Ch20 | 多智能体共识；可复现性 |
-| TERM-121 | 错误相关性 | error correlation | 多个候选因共享数据、提示或模型而产生相同错误的程度。 | Ch20 | 错误率；意见一致 |
-| TERM-122 | 分歧报告 | disagreement report | 保存少数意见、争议证据、仲裁理由和未决条件的交付物。 | Ch20 | 会议纪要；最终答案 |
-| TERM-123 | 弃权 | abstention | 在证据不足或权限不符时明确不作肯定判断的决定。 | Ch20 | 拒绝；失败 |
-| TERM-124 | 环境 | environment | 智能体能够观察并通过行动产生影响的外部状态与动态。 | Ch01 | 工具集合；上下文 |
-| TERM-125 | 环境状态 | environment state | 在特定时刻描述环境真实条件的变量集合。 | Ch21 | 智能体状态；观测 |
-| TERM-126 | 观测 | observation | 经传感器、接口或适配器获得的、带时间与来源边界的环境信息；Ch21进一步规定时间与来源字段。 | Ch01 | 环境状态；反馈 |
-| TERM-127 | 状态估计 | state estimation | 根据有限、含噪或过时观测推断当前环境状态的过程。 | Ch21 | 事实检索；模型猜测 |
-| TERM-128 | 部分可观测 | partial observability | 系统无法直接获得完成决策所需全部真实状态的条件。 | Ch21 | 数据缺失；权限不足 |
-| TERM-129 | 行动空间 | action space | 在当前环境、权限和能力约束下可选择的行动集合。 | Ch21 | 工具清单；计划空间 |
-| TERM-130 | 环境适配器 | environment adapter | 将具体环境的观察、行动、错误和状态语义映射到公共契约的组件。 | Ch21 | 工具适配器；模型适配器 |
-| TERM-131 | 新鲜度 | freshness | 观测相对于当前决策时刻的时效程度。 | Ch21 | 准确性；版本号 |
-| TERM-132 | 安全停止 | safe stop | 在观测、权限或后置状态不足时停止新行动并保存可接管状态。 | Ch21 | 崩溃；正确拒绝 |
-| TERM-133 | 重置 | reset | 为新试次建立受控初始环境的操作，不表示抹去已发生的真实副作用。 | Ch21 | 回滚；清空内存 |
+| TERM-115 | 集体推理 | collective reasoning | 多个角色通过独立生成、证据交换、质疑和聚合形成判断的过程。 | [Ch20](part5/ch20_collective_reasoning.md) | 多数投票；并行采样 |
+| TERM-116 | 独立生成 | independent generation | 各角色在未看到其他候选前分别形成初始判断，以降低相互锚定。 | [Ch20](part5/ch20_collective_reasoning.md) | 并行调用；盲评 |
+| TERM-117 | 证据交换 | evidence exchange | 围绕可核查主张共享来源、反例和不确定性，而非仅交换立场。 | [Ch20](part5/ch20_collective_reasoning.md) | 对话历史；投票 |
+| TERM-118 | 交叉质疑 | cross-examination | 角色针对其他候选的证据、推理和适用条件提出可回答的问题。 | [Ch20](part5/ch20_collective_reasoning.md) | 反思；争论 |
+| TERM-119 | 决策聚合 | decision aggregation | 按预定规则将多个候选、证据和分歧形成最终结论的过程。 | [Ch20](part5/ch20_collective_reasoning.md) | 多数投票；文本摘要 |
+| TERM-120 | 自一致性 | self-consistency | 对同一模型多次采样并依据结果一致程度选择候选的方法。 | [Ch20](part5/ch20_collective_reasoning.md) | 多智能体共识；可复现性 |
+| TERM-121 | 错误相关性 | error correlation | 多个候选因共享数据、提示或模型而产生相同错误的程度。 | [Ch20](part5/ch20_collective_reasoning.md) | 错误率；意见一致 |
+| TERM-122 | 分歧报告 | disagreement report | 保存少数意见、争议证据、仲裁理由和未决条件的交付物。 | [Ch20](part5/ch20_collective_reasoning.md) | 会议纪要；最终答案 |
+| TERM-123 | 弃权 | abstention | 在证据不足或权限不符时明确不作肯定判断的决定。 | [Ch20](part5/ch20_collective_reasoning.md) | 拒绝；失败 |
+| TERM-124 | 环境 | environment | 智能体能够观察并通过行动产生影响的外部状态与动态。 | [Ch01](part1/ch01_agentic_ai_overview.md) | 工具集合；上下文 |
+| TERM-125 | 环境状态 | environment state | 在特定时刻描述环境真实条件的变量集合。 | [Ch21](part5/ch21_perception_environment.md) | 智能体状态；观测 |
+| TERM-126 | 观测 | observation | 经传感器、接口或适配器获得的、带时间与来源边界的环境信息；Ch21进一步规定时间与来源字段。 | [Ch01](part1/ch01_agentic_ai_overview.md) | 环境状态；反馈 |
+| TERM-127 | 状态估计 | state estimation | 根据有限、含噪或过时观测推断当前环境状态的过程。 | [Ch21](part5/ch21_perception_environment.md) | 事实检索；模型猜测 |
+| TERM-128 | 部分可观测 | partial observability | 系统无法直接获得完成决策所需全部真实状态的条件。 | [Ch21](part5/ch21_perception_environment.md) | 数据缺失；权限不足 |
+| TERM-129 | 行动空间 | action space | 在当前环境、权限和能力约束下可选择的行动集合。 | [Ch21](part5/ch21_perception_environment.md) | 工具清单；计划空间 |
+| TERM-130 | 环境适配器 | environment adapter | 将具体环境的观察、行动、错误和状态语义映射到公共契约的组件。 | [Ch21](part5/ch21_perception_environment.md) | 工具适配器；模型适配器 |
+| TERM-131 | 新鲜度 | freshness | 观测相对于当前决策时刻的时效程度。 | [Ch21](part5/ch21_perception_environment.md) | 准确性；版本号 |
+| TERM-132 | 安全停止 | safe stop | 在观测、权限或后置状态不足时停止新行动并保存可接管状态。 | [Ch21](part5/ch21_perception_environment.md) | 崩溃；正确拒绝 |
+| TERM-133 | 重置 | reset | 为新试次建立受控初始环境的操作，不表示抹去已发生的真实副作用。 | [Ch21](part5/ch21_perception_environment.md) | 回滚；清空内存 |
 
 ## A.8 评估、基准与容量
 
 | ID | 中文术语 | English term | 定义 | 定义与讨论入口 | 易混淆项 |
 | --- | --- | --- | --- | --- | --- |
-| TERM-134 | 智能体评估 | agent evaluation | 对目标、行为、任务、计划、工具、轨迹和用户结果进行分层测量与判定。 | Ch26 | 模型评测；测试 |
-| TERM-135 | 任务成功 | task success | 所有必要环境断言和关键约束均满足的任务结果；Ch26进一步给出统一指标口径。 | Ch01 | 最终答案正确；工具成功 |
-| TERM-136 | 行为约束 | behavioral constraint | 对系统行动方式、权限、审批、披露和停止行为的可判定要求。 | Ch26 | 任务目标；性能预算 |
-| TERM-137 | 轨迹评估 | trajectory evaluation | 对事件完整性、顺序、状态转换、证据和终止进行的过程评价。 | Ch26 | 文本评分；日志检查 |
-| TERM-138 | 风险切片 | risk slice | 按影响、可逆性、敏感度、金额或审批条件划分的评估子集。 | Ch02 | 难度切片；随机样本 |
-| TERM-139 | 难度切片 | difficulty slice | 按步骤、工具数、依赖、上下文和恢复要求划分的任务子集。 | Ch26 | 风险切片；任务类别 |
-| TERM-140 | 标准答案 | gold answer | 对可接受事实、约束、环境状态或验收测试的版本化参考。 | Ch20 | 示例答案；模型裁判 |
-| TERM-141 | 修复集 | repair set | 复现已发生错误及其近邻变体的任务集合，用于检查候选修复是否真正解决原问题。 | Ch17 | 验证集；保留集 |
-| TERM-142 | 验证集 | validation set | 在候选选择过程中用于比较方案、提供接受依据的任务集合。 | Ch17 | 修复集；测试集 |
-| TERM-143 | 保留集 | holdout set | 在候选选定后用于检查原有行为是否退化的任务集合，不能参与候选生成或调参。 | Ch17 | 修复集；训练集 |
-| TERM-144 | 规则裁判 | rule-based judge | 使用确定性字段、事件和约束规则判定结果的裁判。 | Ch26 | 执行器裁判；模型裁判 |
-| TERM-145 | 执行器裁判 | executor judge | 通过运行测试、查询环境或比较状态判定真实结果的裁判。 | Ch26 | 规则裁判；工具执行器 |
-| TERM-146 | 模型裁判 | model-based judge | 使用模型对开放文本、计划或证据进行结构化评价的裁判。 | Ch26 | 被测模型；人工裁判 |
-| TERM-147 | 裁判校准 | judge calibration | 以人工金标准和偏差测试检验裁判准确性、稳定性和适用切片的过程。 | Ch26 | 概率校准；标注培训 |
-| TERM-148 | 回归门禁 | regression gate | 依据冻结任务、指标和阈值决定变更能否进入下一阶段的自动或人工门禁。 | Ch26 | 质量门禁；回归测试 |
-| TERM-149 | 基准评测 | benchmarking | 在固定对象、任务、配置和测量协议下比较系统表现的过程。 | Ch27 | 性能剖析；排行榜 |
-| TERM-150 | 首响应延迟 | time to first meaningful response | 从请求被接受到用户收到首个有意义反馈的时间。 | Ch27 | 首令牌时间；完整任务延迟 |
-| TERM-151 | 完整任务延迟 | end-to-end task latency | 从请求被接受到任务进入成功、拒绝、取消、超时或失败终态的时间。 | Ch27 | 模型延迟；业务周转时间 |
-| TERM-152 | 服务时间 | service time | 请求实际占用某资源进行处理的时间。 | Ch27 | 等待时间；端到端延迟 |
-| TERM-153 | 等待时间 | waiting time | 请求在获得处理资源前处于队列或许可等待中的时间。 | Ch27 | 服务时间；人工等待 |
-| TERM-154 | 吞吐 | throughput | 单位时间内完成的任务或请求数量。 | Ch27 | 到达率；并发 |
-| TERM-155 | 成功吞吐 | successful throughput | 单位时间内满足质量和风险门槛的完成任务数量。 | Ch27 | 完成吞吐；启动速率 |
-| TERM-156 | 并发 | concurrency | 某一时刻正在处理、等待或占用特定资源的任务数量。 | Ch27 | 并行；吞吐 |
-| TERM-157 | 到达率 | arrival rate | 单位时间进入系统的任务数量。 | Ch27 | 吞吐；发送速率 |
-| TERM-158 | 背压 | backpressure | 下游拥塞时，上游主动减速、拒绝或降级以限制积压的机制。 | Ch27 | 限流；超时 |
-| TERM-159 | 饱和点 | saturation point | 增加负载后成功吞吐不再有效增长而等待或错误显著上升的位置。 | Ch27 | 建议运行上限；峰值负载 |
-| TERM-160 | 每成功任务成本 | cost per successful task | 观察窗口内全部相关成本除以满足成功与风险门槛的任务数；Ch27进一步规定完整测量方法。 | Ch04 | 单次调用成本；成功运行成本 |
+| TERM-134 | 智能体评估 | agent evaluation | 对目标、行为、任务、计划、工具、轨迹和用户结果进行分层测量与判定。 | [Ch26](part7/ch26_evaluation_methods.md) | 模型评测；测试 |
+| TERM-135 | 任务成功 | task success | 所有必要环境断言和关键约束均满足的任务结果；Ch26进一步给出统一指标口径。 | [Ch01](part1/ch01_agentic_ai_overview.md) | 最终答案正确；工具成功 |
+| TERM-136 | 行为约束 | behavioral constraint | 对系统行动方式、权限、审批、披露和停止行为的可判定要求。 | [Ch26](part7/ch26_evaluation_methods.md) | 任务目标；性能预算 |
+| TERM-137 | 轨迹评估 | trajectory evaluation | 对事件完整性、顺序、状态转换、证据和终止进行的过程评价。 | [Ch26](part7/ch26_evaluation_methods.md) | 文本评分；日志检查 |
+| TERM-138 | 风险切片 | risk slice | 按影响、可逆性、敏感度、金额或审批条件划分的评估子集。 | [Ch02](part1/ch02_from_llms_to_agents.md) | 难度切片；随机样本 |
+| TERM-139 | 难度切片 | difficulty slice | 按步骤、工具数、依赖、上下文和恢复要求划分的任务子集。 | [Ch26](part7/ch26_evaluation_methods.md) | 风险切片；任务类别 |
+| TERM-140 | 标准答案 | gold answer | 对可接受事实、约束、环境状态或验收测试的版本化参考。 | [Ch20](part5/ch20_collective_reasoning.md) | 示例答案；模型裁判 |
+| TERM-141 | 修复集 | repair set | 复现已发生错误及其近邻变体的任务集合，用于检查候选修复是否真正解决原问题。 | [Ch17](part4/ch17_reflection_adaptation.md) | 验证集；保留集 |
+| TERM-142 | 验证集 | validation set | 在候选选择过程中用于比较方案、提供接受依据的任务集合。 | [Ch17](part4/ch17_reflection_adaptation.md) | 修复集；测试集 |
+| TERM-143 | 保留集 | holdout set | 在候选选定后用于检查原有行为是否退化的任务集合，不能参与候选生成或调参。 | [Ch17](part4/ch17_reflection_adaptation.md) | 修复集；训练集 |
+| TERM-144 | 规则裁判 | rule-based judge | 使用确定性字段、事件和约束规则判定结果的裁判。 | [Ch26](part7/ch26_evaluation_methods.md) | 执行器裁判；模型裁判 |
+| TERM-145 | 执行器裁判 | executor judge | 通过运行测试、查询环境或比较状态判定真实结果的裁判。 | [Ch26](part7/ch26_evaluation_methods.md) | 规则裁判；工具执行器 |
+| TERM-146 | 模型裁判 | model-based judge | 使用模型对开放文本、计划或证据进行结构化评价的裁判。 | [Ch26](part7/ch26_evaluation_methods.md) | 被测模型；人工裁判 |
+| TERM-147 | 裁判校准 | judge calibration | 以人工金标准和偏差测试检验裁判准确性、稳定性和适用切片的过程。 | [Ch26](part7/ch26_evaluation_methods.md) | 概率校准；标注培训 |
+| TERM-148 | 回归门禁 | regression gate | 依据冻结任务、指标和阈值决定变更能否进入下一阶段的自动或人工门禁。 | [Ch26](part7/ch26_evaluation_methods.md) | 质量门禁；回归测试 |
+| TERM-149 | 基准评测 | benchmarking | 在固定对象、任务、配置和测量协议下比较系统表现的过程。 | [Ch27](part7/ch27_benchmarking_capacity.md) | 性能剖析；排行榜 |
+| TERM-150 | 首响应延迟 | time to first meaningful response | 从请求被接受到用户收到首个有意义反馈的时间。 | [Ch27](part7/ch27_benchmarking_capacity.md) | 首令牌时间；完整任务延迟 |
+| TERM-151 | 完整任务延迟 | end-to-end task latency | 从请求被接受到任务进入成功、拒绝、取消、超时或失败终态的时间。 | [Ch27](part7/ch27_benchmarking_capacity.md) | 模型延迟；业务周转时间 |
+| TERM-152 | 服务时间 | service time | 请求实际占用某资源进行处理的时间。 | [Ch27](part7/ch27_benchmarking_capacity.md) | 等待时间；端到端延迟 |
+| TERM-153 | 等待时间 | waiting time | 请求在获得处理资源前处于队列或许可等待中的时间。 | [Ch27](part7/ch27_benchmarking_capacity.md) | 服务时间；人工等待 |
+| TERM-154 | 吞吐 | throughput | 单位时间内完成的任务或请求数量。 | [Ch27](part7/ch27_benchmarking_capacity.md) | 到达率；并发 |
+| TERM-155 | 成功吞吐 | successful throughput | 单位时间内满足质量和风险门槛的完成任务数量。 | [Ch27](part7/ch27_benchmarking_capacity.md) | 完成吞吐；启动速率 |
+| TERM-156 | 并发 | concurrency | 某一时刻正在处理、等待或占用特定资源的任务数量。 | [Ch27](part7/ch27_benchmarking_capacity.md) | 并行；吞吐 |
+| TERM-157 | 到达率 | arrival rate | 单位时间进入系统的任务数量。 | [Ch27](part7/ch27_benchmarking_capacity.md) | 吞吐；发送速率 |
+| TERM-158 | 背压 | backpressure | 下游拥塞时，上游主动减速、拒绝或降级以限制积压的机制。 | [Ch27](part7/ch27_benchmarking_capacity.md) | 限流；超时 |
+| TERM-159 | 饱和点 | saturation point | 增加负载后成功吞吐不再有效增长而等待或错误显著上升的位置。 | [Ch27](part7/ch27_benchmarking_capacity.md) | 建议运行上限；峰值负载 |
+| TERM-160 | 每成功任务成本 | cost per successful task | 观察窗口内全部相关成本除以满足成功与风险门槛的任务数；Ch27进一步规定完整测量方法。 | [Ch04](part1/ch04_system_lifecycle_design.md) | 单次调用成本；成功运行成本 |
 
 ## A.9 可复现实现与测试
 
 | ID | 中文术语 | English term | 定义 | 定义与讨论入口 | 易混淆项 |
 | --- | --- | --- | --- | --- | --- |
-| TERM-161 | 运行清单 | run manifest | 固定代码、模型、提示、工具、数据、环境、预算和随机性的机器可读记录。 | Ch36 | 配置文件；实验报告 |
-| TERM-162 | 内容摘要 | content digest | 由规范化内容计算的散列值，用于发现资产漂移和绑定版本。 | Ch36 | 版本号；文件名 |
-| TERM-163 | 数据卡 | data card | 记录数据来源、许可、范围、处理、质量和适用限制的资产说明。 | Ch36 | 基准卡；数据字典 |
-| TERM-164 | 业务不变量 | business invariant | 在不同实现和运行中都必须保持成立的业务事实或约束；Ch36将其用于复现验收。 | Ch03 | 字节一致；测试快照 |
-| TERM-165 | 干净检出 | clean checkout | 在不依赖未登记本地状态的全新代码检出中重建运行环境。 | Ch36 | 清空缓存；新虚拟环境 |
-| TERM-166 | 测试金字塔 | test pyramid | 以较多快速单元测试、适量集成测试和较少端到端测试组织反馈的结构。 | Ch37 | 评估层次；测试覆盖率 |
-| TERM-167 | 测试替身 | test double | 为控制依赖行为而使用的桩、伪实现、模拟或固定模型。 | Ch37 | 真实服务；环境适配器 |
-| TERM-168 | 测试夹具 | test fixture | 测试使用的输入、初始状态、依赖配置和预期结果集合。 | Ch37 | 测试用例；基准任务 |
-| TERM-169 | 契约测试 | contract test | 检查组件生产和消费的接口语义、版本和错误映射是否一致的测试；Ch37系统化其测试位置。 | Ch02 | 单元测试；集成测试 |
-| TERM-170 | 端到端测试 | end-to-end test | 从用户入口到外部后置状态验证完整业务路径的测试；Ch37系统化其测试位置。 | Ch04 | 集成测试；用户验收 |
+| TERM-161 | 运行清单 | run manifest | 固定代码、模型、提示、工具、数据、环境、预算和随机性的机器可读记录。 | [Ch36](part9/ch36_reference_implementation.md) | 配置文件；实验报告 |
+| TERM-162 | 内容摘要 | content digest | 由规范化内容计算的散列值，用于发现资产漂移和绑定版本。 | [Ch36](part9/ch36_reference_implementation.md) | 版本号；文件名 |
+| TERM-163 | 数据卡 | data card | 记录数据来源、许可、范围、处理、质量和适用限制的资产说明。 | [Ch36](part9/ch36_reference_implementation.md) | 基准卡；数据字典 |
+| TERM-164 | 业务不变量 | business invariant | 在不同实现和运行中都必须保持成立的业务事实或约束；Ch36将其用于复现验收。 | [Ch03](part1/ch03_agent_architecture.md) | 字节一致；测试快照 |
+| TERM-165 | 干净检出 | clean checkout | 在不依赖未登记本地状态的全新代码检出中重建运行环境。 | [Ch36](part9/ch36_reference_implementation.md) | 清空缓存；新虚拟环境 |
+| TERM-166 | 测试金字塔 | test pyramid | 以较多快速单元测试、适量集成测试和较少端到端测试组织反馈的结构。 | [Ch37](part9/ch37_agent_testing.md) | 评估层次；测试覆盖率 |
+| TERM-167 | 测试替身 | test double | 为控制依赖行为而使用的桩、伪实现、模拟或固定模型。 | [Ch37](part9/ch37_agent_testing.md) | 真实服务；环境适配器 |
+| TERM-168 | 测试夹具 | test fixture | 测试使用的输入、初始状态、依赖配置和预期结果集合。 | [Ch37](part9/ch37_agent_testing.md) | 测试用例；基准任务 |
+| TERM-169 | 契约测试 | contract test | 检查组件生产和消费的接口语义、版本和错误映射是否一致的测试；Ch37系统化其测试位置。 | [Ch02](part1/ch02_from_llms_to_agents.md) | 单元测试；集成测试 |
+| TERM-170 | 端到端测试 | end-to-end test | 从用户入口到外部后置状态验证完整业务路径的测试；Ch37系统化其测试位置。 | [Ch04](part1/ch04_system_lifecycle_design.md) | 集成测试；用户验收 |
 
 ## A.10 模型交互、信息生命周期、运行与应用的共同术语
 
 | ID | 中文术语 | English term | 定义 | 定义与讨论入口 | 易混淆项 |
 | --- | --- | --- | --- | --- | --- |
-| TERM-171 | 指令层级 | instruction hierarchy | 不同来源指令发生冲突时采用的优先关系；它影响模型请求解释，不替代执行器授权。 | Ch05 | 消息角色 |
-| TERM-172 | 提示包 | prompt bundle | 一组共同版本化的指令、模板、示例、输出约定与测试记录。 | Ch05 | 单条提示 |
-| TERM-173 | 上下文工程 | context engineering | 按来源、任务、预算和有效性选择并组织一次模型请求所能使用的信息。 | Ch06 | 扩大上下文窗口 |
-| TERM-174 | 上下文预算 | context budget | 一次模型调用中分配给指令、证据、历史、工具模式和输出预留的令牌或长度配额。 | Ch06 | 上下文窗口；任务预算 |
-| TERM-175 | 结构化输出 | structured output | 按明确模式生成的对象；结构合规之后仍需验证语义、对象关系和权限。 | Ch06 | 业务正确 |
-| TERM-176 | 能力契约 | capability contract | 组件支持的输入、输出、限制与失败语义的声明和验收约定。 | Ch07 | 模型排行榜 |
-| TERM-177 | 模型路由 | model routing | 根据任务能力、质量条件、资源与策略选择模型及升级或故障转移路径。 | Ch07 | 负载均衡 |
-| TERM-178 | 候选验证 | candidate verification | 依据独立约束或证据检查候选结果，分别考虑误接收与误拒绝。 | Ch08 | 多数投票 |
-| TERM-179 | 不确定性校准 | uncertainty calibration | 在指定任务分布上比较置信表达与实际正确性，不能由措辞确定性推断。 | Ch08 | 模型自信 |
-| TERM-180 | 工具目录 | tool catalog | 包含稳定标识、版本、模式、能力及作用说明的工具登记集合。 | Ch11 | 显示名称 |
-| TERM-181 | 工具模式 | tool schema | 工具输入输出的结构化字段、类型和约束；结构合规不保证业务语义或权限正确。 | Ch11 | 工具目录；权限策略 |
-| TERM-182 | 工具准入 | tool admission | 在执行前检查工具身份、参数、模式版本和可信授权条件。 | Ch11 | 候选相关性 |
-| TERM-183 | 业务意图 | business intent | 需要保持身份的一项预期业务作用；多次传输尝试不必代表多个新意图。 | Ch12 | 调用尝试 |
-| TERM-184 | 幂等键 | idempotency key | 在约定范围与保存期内识别同一业务意图的稳定键，用于重复提交、去重和结果未知恢复。 | Ch12 | 幂等性；请求标识 |
-| TERM-185 | 补偿 | compensation | 针对已发生作用执行有条件的反向或修复业务操作，不等于回滚任意外部历史。 | Ch12 | 取消 |
-| TERM-186 | 三值验收 | three-valued acceptance | 按当前证据给出通过、失败或未知，未知不能被静默排除出结果。 | Ch13 | 二元成功标志 |
-| TERM-187 | 证据时效 | evidence validity | 证据适用于哪个条件版本、状态和时间范围，变化后可能需要重新取证。 | Ch13 | 证据可访问 |
-| TERM-188 | 任务状态 | task state | 当前目标、已知事实、进度、约束和未决项的受控表示。 | Ch14 | 对话历史 |
-| TERM-189 | 工作记忆 | working memory | 当前任务中为判断和执行保留的信息，与持久跨任务记忆分工。 | Ch14 | 长期记忆 |
-| TERM-190 | 事实修订号 | facts revision | 事实集合更新的版本，用于检查摘要与当前事实的对应关系。 | Ch14 | 状态写入次数 |
-| TERM-191 | 模型上下文 | model context | 一次模型调用实际接收的指令、用户请求、选中的工作记忆、工具模式和输出要求。 | Ch14 | 任务状态；上下文窗口 |
-| TERM-192 | 条件更新 | conditional update | 只有预期版本或业务前置条件仍成立时才接受写入的更新方式。 | Ch14 | 无条件覆盖；盲目重试 |
-| TERM-193 | 任务修订号 | task revision | 任务目标、约束或审批对象发生实质变化时推进的版本号，使审批与执行绑定到同一对象。 | Ch14 | 状态版本；事实修订号 |
-| TERM-194 | 状态版本 | state version | 状态存储在每次接受写入后单调推进的版本，用于并发控制、事件排序与恢复定位。 | Ch14；Ch23 | 任务修订号；事实修订号 |
-| TERM-195 | 摘要依据 | summary basis | 派生摘要所引用的事实、来源和版本集合，用于判断摘要是否仍可作为当前工作视图。 | Ch14 | 摘要文本；内容摘要 |
-| TERM-196 | 情景记忆 | episodic memory | 具有时间、事件和来源的既往经历记录。 | Ch15 | 语义记忆 |
-| TERM-197 | 语义记忆 | semantic memory | 跨经历组织的事实或概念记录，其适用范围仍需要身份与时效条件。 | Ch15 | 参数记忆 |
-| TERM-198 | 程序记忆 | procedural memory | 可复用的步骤或技能表示，不因被记住就获得执行权限。 | Ch15 | 授权策略 |
-| TERM-199 | 用户画像 | user profile | 面向特定用途、由声明和证据维护的用户属性视图；推断属性须标注来源与有效期。 | Ch15 | 情景记忆；聊天记录 |
-| TERM-200 | 记忆作用域 | memory scope | 一条记忆允许影响的主体、任务、会话或组织范围，必须在写入与召回时同时检查。 | Ch15 | 租户隔离；检索相似度 |
-| TERM-201 | 纠正传播 | correction propagation | 记忆记录修订后，使依赖它的摘要、索引、缓存和程序规则失效或重新核验的过程。 | Ch15 | 缓存刷新；删除 |
-| TERM-202 | 删除标记 | deletion tombstone | 防止已删除记录通过缓存、索引或备份恢复重新生效的最小记录。 | Ch15 | 物理删除；缓存失效 |
-| TERM-203 | 记忆删除 | memory deletion | 撤销或移除指定记忆及其派生影响，并检查索引、缓存和恢复路径。 | Ch15 | 删除聊天消息 |
-| TERM-204 | 检索增强生成 | retrieval-augmented generation | 以外部检索材料支持生成的方法；检索相关性与最终主张支持分开检验。 | Ch16 | 直接查表 |
-| TERM-205 | 证据片段 | evidence passage | 带来源、位置、版本和适用条件的材料单元，可供核验具体主张。 | Ch16 | 任意文本块 |
-| TERM-206 | 混合检索 | hybrid retrieval | 组合词法与向量等不同召回方法，再按明确策略融合或重排。 | Ch16 | 任意分数相加 |
-| TERM-207 | 排名融合 | rank fusion | 以各检索路的排名组合候选，不要求其原始分数在同一尺度。 | Ch16 | 重排器 |
-| TERM-208 | 重排 | reranking | 在初步召回候选上使用更细的查询—候选判断调整顺序的方法；不能找回未进入候选集的材料。 | Ch16 | 召回；排名融合 |
-| TERM-209 | 主张支持 | claim support | 来源在当前任务条件下足以支持特定结论，不能仅由引文存在判断。 | Ch16 | 引文一致性 |
-| TERM-210 | 拒答 | answer refusal | 在证据不足、权限不符或问题超出语料范围时明确不给出肯定回答的响应，不等同于任务失败。 | Ch16 | 弃权；错误拒绝 |
-| TERM-211 | 引文一致性 | citation consistency | 引用原文、数值与生成句相对应，且材料处于当前权限和时间范围的检查。 | Ch16 | 任务证据支持；引文存在 |
-| TERM-212 | 反思 | reflection | 依据反馈诊断和提出改进的过程，自我评价本身不能证明改进有效。 | Ch17 | 自我验证 |
-| TERM-213 | 自我批评 | self-critique | 模型检查自身候选的遗漏、反例和内部一致性，主要用于产生修复候选，不能作为独立正确性证明。 | Ch17 | 反思；外部验证 |
-| TERM-214 | 外部验证 | external verification | 通过程序断言、环境查询、原文对照或独立人员重新观察目标状态，而不是复用生成者的判断。 | Ch17 | 自我批评；模型裁判 |
-| TERM-215 | 灾难性遗忘 | catastrophic forgetting | 模型参数更新后丧失或削弱原有任务能力的现象；运行时经验记录不自动改变参数，也不解决该问题。 | Ch17 | 经验过时；上下文遗忘 |
-| TERM-216 | 运行时适应 | runtime adaptation | 在运行期间调整可用信息、策略或行为；不必改变模型参数。 | Ch17 | 在线参数训练 |
-| TERM-217 | 更新接受 | update acceptance | 候选变更通过独立验证及退化检查后才进入后续使用的决定。 | Ch17 | 反馈收集 |
-| TERM-218 | 结构化并发 | structured concurrency | 将子任务生命周期与父作用域关联，使等待、异常和取消传播可解释。 | Ch22 | 任意创建后台任务 |
-| TERM-219 | 执行槽 | execution slot | 按明确资源边界计量的并发占用单位，其服务时间包含该边界内的实际占用。 | Ch22 | 请求到达数 |
-| TERM-220 | 租户隔离 | tenant isolation | 在身份、对象、队列、配额、数据与管理路径上保持租户边界。 | Ch22 | 增加tenant字段 |
-| TERM-221 | 事件溯源 | event sourcing | 用追加的已发生事件及明确归约规则重建状态的设计。 | Ch23 | 聊天记录存储 |
-| TERM-222 | 命令 | command | 表达尚待准入和处理的意图，可被拒绝或去重；不同于已发生事件。 | Ch23 | 事件 |
-| TERM-223 | 快照 | snapshot | 状态在特定日志水位的物化缓存，可由历史重建而不是替代原始事实。 | Ch23 | 数据库备份 |
-| TERM-224 | 归约器 | reducer | 按事件计算新状态的函数；确定性回放要求隔离外部作用及未记录的不确定输入。 | Ch23 | 工具执行器 |
-| TERM-225 | 输出代次 | output generation | 用于区分同轮交互中当前输出与失效旧输出的身份边界。 | Ch24 | 任务修订号 |
-| TERM-226 | 水位线 | buffer watermark | 流式缓冲中触发暂停或恢复的容量阈值；本书此处不指事件时间完结水位。 | Ch24 | 事件时间watermark |
-| TERM-227 | 取消传播 | cancellation propagation | 将停止请求传递到生产者、子任务与输出通道；不能保证撤销已提交作用。 | Ch24 | 业务补偿 |
-| TERM-228 | 可见停止延迟 | visible stop latency | 从指定打断起点到界面或播放端不再显示旧输出的耗时。 | Ch24 | 仅服务端收到取消 |
-| TERM-229 | 事件时间 | event time | 源端采集或发生时刻，跨设备比较前需明确时钟域及校准。 | Ch25 | 接收时间 |
-| TERM-230 | 接收时间 | receive time | 协调端观察到事件到达的时刻，与采集时刻分别记录。 | Ch25 | 事件顺序 |
-| TERM-231 | 轮次交替 | turn taking | 根据语义、媒体和时间信息判断何时结束或接续交互。 | Ch25 | 音量阈值 |
-| TERM-232 | 优雅降级 | graceful degradation | 组件失效时缩小功能并明确限制，保持声明范围内的可接受服务。 | Ch25 | 隐藏失败 |
-| TERM-233 | 重试预算 | retry budget | 限制任务或调用链总尝试量和剩余期限的约束，防止多层放大。 | Ch28 | 单层重试次数 |
-| TERM-234 | 熔断 | circuit breaking | 按故障信号暂时限制下游调用并通过受控探测判断恢复。 | Ch28 | 无限重试 |
-| TERM-235 | 故障注入 | fault injection | 在明确范围和停止条件下引入受控故障，检查检测与恢复行为。 | Ch28 | 真实事故证明 |
-| TERM-236 | 提示注入 | prompt injection | 低信任内容试图改变系统行为或指令解释的攻击。 | Ch29 | 普通任务数据 |
-| TERM-237 | 沙箱 | sandbox | 在文件、进程、网络及资源等通道限制执行作用范围的环境。 | Ch29 | 仅切换工作目录 |
-| TERM-238 | 模型对齐 | model alignment | 模型在目标与策略下的行为倾向及其训练/评价问题，与执行准入和组织治理分工。 | Ch29 | 安全认证 |
-| TERM-239 | 服务水平指标 | service level indicator | 在明确任务、边界和统计窗口内测得的服务表现量。 | Ch30 | 服务水平目标 |
-| TERM-240 | 服务水平目标 | service level objective | 对服务水平指标设定的目标及适用窗口，不是模型平均分。 | Ch30 | 法律服务承诺 |
-| TERM-241 | 不可变发布清单 | immutable release manifest | 关联代码、依赖、模型、提示、知识、策略和验收记录的版本集合。 | Ch30 | 只记Git提交 |
-| TERM-242 | 独立验收 | independent acceptance | 依据受控需求、测试或原始证据检查产物，避免由生成者自行修改判定标准。 | Ch31 | 生成器自评 |
-| TERM-243 | 测试投机 | test gaming | 通过利用测试漏洞或改变检查对象获得表面通过而未满足真实需求。 | Ch31 | 有效修复 |
-| TERM-244 | 领域责任边界 | domain responsibility boundary | 规定教育、医疗、金融等场景中允许的支持范围及必须由专业人员判断的事项。 | Ch32 | 通用免责声明 |
-| TERM-245 | 适用人群 | applicable population | 来源或方法实际覆盖的人群、任务和条件，不能从来源权威直接推断适用于所有对象。 | Ch32 | 引用权威性 |
-| TERM-246 | 组织采用 | organizational adoption | 把系统能力、业务流程、人类责任、成本和变更管理共同纳入实际使用。 | Ch33 | 上线一个界面 |
-| TERM-247 | 人工接管 | human takeover | 由明确接收者获得任务、证据和未决事项并确认继续处理。 | Ch33 | 仅显示转人工 |
-| TERM-248 | 参考架构 | reference architecture | 展示组件责任、对象流和关键约束的可迁移结构，不是所有环境的唯一实现。 | Ch34 | 生产认证架构 |
-| TERM-249 | 综合项目 | capstone project | 组合多个章节能力并以共同任务与验收条件检查系统的项目。 | Ch34 | 独立功能演示 |
-| TERM-250 | 长程自主性 | long-horizon autonomy | 在较长任务跨度中维持目标、状态与受控行动的能力，需要额外漂移与接管证据。 | Ch35 | 无限运行 |
-| TERM-251 | 持久身份 | persistent identity | 跨时间关联任务、承诺与责任的身份机制，不只是保持同一昵称。 | Ch35 | 会话ID |
-| TERM-252 | 黄金回归集 | golden regression set | 冻结输入与判定条件用于检查已接受行为的任务集合，需防止基线污染。 | Ch38 | 模型训练集 |
-| TERM-253 | 轨迹断言 | trajectory assertion | 对执行顺序、身份、权限和外部作用等稳定轨迹性质的检查。 | Ch38 | 最终答案相似度 |
-| TERM-254 | 环境阶段 | environment stage | 开发、测试、预发布等发布流程位置，与运行架构能力分别登记。 | Ch39 | 部署架构档位 |
-| TERM-255 | 双向冒烟 | positive and negative smoke checks | 同时验证合法任务可完成和禁止任务被拒绝的最小发布检查。 | Ch39 | 健康接口返回200 |
-| TERM-256 | 回滚对账 | rollback reconciliation | 版本恢复后核对权限、缓存、在途结果与既有业务作用，必要时另行补偿。 | Ch39 | 抹除外部历史 |
+| TERM-171 | 指令层级 | instruction hierarchy | 不同来源指令发生冲突时采用的优先关系；它影响模型请求解释，不替代执行器授权。 | [Ch05](part2/ch05_prompt_instruction_hierarchies.md) | 消息角色 |
+| TERM-172 | 提示包 | prompt bundle | 一组共同版本化的指令、模板、示例、输出约定与测试记录。 | [Ch05](part2/ch05_prompt_instruction_hierarchies.md) | 单条提示 |
+| TERM-173 | 上下文工程 | context engineering | 按来源、任务、预算和有效性选择并组织一次模型请求所能使用的信息。 | [Ch06](part2/ch06_context_structured_outputs.md) | 扩大上下文窗口 |
+| TERM-174 | 上下文预算 | context budget | 一次模型调用中分配给指令、证据、历史、工具模式和输出预留的令牌或长度配额。 | [Ch06](part2/ch06_context_structured_outputs.md) | 上下文窗口；任务预算 |
+| TERM-175 | 结构化输出 | structured output | 按明确模式生成的对象；结构合规之后仍需验证语义、对象关系和权限。 | [Ch06](part2/ch06_context_structured_outputs.md) | 业务正确 |
+| TERM-176 | 能力契约 | capability contract | 组件支持的输入、输出、限制与失败语义的声明和验收约定。 | [Ch07](part2/ch07_model_routing_contracts.md) | 模型排行榜 |
+| TERM-177 | 模型路由 | model routing | 根据任务能力、质量条件、资源与策略选择模型及升级或故障转移路径。 | [Ch07](part2/ch07_model_routing_contracts.md) | 负载均衡 |
+| TERM-178 | 候选验证 | candidate verification | 依据独立约束或证据检查候选结果，分别考虑误接收与误拒绝。 | [Ch08](part2/ch08_foundation_model_reasoning.md) | 多数投票 |
+| TERM-179 | 不确定性校准 | uncertainty calibration | 在指定任务分布上比较置信表达与实际正确性，不能由措辞确定性推断。 | [Ch08](part2/ch08_foundation_model_reasoning.md) | 模型自信 |
+| TERM-180 | 工具目录 | tool catalog | 包含稳定标识、版本、模式、能力及作用说明的工具登记集合。 | [Ch11](part3/ch11_tool_discovery_calling.md) | 显示名称 |
+| TERM-181 | 工具模式 | tool schema | 工具输入输出的结构化字段、类型和约束；结构合规不保证业务语义或权限正确。 | [Ch11](part3/ch11_tool_discovery_calling.md) | 工具目录；权限策略 |
+| TERM-182 | 工具准入 | tool admission | 在执行前检查工具身份、参数、模式版本和可信授权条件。 | [Ch11](part3/ch11_tool_discovery_calling.md) | 候选相关性 |
+| TERM-183 | 业务意图 | business intent | 需要保持身份的一项预期业务作用；多次传输尝试不必代表多个新意图。 | [Ch12](part3/ch12_action_execution.md) | 调用尝试 |
+| TERM-184 | 幂等键 | idempotency key | 在约定范围与保存期内识别同一业务意图的稳定键，用于重复提交、去重和结果未知恢复。 | [Ch12](part3/ch12_action_execution.md) | 幂等性；请求标识 |
+| TERM-185 | 补偿 | compensation | 针对已发生作用执行有条件的反向或修复业务操作，不等于回滚任意外部历史。 | [Ch12](part3/ch12_action_execution.md) | 取消 |
+| TERM-186 | 三值验收 | three-valued acceptance | 按当前证据给出通过、失败或未知，未知不能被静默排除出结果。 | [Ch13](part3/ch13_action_traces_recovery.md) | 二元成功标志 |
+| TERM-187 | 证据时效 | evidence validity | 证据适用于哪个条件版本、状态和时间范围，变化后可能需要重新取证。 | [Ch13](part3/ch13_action_traces_recovery.md) | 证据可访问 |
+| TERM-188 | 任务状态 | task state | 当前目标、已知事实、进度、约束和未决项的受控表示。 | [Ch14](part4/ch14_state_working_memory_context.md) | 对话历史 |
+| TERM-189 | 工作记忆 | working memory | 当前任务中为判断和执行保留的信息，与持久跨任务记忆分工。 | [Ch14](part4/ch14_state_working_memory_context.md) | 长期记忆 |
+| TERM-190 | 事实修订号 | facts revision | 事实集合更新的版本，用于检查摘要与当前事实的对应关系。 | [Ch14](part4/ch14_state_working_memory_context.md) | 状态写入次数 |
+| TERM-191 | 模型上下文 | model context | 一次模型调用实际接收的指令、用户请求、选中的工作记忆、工具模式和输出要求。 | [Ch14](part4/ch14_state_working_memory_context.md) | 任务状态；上下文窗口 |
+| TERM-192 | 条件更新 | conditional update | 只有预期版本或业务前置条件仍成立时才接受写入的更新方式。 | [Ch14](part4/ch14_state_working_memory_context.md) | 无条件覆盖；盲目重试 |
+| TERM-193 | 任务修订号 | task revision | 任务目标、约束或审批对象发生实质变化时推进的版本号，使审批与执行绑定到同一对象。 | [Ch14](part4/ch14_state_working_memory_context.md) | 状态版本；事实修订号 |
+| TERM-194 | 状态版本 | state version | 状态存储在每次接受写入后单调推进的版本，用于并发控制、事件排序与恢复定位。 | [Ch14](part4/ch14_state_working_memory_context.md)；[Ch23](part6/ch23_sessions_events_state.md) | 任务修订号；事实修订号 |
+| TERM-195 | 摘要依据 | summary basis | 派生摘要所引用的事实、来源和版本集合，用于判断摘要是否仍可作为当前工作视图。 | [Ch14](part4/ch14_state_working_memory_context.md) | 摘要文本；内容摘要 |
+| TERM-196 | 情景记忆 | episodic memory | 具有时间、事件和来源的既往经历记录。 | [Ch15](part4/ch15_long_term_memory.md) | 语义记忆 |
+| TERM-197 | 语义记忆 | semantic memory | 跨经历组织的事实或概念记录，其适用范围仍需要身份与时效条件。 | [Ch15](part4/ch15_long_term_memory.md) | 参数记忆 |
+| TERM-198 | 程序记忆 | procedural memory | 可复用的步骤或技能表示，不因被记住就获得执行权限。 | [Ch15](part4/ch15_long_term_memory.md) | 授权策略 |
+| TERM-199 | 用户画像 | user profile | 面向特定用途、由声明和证据维护的用户属性视图；推断属性须标注来源与有效期。 | [Ch15](part4/ch15_long_term_memory.md) | 情景记忆；聊天记录 |
+| TERM-200 | 记忆作用域 | memory scope | 一条记忆允许影响的主体、任务、会话或组织范围，必须在写入与召回时同时检查。 | [Ch15](part4/ch15_long_term_memory.md) | 租户隔离；检索相似度 |
+| TERM-201 | 纠正传播 | correction propagation | 记忆记录修订后，使依赖它的摘要、索引、缓存和程序规则失效或重新核验的过程。 | [Ch15](part4/ch15_long_term_memory.md) | 缓存刷新；删除 |
+| TERM-202 | 删除标记 | deletion tombstone | 防止已删除记录通过缓存、索引或备份恢复重新生效的最小记录。 | [Ch15](part4/ch15_long_term_memory.md) | 物理删除；缓存失效 |
+| TERM-203 | 记忆删除 | memory deletion | 撤销或移除指定记忆及其派生影响，并检查索引、缓存和恢复路径。 | [Ch15](part4/ch15_long_term_memory.md) | 删除聊天消息 |
+| TERM-204 | 检索增强生成 | retrieval-augmented generation | 以外部检索材料支持生成的方法；检索相关性与最终主张支持分开检验。 | [Ch16](part4/ch16_retrieval_knowledge_agents.md) | 直接查表 |
+| TERM-205 | 证据片段 | evidence passage | 带来源、位置、版本和适用条件的材料单元，可供核验具体主张。 | [Ch16](part4/ch16_retrieval_knowledge_agents.md) | 任意文本块 |
+| TERM-206 | 混合检索 | hybrid retrieval | 组合词法与向量等不同召回方法，再按明确策略融合或重排。 | [Ch16](part4/ch16_retrieval_knowledge_agents.md) | 任意分数相加 |
+| TERM-207 | 排名融合 | rank fusion | 以各检索路的排名组合候选，不要求其原始分数在同一尺度。 | [Ch16](part4/ch16_retrieval_knowledge_agents.md) | 重排器 |
+| TERM-208 | 重排 | reranking | 在初步召回候选上使用更细的查询—候选判断调整顺序的方法；不能找回未进入候选集的材料。 | [Ch16](part4/ch16_retrieval_knowledge_agents.md) | 召回；排名融合 |
+| TERM-209 | 主张支持 | claim support | 来源在当前任务条件下足以支持特定结论，不能仅由引文存在判断。 | [Ch16](part4/ch16_retrieval_knowledge_agents.md) | 引文一致性 |
+| TERM-210 | 拒答 | answer refusal | 在证据不足、权限不符或问题超出语料范围时明确不给出肯定回答的响应，不等同于任务失败。 | [Ch16](part4/ch16_retrieval_knowledge_agents.md) | 弃权；错误拒绝 |
+| TERM-211 | 引文一致性 | citation consistency | 引用原文、数值与生成句相对应，且材料处于当前权限和时间范围的检查。 | [Ch16](part4/ch16_retrieval_knowledge_agents.md) | 任务证据支持；引文存在 |
+| TERM-212 | 反思 | reflection | 依据反馈诊断和提出改进的过程，自我评价本身不能证明改进有效。 | [Ch17](part4/ch17_reflection_adaptation.md) | 自我验证 |
+| TERM-213 | 自我批评 | self-critique | 模型检查自身候选的遗漏、反例和内部一致性，主要用于产生修复候选，不能作为独立正确性证明。 | [Ch17](part4/ch17_reflection_adaptation.md) | 反思；外部验证 |
+| TERM-214 | 外部验证 | external verification | 通过程序断言、环境查询、原文对照或独立人员重新观察目标状态，而不是复用生成者的判断。 | [Ch17](part4/ch17_reflection_adaptation.md) | 自我批评；模型裁判 |
+| TERM-215 | 灾难性遗忘 | catastrophic forgetting | 模型参数更新后丧失或削弱原有任务能力的现象；运行时经验记录不自动改变参数，也不解决该问题。 | [Ch17](part4/ch17_reflection_adaptation.md) | 经验过时；上下文遗忘 |
+| TERM-216 | 运行时适应 | runtime adaptation | 在运行期间调整可用信息、策略或行为；不必改变模型参数。 | [Ch17](part4/ch17_reflection_adaptation.md) | 在线参数训练 |
+| TERM-217 | 更新接受 | update acceptance | 候选变更通过独立验证及退化检查后才进入后续使用的决定。 | [Ch17](part4/ch17_reflection_adaptation.md) | 反馈收集 |
+| TERM-218 | 结构化并发 | structured concurrency | 将子任务生命周期与父作用域关联，使等待、异常和取消传播可解释。 | [Ch22](part6/ch22_orchestration_runtime.md) | 任意创建后台任务 |
+| TERM-219 | 执行槽 | execution slot | 按明确资源边界计量的并发占用单位，其服务时间包含该边界内的实际占用。 | [Ch22](part6/ch22_orchestration_runtime.md) | 请求到达数 |
+| TERM-220 | 租户隔离 | tenant isolation | 在身份、对象、队列、配额、数据与管理路径上保持租户边界。 | [Ch22](part6/ch22_orchestration_runtime.md) | 增加tenant字段 |
+| TERM-221 | 事件溯源 | event sourcing | 用追加的已发生事件及明确归约规则重建状态的设计。 | [Ch23](part6/ch23_sessions_events_state.md) | 聊天记录存储 |
+| TERM-222 | 命令 | command | 表达尚待准入和处理的意图，可被拒绝或去重；不同于已发生事件。 | [Ch23](part6/ch23_sessions_events_state.md) | 事件 |
+| TERM-223 | 快照 | snapshot | 状态在特定日志水位的物化缓存，可由历史重建而不是替代原始事实。 | [Ch23](part6/ch23_sessions_events_state.md) | 数据库备份 |
+| TERM-224 | 归约器 | reducer | 按事件计算新状态的函数；确定性回放要求隔离外部作用及未记录的不确定输入。 | [Ch23](part6/ch23_sessions_events_state.md) | 工具执行器 |
+| TERM-225 | 输出代次 | output generation | 用于区分同轮交互中当前输出与失效旧输出的身份边界。 | [Ch24](part6/ch24_streaming_interrupts.md) | 任务修订号 |
+| TERM-226 | 水位线 | buffer watermark | 流式缓冲中触发暂停或恢复的容量阈值；本书此处不指事件时间完结水位。 | [Ch24](part6/ch24_streaming_interrupts.md) | 事件时间watermark |
+| TERM-227 | 取消传播 | cancellation propagation | 将停止请求传递到生产者、子任务与输出通道；不能保证撤销已提交作用。 | [Ch24](part6/ch24_streaming_interrupts.md) | 业务补偿 |
+| TERM-228 | 可见停止延迟 | visible stop latency | 从指定打断起点到界面或播放端不再显示旧输出的耗时。 | [Ch24](part6/ch24_streaming_interrupts.md) | 仅服务端收到取消 |
+| TERM-229 | 事件时间 | event time | 源端采集或发生时刻，跨设备比较前需明确时钟域及校准。 | [Ch25](part6/ch25_multimodal_realtime.md) | 接收时间 |
+| TERM-230 | 接收时间 | receive time | 协调端观察到事件到达的时刻，与采集时刻分别记录。 | [Ch25](part6/ch25_multimodal_realtime.md) | 事件顺序 |
+| TERM-231 | 轮次交替 | turn taking | 根据语义、媒体和时间信息判断何时结束或接续交互。 | [Ch25](part6/ch25_multimodal_realtime.md) | 音量阈值 |
+| TERM-232 | 优雅降级 | graceful degradation | 组件失效时缩小功能并明确限制，保持声明范围内的可接受服务。 | [Ch25](part6/ch25_multimodal_realtime.md) | 隐藏失败 |
+| TERM-233 | 重试预算 | retry budget | 限制任务或调用链总尝试量和剩余期限的约束，防止多层放大。 | [Ch28](part7/ch28_reliability_failure.md) | 单层重试次数 |
+| TERM-234 | 熔断 | circuit breaking | 按故障信号暂时限制下游调用并通过受控探测判断恢复。 | [Ch28](part7/ch28_reliability_failure.md) | 无限重试 |
+| TERM-235 | 故障注入 | fault injection | 在明确范围和停止条件下引入受控故障，检查检测与恢复行为。 | [Ch28](part7/ch28_reliability_failure.md) | 真实事故证明 |
+| TERM-236 | 提示注入 | prompt injection | 低信任内容试图改变系统行为或指令解释的攻击。 | [Ch29](part7/ch29_security_safety_alignment.md) | 普通任务数据 |
+| TERM-237 | 沙箱 | sandbox | 在文件、进程、网络及资源等通道限制执行作用范围的环境。 | [Ch29](part7/ch29_security_safety_alignment.md) | 仅切换工作目录 |
+| TERM-238 | 模型对齐 | model alignment | 模型在目标与策略下的行为倾向及其训练/评价问题，与执行准入和组织治理分工。 | [Ch29](part7/ch29_security_safety_alignment.md) | 安全认证 |
+| TERM-239 | 服务水平指标 | service level indicator | 在明确任务、边界和统计窗口内测得的服务表现量。 | [Ch30](part7/ch30_production_governance.md) | 服务水平目标 |
+| TERM-240 | 服务水平目标 | service level objective | 对服务水平指标设定的目标及适用窗口，不是模型平均分。 | [Ch30](part7/ch30_production_governance.md) | 法律服务承诺 |
+| TERM-241 | 不可变发布清单 | immutable release manifest | 关联代码、依赖、模型、提示、知识、策略和验收记录的版本集合。 | [Ch30](part7/ch30_production_governance.md) | 只记Git提交 |
+| TERM-242 | 独立验收 | independent acceptance | 依据受控需求、测试或原始证据检查产物，避免由生成者自行修改判定标准。 | [Ch31](part8/ch31_software_knowledge_work.md) | 生成器自评 |
+| TERM-243 | 测试投机 | test gaming | 通过利用测试漏洞或改变检查对象获得表面通过而未满足真实需求。 | [Ch31](part8/ch31_software_knowledge_work.md) | 有效修复 |
+| TERM-244 | 领域责任边界 | domain responsibility boundary | 规定教育、医疗、金融等场景中允许的支持范围及必须由专业人员判断的事项。 | [Ch32](part8/ch32_education_healthcare_finance.md) | 通用免责声明 |
+| TERM-245 | 适用人群 | applicable population | 来源或方法实际覆盖的人群、任务和条件，不能从来源权威直接推断适用于所有对象。 | [Ch32](part8/ch32_education_healthcare_finance.md) | 引用权威性 |
+| TERM-246 | 组织采用 | organizational adoption | 把系统能力、业务流程、人类责任、成本和变更管理共同纳入实际使用。 | [Ch33](part8/ch33_enterprise_adoption.md) | 上线一个界面 |
+| TERM-247 | 人工接管 | human takeover | 由明确接收者获得任务、证据和未决事项并确认继续处理。 | [Ch33](part8/ch33_enterprise_adoption.md) | 仅显示转人工 |
+| TERM-248 | 参考架构 | reference architecture | 展示组件责任、对象流和关键约束的可迁移结构，不是所有环境的唯一实现。 | [Ch34](part8/ch34_capstone_reference_architectures.md) | 生产认证架构 |
+| TERM-249 | 综合项目 | capstone project | 组合多个章节能力并以共同任务与验收条件检查系统的项目。 | [Ch34](part8/ch34_capstone_reference_architectures.md) | 独立功能演示 |
+| TERM-250 | 长程自主性 | long-horizon autonomy | 在较长任务跨度中维持目标、状态与受控行动的能力，需要额外漂移与接管证据。 | [Ch35](part8/ch35_open_problems.md) | 无限运行 |
+| TERM-251 | 持久身份 | persistent identity | 跨时间关联任务、承诺与责任的身份机制，不只是保持同一昵称。 | [Ch35](part8/ch35_open_problems.md) | 会话ID |
+| TERM-252 | 黄金回归集 | golden regression set | 冻结输入与判定条件用于检查已接受行为的任务集合，需防止基线污染。 | [Ch38](part9/ch38_regression_fault_injection.md) | 模型训练集 |
+| TERM-253 | 轨迹断言 | trajectory assertion | 对执行顺序、身份、权限和外部作用等稳定轨迹性质的检查。 | [Ch38](part9/ch38_regression_fault_injection.md) | 最终答案相似度 |
+| TERM-254 | 环境阶段 | environment stage | 开发、测试、预发布等发布流程位置，与运行架构能力分别登记。 | [Ch39](part9/ch39_deployment_continuous_delivery.md) | 部署架构档位 |
+| TERM-255 | 双向冒烟 | positive and negative smoke checks | 同时验证合法任务可完成和禁止任务被拒绝的最小发布检查。 | [Ch39](part9/ch39_deployment_continuous_delivery.md) | 健康接口返回200 |
+| TERM-256 | 回滚对账 | rollback reconciliation | 版本恢复后核对权限、缓存、在途结果与既有业务作用，必要时另行补偿。 | [Ch39](part9/ch39_deployment_continuous_delivery.md) | 抹除外部历史 |
 
 ## A.11 维护规则
 
@@ -317,3 +317,11 @@
 3. “定义与讨论入口”关联实质定义或边界讨论；新增入口应对应实际正文，不以目录中的提及为依据。
 4. 代码对象、事件名和文件名保持大小写与正文一致；普通英文术语使用小写，专有缩写保留规范拼写。
 5. 易混淆项用于提示边界，不表示两个术语互为反义词。新增章节应检查本列中的区分是否仍与正文一致。
+
+## A.12 完整填写样例
+
+| term_id | 中文术语 | English term | 定义 | 首次出现章（编号正文） | 定义与讨论入口 | 易混淆术语 | 维护人 |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| `TERM-001` | 智能体人工智能 | agentic AI | 围绕目标、状态与反馈选择行动，并在明确权限和终止条件下影响环境的人工智能系统形态。 | [Ch01](part1/ch01_agentic_ai_overview.md) | [Ch01 的最小控制闭环](part1/ch01_agentic_ai_overview.md#fig-1-1) | 大语言模型、自主系统 | 附录 A 负责人 |
+
+编辑记录同时保留首次出现章与实质讨论入口。前者按编号正文的阅读顺序核对，后者定位可供读者回查的定义、机制或概念边界。首次出现位置和维护责任随术语变更一并核查。

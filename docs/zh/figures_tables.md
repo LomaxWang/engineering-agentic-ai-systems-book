@@ -362,7 +362,7 @@
 | 编号 | 图题或表题 |
 | --- | --- |
 | [图27-1](part7/ch27_benchmarking_capacity.md#fig-27-1) | 智能体任务端到端时间分解 |
-| [图27-2](part7/ch27_benchmarking_capacity.md#fig-27-2) | 负载、成功吞吐、P95延迟与错误率的联合容量曲线 |
+| [图27-2](part7/ch27_benchmarking_capacity.md#fig-27-2) | 负载、成功吞吐、P95 完整任务延迟与错误率的关系示意。曲线展示定性趋势。 |
 | [表27-1](part7/ch27_benchmarking_capacity.md#tab-27-1) | 负载档位与主要观察目标 |
 | [表27-2](part7/ch27_benchmarking_capacity.md#tab-27-2) | 常见瓶颈信号与验证实验 |
 | [表27-3](part7/ch27_benchmarking_capacity.md#tab-27-3) | 每成功任务成本的报告口径 |

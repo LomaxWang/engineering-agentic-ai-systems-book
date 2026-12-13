@@ -198,14 +198,16 @@
 
 ## G.8 复现、指标与边界
 
-仓库根入口为`examples/appendix_g/README.md`。已有环境运行：
+在仓库根目录按[复现说明](https://github.com/datascale-ai/engineering-agentic-ai-systems-book/tree/main/examples/appendix_g) 安装依赖后运行。
 
-```powershell
-python -B examples/appendix_g/reproduce.py --output output/appendix-g
+```sh
+uv run --python 3.12 --frozen --extra test python -B examples/appendix_g/reproduce.py --output output/appendix-g
 ```
 
 24/24指确定性断言通过，分母含停止、升级和不确定，不能解释为任务恢复率。模型与外部服务调用均0；未测生产时延。输出目录内，`inputs.json`存输入，`cases.jsonl`存前后证据及断言，`fault_register.jsonl`逐条存触发、根因、自动恢复、人工升级、上游case、文件SHA-256、版本、许可与局限。完整复现/测试命令见README，不覆盖七章结果。
 
-需要重试时先查接口的幂等语义及键的保留范围；HTTP方法名、超时和自动重试库本身不能给出业务唯一性保证。RFC 9110 §9.2.2限定了幂等请求与自动重试的条件。引用验收也要分开存在、版本和支持关系，ALCE §3讨论引用质量；本项登记表并未实现其语义指标。源码和合成数据按仓库MIT，第三方全文按各自版权私有保存。
+汇总 AG-R01 等结果未知案例时，可沿用[附录 B 的结果未知恢复率（MET-022）](appendix_b_metrics.md#met-022)。检查 AG-R04 的缺失事件时，可沿用[轨迹完整率（MET-023）](appendix_b_metrics.md#met-023)。
+
+需要重试时先查接口的幂等语义及键的保留范围。[RFC 9110 §9.2.2](https://www.rfc-editor.org/rfc/rfc9110.html#section-9.2.2) 给出幂等请求与自动重试的适用条件。引用验收分别检查来源存在、版本和支持关系。[ALCE §3](https://aclanthology.org/2023.emnlp-main.398/) 讨论引用质量，本附录使用预登记的教学判据。源码和合成数据按仓库 MIT 许可使用。
 
 这些材料不证明真实模型能力、远程exactly-once或生产灾备有效。迁移到真实系统时，须重新核对服务契约、授权、数据适用范围和人工接管，并以实际任务证据验收。

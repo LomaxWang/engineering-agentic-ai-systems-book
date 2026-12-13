@@ -1,12 +1,12 @@
 # 附录 G 最小教学复现
 
-版本 appendix-g-proposal-0.1，原创夹具/代码沿用仓库 MIT。分类待 A 核对；本项不是公共 schema，不是 F 的运行时。所有输入合成，模型调用/外部服务/API支出为0。
+故障分类版本为 `appendix-g-proposal-0.1`。原创夹具和代码沿用仓库 MIT 许可。所有输入均为合成数据，运行使用固定候选和本地工具。
 
 在仓库根目录、已有依赖环境中运行：
 
-```powershell
-uv run --no-sync python -B examples/appendix_g/reproduce.py --output editorial/author-c/Appendix-G/run_20261116/manual-run
-uv run --no-sync pytest tests/appendix_g -o cache_dir=editorial/author-c/Appendix-G/run_20261116/manual-cache --basetemp=editorial/author-c/Appendix-G/run_20261116/manual-test-temp
+```sh
+uv run --python 3.12 --frozen --extra test python -B examples/appendix_g/reproduce.py --output output/appendix-g
+uv run --python 3.12 --frozen --extra test pytest tests/appendix_g
 ```
 
 驱动器对每条输出 before/after、checks、business_outcome。`24/24` 只指本组确定性断言，不是任务恢复率、模型能力或生产可靠性。原始 `inputs.json`、`cases.jsonl`、`fault_register.jsonl`、`summary.json`、`upstream_readonly_check.json` 在指定输出目录；所有数据库与本地检查点在其独立 run-* 子目录。每次创建新 run-*，不会重用之前实验库；固定 JSON 是该目录最近一次运行入口，请对需要保存的轮次使用不同 --output。
@@ -32,4 +32,4 @@ python -B -m pytest tests/appendix_g -o cache_dir=/path/to/isolated/cache --base
 
 恢复语义：unknown 保留不确定；停止或升级不是任务成功；补偿完成不等于原工单完成；本地操作 committed 不等于工单 submitted。R01 的 SQLite 行是 open，与另行引用的 Ch13-011 草稿案例不同。R03 不撤销 effect_exists；R04 只演示文件损坏及恢复检查，不声称实际杀进程。S04 的损坏分支保持未决，配对副本是对照，不自动清理重复工单。
 
-独立人员审稿/干净环境复现、真实模型/网络/生产、真实人审及 PRJ-1任务映射均未执行。待办入口为 `editorial/author-c/Appendix-G/completion_report.md`；不向其他聊天报告或轮询。
+源码包测试在临时目录复现 24 个确定性案例。实际模型、真实网络、人工接管及生产恢复属于独立验收范围。
