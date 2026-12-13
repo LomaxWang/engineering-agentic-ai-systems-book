@@ -54,6 +54,7 @@ plugins:
           site_name: 智能体人工智能系统工程手册：从大语言模型到生产级智能体
           nav:
             - 全书导览: index.md
+            - 题名与出版元数据: publication_metadata.md
             - 序言: preface.md
             - 致谢: acknowledgements.md
             - 引言: reader_guide.md

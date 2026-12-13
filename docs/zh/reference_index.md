@@ -572,7 +572,7 @@
 
 **[7](part7/ch26_evaluation_methods.md#ref-26-7)** National Institute of Standards and Technology (2023) Artificial Intelligence Risk Management Framework 1.0. https://doi.org/10.6028/NIST.AI.100-1.
 
-**[8](part7/ch26_evaluation_methods.md#ref-26-8)** Northcutt C G, Athalye A, Mueller J (2021) Pervasive Label Errors in Test Sets Destabilize Machine Learning Benchmarks. Advances in Neural Information Processing Systems 34. https://proceedings.neurips.cc/paper/2021/hash/f64eac11f2cd8f0efa196f8ad173178e-Abstract-round2.html.
+**[8](part7/ch26_evaluation_methods.md#ref-26-8)** Northcutt C G, Athalye A, Mueller J (2021) Pervasive Label Errors in Test Sets Destabilize Machine Learning Benchmarks. Proceedings of the Neural Information Processing Systems Track on Datasets and Benchmarks 1. https://datasets-benchmarks-proceedings.neurips.cc/paper_files/paper/2021/hash/f2217062e9a397a1dca429e7d70bc6ca-Abstract-round1.html.
 
 **[9](part7/ch26_evaluation_methods.md#ref-26-9)** Raji I D, Smart A, White R N, et al. (2020) Closing the AI Accountability Gap: Defining an End-to-End Framework for Internal Algorithmic Auditing. In: Proceedings of FAT* 2020, pp 33–44. https://doi.org/10.1145/3351095.3372873.
 
@@ -584,7 +584,7 @@
 
 [返回本章](part7/ch27_benchmarking_capacity.md)。
 
-**[1](part7/ch27_benchmarking_capacity.md#ref-27-1)** Barroso L A, Clidaras J, Hölzle U (2013) The Datacenter as a Computer: An Introduction to the Design of Warehouse-Scale Machines, 2nd edn. Morgan & Claypool. https://doi.org/10.2200/S00516ED2V01Y201306CAC024.
+**[1](part7/ch27_benchmarking_capacity.md#ref-27-1)** Barroso L A, Clidaras J, Hölzle U (2013) The Datacenter as a Computer: An Introduction to the Design of Warehouse-Scale Machines, 2nd edn. Morgan & Claypool. https://doi.org/10.1007/978-3-031-01741-4.
 
 **[2](part7/ch27_benchmarking_capacity.md#ref-27-2)** Dean J, Barroso L A (2013) The Tail at Scale. Communications of the ACM 56(2):74–80. https://doi.org/10.1145/2408776.2408794.
 

@@ -102,18 +102,19 @@
 
 **[打开在线书籍 →](https://datascale-ai.github.io/engineering-agentic-ai-systems-book/)**
 
-本地预览需要 Python 3.11+ 和 uv：
+使用 Python 3.12 和 uv 可按 CI 所用的 Python 次版本进行本地预览和全量验证。
 
 ```bash
-uv sync --extra test
-uv run mkdocs serve
+uv sync --python 3.12 --extra test
+uv run --python 3.12 mkdocs serve
 ```
 
 浏览器打开终端显示的本地地址。构建生产静态站点并启用严格检查：
 
 ```bash
-uv run pytest
-uv run mkdocs build --clean --strict
+uv run --python 3.12 --extra test pytest
+uv run --python 3.12 python scripts/book_catalog.py --check
+uv run --python 3.12 mkdocs build --clean --strict
 ```
 
 ## 适合读者
@@ -133,7 +134,7 @@ uv run mkdocs build --clean --strict
 1. 先通过 Issue 说明章节内容、事实错误、链接失效或工程示例的问题；较大的结构调整请先讨论方案。
 2. 中文正文放在 `docs/zh/`，英文翻译放在对应的 `docs/en/` 路径；示例代码和可运行工程资产放在 `examples/`。
 3. 图表、代码、数据集和外部引用请注明来源、版本与许可证；不要提交未获授权的第三方材料或本地规划文件。
-4. 提交前运行 `uv run pytest` 和 `uv run mkdocs build --clean --strict`，并在 Pull Request 中说明修改范围和验证结果。
+4. 提交前按上面的 Python 3.12 命令执行全量验证，并在 Pull Request 中说明修改范围和验证结果。
 5. Pull Request 的标题和描述请写清涉及的篇章或章节；如果修改了导航、公共接口或图表编号，也请明确列出影响范围。
 
 ## 许可证

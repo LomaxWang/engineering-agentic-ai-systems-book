@@ -1,0 +1,211 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "ch03-teaching-contract-1",
+  "description": "Local payloads for SCH-CORE-01, not a shared wire protocol.",
+  "$defs": {
+    "Goal": {
+      "type": "object",
+      "required": [
+        "goal_id",
+        "policy_version",
+        "max_steps",
+        "allowed_tools"
+      ],
+      "properties": {
+        "goal_id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "policy_version": {
+          "type": "string",
+          "minLength": 1
+        },
+        "max_steps": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "allowed_tools": {
+          "type": "array",
+          "items": {
+            "enum": [
+              "read_policy",
+              "create_draft"
+            ]
+          },
+          "uniqueItems": true
+        }
+      },
+      "additionalProperties": false
+    },
+    "AgentState": {
+      "type": "object",
+      "required": [
+        "state_version",
+        "steps",
+        "policy_version",
+        "draft_policy"
+      ],
+      "properties": {
+        "state_version": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "steps": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "policy_version": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "draft_policy": {
+          "type": [
+            "string",
+            "null"
+          ]
+        }
+      },
+      "additionalProperties": false
+    },
+    "ModelRequest": {
+      "type": "object",
+      "required": [
+        "goal_id",
+        "state_version",
+        "allowed_tools"
+      ],
+      "properties": {
+        "goal_id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "state_version": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "allowed_tools": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          }
+        }
+      },
+      "additionalProperties": false
+    },
+    "ToolCall": {
+      "type": "object",
+      "required": [
+        "call_id",
+        "tool",
+        "goal_id",
+        "arguments"
+      ],
+      "properties": {
+        "call_id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "tool": {
+          "type": "string",
+          "minLength": 1
+        },
+        "goal_id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "arguments": {
+          "type": "object"
+        }
+      },
+      "additionalProperties": false
+    },
+    "ToolResult": {
+      "type": "object",
+      "required": [
+        "call_id",
+        "outcome"
+      ],
+      "properties": {
+        "call_id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "outcome": {
+          "enum": [
+            "ok",
+            "timeout",
+            "unknown"
+          ]
+        },
+        "policy_version": {
+          "type": "string",
+          "minLength": 1
+        }
+      },
+      "additionalProperties": false
+    },
+    "Event": {
+      "type": "object",
+      "required": [
+        "event_id",
+        "kind",
+        "sequence",
+        "goal_id",
+        "state_version",
+        "payload"
+      ],
+      "properties": {
+        "event_id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "kind": {
+          "type": "string",
+          "minLength": 1
+        },
+        "sequence": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "goal_id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "state_version": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "payload": {
+          "type": "object"
+        }
+      },
+      "additionalProperties": false
+    },
+    "Termination": {
+      "enum": [
+        "succeeded",
+        "failed",
+        "requires_input",
+        "requires_approval",
+        "cancelled",
+        "budget_exhausted",
+        "verification_failed",
+        "result_unknown"
+      ]
+    },
+    "ErrorCode": {
+      "enum": [
+        "MODEL_EMPTY",
+        "CONTRACT_INVALID",
+        "POLICY_DENIED",
+        "TOOL_TIMEOUT",
+        "RESULT_UNKNOWN",
+        "BUDGET_EXHAUSTED",
+        "VERIFICATION_FAILED"
+      ]
+    }
+  }
+}

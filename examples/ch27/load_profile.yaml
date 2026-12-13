@@ -1,0 +1,42 @@
+version: procurement-load-1
+status: planned
+arrival_model: open_loop
+arrival_unit: tasks_per_minute
+seed: 27
+task_mix:
+  short: {weight: 0.50, quote_calls: 1}
+  medium: {weight: 0.35, quote_calls: 2}
+  long: {weight: 0.15, quote_calls: 4}
+example_tool:
+  concurrent_connections: 8
+  assumed_service_seconds: 0.75
+reference_peak: 120
+warmup_seconds: 60
+steady_seconds: 300
+cooldown_seconds: 120
+load_levels:
+  - {id: idle, arrivals: 1}
+  - {id: low, arrivals: 12}
+  - {id: normal, arrivals: 36}
+  - {id: elevated, arrivals: 72}
+  - {id: peak, arrivals: 120}
+  - {id: above_peak, arrivals: 156}
+  - {id: limit, arrivals: 192}
+  - {id: cap_check_160, arrivals: 160}
+  - {id: overload_check_180, arrivals: 180}
+workloads:
+  staircase: [idle, low, normal, elevated, peak, above_peak, limit]
+  burst:
+    before: normal
+    peak: limit
+    peak_seconds: 30
+    after: normal
+  mixed_capacity_check: [peak, cap_check_160, overload_check_180]
+  cold_start:
+    level: low
+    reset: [worker, connection_pool, cache]
+execution_variants:
+  - {id: serial, per_task_concurrency: 1, queue_capacity: 24}
+  - {id: bounded_small_queue, per_task_concurrency: 2, queue_capacity: 24}
+  - {id: bounded_large_queue, per_task_concurrency: 2, queue_capacity: 60}
+metrics: [MET-004, MET-007, MET-042, MET-045, MET-048, MET-053, MET-055, MET-058, MET-060, MET-062]
