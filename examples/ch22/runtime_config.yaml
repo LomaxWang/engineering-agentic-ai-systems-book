@@ -1,7 +1,8 @@
-# Ch22 运行时配置契约 (runtime_config.yaml)
+# Ch22 运行时配置示例 (runtime_config.yaml)
+# 注意：当前 async_runtime.py 不读取此文件；其中部分部署字段尚未在本地模拟器中实现。
 schema_version: "runtime-config-1.0"
 runtime_id: "ch22-policy-ticket-runtime"
-description: "有界异步智能体运行时配置，覆盖调度器、队列容量、租户配额、租约与取消传播。"
+description: "有界异步智能体运行时的声明式配置示例；本地模拟实验使用代码中的显式参数。"
 
 scheduler:
   mode: "bounded_concurrency" # 可选: serial | unbounded_concurrency | bounded_concurrency
@@ -14,13 +15,13 @@ scheduler:
 tenants:
   tenant-alpha:
     max_in_flight: 3
-    max_queue_depth: 20
+    max_queue_depth: 18
     weight: 1
     token_budget: 200000
     tool_call_budget: 150
   tenant-beta:
     max_in_flight: 3
-    max_queue_depth: 16
+    max_queue_depth: 18
     weight: 1
     token_budget: 200000
     tool_call_budget: 150

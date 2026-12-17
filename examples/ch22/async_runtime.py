@@ -160,9 +160,9 @@ class DeterministicToolAdapter:
 class RuntimeConfig:
     mode: str = "bounded_concurrency"  # serial | unbounded_concurrency | bounded_concurrency
     global_max_workers: int = 6
-    global_queue_capacity: int = 24
+    global_queue_capacity: int = 40
     tenant_max_in_flight: int = 3
-    tenant_max_queue_depth: int = 12
+    tenant_max_queue_depth: int = 18
     lease_ttl_ms: float = 80.0
     max_reclaims: int = 2
     control_plane_priority_lane: bool = True
@@ -646,19 +646,19 @@ def format_report_md(results: Dict[str, Dict[str, Any]]) -> str:
     lines = [
         "# Ch22 运行时负载对照实验报告 (`Exp-22-01`)",
         "",
-        "> **证据状态**：确定性本地模拟运行时测量（`examples/ch22/async_runtime.py`），无真实外部 LLM/网络调用；用于验证调度、队列、租户公平性、worker 故障接管与取消传播机制，不宣称为生产吞吐容量。",
+        "> **证据状态**：固定负载下的本地模拟运行测量（`examples/ch22/async_runtime.py`），无真实外部 LLM/网络调用；协程交错与耗时受运行环境影响。结果用于观察本地调度、队列、租户分布与取消处理，不宣称为生产吞吐容量或分布式故障接管证据。",
         "",
         "## 1. 实验设计",
         "",
-        "- **工作负载**：50 个确定性模拟任务（2 个租户：`tenant-alpha` 25 项、`tenant-beta` 25 项），包含常规快速任务、5 路扇出爆发（8 项）、慢工具阻塞（5 项）、worker 崩溃接管（4 项）和中途取消（4 项，其中 2 项在写副作用提交前取消、2 项在提交后取消）。",
+        "- **工作负载**：50 个本地模拟任务（2 个租户：`tenant-alpha` 25 项、`tenant-beta` 25 项），包含常规快速任务、5 路扇出爆发（8 项）、慢工具阻塞（5 项）、首次写步骤中断异常（4 项）和中途取消（4 项，其中 2 项在写副作用提交前取消、2 项在提交后取消）。任务图、步骤耗时与名义到达时刻固定；协程调度仍受运行环境影响。",
         "- **三组对照**：",
         "  1. `serial`：全局单 worker 串行执行，关闭独立控制面取消通道。",
         "  2. `unbounded_concurrency`：无界并发（不设信号量与队列上限），关闭独立控制面取消通道。",
-        "  3. `bounded_concurrency`：全局 6 worker、单租户并发上限 3、全局队列上限 24、单租户队列上限 12、开启独立控制面取消通道与租约接管。",
+        "  3. `bounded_concurrency`：全局 6 worker、单租户并发上限 3、全局队列上限 40、单租户队列上限 18、开启独立控制面取消通道。",
         "",
         "## 2. 实测指标汇总",
         "",
-        "| 对照模式 | 完成数 | 取消数 | 过载拒绝 | 崩溃接管 | 总耗时 (ms) | 吞吐 (tasks/s) | P50 延迟 (ms) | P95 延迟 (ms) | 峰值并发 | 峰值排队 | 取消响应 P95 (ms) | 租户公平性 (Jain) | 取消任务已提交副作用 |",
+        "| 对照模式 | 完成数 | 取消数 | 过载拒绝 | 异常重试次数 | 总耗时 (ms) | 吞吐 (tasks/s) | P50 延迟 (ms) | P95 延迟 (ms) | 峰值并发 | 峰值排队 | 取消响应 P95 (ms) | 租户公平性 (Jain) | 取消任务已提交副作用 |",
         "| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |",
     ]
     for mode in ("serial", "unbounded_concurrency", "bounded_concurrency"):
@@ -692,8 +692,8 @@ def format_report_md(results: Dict[str, Dict[str, Any]]) -> str:
         f"`bounded_concurrency` 将并发严格锁死在 {results['bounded_concurrency']['peak_in_flight']}（<= 6）并保持排队有界。",
         "2. **取消传播与副作用边界**：所有已取消任务均在退出前释放全部 worker 与适配器句柄（结束时 `active_handles == 0`），"
         "同时保留已提交外部工单记录（`committed_side_effects_in_cancelled > 0`），验证了“取消释放计算资源，但不自动撤销已提交副作用”。",
-        "3. **Worker 崩溃接管**：4 项模拟 worker 崩溃任务均在租约超时后由后续 worker 接管并完成，未丢失任务且未产生重复副作用。",
-        "4. **适用范围限制**：本实验使用虚拟时间缩放（`1 sim-ms = 1 ms` 墙钟）与内存模拟工具适配器，不代表真实网络延迟、跨进程锁竞争或真实 LLM 推理尾延迟。",
+        "3. **异常重试与效果去重**：4 项首次写步骤异常均发生在模拟副作用提交前；重试由同一进程执行，稳定键避免重复记录。该路径未模拟租约到期、跨进程接管或 fencing。",
+        "4. **适用范围限制**：本实验按名义时间比例缩放异步等待（1 sim-ms对应约1 ms墙钟等待；事件循环开销会造成偏差），并使用内存模拟工具适配器，不代表真实网络延迟、跨进程锁竞争或真实 LLM 推理尾延迟。",
         "",
     ])
     return "\n".join(lines)
