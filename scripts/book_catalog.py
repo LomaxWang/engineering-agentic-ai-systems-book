@@ -61,9 +61,11 @@ def collect(root: Path) -> list[dict]:
         entry = dict(detail)
         entry['figures'], entry['tables'] = [], []
         for kind, label, key in (('fig', '图', 'figures'), ('tab', '表', 'tables')):
-            for match in re.finditer(r'^\*'+label+r'(\d+-\d+)　(.+)\*\s*$', body, re.M):
-                ident, title = match.groups()
-                item = {'id': f'{kind}-{ident}', 'label': label + ident, 'title': title}
+            for match in re.finditer(r'^(?:\*'+label+r'(\d+-\d+)　(.+)\*|\*\*'+label+r'(\d+\.\d+)\*\*　(.+))\s*$', body, re.M):
+                legacy_ident, legacy_title, modern_ident, modern_title = match.groups()
+                ident, title = (legacy_ident, legacy_title) if legacy_ident else (modern_ident, modern_title)
+                anchor_ident = ident.replace('.', '-')
+                item = {'id': f'{kind}-{anchor_ident}', 'label': label + ident, 'title': title}
                 if kind == 'fig':
                     # Captions may precede or follow the image. Choose the nearest.
                     images = list(re.finditer(r'!\[[^\]]*\]\(([^)]+)\)', body))

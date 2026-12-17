@@ -157,3 +157,18 @@ def test_first_eight_parts_have_no_examples_repository_dependency():
     for part in range(1, 9):
         for path in (ROOT / f'docs/zh/part{part}').glob('*.md'):
             assert 'examples/' not in path.read_text(), path
+
+
+def test_sample_caption_styles_keep_all_exhibits_and_stable_anchors():
+    book = catalog_module()
+    records = {item['number']: item for item in book.collect(ROOT)}
+    for number, counts in ((1, (3, 9)), (16, (3, 8)), (22, (2, 8))):
+        entry = records[number]
+        assert (len(entry['figures']), len(entry['tables'])) == counts
+        for key, prefix, label in (('figures', 'fig', '图'), ('tables', 'tab', '表')):
+            for index, item in enumerate(entry[key], 1):
+                assert item['id'] == f'{prefix}-{number}-{index}'
+                assert item['label'] == f'{label}{number}.{index}'
+                assert not item['title'].endswith(('。', '.'))
+    # Unconverted chapters must still be indexed during the staged migration.
+    assert records[2]['figures'][0]['label'] == '图2-1'
