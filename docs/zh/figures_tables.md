@@ -182,28 +182,28 @@
 
 | 编号 | 图题或表题 |
 | --- | --- |
-| [图14-1](part4/ch14_state_working_memory_context.md#fig-14-1) | 工作桌上的摘要与当前任务（场景插画）。 便笺可能遗漏条件，夹板上的当前批准状态仍为待审批。行李和申请材料将抽象状态放回具体任务。来源：本书原创，教学情境示意，可编辑 SVG。 |
-| [图14-2](part4/ch14_state_working_memory_context.md#fig-14-2) | 任务状态、工作记忆与模型上下文的关系。 蓝色路径表示执行前直接读取当前业务状态；摘要是工作记忆中的派生内容，不能通过生成文本自行改变审批与预算。图中省略了具体模型与存储适配器，强调信息读取和行动控制的不同路径。来源：本书原创，SVG 源文件位于 `docs/images/ch14/`。 |
-| [图14-3](part4/ch14_state_working_memory_context.md#fig-14-3) | 状态更新与摘要生成时序。 状态版本八对应事实修订四；摘要计算尚未完成，新事实已经推进到状态版本九与事实修订五。旧摘要不能仅因生成完成而覆盖当前工作视图，调用者应重新读取。实线表示请求或数据交付，虚线表示回执。来源：本书原创，可编辑 SVG。 |
-| [表14-1](part4/ch14_state_working_memory_context.md#tab-14-1) | 本章图表导览 |
-| [表14-2](part4/ch14_state_working_memory_context.md#tab-14-2) | 任务状态字段及更新责任。下列字段属于本章局部状态模式；有效期是事实可用于当前检查的期限，不等于日志的存储期限。 |
-| [表14-3](part4/ch14_state_working_memory_context.md#tab-14-3) | 摘要丢失与状态冲突处理表。判据指接收方可以执行的检查，不以模型解释是否流畅作为接受依据。 |
-| [表14-4](part4/ch14_state_working_memory_context.md#tab-14-4) | 确定性表示保留实验的本地运行结果。每种表示均评估50个快照、200项当前事实；均值以完整序列化对象计算。未调用语言模型。 |
-| [表14-5](part4/ch14_state_working_memory_context.md#tab-14-5) | 最近语句摘要的容量对照。容量指语句正文上限；其余数据、选择顺序与评估器均保持不变。 |
-| [表14-6](part4/ch14_state_working_memory_context.md#tab-14-6) | 关键术语及概念边界 |
+| [图14.1](part4/ch14_state_working_memory_context.md#fig-14-1) | 工作桌上的摘要与当前任务。便笺可能遗漏条件，夹板上的当前批准状态仍为待审批。行李和申请材料将抽象状态放回具体任务 |
+| [图14.2](part4/ch14_state_working_memory_context.md#fig-14-2) | 任务状态、工作记忆与模型上下文的关系。蓝色路径表示执行前直接读取当前业务状态；摘要是工作记忆中的派生内容，不能通过生成文本自行改变审批与预算。图中省略了具体模型与存储适配器，强调信息读取和行动控制的不同路径 |
+| [图14.3](part4/ch14_state_working_memory_context.md#fig-14-3) | 状态更新与摘要生成时序。状态版本八对应事实修订四；摘要计算尚未完成，新事实已经推进到状态版本九与事实修订五。旧摘要不能仅因生成完成而覆盖当前工作视图，调用者应重新读取。实线表示请求或数据交付，虚线表示回执 |
+| [表14.1](part4/ch14_state_working_memory_context.md#tab-14-1) | 状态的写入权与使用期限 |
+| [表14.2](part4/ch14_state_working_memory_context.md#tab-14-2) | 任务状态字段及更新责任。下列字段属于本章局部状态模式；有效期是事实可用于当前检查的期限，不等于日志的存储期限 |
+| [表14.3](part4/ch14_state_working_memory_context.md#tab-14-3) | 摘要丢失与状态冲突处理表。判据指接收方可以执行的检查，不以模型解释是否流畅作为接受依据 |
+| [表14.4](part4/ch14_state_working_memory_context.md#tab-14-4) | 确定性表示保留实验的本地运行结果。每种表示均评估50个快照、200项当前事实；均值以完整序列化对象计算。未调用语言模型 |
+| [表14.5](part4/ch14_state_working_memory_context.md#tab-14-5) | 最近语句摘要的容量对照。容量指语句正文上限；其余数据、选择顺序与评估器均保持不变 |
+| [表14.6](part4/ch14_state_working_memory_context.md#tab-14-6) | 关键术语及概念边界 |
 
 ## 第15章 长期记忆与个性化
 
 | 编号 | 图题或表题 |
 | --- | --- |
-| [图15-1](part4/ch15_long_term_memory.md#fig-15-1) | 临时车票与长期偏好（场景插画）。 墙上日历描述本次中午出发，档案柜保留本人长期默认；两者可以同时成立，使用时要区分范围。来源：本书原创，教学情境示意，可编辑 SVG。 |
-| [图15-2](part4/ch15_long_term_memory.md#fig-15-2) | 长期记忆生命周期。 候选与有效记录分开；召回先满足身份、作用域和时效，再排序。纠正和撤销反馈到主记录及派生层。来源：本书原创，可编辑 SVG。 |
-| [图15-3](part4/ch15_long_term_memory.md#fig-15-3) | 用户、组织和会话隔离边界。 组织共享资料、个人默认与任务临时要求分别管理，模型接收过滤后的投影。来源：本书原创，SVG。 |
-| [表15-1](part4/ch15_long_term_memory.md#tab-15-1) | 本章图表导览 |
-| [表15-2](part4/ch15_long_term_memory.md#tab-15-2) | 记忆卡及完整样例。有效期约束使用，保留期和删除状态另记。 |
-| [表15-3](part4/ch15_long_term_memory.md#tab-15-3) | 删除传播矩阵及演练结果。在线对象为内存容器，备份为显式快照，验证逻辑传播。 |
-| [表15-4](part4/ch15_long_term_memory.md#tab-15-4) | 确定性选择实验。每项策略30个查询，各错误类别不互斥。 |
-| [表15-5](part4/ch15_long_term_memory.md#tab-15-5) | 关键术语及概念边界 |
+| [图15.1](part4/ch15_long_term_memory.md#fig-15-1) | 临时车票与长期偏好。墙上日历描述本次中午出发，档案柜保留本人长期默认；两者可以同时成立，使用时要区分范围 |
+| [图15.2](part4/ch15_long_term_memory.md#fig-15-2) | 长期记忆生命周期。候选与有效记录分开；召回先满足身份、作用域和时效，再排序。纠正和撤销反馈到主记录及派生层 |
+| [图15.3](part4/ch15_long_term_memory.md#fig-15-3) | 用户、组织和会话隔离边界。组织共享资料、个人默认与任务临时要求分别管理，模型接收过滤后的投影 |
+| [表15.1](part4/ch15_long_term_memory.md#tab-15-1) | 出发时间记录的适用范围 |
+| [表15.2](part4/ch15_long_term_memory.md#tab-15-2) | 记忆卡及完整样例。有效期约束使用，保留期和删除状态另记 |
+| [表15.3](part4/ch15_long_term_memory.md#tab-15-3) | 删除传播矩阵及演练结果。在线对象为内存容器，备份为显式快照，验证逻辑传播 |
+| [表15.4](part4/ch15_long_term_memory.md#tab-15-4) | 确定性选择实验。每项策略30个查询，各错误类别不互斥 |
+| [表15.5](part4/ch15_long_term_memory.md#tab-15-5) | 关键术语及概念边界 |
 
 ## 第16章 检索增强与知识驱动智能体
 
@@ -225,13 +225,13 @@
 
 | 编号 | 图题或表题 |
 | --- | --- |
-| [图17-1](part4/ch17_reflection_adaptation.md#fig-17-1) | 修好一处，也要检查其他地方（场景插画）。 候选修复被放到工作台上，同时检查原任务和保留任务；未通过的候选留下可追踪记录。来源：本书原创，教学情境示意，可编辑 SVG。 |
-| [图17-2](part4/ch17_reflection_adaptation.md#fig-17-2) | 反馈到更新的批准闭环。 验证结果与接受决定分开保存；发布后仍可回滚。来源：本书原创，可编辑 SVG。 |
-| [图17-3](part4/ch17_reflection_adaptation.md#fig-17-3) | 计划修订、经验更新与参数学习。 三条路径具有不同影响范围与验收周期。来源：本书原创，可编辑 SVG。 |
-| [表17-1](part4/ch17_reflection_adaptation.md#tab-17-1) | 本章图表导览 |
-| [表17-2](part4/ch17_reflection_adaptation.md#tab-17-2) | 反馈信号的用途与成本。 |
-| [表17-3](part4/ch17_reflection_adaptation.md#tab-17-3) | 一次经验更新记录。 |
-| [表17-4](part4/ch17_reflection_adaptation.md#tab-17-4) | 30 个脚本候选任务的实际执行结果。 |
+| [图17.1](part4/ch17_reflection_adaptation.md#fig-17-1) | 修好一处，也要检查其他地方。候选修复被放到工作台上，同时检查原任务和保留任务；未通过的候选留下可追踪记录 |
+| [图17.2](part4/ch17_reflection_adaptation.md#fig-17-2) | 反馈到更新的批准闭环。验证结果与接受决定分开保存；发布后仍可回滚 |
+| [图17.3](part4/ch17_reflection_adaptation.md#fig-17-3) | 计划修订、经验更新与参数学习。三条路径具有不同影响范围与验收周期 |
+| [表17.1](part4/ch17_reflection_adaptation.md#tab-17-1) | 候选修复与评估数据的用途 |
+| [表17.2](part4/ch17_reflection_adaptation.md#tab-17-2) | 反馈信号的用途与成本 |
+| [表17.3](part4/ch17_reflection_adaptation.md#tab-17-3) | 一次经验更新记录 |
+| [表17.4](part4/ch17_reflection_adaptation.md#tab-17-4) | 30 个脚本候选任务的实际执行结果 |
 
 ## 第18章 多智能体角色与组织结构
 
