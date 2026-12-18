@@ -1,4 +1,4 @@
-# 全成本教学假设
+# 全成本场景假设
 
 运行 `uv run --frozen python examples/ch33/run_adoption.py` 生成敏感性。
 基线12分钟/项、120元/小时。建议操作4分钟、返工0.1×6分钟，月固定4000元；

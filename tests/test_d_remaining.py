@@ -245,3 +245,35 @@ def test_role_handoffs_spend_one_shared_budget(project):
     handoffs = [e for e in p.events(task["task_id"]) if e["kind"] == "handoff"]
     assert [e["payload"]["remaining_steps"] for e in handoffs] == [2, 1]
     assert p.ticket_count(task["task_id"]) == 1
+
+
+def test_ch34_execution_excludes_answer_key(tmp_path, monkeypatch):
+    from ch34 import run_projects
+
+    original = Project.open
+    seen = set()
+
+    def checked_open(self, task):
+        assert "document_id" not in task
+        assert not any(key.startswith("expected_") for key in task)
+        seen.add(task["task_id"])
+        return original(self, task)
+
+    monkeypatch.setattr(Project, "open", checked_open)
+    monkeypatch.setattr(run_projects, "HERE", tmp_path)
+    run_projects.run()
+    import json
+
+    report = json.loads((tmp_path / "results/report.json").read_text())
+    assert set(report["summary"]) == {"PRJ-1", "PRJ-2", "PRJ-3"}
+    for sample in report["samples"]:
+        assert "document_id" not in sample["input"]
+        assert not any(key.startswith("expected_") for key in sample["input"])
+    assert len(seen) == 60
+    assert len(report["faults"]) == 27
+    assert all(row["passed"] for row in report["faults"])
+    for summary in report["summary"].values():
+        assert summary["correct"] == 60
+        assert summary["tickets"] == 20
+        assert all(row["ticket_count"] == int(row["decision"] == "create")
+                   for row in summary["rows"])
