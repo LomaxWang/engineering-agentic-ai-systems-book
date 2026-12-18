@@ -87,43 +87,43 @@
 
 | 编号 | 图题或表题 |
 | --- | --- |
-| [图5-1](part2/ch05_prompt_instruction_hierarchies.md#fig-5-1) | 消息信任边界与执行端授权位置 |
-| [图5-2](part2/ch05_prompt_instruction_hierarchies.md#fig-5-2) | 提示版本发布、证据门禁与回滚流程 |
-| [表5-1](part2/ch05_prompt_instruction_hierarchies.md#tab-5-1) | 策略、任务与数据的用途 |
-| [表5-2](part2/ch05_prompt_instruction_hierarchies.md#tab-5-2) | 三类接口的角色语义映射 |
-| [表5-3](part2/ch05_prompt_instruction_hierarchies.md#tab-5-3) | 提示冲突与失败矩阵 |
-| [表5-4](part2/ch05_prompt_instruction_hierarchies.md#tab-5-4) | 两种提示布局的真实调用结果 |
+| [图5.1](part2/ch05_prompt_instruction_hierarchies.md#fig-5-1) | 消息信任边界与执行端授权位置 |
+| [图5.2](part2/ch05_prompt_instruction_hierarchies.md#fig-5-2) | 提示版本发布、证据门禁与回滚流程 |
+| [表5.1](part2/ch05_prompt_instruction_hierarchies.md#tab-5-1) | 策略、任务与数据的用途 |
+| [表5.2](part2/ch05_prompt_instruction_hierarchies.md#tab-5-2) | 三类接口的角色语义映射 |
+| [表5.3](part2/ch05_prompt_instruction_hierarchies.md#tab-5-3) | 提示冲突与失败矩阵 |
+| [表5.4](part2/ch05_prompt_instruction_hierarchies.md#tab-5-4) | 两种提示布局的 API 实测结果 |
 
 ## 第6章 上下文工程与结构化输出
 
 | 编号 | 图题或表题 |
 | --- | --- |
-| [图6-1](part2/ch06_context_structured_outputs.md#fig-6-1) | 带预算账本的上下文装配流水线 |
-| [图6-2](part2/ch06_context_structured_outputs.md#fig-6-2) | 结构化输出到外部行动的分层校验链 |
-| [表6-1](part2/ch06_context_structured_outputs.md#tab-6-1) | 五类上下文条目的保留方式 |
-| [表6-2](part2/ch06_context_structured_outputs.md#tab-6-2) | 信息预算账本 |
-| [表6-3](part2/ch06_context_structured_outputs.md#tab-6-3) | 三种装配策略的真实调用结果 |
-| [表6-4](part2/ch06_context_structured_outputs.md#tab-6-4) | 输出错误与恢复矩阵 |
+| [图6.1](part2/ch06_context_structured_outputs.md#fig-6-1) | 带预算账本的上下文装配流水线 |
+| [图6.2](part2/ch06_context_structured_outputs.md#fig-6-2) | 结构化输出到外部行动的分层校验链 |
+| [表6.1](part2/ch06_context_structured_outputs.md#tab-6-1) | 五类上下文条目的保留方式 |
+| [表6.2](part2/ch06_context_structured_outputs.md#tab-6-2) | 信息预算账本 |
+| [表6.3](part2/ch06_context_structured_outputs.md#tab-6-3) | 三种装配策略的 API 实测结果 |
+| [表6.4](part2/ch06_context_structured_outputs.md#tab-6-4) | 输出错误与恢复矩阵 |
 
 ## 第7章 模型选择、路由与能力契约
 
 | 编号 | 图题或表题 |
 | --- | --- |
-| [图7-1](part2/ch07_model_routing_contracts.md#fig-7-1) | 模型路由、质量升级与故障转移决策树 |
-| [图7-2](part2/ch07_model_routing_contracts.md#fig-7-2) | CPU模拟的质量—成本点位；成本为模拟单位，成功率仅覆盖30条可受理任务 |
-| [表7-1](part2/ch07_model_routing_contracts.md#tab-7-1) | 能力契约的检查项目 |
-| [表7-2](part2/ch07_model_routing_contracts.md#tab-7-2) | 任务成本账本 |
-| [表7-3](part2/ch07_model_routing_contracts.md#tab-7-3) | 三个模拟端点的能力注册表 |
-| [表7-4](part2/ch07_model_routing_contracts.md#tab-7-4) | 三种路由策略的CPU模拟结果 |
+| [图7.1](part2/ch07_model_routing_contracts.md#fig-7-1) | 模型路由、质量升级与故障转移决策树 |
+| [图7.2](part2/ch07_model_routing_contracts.md#fig-7-2) | CPU模拟的质量—成本点位；成本为模拟单位，成功率仅覆盖30条可受理任务 |
+| [表7.1](part2/ch07_model_routing_contracts.md#tab-7-1) | 能力契约的检查项目 |
+| [表7.2](part2/ch07_model_routing_contracts.md#tab-7-2) | 任务成本账本 |
+| [表7.3](part2/ch07_model_routing_contracts.md#tab-7-3) | 三个模拟端点的能力注册表 |
+| [表7.4](part2/ch07_model_routing_contracts.md#tab-7-4) | 三种路由策略的CPU模拟结果 |
 
 ## 第8章 基础模型推理
 
 | 编号 | 图题或表题 |
 | --- | --- |
-| [图8-1](part2/ch08_foundation_model_reasoning.md#fig-8-1) | 四类求解结构与候选验证位置 |
-| [图8-2](part2/ch08_foundation_model_reasoning.md#fig-8-2) | 推理证据汇入审计记录 |
-| [表8-1](part2/ch08_foundation_model_reasoning.md#tab-8-1) | 求解方法的预算与验证 |
-| [表8-2](part2/ch08_foundation_model_reasoning.md#tab-8-2) | 三种策略的真实调用结果 |
+| [图8.1](part2/ch08_foundation_model_reasoning.md#fig-8-1) | 四类求解结构与候选验证位置 |
+| [图8.2](part2/ch08_foundation_model_reasoning.md#fig-8-2) | 推理证据汇入审计记录 |
+| [表8.1](part2/ch08_foundation_model_reasoning.md#tab-8-1) | 求解方法的预算与验证 |
+| [表8.2](part2/ch08_foundation_model_reasoning.md#tab-8-2) | 三种策略的 API 实测结果 |
 
 ## 第9章 任务分解与规划
 
