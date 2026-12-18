@@ -37,6 +37,9 @@ def test_ch22_plugin_context_reversible_cleanup():
 def test_ch22_bounded_runtime_enforces_caps_and_releases_resources(tmp_path):
     cfg = yaml.safe_load((ROOT / "examples/ch22/runtime_config.yaml").read_text(encoding="utf-8"))
     assert cfg["scheduler"]["global_max_workers"] == 6
+    assert cfg["scheduler"]["global_queue_capacity"] == 40
+    assert cfg["tenants"]["tenant-alpha"]["max_queue_depth"] == 18
+    assert cfg["tenants"]["tenant-beta"]["max_queue_depth"] == 18
     assert cfg["scheduler"]["control_plane_priority_lane"] is True
 
     # Run bounded & unbounded on a fast time scale
