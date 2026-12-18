@@ -172,3 +172,25 @@ def test_sample_caption_styles_keep_all_exhibits_and_stable_anchors():
                 assert not item['title'].endswith(('。', '.'))
     # Unconverted chapters must still be indexed during the staged migration.
     assert records[2]['figures'][0]['label'] == '图2-1'
+
+
+def test_part7_chinese_chapters_use_chinese_source_figures():
+    import re
+    from xml.etree import ElementTree
+    expected = {
+        28: 2,
+        29: 2,
+        30: 2,
+    }
+    for chapter, count in expected.items():
+        path = next((ROOT / f'docs/zh/part7').glob(f'ch{chapter}_*.md'))
+        source = path.read_text(encoding='utf-8')
+        assert 'images/student_b_en/' not in source
+        assets = re.findall(r'!\[[^\]]*\]\(([^)]+\.svg)\)', source)
+        assert len(assets) == count
+        for asset in assets:
+            image = (path.parent / asset).resolve()
+            root = ElementTree.parse(image).getroot()
+            assert root.find('{http://www.w3.org/2000/svg}title') is not None
+            visible = ' '.join(root.itertext())
+            assert any('\u4e00' <= char <= '\u9fff' for char in visible)
