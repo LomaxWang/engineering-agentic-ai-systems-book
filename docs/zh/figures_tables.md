@@ -129,54 +129,55 @@
 
 | 编号 | 图题或表题 |
 | --- | --- |
-| [图9-1](part3/ch09_task_decomposition_planning.md#fig-9-1) | 审批前的两条依赖与提交后的状态核验 |
-| [图9-2](part3/ch09_task_decomposition_planning.md#fig-9-2) | 候选计划的静态检查、执行前复核与独立验收 |
-| [表9-1](part3/ch09_task_decomposition_planning.md#tab-9-1) | 子任务模式（示例） |
-| [表9-2](part3/ch09_task_decomposition_planning.md#tab-9-2) | 计划缺陷矩阵 |
-| [表9-3](part3/ch09_task_decomposition_planning.md#tab-9-3) | 三组计划处理配置的确定性实验结果 |
-| [表9-4](part3/ch09_task_decomposition_planning.md#tab-9-4) | 关键术语与易混淆项 |
+| [图9.1](part3/ch09_task_decomposition_planning.md#fig-9-1) | 审批前的两条依赖与提交后的状态核验 |
+| [图9.2](part3/ch09_task_decomposition_planning.md#fig-9-2) | 候选计划的静态检查、执行前复核与独立验收 |
+| [表9.1](part3/ch09_task_decomposition_planning.md#tab-9-1) | 子任务模式（示例） |
+| [表9.2](part3/ch09_task_decomposition_planning.md#tab-9-2) | 计划缺陷矩阵 |
+| [表9.3](part3/ch09_task_decomposition_planning.md#tab-9-3) | 三组计划处理配置的确定性实验结果 |
+| [表9.4](part3/ch09_task_decomposition_planning.md#tab-9-4) | 关键术语与易混淆项 |
 
 ## 第10章 迭代推理与计划修订
 
 | 编号 | 图题或表题 |
 | --- | --- |
-| [图10-1](part3/ch10_iterative_reasoning_revision.md#fig-10-1) | 检查点如何决定继续、修订、停止或升级 |
-| [图10-2](part3/ch10_iterative_reasoning_revision.md#fig-10-2) | 修订前后的任务图。保留已完成的 A、B，替换未执行的 C、D |
-| [表10-1](part3/ch10_iterative_reasoning_revision.md#tab-10-1) | 修订触发条件：证据、动作、上限 |
-| [表10-2](part3/ch10_iterative_reasoning_revision.md#tab-10-2) | 各策略的完成情况与预算消耗（时间单位为模拟步长 tick） |
-| [表10-3](part3/ch10_iterative_reasoning_revision.md#tab-10-3) | 关键术语及概念边界 |
+| [图10.1](part3/ch10_iterative_reasoning_revision.md#fig-10-1) | 检查点如何决定继续、修订、停止或升级 |
+| [图10.2](part3/ch10_iterative_reasoning_revision.md#fig-10-2) | 修订前后的任务图。保留已完成的 A、B，替换未执行的 C、D |
+| [表10.1](part3/ch10_iterative_reasoning_revision.md#tab-10-1) | 修订触发条件：证据、动作、上限 |
+| [表10.2](part3/ch10_iterative_reasoning_revision.md#tab-10-2) | 各策略的完成情况与预算消耗（时间单位为模拟步长 tick） |
+| [表10.3](part3/ch10_iterative_reasoning_revision.md#tab-10-3) | 关键术语及概念边界 |
 
 ## 第11章 工具发现、选择与调用
 
 | 编号 | 图题或表题 |
 | --- | --- |
-| [图11-1](part3/ch11_tool_discovery_calling.md#fig-11-1) | 工具调用前的准入检查与调用后的输出校验 |
-| [图11-2](part3/ch11_tool_discovery_calling.md#fig-11-2) | 本地工具与协议工具的授权和结果校验边界 |
-| [表11-1](part3/ch11_tool_discovery_calling.md#tab-11-1) | 工具卡（节选；完整目录在第11.5节按工具类型说明） |
-| [表11-2](part3/ch11_tool_discovery_calling.md#tab-11-2) | 错误语义与处置边界 |
-| [表11-3](part3/ch11_tool_discovery_calling.md#tab-11-3) | 工具选择与网关处理结果 |
-| [表11-4](part3/ch11_tool_discovery_calling.md#tab-11-4) | 关键术语及概念边界 |
+| [图11.1](part3/ch11_tool_discovery_calling.md#fig-11-1) | 工具调用前的准入检查与调用后的输出校验 |
+| [图11.2](part3/ch11_tool_discovery_calling.md#fig-11-2) | 本地工具与协议工具的授权和结果校验边界 |
+| [表11.1](part3/ch11_tool_discovery_calling.md#tab-11-1) | 工具卡（节选；完整目录在第11.5节按工具类型说明） |
+| [表11.2](part3/ch11_tool_discovery_calling.md#tab-11-2) | 错误语义与处置边界 |
+| [表11.3](part3/ch11_tool_discovery_calling.md#tab-11-3) | 工具选择与网关处理结果 |
+| [表11.4](part3/ch11_tool_discovery_calling.md#tab-11-4) | 关键术语及概念边界 |
 
 ## 第12章 行动执行与外部操作
 
 | 编号 | 图题或表题 |
 | --- | --- |
-| [图12-1](part3/ch12_action_execution.md#fig-12-1) | 工单提交后响应丢失，客户端按原幂等键查询 |
-| [图12-2](part3/ch12_action_execution.md#fig-12-2) | 预留成功、创建被拒后的补偿与人工处置 |
-| [表12-1](part3/ch12_action_execution.md#tab-12-1) | 操作风险与控制门槛 |
-| [表12-2](part3/ch12_action_execution.md#tab-12-2) | 重试判定 |
-| [表12-3](part3/ch12_action_execution.md#tab-12-3) | 故障切片的业务效果 |
-| [表12-4](part3/ch12_action_execution.md#tab-12-4) | 边界用例及证据范围 |
-| [表12-5](part3/ch12_action_execution.md#tab-12-5) | 关键术语与易混点 |
+| [图12.1](part3/ch12_action_execution.md#fig-12-1) | 工单提交后响应丢失，客户端按原幂等键查询 |
+| [图12.2](part3/ch12_action_execution.md#fig-12-2) | 预留成功、创建被拒后的补偿与人工处置 |
+| [表12.1](part3/ch12_action_execution.md#tab-12-1) | 操作风险与控制门槛 |
+| [表12.2](part3/ch12_action_execution.md#tab-12-2) | 重试判定 |
+| [表12.3](part3/ch12_action_execution.md#tab-12-3) | 故障切片的业务效果 |
+| [表12.4](part3/ch12_action_execution.md#tab-12-4) | 边界用例及证据范围 |
+| [表12.5](part3/ch12_action_execution.md#tab-12-5) | 关键术语与易混点 |
 
 ## 第13章 行动轨迹、验证与恢复
 
 | 编号 | 图题或表题 |
 | --- | --- |
-| [图13-1](part3/ch13_action_traces_recovery.md#fig-13-1) | 从用户目标到独立验收的证据链 |
-| [图13-2](part3/ch13_action_traces_recovery.md#fig-13-2) | 恢复决策树。结果未知时先补证，补偿另需授权 |
-| [表13-1](part3/ch13_action_traces_recovery.md#tab-13-1) | 行动轨迹字段（示例字段） |
-| [表13-2](part3/ch13_action_traces_recovery.md#tab-13-2) | 验收规则 |
+| [图13.1](part3/ch13_action_traces_recovery.md#fig-13-1) | 从用户目标到独立验收的证据链 |
+| [图13.2](part3/ch13_action_traces_recovery.md#fig-13-2) | 恢复决策树。结果未知时先补证，补偿另需授权 |
+| [表13.1](part3/ch13_action_traces_recovery.md#tab-13-1) | 行动轨迹字段（示例字段） |
+| [表13.2](part3/ch13_action_traces_recovery.md#tab-13-2) | 验收规则 |
+| [表13.3](part3/ch13_action_traces_recovery.md#tab-13-3) | 两种验收方法的首次判断与查询成本 |
 
 ## 第14章 智能体状态、工作记忆与上下文管理
 
