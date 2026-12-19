@@ -304,47 +304,47 @@
 
 | 编号 | 图题或表题 |
 | --- | --- |
-| [图23-1](part6/ch23_sessions_events_state.md#fig-23-1) | 显式会话状态机与禁止转换规则。实线箭头表示合法事件驱动的状态迁移，红色虚线表示被归约器强制拒绝的非法跃迁；终态一旦确立即进入不可逆封闭域。 |
-| [图23-2](part6/ch23_sessions_events_state.md#fig-23-2) | 快照加增量事件回放的重连协调时序。客户端断连重发同一命令命中服务端幂等账本，避免重复创建外部工单；重连载入旧快照后按权威序号请求缺口补传并经确定性归约器收敛至一致终态。 |
-| [表23-1](part6/ch23_sessions_events_state.md#tab-23-1) | 会话持久化中的四类核心对象 |
-| [表23-2](part6/ch23_sessions_events_state.md#tab-23-2) | 公共会话事件字段规范（`event-v2`，与附录C对应） |
-| [表23-3](part6/ch23_sessions_events_state.md#tab-23-3) | 客户端重连与投递异常协调判定矩阵 |
-| [表23-4](part6/ch23_sessions_events_state.md#tab-23-4) | 第23.5节重放与恢复对照实验的故障类别与覆盖变体 |
-| [表23-5](part6/ch23_sessions_events_state.md#tab-23-5) | 20 种中断、重连与投递变体的重放对照测量结果 |
-| [表23-6](part6/ch23_sessions_events_state.md#tab-23-6) | 会话持久化与检查点模式及其适用条件 |
-| [表23-7](part6/ch23_sessions_events_state.md#tab-23-7) | 会话可靠性目标、设计手段与验证输入 |
-| [表23-8](part6/ch23_sessions_events_state.md#tab-23-8) | 会话状态异常的常见运行信号及定位路径 |
+| [图23.1](part6/ch23_sessions_events_state.md#fig-23-1) | 显式会话状态机与禁止转换规则。实线箭头表示合法事件驱动的状态迁移，红色虚线表示被归约器强制拒绝的非法跃迁；终态一旦确立即进入不可逆封闭域。 |
+| [图23.2](part6/ch23_sessions_events_state.md#fig-23-2) | 快照加增量事件回放的重连协调时序。客户端断连重发同一命令命中服务端幂等账本，避免重复创建外部工单；重连载入旧快照后按权威序号请求缺口补传并经确定性归约器收敛至一致终态。 |
+| [表23.1](part6/ch23_sessions_events_state.md#tab-23-1) | 会话持久化中的四类核心对象 |
+| [表23.2](part6/ch23_sessions_events_state.md#tab-23-2) | 公共会话事件字段规范（`event-v2`，与附录C对应） |
+| [表23.3](part6/ch23_sessions_events_state.md#tab-23-3) | 客户端重连与投递异常协调判定矩阵 |
+| [表23.4](part6/ch23_sessions_events_state.md#tab-23-4) | 第23.5节重放与恢复对照实验的故障类别与覆盖变体 |
+| [表23.5](part6/ch23_sessions_events_state.md#tab-23-5) | 20 种中断、重连与投递变体的重放对照测量结果 |
+| [表23.6](part6/ch23_sessions_events_state.md#tab-23-6) | 会话持久化与检查点模式及其适用条件 |
+| [表23.7](part6/ch23_sessions_events_state.md#tab-23-7) | 会话可靠性目标、设计手段与验证输入 |
+| [表23.8](part6/ch23_sessions_events_state.md#tab-23-8) | 会话状态异常的常见运行信号及定位路径 |
 
 ## 第24章 流式流水线、流量控制与用户打断
 
 | 编号 | 图题或表题 |
 | --- | --- |
-| [图24-1](part6/ch24_streaming_interrupts.md#fig-24-1) | 模型到界面/播放端的流式流水线、水位线缓冲与带外打断总线。上游多通道流经有界水位线缓冲 Q1 与媒体分片队列 Q2 送达呈现端；当深度触及高水位线时向上游施加背压暂停；用户打断通过底部带外总线绕过先入先出队列直达全部组件。图为本书原创可编辑 SVG。 |
-| [图24-2](part6/ch24_streaming_interrupts.md#fig-24-2) | 用户打断传播五时间点分解与迟到结果隔离。以用户动作 $t_0$ 为测量起点，分别定义控制传播、生产者退出与可见停止延迟；晚于 $t_4$ 抵达的旧工具回调被 `generation_id` 围栏阻断在下一轮上下文之外。图为本书原创可编辑 SVG。 |
-| [图24-3](part6/ch24_streaming_interrupts.md#fig-24-3) | 三组对照下的端到端可见打断延迟分布（由第24.5.1节 120 条离散事件模拟日志生成）。虚线标出 60 ms 交互验收门槛；仅传播取消虽停止了上游生产，但未清队列与缺代次过滤导致可见停止 P95 仍达 570.0 ms；完整方案将全部 40 例压低至 21.0 ms 以内且零泄露。图为本书原创数据驱动 SVG。 |
-| [表24-1](part6/ch24_streaming_interrupts.md#tab-24-1) | 四类增量流的呈现边界、可提交条件与打断语义 |
-| [表24-2](part6/ch24_streaming_interrupts.md#tab-24-2) | 流式流水线各层缓冲治理契约 |
-| [表24-3](part6/ch24_streaming_interrupts.md#tab-24-3) | 流式打断四类高频竞态与确定性处置规则 |
-| [表24-4](part6/ch24_streaming_interrupts.md#tab-24-4) | 40 项确定性时序用例的离散事件模拟对照结果 |
-| [表24-5](part6/ch24_streaming_interrupts.md#tab-24-5) | 本地回环 HTTP SSE 与在线 gpt-6.2-astra HTTPS SSE 墙钟实测汇总 |
-| [表24-6](part6/ch24_streaming_interrupts.md#tab-24-6) | 流式传输与打断架构模式及其适用条件 |
-| [表24-7](part6/ch24_streaming_interrupts.md#tab-24-7) | 流式服务目标、设计手段与验证输入 |
-| [表24-8](part6/ch24_streaming_interrupts.md#tab-24-8) | 常见流式运行信号及定位路径 |
+| [图24.1](part6/ch24_streaming_interrupts.md#fig-24-1) | 模型到界面/播放端的流式流水线、水位线缓冲与带外打断总线。上游多通道流经有界水位线缓冲 Q1 与媒体分片队列 Q2 送达呈现端；当深度触及高水位线时向上游施加背压暂停；用户打断通过底部带外总线绕过先入先出队列直达全部组件。图为本书原创可编辑 SVG。 |
+| [图24.2](part6/ch24_streaming_interrupts.md#fig-24-2) | 用户打断传播五时间点分解与迟到结果隔离。以用户动作 $t_0$ 为测量起点，分别定义控制传播、生产者退出与可见停止延迟；晚于 $t_4$ 抵达的旧工具回调被 `generation_id` 围栏阻断在下一轮上下文之外。图为本书原创可编辑 SVG。 |
+| [图24.3](part6/ch24_streaming_interrupts.md#fig-24-3) | 三组对照下的端到端可见打断延迟分布（由第24.5.1节 120 条离散事件模拟日志生成）。虚线标出 60 ms 交互验收门槛；仅传播取消虽停止了上游生产，但未清队列与缺代次过滤导致可见停止 P95 仍达 570.0 ms；完整方案将全部 40 例压低至 21.0 ms 以内且零泄露。图为本书原创数据驱动 SVG。 |
+| [表24.1](part6/ch24_streaming_interrupts.md#tab-24-1) | 四类增量流的呈现边界、可提交条件与打断语义 |
+| [表24.2](part6/ch24_streaming_interrupts.md#tab-24-2) | 流式流水线各层缓冲治理契约 |
+| [表24.3](part6/ch24_streaming_interrupts.md#tab-24-3) | 流式打断四类高频竞态与确定性处置规则 |
+| [表24.4](part6/ch24_streaming_interrupts.md#tab-24-4) | 40 项确定性时序用例的离散事件模拟对照结果 |
+| [表24.5](part6/ch24_streaming_interrupts.md#tab-24-5) | 本地回环 HTTP SSE 与在线 gpt-6.2-astra HTTPS SSE 墙钟实测汇总 |
+| [表24.6](part6/ch24_streaming_interrupts.md#tab-24-6) | 流式传输与打断架构模式及其适用条件 |
+| [表24.7](part6/ch24_streaming_interrupts.md#tab-24-7) | 流式服务目标、设计手段与验证输入 |
+| [表24.8](part6/ch24_streaming_interrupts.md#tab-24-8) | 常见流式运行信号及定位路径 |
 
 ## 第25章 多模态交互与实时协调
 
 | 编号 | 图题或表题 |
 | --- | --- |
-| [图25-1](part6/ch25_multimodal_realtime.md#fig-25-1) | 语音、视觉、文件与传感器共享双时钟时间线。红色虚线展示按网络到达顺序融合时如何将语音误绑至切屏前的旧帧 `frame-v1`；绿色实线展示依据轮次、校准事件时间（Δ=20 ms）与单调版本围栏将晚到的 `frame-v2`、语音转写及文档版本安全汇入同一共享状态版本。 |
-| [图25-2](part6/ch25_multimodal_realtime.md#fig-25-2) | 多模态轮次状态机（含重叠判定与优雅降级）。展示 `idle`、`listening`、`thinking/acting`、`speaking`、`overlapping` 与 `degraded` 六个状态之间的转移守卫；播报期在 `overlapping` 态区分附和噪声恢复与真实打断抢占，模态异常或同步漂移超限时显式转入 `degraded` 态继续提供受控服务。 |
-| [表25-1](part6/ch25_multimodal_realtime.md#tab-25-1) | 多模态事件公共模式核心字段（`schema_version: mm-event-v1`） |
-| [表25-2](part6/ch25_multimodal_realtime.md#tab-25-2) | 播报期重叠声音与跨模态抢占的判定分流 |
-| [表25-3](part6/ch25_multimodal_realtime.md#tab-25-3) | 多模态失模态优雅降级与恢复矩阵 |
-| [表25-4](part6/ch25_multimodal_realtime.md#tab-25-4) | 第25.5节 20 项多模态合成用例构成与两类协调策略规则对照 |
-| [表25-5](part6/ch25_multimodal_realtime.md#tab-25-5) | 20 项多模态错位对照模拟的总体与分类别测量结果（全部 43 条事件符合 `mm-event-v1`） |
-| [表25-6](part6/ch25_multimodal_realtime.md#tab-25-6) | 多模态实时协调的架构模式及其适用条件 |
-| [表25-7](part6/ch25_multimodal_realtime.md#tab-25-7) | 多模态服务目标、协调机制与验证输入 |
-| [表25-8](part6/ch25_multimodal_realtime.md#tab-25-8) | 常见多模态运行信号及定位路径 |
+| [图25.1](part6/ch25_multimodal_realtime.md#fig-25-1) | 语音、视觉、文件与传感器共享双时钟时间线。红色虚线展示按网络到达顺序融合时如何将语音误绑至切屏前的旧帧 `frame-v1`；绿色实线展示依据轮次、校准事件时间（Δ=20 ms）与单调版本围栏将晚到的 `frame-v2`、语音转写及文档版本安全汇入同一共享状态版本。 |
+| [图25.2](part6/ch25_multimodal_realtime.md#fig-25-2) | 多模态轮次状态机（含重叠判定与优雅降级）。展示 `idle`、`listening`、`thinking/acting`、`speaking`、`overlapping` 与 `degraded` 六个状态之间的转移守卫；播报期在 `overlapping` 态区分附和噪声恢复与真实打断抢占，模态异常或同步漂移超限时显式转入 `degraded` 态继续提供受控服务。 |
+| [表25.1](part6/ch25_multimodal_realtime.md#tab-25-1) | 多模态事件公共模式核心字段（`schema_version: mm-event-v1`） |
+| [表25.2](part6/ch25_multimodal_realtime.md#tab-25-2) | 播报期重叠声音与跨模态抢占的判定分流 |
+| [表25.3](part6/ch25_multimodal_realtime.md#tab-25-3) | 多模态失模态优雅降级与恢复矩阵 |
+| [表25.4](part6/ch25_multimodal_realtime.md#tab-25-4) | 第25.5节 20 项多模态合成用例构成与两类协调策略规则对照 |
+| [表25.5](part6/ch25_multimodal_realtime.md#tab-25-5) | 20 项多模态错位对照模拟的总体与分类别测量结果（全部 43 条事件符合 `mm-event-v1`） |
+| [表25.6](part6/ch25_multimodal_realtime.md#tab-25-6) | 多模态实时协调的架构模式及其适用条件 |
+| [表25.7](part6/ch25_multimodal_realtime.md#tab-25-7) | 多模态服务目标、协调机制与验证输入 |
+| [表25.8](part6/ch25_multimodal_realtime.md#tab-25-8) | 常见多模态运行信号及定位路径 |
 
 ## 第26章 智能体评估方法
 
