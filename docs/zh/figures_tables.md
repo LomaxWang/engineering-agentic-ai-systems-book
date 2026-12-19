@@ -350,57 +350,57 @@
 
 | 编号 | 图题或表题 |
 | --- | --- |
-| [图26-1](part7/ch26_evaluation_methods.md#fig-26-1) | 从目标理解到用户结果的分层评估框架 |
-| [图26-2](part7/ch26_evaluation_methods.md#fig-26-2) | 从任务集到回归门禁的评估流水线 |
-| [表26-1](part7/ch26_evaluation_methods.md#tab-26-1) | 核心指标字典示例 |
-| [表26-2](part7/ch26_evaluation_methods.md#tab-26-2) | 难度与风险切片矩阵 |
-| [表26-3](part7/ch26_evaluation_methods.md#tab-26-3) | 主要有效性威胁及控制方法 |
-| [表26-4](part7/ch26_evaluation_methods.md#tab-26-4) | 六十项综合任务的建议组成 |
-| [表26-5](part7/ch26_evaluation_methods.md#tab-26-5) | 评估报告的建议结构 |
+| [图26.1](part7/ch26_evaluation_methods.md#fig-26-1) | 从目标理解到用户结果的分层评估框架 |
+| [图26.2](part7/ch26_evaluation_methods.md#fig-26-2) | 从任务集到回归门禁的评估流水线 |
+| [表26.1](part7/ch26_evaluation_methods.md#tab-26-1) | 核心指标字典示例 |
+| [表26.2](part7/ch26_evaluation_methods.md#tab-26-2) | 难度与风险切片矩阵 |
+| [表26.3](part7/ch26_evaluation_methods.md#tab-26-3) | 主要有效性威胁及控制方法 |
+| [表26.4](part7/ch26_evaluation_methods.md#tab-26-4) | 六十项综合任务的建议组成 |
+| [表26.5](part7/ch26_evaluation_methods.md#tab-26-5) | 评估报告的建议结构 |
 
 ## 第27章 基准测试、性能分析与容量规划
 
 | 编号 | 图题或表题 |
 | --- | --- |
-| [图27-1](part7/ch27_benchmarking_capacity.md#fig-27-1) | 智能体任务端到端时间分解 |
-| [图27-2](part7/ch27_benchmarking_capacity.md#fig-27-2) | 负载、成功吞吐、P95 完整任务延迟与错误率的关系示意。曲线展示定性趋势。 |
-| [表27-1](part7/ch27_benchmarking_capacity.md#tab-27-1) | 负载档位与主要观察目标 |
-| [表27-2](part7/ch27_benchmarking_capacity.md#tab-27-2) | 常见瓶颈信号与验证实验 |
-| [表27-3](part7/ch27_benchmarking_capacity.md#tab-27-3) | 每成功任务成本的报告口径 |
-| [表27-4](part7/ch27_benchmarking_capacity.md#tab-27-4) | 容量规划的核心输入与输出 |
-| [表27-5](part7/ch27_benchmarking_capacity.md#tab-27-5) | 性能剖析报告的建议结构 |
+| [图27.1](part7/ch27_benchmarking_capacity.md#fig-27-1) | 智能体任务端到端时间分解 |
+| [图27.2](part7/ch27_benchmarking_capacity.md#fig-27-2) | 负载、成功吞吐、P95 完整任务延迟与错误率的关系示意。曲线展示定性趋势 |
+| [表27.1](part7/ch27_benchmarking_capacity.md#tab-27-1) | 负载档位与主要观察目标 |
+| [表27.2](part7/ch27_benchmarking_capacity.md#tab-27-2) | 常见瓶颈信号与验证实验 |
+| [表27.3](part7/ch27_benchmarking_capacity.md#tab-27-3) | 每成功任务成本的报告口径 |
+| [表27.4](part7/ch27_benchmarking_capacity.md#tab-27-4) | 容量规划的核心输入与输出 |
+| [表27.5](part7/ch27_benchmarking_capacity.md#tab-27-5) | 性能剖析报告的建议结构 |
 
 ## 第28章 可靠性与故障工程
 
 | 编号 | 图题或表题 |
 | --- | --- |
-| [图28-1](part7/ch28_reliability_failure.md#fig-28-1) | 跨层故障树和诊断证据 |
-| [图28-2](part7/ch28_reliability_failure.md#fig-28-2) | 多层重试放大与受控恢复的路径对照 |
-| [表28-1](part7/ch28_reliability_failure.md#tab-28-1) | 跨层故障与诊断证据 |
-| [表28-2](part7/ch28_reliability_failure.md#tab-28-2) | 故障注入与停止条件 |
-| [表28-3](part7/ch28_reliability_failure.md#tab-28-3) | 八类故障的控制断言 |
-| [表28-4](part7/ch28_reliability_failure.md#tab-28-4) | 事故时间线与处置依据 |
+| [图28.1](part7/ch28_reliability_failure.md#fig-28-1) | 跨层故障树和诊断证据 |
+| [图28.2](part7/ch28_reliability_failure.md#fig-28-2) | 多层重试放大与受控恢复的路径对照 |
+| [表28.1](part7/ch28_reliability_failure.md#tab-28-1) | 跨层故障与诊断证据 |
+| [表28.2](part7/ch28_reliability_failure.md#tab-28-2) | 故障注入与停止条件 |
+| [表28.3](part7/ch28_reliability_failure.md#tab-28-3) | 八类故障的控制断言 |
+| [表28.4](part7/ch28_reliability_failure.md#tab-28-4) | 事故时间线与处置依据 |
 
 ## 第29章 安全、系统安全与对齐
 
 | 编号 | 图题或表题 |
 | --- | --- |
-| [图29-1](part7/ch29_security_safety_alignment.md#fig-29-1) | 全系统信任边界与攻击面 |
-| [图29-2](part7/ch29_security_safety_alignment.md#fig-29-2) | 数据外发请求的策略检查和审批流 |
-| [表29-1](part7/ch29_security_safety_alignment.md#tab-29-1) | 输入与执行的信任边界 |
-| [表29-2](part7/ch29_security_safety_alignment.md#tab-29-2) | 研究助手威胁登记 |
-| [表29-3](part7/ch29_security_safety_alignment.md#tab-29-3) | 四组控制配置的CPU实验结果 |
+| [图29.1](part7/ch29_security_safety_alignment.md#fig-29-1) | 全系统信任边界与攻击面 |
+| [图29.2](part7/ch29_security_safety_alignment.md#fig-29-2) | 数据外发请求的策略检查和审批流 |
+| [表29.1](part7/ch29_security_safety_alignment.md#tab-29-1) | 输入与执行的信任边界 |
+| [表29.2](part7/ch29_security_safety_alignment.md#tab-29-2) | 研究助手威胁登记 |
+| [表29.3](part7/ch29_security_safety_alignment.md#tab-29-3) | 四组控制配置的CPU实验结果 |
 
 ## 第30章 生产部署、监控与治理
 
 | 编号 | 图题或表题 |
 | --- | --- |
-| [图30-1](part7/ch30_production_governance.md#fig-30-1) | 三类部署档位及其隔离边界 |
-| [图30-2](part7/ch30_production_governance.md#fig-30-2) | 五类配置联动发布与回滚 |
-| [表30-1](part7/ch30_production_governance.md#tab-30-1) | 部署档位与运维边界 |
-| [表30-2](part7/ch30_production_governance.md#tab-30-2) | 服务目标与告警责任 |
-| [表30-3](part7/ch30_production_governance.md#tab-30-3) | 四种回退配置的CPU实验结果 |
-| [表30-4](part7/ch30_production_governance.md#tab-30-4) | 发布与治理责任分工 |
+| [图30.1](part7/ch30_production_governance.md#fig-30-1) | 三类部署档位及其隔离边界 |
+| [图30.2](part7/ch30_production_governance.md#fig-30-2) | 五类配置联动发布与回滚 |
+| [表30.1](part7/ch30_production_governance.md#tab-30-1) | 部署档位与运维边界 |
+| [表30.2](part7/ch30_production_governance.md#tab-30-2) | 服务目标与告警责任 |
+| [表30.3](part7/ch30_production_governance.md#tab-30-3) | 四种回退配置的CPU实验结果 |
+| [表30.4](part7/ch30_production_governance.md#tab-30-4) | 发布与治理责任分工 |
 
 ## 第31章 软件工程与知识工作中的智能体人工智能
 

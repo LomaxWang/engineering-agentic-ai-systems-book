@@ -23,5 +23,6 @@
     "bounded_retry",
     "isolation_and_circuit"
   ],
-  "status": "not_run"
+  "execution_record": "../studies/cpu_2026-12-02/summary.json",
+  "execution_status": "included_in_frozen_cpu_study_2026-12-02"
 }
