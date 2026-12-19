@@ -139,9 +139,9 @@
 
 ### AG-R03 取消后迟到结果覆盖新轮次 · [第24章](part6/ch24_streaming_interrupts.md)、[第13章](part3/ch13_action_traces_recovery.md)
 
-- **症状**　代际1已取消，代际2等待中，旧完成消息仍到达。
+- **症状**　输出代次 1 已取消，代次 2 等待中，旧完成消息仍到达。
 - **证据/诊断**　无守卫投影被旧结果改成done；带代际守卫保留waiting，外部effect_exists仍true。
-- **修复/缓解**　按当前代际和取消标记拒绝旧投影，登记迟到结果并对账既有副作用。
+- **修复/缓解**　按当前输出代次和取消标记阻止旧内容进入新轮次。业务回执另按原操作标识对账，见[附录C](appendix_c_schemas.md#recovery-identity)。
 - **恢复验收**　旧消息应用数0，新消息只应用一次；取消不撤销已经发生的效果。
 
 ### AG-R04 重启检查点缺事件或损坏 · [第23章](part6/ch23_sessions_events_state.md)、[第13章](part3/ch13_action_traces_recovery.md)
