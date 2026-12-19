@@ -79,7 +79,7 @@
 | H-F04 | Bai 等，2022，[Constitutional AI](https://arxiv.org/abs/2212.08073) | AI反馈用于什么训练过程？与运行时业务批准有什么区别？ | 第二、七篇 |
 | H-F05 | CNCF，[CloudEvents 1.0.2](https://github.com/cloudevents/spec/blob/v1.0.2/cloudevents/spec.md) | 事件身份、来源与类型怎样标准化？标准信封不提供哪些业务保证？ | 第六篇 |
 
-基础导航用于定位问题与原始资料；逐章的正式书目见[全书参考文献索引](reference_index.md)。标准事件格式有助于互操作，租约、幂等、取消与业务验收仍由系统协议定义。第九篇可沿 Ch34 的实际代码检查这些区别。
+基础导航用于定位问题与原始资料；逐章的正式书目见[全书参考文献索引](reference_index.md)。标准事件格式有助于互操作，租约、幂等、取消与业务验收仍由系统协议定义。[第34章](part8/ch34_capstone_reference_architectures.md)比较三种架构的责任边界。[第九篇](part9/index.md)采用独立实现，分别检验本地写入、响应丢失和重试后的业务状态。
 
 ## H.7 资料登记样例与索引入口
 
@@ -102,4 +102,4 @@
 | 第6篇 | [运行时与实时交互](part6/ch22_orchestration_runtime.md#ref-22-1) | 比较编排、事件、打断和多模态的时序约束，注意局部模式版本并不相同。 |
 | 第7篇 | [评估与治理](part7/ch26_evaluation_methods.md#ref-26-1) | 从任务判定和分母出发，再看容量、可靠性、安全和发布责任；平均分不能替代风险切片。 |
 | 第8篇 | [应用与综合架构](part8/ch31_software_knowledge_work.md#ref-31-1) | 比较场景所需的独立验收和专业责任，使用 H.4—H.5 的研究与规范入口。 |
-| 第9篇 | [可运行实践与交付](part9/ch36_reference_implementation.md#ref-36-1) | 逐项检查实际输入、断言、失败注入与发布记录，区分本地教学演示和生产验证。 |
+| 第9篇 | [可运行实践与交付](part9/ch36_reference_implementation.md#ref-36-1) | 逐项检查实际输入、断言、失败注入与发布记录，区分本地模拟和生产验证。 |
