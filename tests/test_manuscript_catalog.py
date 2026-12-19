@@ -200,3 +200,26 @@ def test_part7_chinese_chapters_use_chinese_source_figures():
             assert root.find('{http://www.w3.org/2000/svg}title') is not None
             visible = ' '.join(root.itertext())
             assert any('\u4e00' <= char <= '\u9fff' for char in visible)
+
+
+def test_each_chapter_reference_is_cited_in_prose():
+    import re
+
+    for chapter in (ROOT / 'docs/zh').glob('part*/ch*.md'):
+        body, refs = chapter.read_text(encoding='utf-8').split('## 参考文献', 1)
+        body = re.sub(r'^```.*?^```[ \t]*$|`[^`\n]+`', '', body, flags=re.M | re.S)
+        cited = set(re.findall(r'\[\d+\]\(#(ref-\d+-\d+)\)', body))
+        listed = set(re.findall(r'<a id="(ref-\d+-\d+)"></a>', refs))
+        assert cited == listed, (chapter.name, listed - cited, cited - listed)
+
+
+def test_cross_chapter_catalog_links_resolve():
+    import re
+
+    root = ROOT / 'docs/zh'
+    sources = {p.resolve(): p.read_text(encoding='utf-8') for p in root.rglob('*.md')}
+    targets = {p: set(re.findall(r'<a id="([^"]+)"></a>', s)) for p, s in sources.items()}
+    for path, source in sources.items():
+        for rel, anchor in re.findall(r'\]\(([^()#\s]*?)#((?:ref|tab|fig|met)-[\d-]+)\)', source):
+            target = (path.parent / rel).resolve() if rel else path
+            assert anchor in targets.get(target, set()), (path.name, rel, anchor)
