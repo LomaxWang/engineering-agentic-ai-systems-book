@@ -16,7 +16,7 @@
 
 Large language models give software new ways to interact, but an agentic system that perceives its environment, calls tools, maintains state, verifies outcomes, and completes tasks is much more than a model API. This book follows the path from model interaction through planning, memory, collaboration, runtimes, evaluation, governance, and engineering practice to explain how to build reliable, observable, testable, and deployable agents for the real world.
 
-The book is planned as a Springer Handbook for researchers, graduate students, AI engineers, system architects, and technical leaders. Its proposed outline covers Parts I–VIII and Chapters 1–35. The team manuscript scaffold also retains Part IX (Chapters 36–39) as an engineering-practice extension with a reference implementation, runnable code, testing, and deployment exercises. The public scaffold therefore contains nine parts and 39 chapters.
+The book is planned as a Springer Handbook for researchers, graduate students, AI engineers, system architects, and technical leaders. Its proposed outline covers Parts I–VIII and Chapters 1–35. The manuscript also includes Part IX (Chapters 36–39) as an engineering-practice extension with a reference implementation, runnable code, testing, and deployment exercises. The Chinese draft covers all 39 chapters in nine parts. English translation and review are pending.
 
 The book covers:
 
@@ -82,7 +82,7 @@ The material spans single-agent loops and multi-agent organizations, synchronous
 
 ### From concepts to verifiable practice
 
-Chapters use consistent elements such as cases, architecture diagrams, interface tables, experiment cards, review questions, and exercises. Part IX provides a reference implementation and testing path so readers can validate designs and feed results back into evaluation and governance.
+Chapter 34 compares three architectures on a common set of expense requests. Part IX uses a separate reference implementation to trace a request through authorization, submission, and recovery. Layered tests, fault injection, and release drills examine different failure conditions.
 
 ### An engineering perspective throughout
 
