@@ -457,7 +457,7 @@
 | [图35.1](part8/ch35_open_problems.md#fig-35-1) | 走向长程自主的研究旅程（场景插画） |
 | [图35.2](part8/ch35_open_problems.md#fig-35-2) | 工程机制与研究主张的证据地图 |
 | [图35.3](part8/ch35_open_problems.md#fig-35-3) | 长程自主中的状态、学习与责任 |
-| [表35.1](part8/ch35_open_problems.md#tab-35-1) | 研究问题卡，均为拟议实验 |
+| [表35.1](part8/ch35_open_problems.md#tab-35-1) | 九项开放问题的对照设计与反证条件（拟议研究） |
 | [表35.2](part8/ch35_open_problems.md#tab-35-2) | 已建立的能力与尚未解决的问题 |
 
 ## 第36章 参考实现架构、配置与可复现环境
