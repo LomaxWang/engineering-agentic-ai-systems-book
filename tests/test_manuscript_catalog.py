@@ -170,8 +170,14 @@ def test_sample_caption_styles_keep_all_exhibits_and_stable_anchors():
                 assert item['id'] == f'{prefix}-{number}-{index}'
                 assert item['label'] == f'{label}{number}.{index}'
                 assert not item['title'].endswith(('。', '.'))
-    # Unconverted chapters must still be indexed during the staged migration.
-    assert records[2]['figures'][0]['label'] == '图2-1'
+    # Verify migrated chapters without freezing the next batch in legacy format.
+    for number in range(1, 14):
+        for key, prefix, label in (('figures', 'fig', '图'), ('tables', 'tab', '表')):
+            items = records[number][key]
+            assert items
+            for index, item in enumerate(items, 1):
+                assert item['id'] == f'{prefix}-{number}-{index}'
+                assert item['label'] == f'{label}{number}.{index}'
 
 
 def test_part7_chinese_chapters_use_chinese_source_figures():
