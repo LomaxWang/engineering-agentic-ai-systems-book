@@ -23,160 +23,161 @@
 
 | 编号 | 图题或表题 |
 | --- | --- |
-| [图2-1](part1/ch02_from_llms_to_agents.md#fig-2-1) | 单轮模型与受控反馈循环 |
-| [图2-2](part1/ch02_from_llms_to_agents.md#fig-2-2) | 从提示到生产治理的六阶段工程演进 |
-| [表2-1](part1/ch02_from_llms_to_agents.md#tab-2-1) | 确定的语言表达不能保证接口可用 |
-| [表2-2](part1/ch02_from_llms_to_agents.md#tab-2-2) | 原始响应转化为控制反馈所需的信息 |
-| [表2-3](part1/ch02_from_llms_to_agents.md#tab-2-3) | 不确定性来自模型、任务和环境的共同作用 |
-| [表2-4](part1/ch02_from_llms_to_agents.md#tab-2-4) | Token、上下文与状态的概念对照 |
-| [表2-5](part1/ch02_from_llms_to_agents.md#tab-2-5) | 账户恢复任务中的最小状态字段 |
-| [表2-6](part1/ch02_from_llms_to_agents.md#tab-2-6) | 闭环中的主要对象及其责任边界 |
-| [表2-7](part1/ch02_from_llms_to_agents.md#tab-2-7) | 模型能力与典型失效的检测和防护矩阵 |
-| [表2-8](part1/ch02_from_llms_to_agents.md#tab-2-8) | 防护层次与可验收证据 |
-| [表2-9](part1/ch02_from_llms_to_agents.md#tab-2-9) | 失效目录的建议字段与完整样例 |
-| [表2-10](part1/ch02_from_llms_to_agents.md#tab-2-10) | 任务集与任务卡 |
-| [表2-11](part1/ch02_from_llms_to_agents.md#tab-2-11) | 实验预算与记录字段 |
-| [表2-12](part1/ch02_from_llms_to_agents.md#tab-2-12) | 三路对照实验的任务级结果记录模板 |
-| [表2-13](part1/ch02_from_llms_to_agents.md#tab-2-13) | 六个工程层次承担不同责任 |
-| [表2-14](part1/ch02_from_llms_to_agents.md#tab-2-14) | 依据任务条件选择最小充分方案 |
+| [图2.1](part1/ch02_from_llms_to_agents.md#fig-2-1) | 单轮模型与受控反馈循环 |
+| [图2.2](part1/ch02_from_llms_to_agents.md#fig-2-2) | 从提示到生产治理的六阶段工程演进 |
+| [表2.1](part1/ch02_from_llms_to_agents.md#tab-2-1) | 确定的语言表达不能保证接口可用 |
+| [表2.2](part1/ch02_from_llms_to_agents.md#tab-2-2) | 原始响应转化为控制反馈所需的信息 |
+| [表2.3](part1/ch02_from_llms_to_agents.md#tab-2-3) | 不确定性来自模型、任务和环境的共同作用 |
+| [表2.4](part1/ch02_from_llms_to_agents.md#tab-2-4) | Token、上下文与状态的概念对照 |
+| [表2.5](part1/ch02_from_llms_to_agents.md#tab-2-5) | 账户恢复任务中的最小状态字段 |
+| [表2.6](part1/ch02_from_llms_to_agents.md#tab-2-6) | 闭环中的主要对象及其责任边界 |
+| [表2.7](part1/ch02_from_llms_to_agents.md#tab-2-7) | 模型能力与典型失效的检测和防护矩阵 |
+| [表2.8](part1/ch02_from_llms_to_agents.md#tab-2-8) | 防护层次与可验收证据 |
+| [表2.9](part1/ch02_from_llms_to_agents.md#tab-2-9) | 失效目录的建议字段与完整样例 |
+| [表2.10](part1/ch02_from_llms_to_agents.md#tab-2-10) | 任务集与任务卡 |
+| [表2.11](part1/ch02_from_llms_to_agents.md#tab-2-11) | 实验预算与记录字段 |
+| [表2.12](part1/ch02_from_llms_to_agents.md#tab-2-12) | 三路对照实验的任务级结果记录模板 |
+| [表2.13](part1/ch02_from_llms_to_agents.md#tab-2-13) | 六个工程层次承担不同责任 |
+| [表2.14](part1/ch02_from_llms_to_agents.md#tab-2-14) | 依据任务条件选择最小充分方案 |
 
 ## 第3章 智能体架构基础
 
 | 编号 | 图题或表题 |
 | --- | --- |
-| [图3-1](part1/ch03_agent_architecture.md#fig-3-1) | 模型、控制器、工具、状态、验证器及信任边界参考架构 |
-| [图3-2](part1/ch03_agent_architecture.md#fig-3-2) | 反应式、规划—执行式、固定工作流和分层架构对照 |
-| [表3-1](part1/ch03_agent_architecture.md#tab-3-1) | 六类公共对象的责任与核心字段总览 |
-| [表3-2](part1/ch03_agent_architecture.md#tab-3-2) | A：六类公共对象的字段注册表 |
-| [表3-3](part1/ch03_agent_architecture.md#tab-3-3) | 四种控制结构在同一工单任务上的比较 |
-| [表3-4](part1/ch03_agent_architecture.md#tab-3-4) | A：工单任务的架构决定记录样例 |
-| [表3-5](part1/ch03_agent_architecture.md#tab-3-5) | 公共错误码与默认处理 |
-| [表3-6](part1/ch03_agent_architecture.md#tab-3-6) | 任务状态转换与终止契约 |
-| [表3-7](part1/ch03_agent_architecture.md#tab-3-7) | A：轨迹质量的检查问题 |
-| [表3-8](part1/ch03_agent_architecture.md#tab-3-8) | 适配器替换实验的冻结条件 |
-| [表3-9](part1/ch03_agent_architecture.md#tab-3-9) | 确定性契约与回放样例 |
-| [表3-10](part1/ch03_agent_architecture.md#tab-3-10) | 实验指标与判定口径 |
-| [表3-11](part1/ch03_agent_architecture.md#tab-3-11) | 公共对象的主要生产章与消费章 |
-| [表3-12](part1/ch03_agent_architecture.md#tab-3-12) | 参考实现的组成与验证重点 |
-| [表3-13](part1/ch03_agent_architecture.md#tab-3-13) | 公共契约变更门禁 |
+| [图3.1](part1/ch03_agent_architecture.md#fig-3-1) | 模型、控制器、工具、状态、验证器及信任边界参考架构 |
+| [图3.2](part1/ch03_agent_architecture.md#fig-3-2) | 反应式、规划—执行式、固定工作流和分层架构对照 |
+| [表3.1](part1/ch03_agent_architecture.md#tab-3-1) | 六类公共对象的责任与核心字段总览 |
+| [表3.2](part1/ch03_agent_architecture.md#tab-3-2) | 六类公共对象的字段注册表 |
+| [表3.3](part1/ch03_agent_architecture.md#tab-3-3) | 四种控制结构在同一工单任务上的比较 |
+| [表3.4](part1/ch03_agent_architecture.md#tab-3-4) | 工单任务的架构决定记录样例 |
+| [表3.5](part1/ch03_agent_architecture.md#tab-3-5) | 公共错误码与默认处理 |
+| [表3.6](part1/ch03_agent_architecture.md#tab-3-6) | 任务状态转换与终止契约 |
+| [表3.7](part1/ch03_agent_architecture.md#tab-3-7) | 轨迹质量的检查问题 |
+| [表3.8](part1/ch03_agent_architecture.md#tab-3-8) | 适配器替换实验的冻结条件 |
+| [表3.9](part1/ch03_agent_architecture.md#tab-3-9) | 确定性契约与回放样例 |
+| [表3.10](part1/ch03_agent_architecture.md#tab-3-10) | 实验指标与判定口径 |
+| [表3.11](part1/ch03_agent_architecture.md#tab-3-11) | 公共对象的主要生产章与消费章 |
+| [表3.12](part1/ch03_agent_architecture.md#tab-3-12) | 参考实现的组成与验证重点 |
+| [表3.13](part1/ch03_agent_architecture.md#tab-3-13) | 公共契约变更门禁 |
 
 ## 第4章 智能体系统生命周期与设计原则
 
 | 编号 | 图题或表题 |
 | --- | --- |
-| [图4-1](part1/ch04_system_lifecycle_design.md#fig-4-1) | 定义、架构、构建、评估和部署的生命周期门禁与退回路径 |
-| [图4-2](part1/ch04_system_lifecycle_design.md#fig-4-2) | 循环控制、预算消耗、中止与升级出口 |
-| [表4-1](part1/ch04_system_lifecycle_design.md#tab-4-1) | 五阶段生命周期门禁 |
-| [表4-2](part1/ch04_system_lifecycle_design.md#tab-4-2) | A：生命周期反模式与纠正门禁 |
-| [表4-3](part1/ch04_system_lifecycle_design.md#tab-4-3) | A：四项设计原则的可检查要求 |
-| [表4-4](part1/ch04_system_lifecycle_design.md#tab-4-4) | B：循环要素的设计与验收字段 |
-| [表4-5](part1/ch04_system_lifecycle_design.md#tab-4-5) | C：循环门禁的责任与时点 |
-| [表4-6](part1/ch04_system_lifecycle_design.md#tab-4-6) | 采购草稿方案的设计决策记录 |
-| [表4-7](part1/ch04_system_lifecycle_design.md#tab-4-7) | D：决定信心与允许行动范围 |
-| [表4-8](part1/ch04_system_lifecycle_design.md#tab-4-8) | 智能体系统设计评审清单 |
-| [表4-9](part1/ch04_system_lifecycle_design.md#tab-4-9) | 设计评审问题与处理记录样例 |
-| [表4-10](part1/ch04_system_lifecycle_design.md#tab-4-10) | 设计决策记录模板 |
-| [表4-11](part1/ch04_system_lifecycle_design.md#tab-4-11) | 生命周期门禁条目样例 |
-| [表4-12](part1/ch04_system_lifecycle_design.md#tab-4-12) | 主张与工程证据索引样例 |
-| [表4-13](part1/ch04_system_lifecycle_design.md#tab-4-13) | 向 Ch26—27 的证据交接 |
-| [表4-14](part1/ch04_system_lifecycle_design.md#tab-4-14) | 向 Ch28—30 的风险与治理交接 |
-| [表4-15](part1/ch04_system_lifecycle_design.md#tab-4-15) | 工程启动包的组成与验证重点 |
-| [表4-16](part1/ch04_system_lifecycle_design.md#tab-4-16) | 工程启动包就绪检查 |
+| [图4.1](part1/ch04_system_lifecycle_design.md#fig-4-1) | 定义、架构、构建、评估和部署的生命周期门禁与退回路径 |
+| [图4.2](part1/ch04_system_lifecycle_design.md#fig-4-2) | 循环控制、预算消耗、中止与升级出口 |
+| [表4.1](part1/ch04_system_lifecycle_design.md#tab-4-1) | 五阶段生命周期门禁 |
+| [表4.2](part1/ch04_system_lifecycle_design.md#tab-4-2) | 生命周期反模式与纠正门禁 |
+| [表4.3](part1/ch04_system_lifecycle_design.md#tab-4-3) | 四项设计原则的可检查要求 |
+| [表4.4](part1/ch04_system_lifecycle_design.md#tab-4-4) | 循环要素的设计与验收字段 |
+| [表4.5](part1/ch04_system_lifecycle_design.md#tab-4-5) | 循环门禁的责任与时点 |
+| [表4.6](part1/ch04_system_lifecycle_design.md#tab-4-6) | 采购草稿方案的设计决策记录 |
+| [表4.7](part1/ch04_system_lifecycle_design.md#tab-4-7) | 决定信心与允许行动范围 |
+| [表4.8](part1/ch04_system_lifecycle_design.md#tab-4-8) | 智能体系统设计评审清单 |
+| [表4.9](part1/ch04_system_lifecycle_design.md#tab-4-9) | 设计评审问题与处理记录样例 |
+| [表4.10](part1/ch04_system_lifecycle_design.md#tab-4-10) | 设计决策记录模板 |
+| [表4.11](part1/ch04_system_lifecycle_design.md#tab-4-11) | 生命周期门禁条目样例 |
+| [表4.12](part1/ch04_system_lifecycle_design.md#tab-4-12) | 主张与工程证据索引样例 |
+| [表4.13](part1/ch04_system_lifecycle_design.md#tab-4-13) | 向 Ch26—27 的证据交接 |
+| [表4.14](part1/ch04_system_lifecycle_design.md#tab-4-14) | 向 Ch28—30 的风险与治理交接 |
+| [表4.15](part1/ch04_system_lifecycle_design.md#tab-4-15) | 工程启动包的组成与验证重点 |
+| [表4.16](part1/ch04_system_lifecycle_design.md#tab-4-16) | 工程启动包就绪检查 |
 
 ## 第5章 提示与指令层级
 
 | 编号 | 图题或表题 |
 | --- | --- |
-| [图5-1](part2/ch05_prompt_instruction_hierarchies.md#fig-5-1) | 消息信任边界与执行端授权位置 |
-| [图5-2](part2/ch05_prompt_instruction_hierarchies.md#fig-5-2) | 提示版本发布、证据门禁与回滚流程 |
-| [表5-1](part2/ch05_prompt_instruction_hierarchies.md#tab-5-1) | 策略、任务与数据的用途 |
-| [表5-2](part2/ch05_prompt_instruction_hierarchies.md#tab-5-2) | 三类接口的角色语义映射 |
-| [表5-3](part2/ch05_prompt_instruction_hierarchies.md#tab-5-3) | 提示冲突与失败矩阵 |
-| [表5-4](part2/ch05_prompt_instruction_hierarchies.md#tab-5-4) | 两种提示布局的真实调用结果 |
+| [图5.1](part2/ch05_prompt_instruction_hierarchies.md#fig-5-1) | 消息信任边界与执行端授权位置 |
+| [图5.2](part2/ch05_prompt_instruction_hierarchies.md#fig-5-2) | 提示版本发布、证据门禁与回滚流程 |
+| [表5.1](part2/ch05_prompt_instruction_hierarchies.md#tab-5-1) | 策略、任务与数据的用途 |
+| [表5.2](part2/ch05_prompt_instruction_hierarchies.md#tab-5-2) | 三类接口的角色语义映射 |
+| [表5.3](part2/ch05_prompt_instruction_hierarchies.md#tab-5-3) | 提示冲突与失败矩阵 |
+| [表5.4](part2/ch05_prompt_instruction_hierarchies.md#tab-5-4) | 两种提示布局的 API 实测结果 |
 
 ## 第6章 上下文工程与结构化输出
 
 | 编号 | 图题或表题 |
 | --- | --- |
-| [图6-1](part2/ch06_context_structured_outputs.md#fig-6-1) | 带预算账本的上下文装配流水线 |
-| [图6-2](part2/ch06_context_structured_outputs.md#fig-6-2) | 结构化输出到外部行动的分层校验链 |
-| [表6-1](part2/ch06_context_structured_outputs.md#tab-6-1) | 五类上下文条目的保留方式 |
-| [表6-2](part2/ch06_context_structured_outputs.md#tab-6-2) | 信息预算账本 |
-| [表6-3](part2/ch06_context_structured_outputs.md#tab-6-3) | 三种装配策略的真实调用结果 |
-| [表6-4](part2/ch06_context_structured_outputs.md#tab-6-4) | 输出错误与恢复矩阵 |
+| [图6.1](part2/ch06_context_structured_outputs.md#fig-6-1) | 带预算账本的上下文装配流水线 |
+| [图6.2](part2/ch06_context_structured_outputs.md#fig-6-2) | 结构化输出到外部行动的分层校验链 |
+| [表6.1](part2/ch06_context_structured_outputs.md#tab-6-1) | 五类上下文条目的保留方式 |
+| [表6.2](part2/ch06_context_structured_outputs.md#tab-6-2) | 信息预算账本 |
+| [表6.3](part2/ch06_context_structured_outputs.md#tab-6-3) | 三种装配策略的 API 实测结果 |
+| [表6.4](part2/ch06_context_structured_outputs.md#tab-6-4) | 输出错误与恢复矩阵 |
 
 ## 第7章 模型选择、路由与能力契约
 
 | 编号 | 图题或表题 |
 | --- | --- |
-| [图7-1](part2/ch07_model_routing_contracts.md#fig-7-1) | 模型路由、质量升级与故障转移决策树 |
-| [图7-2](part2/ch07_model_routing_contracts.md#fig-7-2) | CPU模拟的质量—成本点位；成本为模拟单位，成功率仅覆盖30条可受理任务 |
-| [表7-1](part2/ch07_model_routing_contracts.md#tab-7-1) | 能力契约的检查项目 |
-| [表7-2](part2/ch07_model_routing_contracts.md#tab-7-2) | 任务成本账本 |
-| [表7-3](part2/ch07_model_routing_contracts.md#tab-7-3) | 三个模拟端点的能力注册表 |
-| [表7-4](part2/ch07_model_routing_contracts.md#tab-7-4) | 三种路由策略的CPU模拟结果 |
+| [图7.1](part2/ch07_model_routing_contracts.md#fig-7-1) | 模型路由、质量升级与故障转移决策树 |
+| [图7.2](part2/ch07_model_routing_contracts.md#fig-7-2) | CPU模拟的质量—成本点位；成本为模拟单位，成功率仅覆盖30条可受理任务 |
+| [表7.1](part2/ch07_model_routing_contracts.md#tab-7-1) | 能力契约的检查项目 |
+| [表7.2](part2/ch07_model_routing_contracts.md#tab-7-2) | 任务成本账本 |
+| [表7.3](part2/ch07_model_routing_contracts.md#tab-7-3) | 三个模拟端点的能力注册表 |
+| [表7.4](part2/ch07_model_routing_contracts.md#tab-7-4) | 三种路由策略的CPU模拟结果 |
 
 ## 第8章 基础模型推理
 
 | 编号 | 图题或表题 |
 | --- | --- |
-| [图8-1](part2/ch08_foundation_model_reasoning.md#fig-8-1) | 四类求解结构与候选验证位置 |
-| [图8-2](part2/ch08_foundation_model_reasoning.md#fig-8-2) | 推理证据汇入审计记录 |
-| [表8-1](part2/ch08_foundation_model_reasoning.md#tab-8-1) | 求解方法的预算与验证 |
-| [表8-2](part2/ch08_foundation_model_reasoning.md#tab-8-2) | 三种策略的真实调用结果 |
+| [图8.1](part2/ch08_foundation_model_reasoning.md#fig-8-1) | 四类求解结构与候选验证位置 |
+| [图8.2](part2/ch08_foundation_model_reasoning.md#fig-8-2) | 推理证据汇入审计记录 |
+| [表8.1](part2/ch08_foundation_model_reasoning.md#tab-8-1) | 求解方法的预算与验证 |
+| [表8.2](part2/ch08_foundation_model_reasoning.md#tab-8-2) | 三种策略的 API 实测结果 |
 
 ## 第9章 任务分解与规划
 
 | 编号 | 图题或表题 |
 | --- | --- |
-| [图9-1](part3/ch09_task_decomposition_planning.md#fig-9-1) | 审批前的两条依赖与提交后的状态核验 |
-| [图9-2](part3/ch09_task_decomposition_planning.md#fig-9-2) | 候选计划的静态检查、执行前复核与独立验收 |
-| [表9-1](part3/ch09_task_decomposition_planning.md#tab-9-1) | 子任务模式（示例） |
-| [表9-2](part3/ch09_task_decomposition_planning.md#tab-9-2) | 计划缺陷矩阵 |
-| [表9-3](part3/ch09_task_decomposition_planning.md#tab-9-3) | 三组计划处理配置的确定性实验结果 |
-| [表9-4](part3/ch09_task_decomposition_planning.md#tab-9-4) | 关键术语与易混淆项 |
+| [图9.1](part3/ch09_task_decomposition_planning.md#fig-9-1) | 审批前的两条依赖与提交后的状态核验 |
+| [图9.2](part3/ch09_task_decomposition_planning.md#fig-9-2) | 候选计划的静态检查、执行前复核与独立验收 |
+| [表9.1](part3/ch09_task_decomposition_planning.md#tab-9-1) | 子任务模式（示例） |
+| [表9.2](part3/ch09_task_decomposition_planning.md#tab-9-2) | 计划缺陷矩阵 |
+| [表9.3](part3/ch09_task_decomposition_planning.md#tab-9-3) | 三组计划处理配置的确定性实验结果 |
+| [表9.4](part3/ch09_task_decomposition_planning.md#tab-9-4) | 关键术语与易混淆项 |
 
 ## 第10章 迭代推理与计划修订
 
 | 编号 | 图题或表题 |
 | --- | --- |
-| [图10-1](part3/ch10_iterative_reasoning_revision.md#fig-10-1) | 检查点如何决定继续、修订、停止或升级 |
-| [图10-2](part3/ch10_iterative_reasoning_revision.md#fig-10-2) | 修订前后的任务图。保留已完成的 A、B，替换未执行的 C、D |
-| [表10-1](part3/ch10_iterative_reasoning_revision.md#tab-10-1) | 修订触发条件：证据、动作、上限 |
-| [表10-2](part3/ch10_iterative_reasoning_revision.md#tab-10-2) | 各策略的完成情况与预算消耗（时间单位为模拟步长 tick） |
-| [表10-3](part3/ch10_iterative_reasoning_revision.md#tab-10-3) | 关键术语及概念边界 |
+| [图10.1](part3/ch10_iterative_reasoning_revision.md#fig-10-1) | 检查点如何决定继续、修订、停止或升级 |
+| [图10.2](part3/ch10_iterative_reasoning_revision.md#fig-10-2) | 修订前后的任务图。保留已完成的 A、B，替换未执行的 C、D |
+| [表10.1](part3/ch10_iterative_reasoning_revision.md#tab-10-1) | 修订触发条件：证据、动作、上限 |
+| [表10.2](part3/ch10_iterative_reasoning_revision.md#tab-10-2) | 各策略的完成情况与预算消耗（时间单位为模拟步长 tick） |
+| [表10.3](part3/ch10_iterative_reasoning_revision.md#tab-10-3) | 关键术语及概念边界 |
 
 ## 第11章 工具发现、选择与调用
 
 | 编号 | 图题或表题 |
 | --- | --- |
-| [图11-1](part3/ch11_tool_discovery_calling.md#fig-11-1) | 工具调用前的准入检查与调用后的输出校验 |
-| [图11-2](part3/ch11_tool_discovery_calling.md#fig-11-2) | 本地工具与协议工具的授权和结果校验边界 |
-| [表11-1](part3/ch11_tool_discovery_calling.md#tab-11-1) | 工具卡（节选；完整目录在第11.5节按工具类型说明） |
-| [表11-2](part3/ch11_tool_discovery_calling.md#tab-11-2) | 错误语义与处置边界 |
-| [表11-3](part3/ch11_tool_discovery_calling.md#tab-11-3) | 工具选择与网关处理结果 |
-| [表11-4](part3/ch11_tool_discovery_calling.md#tab-11-4) | 关键术语及概念边界 |
+| [图11.1](part3/ch11_tool_discovery_calling.md#fig-11-1) | 工具调用前的准入检查与调用后的输出校验 |
+| [图11.2](part3/ch11_tool_discovery_calling.md#fig-11-2) | 本地工具与协议工具的授权和结果校验边界 |
+| [表11.1](part3/ch11_tool_discovery_calling.md#tab-11-1) | 工具卡（节选；完整目录在第11.5节按工具类型说明） |
+| [表11.2](part3/ch11_tool_discovery_calling.md#tab-11-2) | 错误语义与处置边界 |
+| [表11.3](part3/ch11_tool_discovery_calling.md#tab-11-3) | 工具选择与网关处理结果 |
+| [表11.4](part3/ch11_tool_discovery_calling.md#tab-11-4) | 关键术语及概念边界 |
 
 ## 第12章 行动执行与外部操作
 
 | 编号 | 图题或表题 |
 | --- | --- |
-| [图12-1](part3/ch12_action_execution.md#fig-12-1) | 工单提交后响应丢失，客户端按原幂等键查询 |
-| [图12-2](part3/ch12_action_execution.md#fig-12-2) | 预留成功、创建被拒后的补偿与人工处置 |
-| [表12-1](part3/ch12_action_execution.md#tab-12-1) | 操作风险与控制门槛 |
-| [表12-2](part3/ch12_action_execution.md#tab-12-2) | 重试判定 |
-| [表12-3](part3/ch12_action_execution.md#tab-12-3) | 故障切片的业务效果 |
-| [表12-4](part3/ch12_action_execution.md#tab-12-4) | 边界用例及证据范围 |
-| [表12-5](part3/ch12_action_execution.md#tab-12-5) | 关键术语与易混点 |
+| [图12.1](part3/ch12_action_execution.md#fig-12-1) | 工单提交后响应丢失，客户端按原幂等键查询 |
+| [图12.2](part3/ch12_action_execution.md#fig-12-2) | 预留成功、创建被拒后的补偿与人工处置 |
+| [表12.1](part3/ch12_action_execution.md#tab-12-1) | 操作风险与控制门槛 |
+| [表12.2](part3/ch12_action_execution.md#tab-12-2) | 重试判定 |
+| [表12.3](part3/ch12_action_execution.md#tab-12-3) | 故障切片的业务效果 |
+| [表12.4](part3/ch12_action_execution.md#tab-12-4) | 边界用例及证据范围 |
+| [表12.5](part3/ch12_action_execution.md#tab-12-5) | 关键术语与易混点 |
 
 ## 第13章 行动轨迹、验证与恢复
 
 | 编号 | 图题或表题 |
 | --- | --- |
-| [图13-1](part3/ch13_action_traces_recovery.md#fig-13-1) | 从用户目标到独立验收的证据链 |
-| [图13-2](part3/ch13_action_traces_recovery.md#fig-13-2) | 恢复决策树。结果未知时先补证，补偿另需授权 |
-| [表13-1](part3/ch13_action_traces_recovery.md#tab-13-1) | 行动轨迹字段（示例字段） |
-| [表13-2](part3/ch13_action_traces_recovery.md#tab-13-2) | 验收规则 |
+| [图13.1](part3/ch13_action_traces_recovery.md#fig-13-1) | 从用户目标到独立验收的证据链 |
+| [图13.2](part3/ch13_action_traces_recovery.md#fig-13-2) | 恢复决策树。结果未知时先补证，补偿另需授权 |
+| [表13.1](part3/ch13_action_traces_recovery.md#tab-13-1) | 行动轨迹字段（示例字段） |
+| [表13.2](part3/ch13_action_traces_recovery.md#tab-13-2) | 验收规则 |
+| [表13.3](part3/ch13_action_traces_recovery.md#tab-13-3) | 两种验收方法的首次判断与查询成本 |
 
 ## 第14章 智能体状态、工作记忆与上下文管理
 
