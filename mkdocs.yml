@@ -239,6 +239,3 @@ markdown_extensions:
 
 
 strict: true
-
-exclude_docs: |
-  zh/student_b_instructor_notes.md
