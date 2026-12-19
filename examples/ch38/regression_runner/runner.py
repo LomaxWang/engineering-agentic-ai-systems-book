@@ -664,15 +664,25 @@ def run_all(output_dir: Path) -> Dict[str, Any]:
 def evaluate_suite_verdict(res: Dict[str, Any]) -> bool:
     """Return True only if baseline passes, controlled defect candidates are blocked, and all faults recover."""
     cands = res.get("candidates", {})
-    baseline_ok = bool(cands.get("baseline-v1", {}).get("gate_passed"))
-    defects_blocked = all(
-        not bool(cands.get(cid, {}).get("gate_passed", True))
-        for cid in ("cand-prompt-regression", "cand-config-drift", "cand-tool-redundant")
-        if cid in cands
-    )
+    expected = {
+        "baseline-v1": True,
+        "cand-prompt-regression": False,
+        "cand-config-drift": False,
+        "cand-tool-redundant": False,
+    }
+    if set(cands) != set(expected) or any(
+        cands[cid].get("gate_passed") is not verdict
+        for cid, verdict in expected.items()
+    ):
+        return False
+
     faults = res.get("fault_injections", [])
-    faults_ok = bool(faults) and all(bool(f.get("recovered")) for f in faults)
-    return baseline_ok and defects_blocked and faults_ok
+    required = {f"FI-{i:02d}" for i in range(1, 10)}
+    return (
+        len(faults) == len(required)
+        and {row.get("fault_id") for row in faults} == required
+        and all(row.get("recovered") is True for row in faults)
+    )
 
 
 def main() -> int:

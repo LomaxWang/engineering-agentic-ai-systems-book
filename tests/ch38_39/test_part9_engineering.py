@@ -25,6 +25,15 @@ def test_ch38_regression_gates_and_9_fault_injections(tmp_path):
 
     res = ch38.run_all(tmp_path)
     cands = res["candidates"]
+    assert ch38.evaluate_suite_verdict(res)
+    for missing in cands:
+        partial = {k: v for k, v in cands.items() if k != missing}
+        assert not ch38.evaluate_suite_verdict({**res, "candidates": partial})
+    faults = res["fault_injections"]
+    for invalid in (faults[:-1], faults[:-1] + faults[:1], faults + faults[:1],
+                    faults[:-1] + [{**faults[-1], "recovered": False}]):
+        assert not ch38.evaluate_suite_verdict({**res, "fault_injections": invalid})
+
     assert cands["baseline-v1"]["gate_passed"] is True
     assert cands["cand-prompt-regression"]["gate_passed"] is False
     assert "model_or_prompt_layer" in cands["cand-prompt-regression"]["detected_fault_layers"]
