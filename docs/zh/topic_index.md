@@ -66,6 +66,7 @@
 | 长期记忆 | [第15章 长期记忆与个性化](part4/ch15_long_term_memory.md) |
 | 个性化 | [第15章 长期记忆与个性化](part4/ch15_long_term_memory.md) |
 | 记忆删除 | [第15章 长期记忆与个性化](part4/ch15_long_term_memory.md) |
+| 召回率与命中率 | [第16章 式（16.4）与多证据查询](part4/ch16_retrieval_knowledge_agents.md) |
 | 检索增强 | [第16章 检索增强与知识驱动智能体](part4/ch16_retrieval_knowledge_agents.md) |
 | 混合检索与重排 | [第16章 检索增强与知识驱动智能体](part4/ch16_retrieval_knowledge_agents.md) |
 | 权限与主张支持 | [第16章 检索增强与知识驱动智能体](part4/ch16_retrieval_knowledge_agents.md) |
@@ -111,9 +112,11 @@
 
 | 主题 | 正文入口 |
 | --- | --- |
+| 断言通过率与同任务全成功率 | [附录B 统计单位与聚合](appendix_b_metrics.md#metric-units) |
 | 任务成功率 | [第26章 智能体评估方法](part7/ch26_evaluation_methods.md) |
 | 轨迹评估 | [第26章 智能体评估方法](part7/ch26_evaluation_methods.md) |
 | 评判与切片 | [第26章 智能体评估方法](part7/ch26_evaluation_methods.md) |
+| 延迟分位数与最近秩法 | [第27章 延迟统计](part7/ch27_benchmarking_capacity.md)；[第34章 架构对照](part8/ch34_capstone_reference_architectures.md#tab-34-2) |
 | 性能剖析 | [第27章 基准测试、性能分析与容量规划](part7/ch27_benchmarking_capacity.md) |
 | 容量规划 | [第27章 基准测试、性能分析与容量规划](part7/ch27_benchmarking_capacity.md) |
 | 费用与尾延迟 | [第27章 基准测试、性能分析与容量规划](part7/ch27_benchmarking_capacity.md) |
