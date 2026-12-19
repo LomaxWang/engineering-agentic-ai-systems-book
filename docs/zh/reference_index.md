@@ -388,7 +388,7 @@
 
 [返回本章](part5/ch18_multi_agent_roles.md)。
 
-以下来源用于概念、组织机制和相关实现的论述；章内算例数据来自本章原创任务的内部模拟，不取自文献的性能结果。主张、来源位置与适用边界的核对记录随内部编辑材料保存。在线资料核验日期：2026-11-04。
+以下来源用于概念、组织机制和相关实现的论述；章内算例数据来自本章原创任务的内部模拟，不取自文献的性能结果。在线资料核验日期：2026-11-04。
 
 **[1](part5/ch18_multi_agent_roles.md#ref-18-1)** Shoham, Y. & Leyton-Brown, K. *Multiagent Systems: Algorithmic, Game-Theoretic, and Logical Foundations*. Cambridge University Press (2009). [作者维护的书籍页面](https://www.masfoundations.org/)，含授权电子版入口。
 
@@ -412,7 +412,7 @@
 
 [返回本章](part5/ch19_multi_agent_communication.md)。
 
-下列文献支撑通信、授权和一致性机制的概念与边界。教学协议、任务安排及时间线为本章原创设计，不是外部系统的实验数据。在线来源核验日期：2026-11-06；具体主张与位置的核对记录保存在内部编辑材料中。
+下列文献支撑通信、授权和一致性机制的概念与边界。协议、任务安排及时间线为本章原创设计，不是外部系统的实验数据。在线来源核验日期：2026-11-06。
 
 **[1](part5/ch19_multi_agent_communication.md#ref-19-1)** Lamport, L. Time, clocks, and the ordering of events in a distributed system. *Communications of the ACM* **21**(7), 558–565 (1978). [doi:10.1145/359545.359563](https://doi.org/10.1145/359545.359563)；[作者提供的原文](https://lamport.azurewebsites.net/pubs/time-clocks.pdf)。
 
@@ -438,7 +438,7 @@
 
 [返回本章](part5/ch20_collective_reasoning.md)。
 
-下列来源用于说明已有机制和适用边界；本章虚构政策、题目、流程与预算轨迹为原创教学设计。在线核验日期为 2026-11-10；版本化预印本按所读版本列出，内部主张来源表记录核对位置与访问范围。
+下列来源用于说明已有机制和适用边界；本章虚构政策、题目、流程与预算轨迹为原创设计。在线核验日期为 2026-11-10；版本化预印本按所读版本列出。
 
 **[1](part5/ch20_collective_reasoning.md#ref-20-1)** Lorenz, J., Rauhut, H., Schweitzer, F. & Helbing, D. How social influence can undermine the wisdom of crowd effect. *Proceedings of the National Academy of Sciences* **108**(22), 9020–9025 (2011). [doi:10.1073/pnas.1008636108](https://doi.org/10.1073/pnas.1008636108)。本章核对书目及 Crossref 收录的原始摘要，未以其人类实验推定语言模型效应量。
 
@@ -460,7 +460,7 @@
 
 [返回本章](part5/ch21_perception_environment.md)。
 
-在线资料核验日期为 2026-11-10。教材环境、时间线和参数为原创教学设计；所引论文仅在各自研究条件内支撑概念与案例，不作为本章运行结果。动态 API 文档需在工程实施时另行固定实际依赖版本。
+在线资料核验日期为 2026-11-10。模拟环境、时间线和参数为原创设计；所引论文仅在各自研究条件内支撑概念与案例，不作为本章运行结果。动态 API 文档需在工程实施时另行固定实际依赖版本。
 
 **[1](part5/ch21_perception_environment.md#ref-21-1)** Kaelbling, L. P., Littman, M. L. & Cassandra, A. R. Planning and acting in partially observable stochastic domains. *Artificial Intelligence* **101**(1–2), 99–134 (1998). [doi:10.1016/S0004-3702(98)00023-X](https://doi.org/10.1016/S0004-3702(98)00023-X)；[作者提供的原文](https://people.csail.mit.edu/lpk/papers/aij98-pomdp.pdf)。
 
