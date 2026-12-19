@@ -9,7 +9,7 @@
 1. **环境锁定与基线复现（第36章）**：通过运行清单、依赖锁与内容摘要消除配置漂移，确保在干净目录中重跑得到可核查的同一基线。
 2. **分层行为测试（第37章）**：以单元测试、集成测试与本地端到端断言守住幂等、授权、恢复与取消等业务后置条件。
 3. **切片回归与故障注入（第38章）**：将黄金风险切片、OpenTelemetry GenAI 风格轨迹断言与 9 类沙箱故障注入接入自动质量门禁。
-4. **预发布演练与五要素回滚（第39章）**：将构建、测试、回归、安全检查、审批、预发布双向冒烟以及覆盖入口、代码、配置、权限缓存与数据对账的回滚流程组织为持续交付流水线与综合实践考核。
+4. **预发布演练与五要素回滚（第39章）**：将构建、测试、回归、安全检查、审批、预发布双向冒烟以及覆盖入口、代码、配置、权限缓存与数据对账的回滚流程组织为持续交付流水线。
 
 ## 章节与工程产物地图
 
@@ -18,25 +18,22 @@
 | [第36章 参考实现架构、配置与可复现环境](ch36_reference_implementation.md) | 共享参考核心 `book_reference/`、运行清单、依赖锁、内容摘要与三类项目最小切片 | `examples/ch36/` |
 | [第37章 智能体单元测试、集成测试与端到端测试](ch37_agent_testing.md) | 30 项固定行为夹具、分层测试套件、可失败缺陷对照与结构化测试报告 | `examples/ch37/` |
 | [第38章 评估回归、故障注入与可观测测试](ch38_regression_fault_injection.md) | 12 项黄金风险切片、三类受控回归拦截、五条轨迹断言与 9 类沙箱故障注入 | `examples/ch38/` |
-| [第39章 部署演练、持续交付与工程综合实践](ch39_deployment_continuous_delivery.md) | 三种环境阶段配置、七阶段交付门禁、四项预发布回滚演练与 100 分综合实践标准 | `examples/ch39/` |
+| [第39章 部署演练、持续交付与工程综合实践](ch39_deployment_continuous_delivery.md) | 三种环境阶段配置、七阶段交付门禁、四项预发布回滚演练与 交付验收依据 | `examples/ch39/` |
 
 ## 离线基线与适用边界
 
-本篇全部基础实训路径均采用无密钥、可离线运行的确定性模拟端点与原创夹具，不依赖外部付费账号或专有云平台。接入真实外部模型或分布式基础设施属于扩展验证路径，需单独记录模型版本、价格日期、预算、重复波动与环境隔离边界，不能将确定性控制逻辑门禁通过解释为真实模型准确率或生产集群容量验证。
+本篇基础运行路径均采用无密钥、可离线运行的确定性模拟端点与原创夹具，不依赖外部付费账号或专有云平台。接入真实外部模型或分布式基础设施属于扩展验证路径，需单独记录模型版本、价格日期、预算、重复波动与环境隔离边界，不能将确定性控制逻辑门禁通过解释为真实模型准确率或生产集群容量验证。
 
-读者可在仓库根目录按以下顺序运行完整验证链：
+在仓库根目录使用 uv 准备 Python 3.12 与锁定依赖，首次安装可能需要联网。以下命令使用新的基线输出目录，并会覆盖第38、39章同名报告，复跑前应保留归档副本。
 
-```powershell
-# 1. 全书结构与公共契约校验
-python -m pytest tests/test_book_structure.py -q
-# 2. 第37章分层行为测试
-python -m pytest examples/ch37/tests/test_behaviour.py -q
-# 3. 第38章评估回归、轨迹断言与 9 类沙箱故障注入
-python examples/ch38/regression_runner/runner.py
-# 4. 第39章预发布演练、五要素回滚与 PRJ-3 崩溃恢复
-python examples/ch39/drill_runner.py
-# 5. 第六篇与第九篇自动化断言
-python -m pytest tests/ch22_25/ tests/ch38_39/ -q
+```shell
+uv sync --locked --extra test --python 3.12
+uv run --project examples/ch36 --python 3.12 --locked python examples/ch36/run.py reproduce --output outputs/ch36-first
+uv run --locked --extra test python examples/ch39/verify_ch36_assets.py
+uv run --locked --extra test pytest examples/ch37/tests
+uv run --locked --extra test python examples/ch38/regression_runner/runner.py
+uv run --locked --extra test python examples/ch39/drill_runner.py
+uv run --locked --extra test pytest tests/ch38_39
 ```
 
 ## 跨章与附录回链
