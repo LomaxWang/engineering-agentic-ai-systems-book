@@ -406,63 +406,59 @@
 
 | 编号 | 图题或表题 |
 | --- | --- |
-| [图31-1](part8/ch31_software_knowledge_work.md#fig-31-1) | 从缺陷复现到合并后核查的补丁流程 |
-| [图31-2](part8/ch31_software_knowledge_work.md#fig-31-2) | 从文献检索到逐项核验主张的研究流程 |
-| [表31-1](part8/ch31_software_knowledge_work.md#tab-31-1) | 补丁验收：范围、测试、回归和审查 |
-| [表31-2](part8/ch31_software_knowledge_work.md#tab-31-2) | 任务交接：补丁与研究的输入材料 |
-| [表31-3](part8/ch31_software_knowledge_work.md#tab-31-3) | 研究主张：来源、支持、冲突与引用状态 |
-| [表31-4](part8/ch31_software_knowledge_work.md#tab-31-4) | 分页补丁走查：可见样例与回归反例 |
-| [表31-5](part8/ch31_software_knowledge_work.md#tab-31-5) | 软件候选的确定性检查结果 |
-| [表31-6](part8/ch31_software_knowledge_work.md#tab-31-6) | 关键术语与易混点 |
+| [图31.1](part8/ch31_software_knowledge_work.md#fig-31-1) | 从缺陷复现到合并后核查的补丁流程 |
+| [图31.2](part8/ch31_software_knowledge_work.md#fig-31-2) | 从文献检索到逐项核验主张的研究流程 |
+| [表31.1](part8/ch31_software_knowledge_work.md#tab-31-1) | 补丁验收：范围、测试、回归和审查 |
+| [表31.2](part8/ch31_software_knowledge_work.md#tab-31-2) | 任务交接：补丁与研究的输入材料 |
+| [表31.3](part8/ch31_software_knowledge_work.md#tab-31-3) | 研究主张：来源、支持、冲突与引用状态 |
+| [表31.4](part8/ch31_software_knowledge_work.md#tab-31-4) | 分页补丁走查：可见样例与回归反例 |
+| [表31.5](part8/ch31_software_knowledge_work.md#tab-31-5) | 软件候选的确定性检查结果 |
+| [表31.6](part8/ch31_software_knowledge_work.md#tab-31-6) | 关键术语与易混点 |
 
 ## 第32章 教育、医疗与金融中的智能体人工智能
 
 | 编号 | 图题或表题 |
 | --- | --- |
-| [图32-1](part8/ch32_education_healthcare_finance.md#fig-32-1) | 教育、健康信息和金融任务的监督与转交路径 |
-| [图32-2](part8/ch32_education_healthcare_finance.md#fig-32-2) | 任务、数据与证据如何进入领域验收 |
-| [表32-1](part8/ch32_education_healthcare_finance.md#tab-32-1) | 行业边界：场景、数据、动作、监督与证据 |
-| [表32-2](part8/ch32_education_healthcare_finance.md#tab-32-2) | 案例风险：误答、隐私、偏差、责任与缓解 |
-| [表32-3](part8/ch32_education_healthcare_finance.md#tab-32-3) | 两组路由规则在 15 个合成场景中的表现 |
-| [表32-4](part8/ch32_education_healthcare_finance.md#tab-32-4) | 关键术语及概念边界 |
+| [图32.1](part8/ch32_education_healthcare_finance.md#fig-32-1) | 教育、健康信息和金融任务的监督与转交路径 |
+| [图32.2](part8/ch32_education_healthcare_finance.md#fig-32-2) | 任务、数据与证据如何进入领域验收 |
+| [表32.1](part8/ch32_education_healthcare_finance.md#tab-32-1) | 行业边界：场景、数据、动作、监督与证据 |
+| [表32.2](part8/ch32_education_healthcare_finance.md#tab-32-2) | 案例风险：误答、隐私、偏差、责任与缓解 |
+| [表32.3](part8/ch32_education_healthcare_finance.md#tab-32-3) | 两组路由规则在 15 个合成场景中的表现 |
+| [表32.4](part8/ch32_education_healthcare_finance.md#tab-32-4) | 关键术语及概念边界 |
 
 ## 第33章 企业智能体系统与实践采用
 
 | 编号 | 图题或表题 |
 | --- | --- |
-| [图33-1](part8/ch33_enterprise_adoption.md#fig-33-1) | 跨部门服务中的人机分工（场景插画）。 共享服务桌连接两部门，各自档案保留边界；助手准备材料，负责人对具体申请签核。来源：本书原创，教学情境示意，可编辑 SVG。 |
-| [图33-2](part8/ch33_enterprise_adoption.md#fig-33-2) | 企业身份、知识与业务服务集成。 身份、知识、动作与审批各有责任系统；助手连接它们并保留来源。来源：本书原创，可编辑 SVG。 |
-| [图33-3](part8/ch33_enterprise_adoption.md#fig-33-3) | 试点、影子运行与受控扩大。 失败回到对应条件修复，退出保留人工服务路径。来源：本书原创，可编辑 SVG。 |
-| [表33-1](part8/ch33_enterprise_adoption.md#tab-33-1) | 本章图表导览 |
-| [表33-2](part8/ch33_enterprise_adoption.md#tab-33-2) | 三类用例的集成与验收。 |
-| [表33-3](part8/ch33_enterprise_adoption.md#tab-33-3) | 星河服务的人机 RACI。 |
-| [表33-4](part8/ch33_enterprise_adoption.md#tab-33-4) | 教学假设，单位为人民币；N=1000，时薪 120 元。 |
+| [图33.1](part8/ch33_enterprise_adoption.md#fig-33-1) | 跨部门服务中的人机分工（场景插画） |
+| [图33.2](part8/ch33_enterprise_adoption.md#fig-33-2) | 企业身份、知识与业务服务集成 |
+| [图33.3](part8/ch33_enterprise_adoption.md#fig-33-3) | 试点、影子运行与受控扩大 |
+| [表33.1](part8/ch33_enterprise_adoption.md#tab-33-1) | 三类用例的集成与验收 |
+| [表33.2](part8/ch33_enterprise_adoption.md#tab-33-2) | 星河服务的人机 RACI |
+| [表33.3](part8/ch33_enterprise_adoption.md#tab-33-3) | 场景假设，单位为人民币；N=1000，时薪 120 元 |
 
 ## 第34章 综合项目与参考架构
 
 | 编号 | 图题或表题 |
 | --- | --- |
-| [图34-1](part8/ch34_capstone_reference_architectures.md#fig-34-1) | 从桌面助手到协作工作室与运行平台（场景插画）。 三个项目分别表现为独立工作台、协作桌和运行机柜，突出工作方式与工程尺度的变化。来源：本书原创，教学情境示意，可编辑 SVG。 |
-| [图34-2](part8/ch34_capstone_reference_architectures.md#fig-34-2) | 三项目递进架构。 每次新增能力都复用数据、证据与工单契约。来源：本书原创，可编辑 SVG。 |
-| [图34-3](part8/ch34_capstone_reference_architectures.md#fig-34-3) | PRJ-1 的任务与证据链。 信息性解释与业务动作分别验收。来源：本书原创，可编辑 SVG。 |
-| [图34-4](part8/ch34_capstone_reference_architectures.md#fig-34-4) | PRJ-2 角色通信与验收时序。 角色意见不会自行产生业务副作用，工具提交仍检查当前世代。来源：本书原创，可编辑 SVG。 |
-| [图34-5](part8/ch34_capstone_reference_architectures.md#fig-34-5) | PRJ-3 控制面与执行面。 本地路径实现持久化、事件、取消和版本检查；外部身份、分布式调度与生产监控按相同接口接入。来源：本书原创，可编辑 SVG。 |
-| [表34-1](part8/ch34_capstone_reference_architectures.md#tab-34-1) | 本章图表导览 |
-| [表34-2](part8/ch34_capstone_reference_architectures.md#tab-34-2) | 跨项目对象与版本矩阵。 |
-| [表34-3](part8/ch34_capstone_reference_architectures.md#tab-34-3) | 确定性本地路径的实际结果。 |
-| [表34-4](part8/ch34_capstone_reference_architectures.md#tab-34-4) | 故障、预期不变量与回链。 |
-| [表34-5](part8/ch34_capstone_reference_architectures.md#tab-34-5) | 三档综合作业，每档总分 100。 |
+| [图34.1](part8/ch34_capstone_reference_architectures.md#fig-34-1) | 从桌面助手到协作工作室与运行平台（场景插画） |
+| [图34.2](part8/ch34_capstone_reference_architectures.md#fig-34-2) | 三项目递进架构 |
+| [图34.3](part8/ch34_capstone_reference_architectures.md#fig-34-3) | PRJ-1 的任务与证据链 |
+| [图34.4](part8/ch34_capstone_reference_architectures.md#fig-34-4) | PRJ-2 角色通信与验收时序 |
+| [图34.5](part8/ch34_capstone_reference_architectures.md#fig-34-5) | PRJ-3 控制面与执行面 |
+| [表34.1](part8/ch34_capstone_reference_architectures.md#tab-34-1) | 跨项目对象与版本矩阵 |
+| [表34.2](part8/ch34_capstone_reference_architectures.md#tab-34-2) | 确定性本地路径的实际结果 |
+| [表34.3](part8/ch34_capstone_reference_architectures.md#tab-34-3) | 故障下的工单数与待核对行为 |
 
 ## 第35章 开放问题与未来方向
 
 | 编号 | 图题或表题 |
 | --- | --- |
-| [图35-1](part8/ch35_open_problems.md#fig-35-1) | 走向长程自主的研究旅程（场景插画）。 研究者与助手沿曲折山路前行，沿途检查点、未完工的桥和远方观测站表现需要持续验证的研究过程。来源：本书原创，教学情境示意，可编辑 SVG。 |
-| [图35-2](part8/ch35_open_problems.md#fig-35-2) | 工程机制与研究主张的证据地图。 位置表示本书讨论范围，非技术排名或接受概率。来源：本书原创，可编辑 SVG。 |
-| [图35-3](part8/ch35_open_problems.md#fig-35-3) | 长程自主中的状态、学习与责任。 三者变化具有不同依据，不能由单一自评分数统一替代。来源：本书原创，可编辑 SVG。 |
-| [表35-1](part8/ch35_open_problems.md#tab-35-1) | 本章图表导览 |
-| [表35-2](part8/ch35_open_problems.md#tab-35-2) | 研究问题卡，均为拟议实验。 |
-| [表35-3](part8/ch35_open_problems.md#tab-35-3) | 已建立的能力与尚未解决的问题。 |
+| [图35.1](part8/ch35_open_problems.md#fig-35-1) | 走向长程自主的研究旅程（场景插画） |
+| [图35.2](part8/ch35_open_problems.md#fig-35-2) | 工程机制与研究主张的证据地图 |
+| [图35.3](part8/ch35_open_problems.md#fig-35-3) | 长程自主中的状态、学习与责任 |
+| [表35.1](part8/ch35_open_problems.md#tab-35-1) | 研究问题卡，均为拟议实验 |
+| [表35.2](part8/ch35_open_problems.md#tab-35-2) | 已建立的能力与尚未解决的问题 |
 
 ## 第36章 参考实现架构、配置与可复现环境
 

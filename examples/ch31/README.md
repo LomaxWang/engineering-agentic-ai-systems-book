@@ -17,13 +17,12 @@ uv run pytest tests/ch31 -q
 
 ## 输入与输出
 
-- `cases.py`：10个原创微型软件缺陷（3低/4中/3高，难度是教学分层而非实测标定），5个研究问题（1低/2中/2高）。每题来源、输入域及预期在代码/报告中说明。
+- `cases.py`：10个原创微型软件缺陷（3低/4中/3高，难度等级由作者设定，未经实证标定），5个研究问题（1低/2中/2高）。每题来源、输入域及预期在代码/报告中说明。
 - `acceptance.py`：具体JSON行为检查、受保护快照完整性、预登记引用支持检查；不调用模型。
 - `run_experiment.py`：Exp-31-01一次确定性运行。软件32候选（10×3加2个完整性故障）；研究10候选（5×2）。
 - `results/worklog.jsonl`：真实执行的逐候选输入、输出、状态、候选SHA-256、机器耗时；人工时间均null，人工接受pending，merged=false。
 - `results/research_results.json`、`summary.json`、`run_manifest.json`：研究检查、分母汇总、OS/Python/源代码散列。
-- `patch_acceptance.md`、`research_evidence_report.md`：填写完成的教学报告，包含拒收案例。
-- `teacher_guide.md`：教师答案与评分；课堂分发时不要混入学生的盲测输入。
+- `patch_acceptance.md`、`research_evidence_report.md`：已填写的验收与证据分析记录，包含拒收案例。
 - `walkthrough_evidence.json`：D31-05分页和D31-07默认值的4份原始候选记录摘录，带来源worklog散列；正文31.3.3与31.4.4的走查可据此追溯。摘录不产生新测量，原始运行记录仍在results。
 
 ## 预期输出及证据边界

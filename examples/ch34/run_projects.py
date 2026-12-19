@@ -1,4 +1,4 @@
-"""One reproducible local runner for three architecture exercises."""
+"""One reproducible local runner for three reference architectures."""
 
 import argparse
 import json
@@ -14,6 +14,13 @@ from d_shared.projects import Project, ProjectError, load_assets
 HERE = Path(__file__).resolve().parent
 
 
+def execution_input(case):
+    """Only forward the request fields, never the answer key or gold document."""
+    fields = ("task_id", "topic", "tenant_id", "department", "owner_id",
+              "query", "amount_yuan", "approved")
+    return {key: case[key] for key in fields}
+
+
 def run(selected=None):
     documents, tasks = load_assets()
     summaries = {}
@@ -24,7 +31,8 @@ def run(selected=None):
             path = Path(directory) / "project.db"
             project = Project(path, documents)
             rows = []
-            for task in tasks:
+            for case in tasks:
+                task = execution_input(case)
                 start = time.perf_counter()
                 if mode == "PRJ-3":
                     result = list(project.stream(task))[-1]["result"]
@@ -34,7 +42,7 @@ def run(selected=None):
                 rows.append(
                     {
                         "task_id": task["task_id"],
-                        "correct": result["decision"] == task["expected_action"],
+                        "correct": result["decision"] == case["expected_action"],
                         "decision": result["decision"],
                         "ticket_count": project.ticket_count(task["task_id"]),
                         "latency_ms": round(elapsed, 3),
@@ -56,7 +64,7 @@ def run(selected=None):
             samples.append(
                 {
                     "project": mode,
-                    "input": tasks[1],
+                    "input": execution_input(tasks[1]),
                     "output": project.get(tasks[1]["task_id"])["result"],
                 }
             )
@@ -74,7 +82,7 @@ def run(selected=None):
             with tempfile.TemporaryDirectory() as directory:
                 path = Path(directory) / "fault.db"
                 p = Project(path, documents)
-                task = tasks[1]
+                task = execution_input(tasks[1])
                 error = None
                 try:
                     if fault == "restart":
