@@ -38,7 +38,7 @@
 | OTel | OpenTelemetry | 开放遥测项目及其规范 | 第38章 |
 | OWASP | Open Worldwide Application Security Project | 开放全球应用安全项目 | 第29章 |
 | PII | Personally Identifiable Information | 个人可识别信息 | 第29章 |
-| PRJ | Project | 本书综合项目的编号前缀 | 第34章 |
+| PRJ | Project | 综合项目编号前缀，跨章沿用编号，具体实现见各章 | 第34、36章 |
 | RACI | Responsible, Accountable, Consulted, Informed | 执行、最终负责、咨询、知会责任划分 | 第33章 |
 | RAG | Retrieval-Augmented Generation | 检索增强生成 | 第16章 |
 | ReAct | Reasoning and Acting | 推理与行动交替的方法 | 第2、8章 |
