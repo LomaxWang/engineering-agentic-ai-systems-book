@@ -274,6 +274,44 @@ Numbers follow each chapter’s bibliography. Select a number to return to the e
 
 [[9](part3/ch13_action_traces_recovery.md#ref-13-9)] Garcia-Molina, H., Salem, K. 1987. Sagas. SIGMOD 1987:249–259. DOI: 10.1145/38713.38742. See p. 250 of the original paper.
 
+## [Chapter 14: Agent State, Working Memory, and Context Management](part4/ch14_state_working_memory_context.md)
+
+[[1](part4/ch14_state_working_memory_context.md#ref-14-1)] Baddeley, A. *Working Memory*. Science 255(5044), 556–559, 1992. <https://doi.org/10.1126/science.1736359>.
+
+[[2](part4/ch14_state_working_memory_context.md#ref-14-2)] Sumers, T. R., Yao, S., Narasimhan, K., and Griffiths, T. L. *Cognitive Architectures for Language Agents*. arXiv:2309.02427, 2023. Version consulted: v3, 2024. [Paper](https://arxiv.org/abs/2309.02427).
+
+[[3](part4/ch14_state_working_memory_context.md#ref-14-3)] Packer, C., Wooders, S., Lin, K., Fang, V., Patil, S. G., Stoica, I., and Gonzalez, J. E. *MemGPT: Towards LLMs as Operating Systems*. arXiv:2310.08560, 2023. Version consulted: v2, 2024. [Paper](https://arxiv.org/abs/2310.08560).
+
+[[4](part4/ch14_state_working_memory_context.md#ref-14-4)] Liu, N. F., Lin, K., Hewitt, J., Paranjape, A., Bevilacqua, M., Petroni, F., and Liang, P. *Lost in the Middle: How Language Models Use Long Contexts*. arXiv:2307.03172, 2023. Version consulted: v2. [Paper](https://arxiv.org/abs/2307.03172).
+
+[[5](part4/ch14_state_working_memory_context.md#ref-14-5)] Fielding, R., Nottingham, M., and Reschke, J. (eds.). *HTTP Semantics*. RFC 9110, 2022, Sections 8.8, 13.1.1, and 13.2. [RFC](https://www.rfc-editor.org/rfc/rfc9110.html).
+
+[[6](part4/ch14_state_working_memory_context.md#ref-14-6)] PostgreSQL Global Development Group. *PostgreSQL 18 Documentation: 13.2 Transaction Isolation*. Accessed 2026-11-09. [Documentation](https://www.postgresql.org/docs/18/transaction-iso.html).
+
+[[7](part4/ch14_state_working_memory_context.md#ref-14-7)] PostgreSQL Global Development Group. *PostgreSQL 18 Documentation: 13.3 Explicit Locking*, particularly the sections on row-level locks and deadlocks. Accessed 2026-11-09. [Documentation](https://www.postgresql.org/docs/18/explicit-locking.html).
+
+[[8](part4/ch14_state_working_memory_context.md#ref-14-8)] JSON Schema. *JSON Schema: A Media Type for Describing JSON Documents* and *JSON Schema Validation: A Vocabulary for Structural Validation of JSON*. Draft 2020-12. Accessed 2026-11-09. [Core specification](https://json-schema.org/draft/2020-12/json-schema-core), [validation vocabulary](https://json-schema.org/draft/2020-12/json-schema-validation).
+
+[[9](part4/ch14_state_working_memory_context.md#ref-14-9)] OWASP Gen AI Security Project. *LLM01:2025 Prompt Injection*. Accessed 2026-11-09. [Official entry](https://genai.owasp.org/llmrisk/llm01-prompt-injection/).
+
+[[10](part4/ch14_state_working_memory_context.md#ref-14-10)] Park, J. S., O'Brien, J. C., Cai, C. J., Morris, M. R., Liang, P., and Bernstein, M. S. *Generative Agents: Interactive Simulacra of Human Behavior*. arXiv:2304.03442, 2023. Version consulted: v2. [Paper](https://arxiv.org/abs/2304.03442).
+
+## [Chapter 15: Long-Term Memory and Personalization](part4/ch15_long_term_memory.md)
+
+[[1](part4/ch15_long_term_memory.md#ref-15-1)] Park, J. S., O'Brien, J. C., Cai, C. J., et al. *Generative Agents: Interactive Simulacra of Human Behavior*. Preprint first posted in 2023. Version consulted: v2 (2023-08-06). [arXiv:2304.03442v2](https://arxiv.org/abs/2304.03442v2).
+
+[[2](part4/ch15_long_term_memory.md#ref-15-2)] Packer, C., Wooders, S., Lin, K., et al. *MemGPT: Towards LLMs as Operating Systems*. Preprint first posted in 2023. Version consulted: v2 (2024-02-12). [arXiv:2310.08560v2](https://arxiv.org/abs/2310.08560v2).
+
+[[3](part4/ch15_long_term_memory.md#ref-15-3)] Zhong, W., Guo, L., Gao, Q., et al. *MemoryBank: Enhancing Large Language Models with Long-Term Memory*. Preprint first posted in 2023. Version consulted: v3 (2023-05-21). [arXiv:2305.10250v3](https://arxiv.org/abs/2305.10250v3).
+
+[[4](part4/ch15_long_term_memory.md#ref-15-4)] Maharana, A., Lee, D.-H., Tulyakov, S., et al. *Evaluating Very Long-Term Conversational Memory of LLM Agents*. Preprint first posted in 2024. Version consulted: v1 (2024-02-27). [arXiv:2402.17753v1](https://arxiv.org/abs/2402.17753v1).
+
+[[5](part4/ch15_long_term_memory.md#ref-15-5)] Wu, D., Wang, H., Yu, W., et al. *LongMemEval: Benchmarking Chat Assistants on Long-Term Interactive Memory*. Preprint first posted in 2024. Version consulted: v2 (2025-03-04). [arXiv:2410.10813v2](https://arxiv.org/abs/2410.10813v2).
+
+[[6](part4/ch15_long_term_memory.md#ref-15-6)] Sumers, T. R., Yao, S., Narasimhan, K., et al. *Cognitive Architectures for Language Agents*. Preprint first posted in 2023. Version consulted: v3 (2024-03-15). [arXiv:2309.02427v3](https://arxiv.org/abs/2309.02427v3).
+
+[[7](part4/ch15_long_term_memory.md#ref-15-7)] OWASP. *LLM01:2025 Prompt Injection*. Accessed 2026-11-09. [Official entry](https://genai.owasp.org/llmrisk/llm01-prompt-injection/).
+
 ## [Chapter 16: Retrieval-Augmented and Knowledge-Driven Agents](part4/ch16_retrieval_knowledge_agents.md)
 
 [[1](part4/ch16_retrieval_knowledge_agents.md#ref-16-1)] Asai A, Wu Z, Wang Y, Sil A, Hajishirzi H (2024) Self-RAG: Learning to Retrieve, Generate, and Critique through Self-Reflection. In: International Conference on Learning Representations. [arXiv:2310.11511](https://arxiv.org/abs/2310.11511).
@@ -295,6 +333,16 @@ Numbers follow each chapter’s bibliography. Select a number to return to the e
 [[9](part4/ch16_retrieval_knowledge_agents.md#ref-16-9)] Robertson S, Zaragoza H (2009) The Probabilistic Relevance Framework: BM25 and Beyond. Foundations and Trends in Information Retrieval 3(4):333–389. <https://doi.org/10.1561/1500000019>.
 
 [[10](part4/ch16_retrieval_knowledge_agents.md#ref-16-10)] Yan S-Q, Gu J-C, Zhu Y, Ling Z-H (2024) Corrective Retrieval Augmented Generation. arXiv preprint. <https://doi.org/10.48550/arXiv.2401.15884>.
+
+## [Chapter 17: Reflection, Self-Correction, and Continuous Adaptation](part4/ch17_reflection_adaptation.md)
+
+[[1](part4/ch17_reflection_adaptation.md#ref-17-1)] Madaan A, Tandon N, Gupta P, et al. (2023) *Self-Refine: Iterative Refinement with Self-Feedback*. Version consulted: v2 (25 May 2023). [arXiv:2303.17651v2](https://arxiv.org/abs/2303.17651v2).
+
+[[2](part4/ch17_reflection_adaptation.md#ref-17-2)] Shinn N, Cassano F, Berman E, et al. (2023) *Reflexion: Language Agents with Verbal Reinforcement Learning*. Version consulted: v4 (10 October 2023). [arXiv:2303.11366v4](https://arxiv.org/abs/2303.11366v4).
+
+[[3](part4/ch17_reflection_adaptation.md#ref-17-3)] Huang J, Chen X, Mishra S, et al. (2023) *Large Language Models Cannot Self-Correct Reasoning Yet*. Version consulted: v2 (14 March 2024). [arXiv:2310.01798v2](https://arxiv.org/abs/2310.01798v2).
+
+[[4](part4/ch17_reflection_adaptation.md#ref-17-4)] Kirkpatrick J, Pascanu R, Rabinowitz N, et al. (2017) *Overcoming catastrophic forgetting in neural networks*. PNAS 114(13):3521–3526. [DOI:10.1073/pnas.1611835114](https://doi.org/10.1073/pnas.1611835114). Preprint first posted in 2016, [arXiv:1612.00796v2](https://arxiv.org/abs/1612.00796v2).
 
 ## [Chapter 18: Multi-Agent Roles and Organizational Structures](part5/ch18_multi_agent_roles.md)
 
@@ -597,6 +645,42 @@ Numbers follow each chapter’s bibliography. Select a number to return to the e
 [[7](part8/ch32_education_healthcare_finance.md#ref-32-7)] Securities and Exchange Commission. *Investment Adviser Marketing*. Final rule, Release No. IA-5653. Federal Register, 86 FR 13024–13147, 2021-03-05. This publication specifies an effective date of 2021-05-04. Specific US investment adviser advertising context. Official 2021 publication.
 
 [[8](part8/ch32_education_healthcare_finance.md#ref-32-8)] UNESCO. *Guidance for generative AI in education and research*. 2023-09-07, updated 2026-01-16.
+
+## [Chapter 33: Enterprise Agent Systems and Practice Adoption](part8/ch33_enterprise_adoption.md)
+
+[[1](part8/ch33_enterprise_adoption.md#ref-33-1)] Brynjolfsson, E., Li, D., and Raymond, L. R. *Generative AI at Work*. NBER Working Paper 31161, first issued in 2023 and subsequently revised. [Working paper](https://www.nber.org/papers/w31161), accessed 2026-11-09. We use the work setting and the heterogeneity of effects without importing its estimates into the scenario.
+
+[[2](part8/ch33_enterprise_adoption.md#ref-33-2)] Lodderstedt, T., Bradley, J., Labunets, A., and Fett, D. *Best Current Practice for OAuth 2.0 Security*. RFC 9700, 2025. [RFC](https://www.rfc-editor.org/rfc/rfc9700.html).
+
+[[3](part8/ch33_enterprise_adoption.md#ref-33-3)] Lodderstedt, T. (ed.), Dronia, S., and Scurtescu, M. *OAuth 2.0 Token Revocation*. RFC 7009, 2013. [RFC](https://www.rfc-editor.org/rfc/rfc7009.html).
+
+[[4](part8/ch33_enterprise_adoption.md#ref-33-4)] Richer, J. (ed.). *OAuth 2.0 Token Introspection*. RFC 7662, 2015. [RFC](https://www.rfc-editor.org/rfc/rfc7662.html).
+
+[[5](part8/ch33_enterprise_adoption.md#ref-33-5)] Moreau, L., and Missier, P. (eds.). *PROV-DM: The PROV Data Model*. W3C, 2013. [Recommendation](https://www.w3.org/TR/prov-dm/).
+
+## [Chapter 34: Capstone Projects and Reference Architectures](part8/ch34_capstone_reference_architectures.md)
+
+[[1](part8/ch34_capstone_reference_architectures.md#ref-34-1)] SQLite. *Transaction*. [Official documentation](https://www.sqlite.org/lang_transaction.html). Accessed 9 November 2026. This chapter uses local transactions and unique keys for the guarantees described within one database.
+
+## [Chapter 35: Open Problems and Future Directions](part8/ch35_open_problems.md)
+
+[[1](part8/ch35_open_problems.md#ref-35-1)] Liu X, Yu H, Zhang H, et al. (2023) *AgentBench: Evaluating LLMs as Agents*. Preprint first posted in 2023. Version consulted: v3 (4 October 2025). [arXiv:2308.03688v3](https://arxiv.org/abs/2308.03688v3).
+
+[[2](part8/ch35_open_problems.md#ref-35-2)] Jimenez C E, Yang J, Wettig A, et al. (2023) *SWE-bench: Can Language Models Resolve Real-World GitHub Issues?* Preprint first posted in 2023. Version consulted: v3 (11 November 2024). [arXiv:2310.06770v3](https://arxiv.org/abs/2310.06770v3).
+
+[[3](part8/ch35_open_problems.md#ref-35-3)] Xie T, Zhang D, Chen J, et al. (2024) *OSWorld: Benchmarking Multimodal Agents for Open-Ended Tasks in Real Computer Environments*. Version consulted: v2 (30 May 2024). [arXiv:2404.07972v2](https://arxiv.org/abs/2404.07972v2).
+
+[[4](part8/ch35_open_problems.md#ref-35-4)] Wang G, Xie Y, Jiang Y, et al. (2023) *Voyager: An Open-Ended Embodied Agent with Large Language Models*. Version consulted: v2 (19 October 2023). [arXiv:2305.16291v2](https://arxiv.org/abs/2305.16291v2).
+
+[[5](part8/ch35_open_problems.md#ref-35-5)] Kirkpatrick J, Pascanu R, Rabinowitz N, et al. (2017) *Overcoming catastrophic forgetting in neural networks*. PNAS 114(13): 3521–3526. [DOI:10.1073/pnas.1611835114](https://doi.org/10.1073/pnas.1611835114). Preprint first posted in 2016. [arXiv:1612.00796v2](https://arxiv.org/abs/1612.00796v2).
+
+[[6](part8/ch35_open_problems.md#ref-35-6)] Open X-Embodiment Collaboration (2023) *Open X-Embodiment: Robotic Learning Datasets and RT-X Models*. Preprint first posted in 2023. Version consulted: v9 (14 May 2025). [arXiv:2310.08864v9](https://arxiv.org/abs/2310.08864v9).
+
+[[7](part8/ch35_open_problems.md#ref-35-7)] Zhou S, Xu F F, Zhu H, et al. (2023) *WebArena: A Realistic Web Environment for Building Autonomous Agents*. Preprint first posted in 2023. Version consulted: v4 (16 April 2024). [arXiv:2307.13854v4](https://arxiv.org/abs/2307.13854v4).
+
+[[8](part8/ch35_open_problems.md#ref-35-8)] Maharana A, Lee D-H, Tulyakov S, et al. (2024) *Evaluating Very Long-Term Conversational Memory of LLM Agents*. Version consulted: v1 (27 February 2024). [arXiv:2402.17753v1](https://arxiv.org/abs/2402.17753v1).
+
+[[9](part8/ch35_open_problems.md#ref-35-9)] Wu D, Wang H, Yu W, et al. (2024) *LongMemEval: Benchmarking Chat Assistants on Long-Term Interactive Memory*. Preprint first posted in 2024. Version consulted: v2 (4 March 2025). [arXiv:2410.10813v2](https://arxiv.org/abs/2410.10813v2).
 
 ## [Chapter 36: Reference Implementation Architecture, Configuration, and Reproducible Environments](part9/ch36_reference_implementation.md)
 

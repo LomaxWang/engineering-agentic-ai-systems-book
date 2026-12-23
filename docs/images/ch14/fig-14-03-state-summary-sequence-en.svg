@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1100" height="740" viewBox="0 0 1100 740" role="img" aria-labelledby="title desc">
+  <title id="title">State update and summary generation sequence</title>
+  <desc id="desc">A summary uses state version eight and fact revision four. A new fact commits first and the service rejects the old summary.</desc>
+  <defs><marker id="a" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0 0L8 4L0 8" fill="#334155"/></marker><style>text{font-family:"PingFang SC","Noto Sans CJK SC","Microsoft YaHei",sans-serif;fill:#17212b;font-size:21px}.head{font-size:24px;font-weight:600}.small{font-size:18px}.line{fill:none;stroke:#334155;stroke-width:2;marker-end:url(#a)}.reply{fill:none;stroke:#64748b;stroke-width:1.8;stroke-dasharray:7 5;marker-end:url(#a)}</style></defs>
+  <rect width="1100" height="740" fill="white"/>
+  <g id="participants">
+    <rect x="35" y="25" width="200" height="65" rx="4" fill="#f8fafc" stroke="#64748b"/><text x="135" y="66" class="head" text-anchor="middle">Trusted source</text>
+    <rect x="300" y="25" width="200" height="65" rx="4" fill="#eff6fb" stroke="#0072B2"/><text x="400" y="66" class="head" text-anchor="middle">State service</text>
+    <rect x="565" y="25" width="200" height="65" rx="4" fill="#eff6fb" stroke="#0072B2"/><text x="665" y="66" class="head" text-anchor="middle">State store</text>
+    <rect x="830" y="25" width="235" height="65" rx="4" fill="#f8fafc" stroke="#64748b"/><text x="947" y="66" class="head" text-anchor="middle">Summary worker</text>
+    <path d="M135 90V670M400 90V670M665 90V670M947 90V670" stroke="#cbd5e1" stroke-dasharray="5 6"/>
+  </g>
+  <g id="fact-commit">
+    <path class="line" d="M135 150H400"/><text x="267" y="134" text-anchor="middle">New event expects v7</text>
+    <rect x="290" y="173" width="220" height="45" fill="#f8fafc" stroke="#64748b"/><text x="400" y="202" text-anchor="middle" class="small">Validate the event</text>
+    <path class="line" d="M400 255H665"/><text x="532" y="239" text-anchor="middle">Conditional write and receipt</text>
+    <path class="reply" d="M665 305H400"/><text x="532" y="291" text-anchor="middle" class="small">Commit v8 / r4</text>
+  </g>
+  <g id="summary-generation">
+    <path class="line" d="M665 365H947"/><text x="806" y="348" text-anchor="middle">Read snapshot v8 / r4</text>
+    <path class="line" d="M135 422H400"/><text x="267" y="405" text-anchor="middle">New fact arrives</text>
+    <path class="line" d="M400 470H665"/><text x="532" y="453" text-anchor="middle">Commit v9 / r5</text>
+    <path class="line" d="M947 530H400"/><text x="674" y="513" text-anchor="middle">Publish summary based on v8 / r4</text>
+    <path class="reply" d="M400 590H947"/><text x="674" y="574" text-anchor="middle">Stale basis. Reject and reread</text>
+    <rect x="450" y="618" width="460" height="43" fill="#fff7ed" stroke="#a16207"/><text x="680" y="646" text-anchor="middle" class="small">The new facts stay current</text>
+  </g>
+  <text x="550" y="711" text-anchor="middle" class="small" fill="#536171">v is the state version and r is the fact revision. Generate outside the transaction and check the basis on publication.</text>
+</svg>

@@ -179,6 +179,33 @@
 | [Fig. 13.2](part3/ch13_action_traces_recovery.md#fig-13-2) | Recovery decisions after verification |
 | [Table 13.3](part3/ch13_action_traces_recovery.md#tab-13-3) | Initial judgments and query costs by verification method |
 
+## [Chapter 14: Agent State, Working Memory, and Context Management](part4/ch14_state_working_memory_context.md)
+
+| Item | Caption |
+| --- | --- |
+| [Fig. 14.1](part4/ch14_state_working_memory_context.md#fig-14-1) | The summary and the current task state on a work desk. The note can omit a condition. The application on the clipboard still shows pending approval. Luggage and paperwork place the state in a concrete task. |
+| [Table 14.1](part4/ch14_state_working_memory_context.md#tab-14-1) | Write authority and validity of state |
+| [Fig. 14.2](part4/ch14_state_working_memory_context.md#fig-14-2) | Task state, working memory, and model context. The blue path reads current business state directly before execution. A summary is derived working memory and has no authority to change approval or budget. The diagram omits model and storage adapters to show the two paths clearly. |
+| [Table 14.2](part4/ch14_state_working_memory_context.md#tab-14-2) | Task state fields and update responsibilities. The fields belong to this chapter's local schema. Validity limits use in a current check. Logs may follow a separate retention schedule. |
+| [Fig. 14.3](part4/ch14_state_working_memory_context.md#fig-14-3) | Sequence of a state update and summary generation. State version eight corresponds to fact revision four. During generation a new fact advances the state to version nine and the facts to revision five. Reject the old summary and reread before publishing. Solid lines show requests or data delivery. Dashed lines show responses. |
+| [Table 14.3](part4/ch14_state_working_memory_context.md#tab-14-3) | Handling summary omissions and state conflicts. The acceptance criteria are checks the receiving service can perform independently of model fluency. |
+| [Table 14.4](part4/ch14_state_working_memory_context.md#tab-14-4) | Local results for deterministic representation retention. Each condition uses 50 snapshots and 200 current facts. Sizes include the full serialized object. No language model was called. |
+| [Table 14.5](part4/ch14_state_working_memory_context.md#tab-14-5) | Capacity comparison for recent-utterance selection. Capacity limits utterance text. Data, selection order, and evaluator are fixed. |
+| [Table 14.6](part4/ch14_state_working_memory_context.md#tab-14-6) | Key terms and boundaries |
+
+## [Chapter 15: Long-Term Memory and Personalization](part4/ch15_long_term_memory.md)
+
+| Item | Caption |
+| --- | --- |
+| [Fig. 15.1](part4/ch15_long_term_memory.md#fig-15-1) | A one-time ticket and a standing preference. The calendar gives the midday departure for this trip. The filing cabinet preserves the user's standing default. Both apply within their own scopes. |
+| [Table 15.1](part4/ch15_long_term_memory.md#tab-15-1) | Scope of departure-time records |
+| [Fig. 15.2](part4/ch15_long_term_memory.md#fig-15-2) | Long-term memory lifecycle. Candidates and active records remain separate. Recall checks identity, scope, and validity before ranking. Correction and revocation reach the primary record and its derived layers. |
+| [Table 15.2](part4/ch15_long_term_memory.md#tab-15-2) | A memory card with a completed example. The validity interval governs use. Retention and deletion status are tracked separately. |
+| [Table 15.3](part4/ch15_long_term_memory.md#tab-15-3) | Deletion propagation and exercise results. Online objects are held in memory and backups are explicit snapshots. The exercise verifies logical propagation. |
+| [Fig. 15.3](part4/ch15_long_term_memory.md#fig-15-3) | Isolation boundaries for organization, user, and session. Shared knowledge, personal defaults, and temporary task requirements are managed separately. The model receives a filtered view. |
+| [Table 15.4](part4/ch15_long_term_memory.md#tab-15-4) | Deterministic selection experiment. Each strategy handles 30 queries. Error categories can overlap. |
+| [Table 15.5](part4/ch15_long_term_memory.md#tab-15-5) | Key terms and definitions |
+
 ## [Chapter 16: Retrieval-Augmented and Knowledge-Driven Agents](part4/ch16_retrieval_knowledge_agents.md)
 
 | Item | Caption |
@@ -194,6 +221,18 @@
 | [Table 16.6](part4/ch16_retrieval_knowledge_agents.md#tab-16-6) | Locating an error from its symptoms |
 | [Table 16.7](part4/ch16_retrieval_knowledge_agents.md#tab-16-7) | Retrieval and rule-based answer rendering on the fixed synthetic corpus |
 | [Table 16.8](part4/ch16_retrieval_knowledge_agents.md#tab-16-8) | Knowledge access options by task |
+
+## [Chapter 17: Reflection, Self-Correction, and Continuous Adaptation](part4/ch17_reflection_adaptation.md)
+
+| Item | Caption |
+| --- | --- |
+| [Fig. 17.1](part4/ch17_reflection_adaptation.md#fig-17-1) | Verifying the repair and checking for regressions. The original task and retained tasks are examined together, with failed candidates recorded. |
+| [Table 17.1](part4/ch17_reflection_adaptation.md#tab-17-1) | Datasets for repairing and evaluating candidates |
+| [Table 17.2](part4/ch17_reflection_adaptation.md#tab-17-2) | Uses and costs of feedback |
+| [Table 17.3](part4/ch17_reflection_adaptation.md#tab-17-3) | Example experience update record |
+| [Fig. 17.2](part4/ch17_reflection_adaptation.md#fig-17-2) | Approval loop from feedback to update. Verification results and acceptance decisions are stored separately. Releases can be rolled back. |
+| [Fig. 17.3](part4/ch17_reflection_adaptation.md#fig-17-3) | Plan revision, experience updates, and parameter learning. Each path has a distinct scope and review cycle. |
+| [Table 17.4](part4/ch17_reflection_adaptation.md#tab-17-4) | Execution results for 30 scripted repair tasks |
 
 ## [Chapter 18: Multi-Agent Roles and Organizational Structures](part5/ch18_multi_agent_roles.md)
 
@@ -386,6 +425,40 @@
 | [Table 32.2](part8/ch32_education_healthcare_finance.md#tab-32-2) | Case Risks: Incorrect Answers, Privacy, Bias, Responsibility, and Mitigation |
 | [Table 32.3](part8/ch32_education_healthcare_finance.md#tab-32-3) | Comparison of two deterministic fixtures |
 | [Table 32.4](part8/ch32_education_healthcare_finance.md#tab-32-4) | Terms used in domain review |
+
+## [Chapter 33: Enterprise Agent Systems and Practice Adoption](part8/ch33_enterprise_adoption.md)
+
+| Item | Caption |
+| --- | --- |
+| [Fig. 33.1](part8/ch33_enterprise_adoption.md#fig-33-1) | Human and agent responsibilities in a cross-department service (scene illustration) |
+| [Table 33.1](part8/ch33_enterprise_adoption.md#tab-33-1) | Integration and acceptance for three use-case categories |
+| [Fig. 33.2](part8/ch33_enterprise_adoption.md#fig-33-2) | Enterprise integration of identity, knowledge, and business services |
+| [Table 33.2](part8/ch33_enterprise_adoption.md#tab-33-2) | Human-agent RACI at Galaxy Services |
+| [Table 33.3](part8/ch33_enterprise_adoption.md#tab-33-3) | Scenario assumptions and costs in yuan, with N=1000 and an hourly rate of 120 yuan |
+| [Fig. 33.3](part8/ch33_enterprise_adoption.md#fig-33-3) | Pilot, shadow operation, and controlled expansion |
+
+## [Chapter 34: Capstone Projects and Reference Architectures](part8/ch34_capstone_reference_architectures.md)
+
+| Item | Caption |
+| --- | --- |
+| [Fig. 34.1](part8/ch34_capstone_reference_architectures.md#fig-34-1) | From a desktop assistant to a collaboration studio and runtime platform |
+| [Table 34.1](part8/ch34_capstone_reference_architectures.md#tab-34-1) | Objects and versions shared across the projects |
+| [Fig. 34.2](part8/ch34_capstone_reference_architectures.md#fig-34-2) | Architecture progression across the three projects |
+| [Fig. 34.3](part8/ch34_capstone_reference_architectures.md#fig-34-3) | Task and evidence flow in PRJ-1 |
+| [Fig. 34.4](part8/ch34_capstone_reference_architectures.md#fig-34-4) | Role communication and acceptance sequence in PRJ-2 |
+| [Fig. 34.5](part8/ch34_capstone_reference_architectures.md#fig-34-5) | The control and execution planes in PRJ-3 |
+| [Table 34.2](part8/ch34_capstone_reference_architectures.md#tab-34-2) | Recorded results for the deterministic local paths |
+| [Table 34.3](part8/ch34_capstone_reference_architectures.md#tab-34-3) | Expected ticket outcomes and behavior to inspect under faults |
+
+## [Chapter 35: Open Problems and Future Directions](part8/ch35_open_problems.md)
+
+| Item | Caption |
+| --- | --- |
+| [Fig. 35.1](part8/ch35_open_problems.md#fig-35-1) | A research journey toward long-horizon autonomy |
+| [Fig. 35.2](part8/ch35_open_problems.md#fig-35-2) | Evidence map for engineering mechanisms and research claims |
+| [Fig. 35.3](part8/ch35_open_problems.md#fig-35-3) | State, learning, and responsibility in long-horizon autonomy |
+| [Table 35.1](part8/ch35_open_problems.md#tab-35-1) | Proposed comparisons and counterevidence for nine open questions |
+| [Table 35.2](part8/ch35_open_problems.md#tab-35-2) | Established engineering foundations and remaining research questions |
 
 ## [Chapter 36: Reference Implementation Architecture, Configuration, and Reproducible Environments](part9/ch36_reference_implementation.md)
 
