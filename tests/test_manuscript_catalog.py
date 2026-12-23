@@ -27,6 +27,22 @@ def test_catalog_covers_every_chapter_and_matches_generated_pages():
     assert book.check_generated(ROOT, records) == []
 
 
+def test_name_index_groups_verified_aliases_by_work():
+    book = catalog_module()
+    names = book.names_index(book.collect(ROOT))
+    entries = dict(tuple(cell.strip() for cell in row.split('|')[1:3])
+                   for row in names.splitlines() if row.startswith('| ') and 'ref-' in row)
+    assert 'Xie T' not in entries
+    assert all(f'#ref-{ref})' in entries['Xie Tianbao'] for ref in ('21-4', '35-3'))
+    assert 'Zhou S' not in entries
+    assert all(f'#ref-{ref})' in entries['Zhou Shuyan'] for ref in ('13-6', '21-3', '26-11', '35-7'))
+
+    other_work = {'number': 1, 'file': 'docs/zh/part1/example.md', 'references': [
+        {'label': '1', 'id': 'ref-1-1', 'text': 'Zhou, S. (2020). A Different Work.'},
+    ]}
+    assert '| Zhou S |' in book.names_index([other_work])
+
+
 def test_broken_citation_is_reported_instead_of_silently_omitted():
     book = catalog_module()
     assert any('ref-8-99' in error for error in book.citation_errors(
