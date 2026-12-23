@@ -1,15 +1,16 @@
-# Author Information
+# Authors
 
-## Author Affiliations and Contact Details
+## Affiliations and contact details
 
 | Author | Affiliation | Email | ORCID |
 | --- | --- | --- | --- |
 | Jun Yu | University of Science and Technology of China, Hefei, China | [harryjun@ustc.edu.cn](mailto:harryjun@ustc.edu.cn) | [0000-0002-3197-8103](https://orcid.org/0000-0002-3197-8103) |
+| Changwen Chen | The Hong Kong Polytechnic University, Hong Kong, China | [changwen.chen@polyu.edu.hk](mailto:changwen.chen@polyu.edu.hk) | — |
 | Ye Yu | Hefei University of Technology, Hefei, China | [yuye@hfut.edu.cn](mailto:yuye@hfut.edu.cn) | [0000-0002-8646-8426](https://orcid.org/0000-0002-8646-8426) |
 
 [Jun Yu's homepage](https://faculty.ustc.edu.cn/yujun_AI/zh_CN/index.htm)
 
-## Author Biographies
+## Author biographies
 
 ### Jun Yu
 
@@ -24,3 +25,7 @@ He teaches undergraduate foundational courses including *Data Structures and Alg
 ### Ye Yu
 
 Ye Yu, Hefei University of Technology, Hefei, China.
+
+### Changwen Chen
+
+Changwen Chen is Chair Professor of Visual Computing at The Hong Kong Polytechnic University, Hong Kong, China. He is a Fellow of IEEE and SPIE and a member of Academia Europaea. He has served as Editor-in-Chief of *IEEE Transactions on Multimedia* and *IEEE Transactions on Circuits and Systems for Video Technology*.
