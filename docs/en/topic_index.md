@@ -36,6 +36,7 @@ Chapter keywords link to the corresponding discussions.
 | Business assertion | [37](part9/ch37_agent_testing.md) |
 | calibration | [8](part2/ch08_foundation_model_reasoning.md) |
 | canary rollouts | [30](part7/ch30_production_governance.md) |
+| Cancellation generation | [34](part8/ch34_capstone_reference_architectures.md) |
 | Cancellation propagation | [22](part6/ch22_orchestration_runtime.md) |
 | candidate sampling | [8](part2/ch08_foundation_model_reasoning.md) |
 | capability contracts | [7](part2/ch07_model_routing_contracts.md) |
@@ -43,6 +44,7 @@ Chapter keywords link to the corresponding discussions.
 | Capacity planning | [27](part7/ch27_benchmarking_capacity.md) |
 | cascading failures | [28](part7/ch28_reliability_failure.md) |
 | catalog versioning | [11](part3/ch11_tool_discovery_calling.md) |
+| Change management | [33](part8/ch33_enterprise_adoption.md) |
 | checkpoint | [10](part3/ch10_iterative_reasoning_revision.md) |
 | circuit breakers | [28](part7/ch28_reliability_failure.md) |
 | citation verification | [31](part8/ch31_software_knowledge_work.md) |
@@ -55,16 +57,20 @@ Chapter keywords link to the corresponding discussions.
 | Consistency | [19](part5/ch19_multi_agent_communication.md) |
 | Content digest | [36](part9/ch36_reference_implementation.md) |
 | context engineering | [6](part2/ch06_context_structured_outputs.md) |
+| Continual learning | [17](part4/ch17_reflection_adaptation.md), [35](part8/ch35_open_problems.md) |
 | Continuous delivery | [39](part9/ch39_deployment_continuous_delivery.md) |
 | Coordination | [19](part5/ch19_multi_agent_communication.md) |
 | Coordination cost | [18](part5/ch18_multi_agent_roles.md) |
 | Coreference resolution | [25](part6/ch25_multimodal_realtime.md) |
 | Cost per successful task | [27](part7/ch27_benchmarking_capacity.md) |
 | data exfiltration | [29](part7/ch29_security_safety_alignment.md) |
+| Data minimization | [14](part4/ch14_state_working_memory_context.md) |
 | data provenance | [13](part3/ch13_action_traces_recovery.md) |
 | Debate | [20](part5/ch20_collective_reasoning.md) |
 | Decision aggregation | [20](part5/ch20_collective_reasoning.md) |
+| Delegated authorization | [33](part8/ch33_enterprise_adoption.md) |
 | Delegation | [18](part5/ch18_multi_agent_roles.md) |
+| Deletion propagation | [15](part4/ch15_long_term_memory.md) |
 | Dependency locking | [36](part9/ch36_reference_implementation.md) |
 | Deployment tier | [39](part9/ch39_deployment_continuous_delivery.md) |
 | Deterministic reducer | [23](part6/ch23_sessions_events_state.md) |
@@ -73,19 +79,26 @@ Chapter keywords link to the corresponding discussions.
 | Distribution shift | [21](part5/ch21_perception_environment.md) |
 | domain constraints | [32](part8/ch32_education_healthcare_finance.md) |
 | Dual-clock alignment | [25](part6/ch25_multimodal_realtime.md) |
+| Durable checkpoint | [34](part8/ch34_capstone_reference_architectures.md) |
+| Embodied transfer | [35](part8/ch35_open_problems.md) |
+| End-to-end acceptance | [34](part8/ch34_capstone_reference_architectures.md) |
 | End-to-end task latency | [27](part7/ch27_benchmarking_capacity.md) |
 | End-to-end testing | [37](part9/ch37_agent_testing.md) |
 | Engineering capstone | [39](part9/ch39_deployment_continuous_delivery.md) |
+| Enterprise integration | [33](part8/ch33_enterprise_adoption.md) |
 | Environment adapter | [21](part5/ch21_perception_environment.md) |
 | Environment stage | [39](part9/ch39_deployment_continuous_delivery.md) |
+| Episodic memory | [15](part4/ch15_long_term_memory.md) |
 | Error correlation | [20](part5/ch20_collective_reasoning.md) |
 | Evaluation regression | [38](part9/ch38_regression_fault_injection.md) |
+| Evaluation validity | [35](part8/ch35_open_problems.md) |
 | Event sourcing | [23](part6/ch23_sessions_events_state.md) |
 | Event trace | [3](part1/ch03_agent_architecture.md) |
 | Evidence organization | [16](part4/ch16_retrieval_knowledge_agents.md) |
 | evidence provenance | [31](part8/ch31_software_knowledge_work.md) |
 | Evidence-based adjudication | [20](part5/ch20_collective_reasoning.md) |
 | Explicit state machine | [23](part6/ch23_sessions_events_state.md) |
+| External verification | [17](part4/ch17_reflection_adaptation.md) |
 | failover | [7](part2/ch07_model_routing_contracts.md) |
 | Failure recovery | [19](part5/ch19_multi_agent_communication.md), [22](part6/ch22_orchestration_runtime.md) |
 | fault classification | [28](part7/ch28_reliability_failure.md) |
@@ -95,6 +108,7 @@ Chapter keywords link to the corresponding discussions.
 | few-shot examples | [5](part2/ch05_prompt_instruction_hierarchies.md) |
 | Five-element rollback | [39](part9/ch39_deployment_continuous_delivery.md) |
 | function calling | [6](part2/ch06_context_structured_outputs.md), [11](part3/ch11_tool_discovery_calling.md) |
+| General-purpose agents | [35](part8/ch35_open_problems.md) |
 | Generation fencing | [24](part6/ch24_streaming_interrupts.md) |
 | governance | [30](part7/ch30_production_governance.md) |
 | Graceful degradation | [25](part6/ch25_multimodal_realtime.md), [28](part7/ch28_reliability_failure.md) |
@@ -104,14 +118,17 @@ Chapter keywords link to the corresponding discussions.
 | human escalation | [13](part3/ch13_action_traces_recovery.md) |
 | human oversight | [32](part8/ch32_education_healthcare_finance.md) |
 | human review | [31](part8/ch31_software_knowledge_work.md) |
+| Human-agent collaboration | [33](part8/ch33_enterprise_adoption.md) |
 | Human–AI collaboration | [1](part1/ch01_agentic_ai_overview.md) |
 | Hybrid retrieval | [16](part4/ch16_retrieval_knowledge_agents.md) |
-| idempotency | [12](part3/ch12_action_execution.md), [19](part5/ch19_multi_agent_communication.md), [37](part9/ch37_agent_testing.md) |
+| idempotency | [12](part3/ch12_action_execution.md), [19](part5/ch19_multi_agent_communication.md), [34](part8/ch34_capstone_reference_architectures.md), [37](part9/ch37_agent_testing.md) |
+| Identity isolation | [15](part4/ch15_long_term_memory.md) |
 | Immutable release bundle | [39](part9/ch39_deployment_continuous_delivery.md) |
 | incident response | [29](part7/ch29_security_safety_alignment.md) |
 | independent acceptance | [32](part8/ch32_education_healthcare_finance.md), [36](part9/ch36_reference_implementation.md) |
 | indirect prompt injection | [5](part2/ch05_prompt_instruction_hierarchies.md) |
 | information budgets | [6](part2/ch06_context_structured_outputs.md) |
+| Institutional governance | [35](part8/ch35_open_problems.md) |
 | instruction hierarchy | [5](part2/ch05_prompt_instruction_hierarchies.md) |
 | Integration testing | [37](part9/ch37_agent_testing.md) |
 | intelligent tutoring | [32](part8/ch32_education_healthcare_finance.md) |
@@ -122,11 +139,16 @@ Chapter keywords link to the corresponding discussions.
 | knowledge work | [31](part8/ch31_software_knowledge_work.md) |
 | Large language model | [2](part1/ch02_from_llms_to_agents.md) |
 | learning assessment | [32](part8/ch32_education_healthcare_finance.md) |
+| Learning from experience | [17](part4/ch17_reflection_adaptation.md) |
 | Lease | [19](part5/ch19_multi_agent_communication.md) |
 | least privilege | [11](part3/ch11_tool_discovery_calling.md), [29](part7/ch29_security_safety_alignment.md) |
 | Load testing | [27](part7/ch27_benchmarking_capacity.md) |
+| Long-horizon autonomy | [35](part8/ch35_open_problems.md) |
 | long-horizon execution | [10](part3/ch10_iterative_reasoning_revision.md) |
+| Long-term memory | [15](part4/ch15_long_term_memory.md) |
+| Memory correction | [15](part4/ch15_long_term_memory.md) |
 | model cascades | [7](part2/ch07_model_routing_contracts.md) |
+| Model context | [14](part4/ch14_state_working_memory_context.md) |
 | model risk | [32](part8/ch32_education_healthcare_finance.md) |
 | model routing | [7](part2/ch07_model_routing_contracts.md) |
 | Model uncertainty | [2](part1/ch02_from_llms_to_agents.md) |
@@ -137,12 +159,15 @@ Chapter keywords link to the corresponding discussions.
 | Observation | [21](part5/ch21_perception_environment.md) |
 | Observation freshness | [21](part5/ch21_perception_environment.md) |
 | OpenTelemetry GenAI | [38](part9/ch38_regression_fault_injection.md) |
+| Optimistic concurrency control | [14](part4/ch14_state_working_memory_context.md) |
 | Organizational structure | [18](part5/ch18_multi_agent_roles.md) |
 | Out-of-band cancellation propagation | [24](part6/ch24_streaming_interrupts.md) |
 | outcome verification | [13](part3/ch13_action_traces_recovery.md) |
 | Partial observability | [1](part1/ch01_agentic_ai_overview.md), [21](part5/ch21_perception_environment.md) |
 | patch acceptance | [31](part8/ch31_software_knowledge_work.md) |
 | Permission cache epoch | [39](part9/ch39_deployment_continuous_delivery.md) |
+| Persistent identity | [35](part8/ch35_open_problems.md) |
+| Pilot acceptance | [33](part8/ch33_enterprise_adoption.md) |
 | plan revision | [10](part3/ch10_iterative_reasoning_revision.md) |
 | plan stability | [10](part3/ch10_iterative_reasoning_revision.md) |
 | plan validation | [9](part3/ch09_task_decomposition_planning.md) |
@@ -150,6 +175,7 @@ Chapter keywords link to the corresponding discussions.
 | Positive and negative smoke checks | [39](part9/ch39_deployment_continuous_delivery.md) |
 | Postcondition | [21](part5/ch21_perception_environment.md) |
 | precondition | [9](part3/ch09_task_decomposition_planning.md) |
+| Procedural memory | [15](part4/ch15_long_term_memory.md) |
 | production deployment | [30](part7/ch30_production_governance.md) |
 | Profiling | [27](part7/ch27_benchmarking_capacity.md) |
 | progress evidence | [10](part3/ch10_iterative_reasoning_revision.md) |
@@ -157,19 +183,22 @@ Chapter keywords link to the corresponding discussions.
 | prompt injection | [29](part7/ch29_security_safety_alignment.md) |
 | prompt versioning | [5](part2/ch05_prompt_instruction_hierarchies.md) |
 | protocol compatibility | [6](part2/ch06_context_structured_outputs.md) |
-| Provenance | [36](part9/ch36_reference_implementation.md) |
+| Provenance | [14](part4/ch14_state_working_memory_context.md), [36](part9/ch36_reference_implementation.md) |
 | Quality gate | [4](part1/ch04_system_lifecycle_design.md) |
 | Quality gates | [38](part9/ch38_regression_fault_injection.md) |
 | Queueing | [27](part7/ch27_benchmarking_capacity.md) |
+| RACI | [33](part8/ch33_enterprise_adoption.md) |
 | Real-time coordination | [25](part6/ch25_multimodal_realtime.md) |
 | reasoning artifacts | [8](part2/ch08_foundation_model_reasoning.md) |
 | Reconnection reconciliation | [23](part6/ch23_sessions_events_state.md) |
 | red teaming | [29](part7/ch29_security_safety_alignment.md) |
+| Reference architecture | [34](part8/ch34_capstone_reference_architectures.md) |
 | Reference implementation | [36](part9/ch36_reference_implementation.md) |
 | Regression gate | [26](part7/ch26_evaluation_methods.md) |
-| Regression testing | [37](part9/ch37_agent_testing.md) |
+| Regression testing | [17](part4/ch17_reflection_adaptation.md), [37](part9/ch37_agent_testing.md) |
 | Release gate | [39](part9/ch39_deployment_continuous_delivery.md) |
 | release manifests | [30](part7/ch30_production_governance.md) |
+| Release rollback | [34](part8/ch34_capstone_reference_architectures.md) |
 | reliability budgets | [28](part7/ch28_reliability_failure.md) |
 | Reproducibility | [4](part1/ch04_system_lifecycle_design.md), [26](part7/ch26_evaluation_methods.md) |
 | Reproducible environment | [36](part9/ch36_reference_implementation.md) |
@@ -181,16 +210,20 @@ Chapter keywords link to the corresponding discussions.
 | Risk slicing | [38](part9/ch38_regression_fault_injection.md) |
 | Role | [18](part5/ch18_multi_agent_roles.md) |
 | Role contract | [18](part5/ch18_multi_agent_roles.md) |
-| rollback | [30](part7/ch30_production_governance.md) |
+| Role handoff | [34](part8/ch34_capstone_reference_architectures.md) |
+| Rollback | [17](part4/ch17_reflection_adaptation.md), [30](part7/ch30_production_governance.md) |
 | Run manifest | [36](part9/ch36_reference_implementation.md) |
 | Runbook | [39](part9/ch39_deployment_continuous_delivery.md) |
+| Runtime adaptation | [17](part4/ch17_reflection_adaptation.md) |
 | Safe stop | [21](part5/ch21_perception_environment.md) |
 | Safety boundary | [4](part1/ch04_system_lifecycle_design.md) |
 | sandboxing | [29](part7/ch29_security_safety_alignment.md) |
 | Schema evolution | [23](part6/ch23_sessions_events_state.md) |
 | schema validation | [11](part3/ch11_tool_discovery_calling.md) |
 | search | [8](part2/ch08_foundation_model_reasoning.md) |
+| Self-critique | [17](part4/ch17_reflection_adaptation.md) |
 | Semantic endpoint detection | [25](part6/ch25_multimodal_realtime.md) |
+| Semantic memory | [15](part4/ch15_long_term_memory.md) |
 | semantic validation | [6](part2/ch06_context_structured_outputs.md) |
 | service level objectives | [30](part7/ch30_production_governance.md) |
 | Session lifecycle | [23](part6/ch23_sessions_events_state.md) |
@@ -198,17 +231,19 @@ Chapter keywords link to the corresponding discussions.
 | side effect | [12](part3/ch12_action_execution.md) |
 | side-effect protection | [10](part3/ch10_iterative_reasoning_revision.md) |
 | Snapshots and incremental replay | [23](part6/ch23_sessions_events_state.md) |
+| Social intelligence | [35](part8/ch35_open_problems.md) |
 | software engineering | [31](part8/ch31_software_knowledge_work.md) |
 | Stale-output cleanup | [24](part6/ch24_streaming_interrupts.md) |
 | State estimation | [21](part5/ch21_perception_environment.md) |
 | State management | [3](part1/ch03_agent_architecture.md) |
+| State summary | [14](part4/ch14_state_working_memory_context.md) |
 | status verification | [12](part3/ch12_action_execution.md) |
 | Streaming pipelines | [24](part6/ch24_streaming_interrupts.md) |
 | Structured concurrency | [22](part6/ch22_orchestration_runtime.md) |
 | structured output | [6](part2/ch06_context_structured_outputs.md) |
 | Task allocation | [18](part5/ch18_multi_agent_roles.md) |
 | task decomposition | [8](part2/ch08_foundation_model_reasoning.md), [9](part3/ch09_task_decomposition_planning.md) |
-| Task state | [1](part1/ch01_agentic_ai_overview.md) |
+| Task state | [1](part1/ch01_agentic_ai_overview.md), [14](part4/ch14_state_working_memory_context.md) |
 | Task success | [26](part7/ch26_evaluation_methods.md) |
 | Tenant isolation | [22](part6/ch22_orchestration_runtime.md) |
 | Test double | [37](part9/ch37_agent_testing.md) |
@@ -219,6 +254,7 @@ Chapter keywords link to the corresponding discussions.
 | tool catalog | [11](part3/ch11_tool_discovery_calling.md) |
 | Tool discovery | [11](part3/ch11_tool_discovery_calling.md) |
 | total cost | [7](part2/ch07_model_routing_contracts.md), [31](part8/ch31_software_knowledge_work.md) |
+| Total cost of ownership | [33](part8/ch33_enterprise_adoption.md) |
 | Trajectory evaluation | [26](part7/ch26_evaluation_methods.md) |
 | Trajectory projection and diff | [38](part9/ch38_regression_fault_injection.md) |
 | transaction boundary | [12](part3/ch12_action_execution.md) |
@@ -227,7 +263,10 @@ Chapter keywords link to the corresponding discussions.
 | uncertainty | [8](part2/ch08_foundation_model_reasoning.md) |
 | Unit testing | [37](part9/ch37_agent_testing.md) |
 | User interrupts | [24](part6/ch24_streaming_interrupts.md) |
+| User profile | [15](part4/ch15_long_term_memory.md) |
+| Validity interval | [14](part4/ch14_state_working_memory_context.md) |
 | verifiers | [8](part2/ch08_foundation_model_reasoning.md) |
 | Version fencing | [25](part6/ch25_multimodal_realtime.md) |
 | version management | [7](part2/ch07_model_routing_contracts.md) |
 | Visible stop latency | [24](part6/ch24_streaming_interrupts.md) |
+| Working memory | [14](part4/ch14_state_working_memory_context.md) |

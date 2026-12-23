@@ -175,7 +175,7 @@ def generated(records: list[dict]) -> dict[str, str]:
 
 
 def names_index(records: list[dict]) -> str:
-    """Index the printed leading author/organization; do not invent biographies."""
+    """Index leading authors and organizations, unifying verified name variants."""
     organizations = ('National Institute of Standards and Technology',
                      'Cloud Native Computing Foundation', 'Beijing Academy of Artificial Intelligence',
                      'Open X-Embodiment', 'Temporal Technologies', 'DeepSeek-AI', 'Anthropic',
@@ -190,6 +190,11 @@ def names_index(records: list[dict]) -> str:
                      'Farama Foundation', 'European Union', 'National Library of Medicine',
                      'PostgreSQL Global Development Group', 'Model Context Protocol contributors',
                      'Reactive Streams Initiative', 'DeepSeek')
+    # Scope initials to the verified work, since they may denote different authors.
+    author_aliases = {
+        ('Xie T', 'OSWorld: Benchmarking Multimodal Agents'): 'Xie Tianbao',
+        ('Zhou S', 'WebArena: A Realistic Web Environment'): 'Zhou Shuyan',
+    }
     names = {}
     for chapter in records:
         target = chapter['file'].removeprefix('docs/zh/')
@@ -210,9 +215,13 @@ def names_index(records: list[dict]) -> str:
                     lead = lead.split('. ', 1)[0]
                 if len(lead) > 65:
                     raise ValueError(f'cannot identify leading author: {item["label"]}: {lead}')
+            for (alias, title), full_name in author_aliases.items():
+                if lead == alias and title in text:
+                    lead = full_name
+                    break
             names.setdefault(lead, []).append((f'第{chapter["number"]}章，{item["label"]}', target+'#'+item['id']))
     lines = ['# 人名与机构索引', '',
-             '本索引汇总九篇39章书目中的主要作者和机构，提供返回章末来源的入口。按原条目列首位作者或发布机构，不重复展开全部合作者；完整署名保留在[全书参考文献索引](reference_index.md)和原始来源中。收录不表示相关个人或机构参与、审核或认可本书。', '',
+             '本索引汇总九篇39章书目中的首位作者和发布机构，提供返回章末来源的入口。经核对确属同一作者的书目姓名写法合用一个入口。完整署名保留在[全书参考文献索引](reference_index.md)和原始来源中。收录不表示相关个人或机构参与、审核或认可本书。', '',
              '| 作者或机构（按书目列首位） | 章节引用入口 |', '| --- | --- |']
     for name, entries in sorted(names.items(), key=lambda item: item[0].casefold()):
         links = '、'.join(f'[{label}]({target})' for label, target in entries)

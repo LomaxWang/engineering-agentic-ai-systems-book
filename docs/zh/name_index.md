@@ -1,6 +1,6 @@
 # 人名与机构索引
 
-本索引汇总九篇39章书目中的主要作者和机构，提供返回章末来源的入口。按原条目列首位作者或发布机构，不重复展开全部合作者；完整署名保留在[全书参考文献索引](reference_index.md)和原始来源中。收录不表示相关个人或机构参与、审核或认可本书。
+本索引汇总九篇39章书目中的首位作者和发布机构，提供返回章末来源的入口。经核对确属同一作者的书目姓名写法合用一个入口。完整署名保留在[全书参考文献索引](reference_index.md)和原始来源中。收录不表示相关个人或机构参与、审核或认可本书。
 
 | 作者或机构（按书目列首位） | 章节引用入口 |
 | --- | --- |
@@ -199,14 +199,12 @@
 | Wright A | [第6章，1](part2/ch06_context_structured_outputs.md#ref-6-1)、[第6章，6](part2/ch06_context_structured_outputs.md#ref-6-6)、[第6章，7](part2/ch06_context_structured_outputs.md#ref-6-7)、[第9章，9](part3/ch09_task_decomposition_planning.md#ref-9-9)、[第11章，8](part3/ch11_tool_discovery_calling.md#ref-11-8) |
 | Wu Di | [第15章，5](part4/ch15_long_term_memory.md#ref-15-5)、[第35章，9](part8/ch35_open_problems.md#ref-35-9) |
 | Wu Q | [第18章，5](part5/ch18_multi_agent_roles.md#ref-18-5) |
-| Xie T | [第21章，4](part5/ch21_perception_environment.md#ref-21-4) |
-| Xie Tianbao | [第35章，3](part8/ch35_open_problems.md#ref-35-3) |
+| Xie Tianbao | [第21章，4](part5/ch21_perception_environment.md#ref-21-4)、[第35章，3](part8/ch35_open_problems.md#ref-35-3) |
 | Yan S-Q | [第16章，10](part4/ch16_retrieval_knowledge_agents.md#ref-16-10) |
 | Yao S | [第1章，7](part1/ch01_agentic_ai_overview.md#ref-1-7)、[第2章，7](part1/ch02_from_llms_to_agents.md#ref-2-7)、[第3章，11](part1/ch03_agent_architecture.md#ref-3-11)、[第8章，3](part2/ch08_foundation_model_reasoning.md#ref-8-3)、[第8章，4](part2/ch08_foundation_model_reasoning.md#ref-8-4)、[第9章，8](part3/ch09_task_decomposition_planning.md#ref-9-8)、[第10章，3](part3/ch10_iterative_reasoning_revision.md#ref-10-3)、[第11章，2](part3/ch11_tool_discovery_calling.md#ref-11-2)、[第13章，7](part3/ch13_action_traces_recovery.md#ref-13-7) |
 | Yao Y | [第2章，8](part1/ch02_from_llms_to_agents.md#ref-2-8) |
 | Yijia Shao | [第31章，5](part8/ch31_software_knowledge_work.md#ref-31-5) |
 | Zheng L | [第20章，7](part5/ch20_collective_reasoning.md#ref-20-7)、[第26章，10](part7/ch26_evaluation_methods.md#ref-26-10) |
 | Zhong Wanjun | [第15章，3](part4/ch15_long_term_memory.md#ref-15-3) |
-| Zhou S | [第13章，6](part3/ch13_action_traces_recovery.md#ref-13-6)、[第21章，3](part5/ch21_perception_environment.md#ref-21-3)、[第26章，11](part7/ch26_evaluation_methods.md#ref-26-11) |
-| Zhou Shuyan | [第35章，7](part8/ch35_open_problems.md#ref-35-7) |
+| Zhou Shuyan | [第13章，6](part3/ch13_action_traces_recovery.md#ref-13-6)、[第21章，3](part5/ch21_perception_environment.md#ref-21-3)、[第26章，11](part7/ch26_evaluation_methods.md#ref-26-11)、[第35章，7](part8/ch35_open_problems.md#ref-35-7) |
 | Šakota M | [第7章，7](part2/ch07_model_routing_contracts.md#ref-7-7) |

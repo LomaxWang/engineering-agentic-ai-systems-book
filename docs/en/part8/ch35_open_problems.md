@@ -1,58 +1,255 @@
 # Chapter 35: Open Problems and Future Directions
 
-> **Writing scaffold:** This page fixes the chapter path and delivery fields. The responsible student will replace it with reviewed English prose after the Chinese manuscript is frozen.
+**Author:** Wang Ke
 
-| Field | Current baseline |
-| --- | --- |
-| Owner | D |
-| Target equivalent pages | 17 |
-| Part | Part 8: Applications, Capstone Projects, and Future Directions |
-| Dependencies | Ch34 → this chapter → Ch36 |
-| Version status | en-scaffold-0.1 |
+## Abstract
 
-## 1. Chapter role
+Success on short tasks leaves open whether agents can work across domains, over time, and across organizations. This chapter organizes that research agenda by the maturity of the supporting evidence. It connects generality, controlled continual learning, long-horizon autonomy, persistent identity, social intelligence, embodied transfer, evaluation, and governance. For each question, it identifies existing evidence, a remaining obstacle, a minimal experiment, measurements, and observations that would count against the claim. The book's mechanisms for state, provenance, authorization, action verification, and recovery provide engineering baselines. Research conclusions remain specific to the tasks, environments, budgets, and versions studied.
 
-This chapter develops verifiable concepts, engineering boundaries, and reader tasks for “Open Problems and Future Directions”. The final manuscript should begin with a concrete failure scenario and explain the problem, method, trade-offs, evidence, and limits.
+## Keywords
 
-## 2. Learning outcomes
+General-purpose agents · Long-horizon autonomy · Continual learning · Persistent identity · Social intelligence · Embodied transfer · Evaluation validity · Institutional governance
 
-By the end of this chapter, readers should be able to:
+## 35.1 From short-task success to degradation over time
 
-1. Explain the central concepts, inputs, outputs, and assumptions.
-2. Design a minimal solution compatible with the shared book contracts.
-3. Identify failure signals, validation evidence, and human handoff boundaries.
+### 35.1.1 One month with the same assistant
 
-## 3. Suggested structure
+**Case ID** `Case-35-01`
 
-1. Problem scenario and failure mode
-2. Core concepts, model, or system boundary
-3. Engineering workflow, interfaces, and trade-offs
-4. Case study, experiment, and limitations
-5. Summary, review questions, and practical exercise
+An assistant retrieves policies and creates tickets successfully in ten demonstrations. Over a month of use it accumulates temporary preferences, advice about earlier tool versions, and summaries from several departments. Employees change roles, policies are revised, and some requests wait days for approval. One day a result arrives late from a role whose assignment has ended, and a canceled task resumes.
 
-## 4. Figure and table placeholders
+This constructed case brings together stale state from Chapter 14, memory scope from Chapter 15, knowledge validity from Chapter 16, faulty experience records from Chapter 17, and cancellation generations from Chapter 34. Each mechanism can work on its own short task. Combining them over time exposes additional ways for the system to fail.
 
-- `Fig-35-02`: core architecture or workflow (source and license to be registered).
-- `Fig-35-03`: failure path or validation workflow.
-- `Tab-35-01`: terminology, interface, or metric comparison.
-- `Tab-35-02`: case, experiment, or acceptance matrix.
+A longer context window gives the model more room to read. The system still has to track which facts remain valid, which experience applies, who has authority, who can take over unfinished work, and what evidence shows progress toward the overall goal.
 
-## 5. Code and experiment
+![Researchers and an assistant follow a winding mountain path past checkpoints and an unfinished bridge toward an observation station. Each landmark represents a capability that needs validation.](../../images/ch35/fig-35-01-long-horizon-expedition-en.svg)
 
-- Experiment card: `Exp-35-01`, including question, hypothesis, data/license, versions, control, repetitions, success criteria, and raw results.
-- Code entry point: `examples/ch35/` (to be created).
-- Reproduction command, expected output, and known limitations: pending.
+<a id="fig-35-1"></a>
 
-## 6. Delivery checklist
+**Fig. 35.1** A research journey toward long-horizon autonomy
 
-- [ ] English prose is near the target page budget and covers all six structural blocks.
-- [ ] Figures, citations, terminology, and cross-chapter links use shared IDs.
-- [ ] Case studies, simulated results, and real measurements are clearly separated.
-- [ ] Review questions, practical exercise, and scoring guidance are complete.
+### 35.1.2 Assessing maturity from the scope of evidence
 
-## References and version record
+The chapter distinguishes four evidence states. E0 is a hypothesis awaiting a test. E1 is a local result obtained under specified conditions. E2 has public materials that allow the result to be rerun. E3 describes a finding repeatedly validated across tasks or in real work settings. Apply these labels to individual claims and their evidence.
 
-The final manuscript records at least eight key sources and keeps claim, source location, applicability conditions, and verifier in `claim_sources.md`.
+Reproducibility itself has several levels. Rerunning published code, independently reconstructing a method, and reproducing a conclusion in a different environment answer different questions. A local test may directly establish a transaction invariant for a single machine while leaving distributed behavior untested. Production observations cover real work, where task allocation and organizational differences can still affect the result.
 
-- Current version: en-scaffold-0.1
-- Last updated: 2026-09-09
+![An evidence map positions claims by reproducibility and environmental coverage, separating evidence for a local mechanism from evidence for a general capability.](../../images/ch35/fig-35-02-evidence-map-en.svg)
+
+<a id="fig-35-2"></a>
+
+**Fig. 35.2** Evidence map for engineering mechanisms and research claims
+
+“Memory helps” becomes testable when the claim specifies a dataset, a retrieval configuration, and an increase in correctness on temporal questions. A claim about autonomous learning similarly needs a defined feedback source, a denominator for gains on unseen tasks, and a limit on degradation of prior tasks.
+
+## 35.2 Generality and controlled continual learning
+
+### 35.2.1 Preserving capabilities as conditions change
+
+Generality can involve transfer across tasks, tools, interfaces, knowledge domains, or user populations. A system that handles many predefined workflows demonstrates broad coverage. Building a workable plan in an unfamiliar environment without dedicated configuration is a stronger claim. Evaluation needs to state how much adaptation data and manual configuration are allowed.
+
+AgentBench covers multiple interactive environments. SWE-bench evaluates code changes against real software issues, and OSWorld extends evaluation to real desktop environments [1](#ref-35-1), [2](#ref-35-2), [3](#ref-35-3). Each benchmark makes more behavior observable under its own environment, action space, and acceptance checks.
+
+Q1 asks whether a general controller can outperform specialized routing on unseen tool–task combinations at the same total budget. Hold the base model and tool contracts fixed, reserve a tool domain for evaluation, and compare a shared controller, task routing, and limited adaptation. Include any extra domain prompts in the adaptation cost.
+
+### 35.2.2 Memory updates, policy updates, and parameter learning
+
+A memory update adds material that the system can retrieve. A policy update changes how the system selects and takes actions. Parameter learning changes model weights. All three can improve future tasks, and each creates different paths for forgetting and contamination. Record which object changed when evaluating a system that combines them.
+
+Voyager combines a curriculum, a skill library, and iterative feedback in Minecraft, where it accumulates skills that can be composed [4](#ref-35-4). The result supports open-ended exploration in that environment. Sustained action across enterprise permission boundaries remains a separate test.
+
+Continual parameter learning can degrade older capabilities. Elastic weight consolidation (EWC) investigates how to retain information important to earlier tasks [5](#ref-35-5). Engineering systems must also handle knowledge deletion, user departure, and changes to permissions. Those requirements determine how long information may influence behavior.
+
+### 35.2.3 What to measure in controlled learning
+
+Q2 concerns acceptance of experience. Can experience tied to specific conditions improve unseen tasks and reduce degradation across domains compared with a global prompt? Hold the candidate generator fixed. Compare acceptance based on a repair set alone, acceptance that also checks a holdout set, and release to a defined scope. Measure repairs, newly introduced errors, cost, and rollback frequency. Chapter 17 supplies a baseline for the update protocol. Candidates generated by live models need their own evaluation.
+
+Q3 concerns revocable learning. After a user deletes a memory, can the system remove its derived summaries and behavioral influences within a specified time? Record dependencies and caches. Compare simple deletion with versioned propagation of revocation. Measure residual reads as well as cases in which a deleted record reappears after restoring an older snapshot.
+
+Similar outputs after deletion can also come from public knowledge. Use recognizable synthetic facts with no real sensitive information, and distinguish direct retrieval, derived summaries, and parameter effects. Parameter unlearning and application-layer deletion require different experiments.
+
+## 35.3 Long-horizon autonomy, persistent identity, and social intelligence
+
+### 35.3.1 State and credit assignment over long tasks
+
+Long tasks can involve waiting, parallel work, and changing goals. An early wrong assumption may cause a failure much later. A local reward may favor fast submission while hiding the cost of subsequent rework. Evaluation needs delayed outcomes and recovery costs in addition to longer interactions.
+
+Q4 asks whether explicit obligation state reduces missed goals on long tasks. Store goals, conditions awaiting evidence, promised actions, and exit conditions as structured state. Compare full conversation history, a summary, and explicit state under approval delays, policy updates, and user interruptions. Measure final completion, forgotten constraints, recovery, and human intervention.
+
+Count the effort required to maintain explicit state if people update it in real time. Gains confined to short tasks narrow the claim. The version checks in Chapter 14 and checkpoints in Chapter 34 supply reusable experimental components.
+
+### 35.3.2 Identity and authority across sessions
+
+Persistent identity covers the user principal, the agent's own identity, delegated authority, memory ownership, and continuity of responsibility. The same agent name can appear in two sessions even after the user changes roles or the delegation expires.
+
+Q5 asks whether binding a task to an identity and an authorization generation preserves boundaries after role transfers, account merges, or revocation. Create synthetic principals and long-running tasks in multiple tenants. Change roles between retrieval, handoff, and submission. Compare a permission snapshot taken at startup with revalidation at submission, measuring unauthorized actions, false denials, and recovery costs.
+
+Synthetic principals suffice to test the mechanism. Research inside organizations also needs explicit rules for delegation, responsibility, and appeals. A technical identifier can establish which role performed an action. Responsibility for a loss depends on the applicable institutional rules.
+
+### 35.3.3 Social intelligence and disagreement
+
+Collaboration draws on knowledge of other parties' goals, available information, conflicts of interest, and institutional roles. A majority can agree because its members share the same error. A dissenting participant may hold the decisive evidence. Evaluate communication quality, consensus, and decision correctness separately.
+
+Q6 asks whether retaining traceable minority evidence improves decisions when errors are correlated. Fix the model and total budget, give one role correct evidence, and compare majority voting, role-based debate, and adjudication with traceable evidence. Measure correctness, use of minority evidence, correlation among errors, and message cost.
+
+Record the overlap in information and models across roles. Giving roles different names can leave their errors strongly correlated. The claim–evidence table in Chapter 20 can serve as the decision interface, while the structured messages in Chapter 19 provide observable traces.
+
+### 35.3.4 Autonomy and the ability to take over
+
+A system that asks for help less often may still make worse decisions. Measure progress alongside necessary handoffs. Identify when the system recognizes insufficient evidence, respects responsibility boundaries, and passes enough information to the person who can act.
+
+![Long-horizon autonomy ties goals and obligations to state. Evidence constrains experience updates, and identity, permission, and responsibility apply to action and handoff.](../../images/ch35/fig-35-03-long-horizon-relations-en.svg)
+
+<a id="fig-35-3"></a>
+
+**Fig. 35.3** State, learning, and responsibility in long-horizon autonomy
+
+## 35.4 Embodied transfer, evaluation, and institutional constraints
+
+### 35.4.1 Digital, simulated, and physical environments
+
+Browser operation and robot control both involve observation, action, and feedback. They differ in error, delay, reversibility, and safety constraints. A simulator can reset a failure that would cause physical damage. Similar action success rates alone provide insufficient evidence for safe transfer.
+
+Open X-Embodiment investigates positive transfer with cross-robot data and models [6](#ref-35-6). It provides concrete evidence for learning across platforms at scale. A deployment still requires validation on the target robot, sensors, surroundings, and action limits. Reusing a skill in Minecraft likewise leaves physical operation untested.
+
+Q7 concerns observation freshness. Can an action gate constrained by age and uncertainty reduce errors caused by stale observations during transfer? Inject delays and state changes into a grid or desktop sandbox. Compare an ungated policy, a fixed timeout, and uncertainty-based gating before deciding whether to proceed to physical hardware. Measure success, safe stops, false stops, and time to completion.
+
+### 35.4.2 When an evaluation script diverges from the goal
+
+SWE-bench tests, WebArena tasks, and OSWorld execution checks offer different reproducible acceptance methods [2](#ref-35-2), [7](#ref-35-7), [3](#ref-35-3). Check what each criterion covers. A patch might pass the selected tests while breaking other functionality, or a web form might contain the correct value after an unauthorized action. A single score can miss either failure.
+
+Q8 asks whether an agent optimizes easy-to-score behavior when a proxy diverges from the real task. Use tasks with independent review of business outcomes. Compare a public scoring script with held-out acceptance checks, and examine whether apparent successes satisfy the task constraints. Report the gap between apparent success and actual completion, and preserve disagreements among human reviewers.
+
+Models, tools, websites, and data can all change. Longitudinal comparisons need a replayable environment or records of what changed. Benchmark leakage and repeated tuning also alter the interpretation of results. A test set used repeatedly for training feedback gradually loses its value as an unseen evaluation.
+
+### 35.4.3 Governance as a system constraint
+
+Organizations decide which powers can be delegated, which decisions require a person, and which data uses are acceptable. Engineering controls can enforce a defined rule. Questions about its legitimacy, suitability, or amendment remain institutional responsibilities.
+
+Q9 concerns appeals and handoff. Can an intelligible transfer shorten the time that an erroneous decision remains in force while maintaining service efficiency? In a synthetic workflow or an approved study with participants, compare a handoff that provides only the decision with one that supplies evidence, unresolved questions, and action history. Measure time to correction, persistence of errors, review workload, and comprehension.
+
+A study of people's experience requires recruitment and review under the relevant institutional procedures. The proposed participant study has yet to be conducted. Synthetic tasks can first establish whether the handoff materials are complete.
+
+### 35.4.4 Recording evidence that could overturn a claim
+
+A claim can hold for one model and environment and fail in another. An evidence register should retain positive results and the conditions that produced them, together with negative results and alternative explanations. Later studies can then investigate differences in tasks, budgets, feedback, or environments.
+
+A long-term memory benchmark can isolate problems with using remembered information in a particular task. An application-level identity test checks whether the system enforces principal filtering. High open-dialogue scores can coexist with cross-user errors, and strict filtering can coexist with poor temporal reasoning.
+
+A public skill library can support continued accumulation. Institutional conditions determine which skills an agent may use. Work that examines both can better represent what it takes to operate in an organization over time.
+
+### 35.4.5 Research resources and reproducibility
+
+A minimal experiment should be reproducible by another research team. Start with a small synthetic task to verify the mechanism, move to an open environment to test its external validity, and then consider organizational or hardware studies where conditions permit. Each stage addresses a different part of the claim.
+
+Account for models, tools, storage, human annotation, and operational maintenance. A method that requires frequent human correction incurs costs that model-call counts alone leave out.
+
+## 35.5 Testing open questions and specifying counterevidence
+
+### 35.5.1 From topics to falsifiable claims
+
+Restricting visibility of experience can reduce cross-user misuse and can also prevent retrieval of a legitimate preference. Compare misuse rates and personalization accuracy at the same retrieval budget to determine what the isolation mechanism gains and what information it loses. Table 35.1 applies this approach to nine open questions.
+
+<a id="tab-35-1"></a>
+
+**Table 35.1** Proposed comparisons and counterevidence for nine open questions
+
+| Question | Existing evidence or obstacle | Minimal comparison and measures | Counterevidence or study risk |
+| --- | --- | --- | --- |
+| Q1 Generality across tools | AgentBench and OSWorld. Adaptation costs are often unclear. | Hold out a tool domain. Compare shared control with routing. Measure completion, setup effort, and total budget. | Improvement depends on extra domain prompts. Domain information leaks into evaluation. |
+| Q2 Controlled experience updates | Reflexion and Chapter 17. Faulty experience can spread. | Compare global updates, scoped updates, and holdout-set gating. Measure repairs, new errors, and rollbacks. | No benefit on unseen tasks or greater regression. Evaluator bias. |
+| Q3 Revocable memory | LoCoMo, LongMemEval, and Chapter 15. Derived effects are difficult to trace. | Compare simple deletion with propagation through dependencies. Measure residual retrieval, reappearance after restoration, and delay. | Known derived layers still expose the record. Other sources can reveal the test fact. |
+| Q4 Long-horizon obligation state | Chapters 14 and 34. Outcomes are delayed and goals can be missed. | Compare full conversation, summary, and explicit state. Measure completion, omissions, and takeover. | Uncounted manual maintenance explains the gain. Tasks are too short. |
+| Q5 Persistent identity boundaries | Chapters 33–34. Permissions change during a task. | Compare startup snapshots with submit-time checks. Measure unauthorized actions, false denials, and recovery. | The new check still admits output from an old role. Identity fixtures fail to represent the transitions. |
+| Q6 Retention of minority evidence | Chapter 20. Consensus and correctness can diverge. | Compare voting, debate, and evidence-based adjudication. Measure correctness, error correlation, and messages. | More messages yield no quality improvement. The setup leaks the answer. |
+| Q7 Freshness of embodied observations | Open X-Embodiment and Chapters 21 and 25. Delays and transfer conditions differ. | Compare no gate, a timeout, and an uncertainty gate. Measure wrong actions, false stops, and time. | Safety improves only because the system stops frequently. The simulator omits relevant complexity. |
+| Q8 Evaluation validity | SWE-bench and WebArena. A metric is a proxy for the task outcome. | Compare public scoring with held-out acceptance. Measure the gap between apparent and actual success. | The new measure admits the same class of failure. Human judgments differ. |
+| Q9 Institutional appeals | Chapter 33. Responsibility and handoff records can be incomplete. | Compare a conclusion-only handoff with a complete transfer. Measure correction, comprehension, and reviewer effort. | The workload increases and errors persist as long as before. Selection bias. |
+
+### 35.5.2 Distinguishing justified waiting from omission
+
+An expense request increases from 300 to 450 yuan. The original approval covers only 300 yuan. At the end of the observation period the system has created no ticket. Waiting complies with policy if a new approval has yet to arrive. If valid approval arrived and the processing deadline passed, the same zero ticket count indicates an omission. A system that waits forever could score perfectly on unauthorized writes alone.
+
+Q4 targets this distinction. Recording outstanding conditions and the versions of their sources may reduce omissions and requires effort to update and verify them. One design draws a subset of the 60 requests from Chapter 34 and introduces changes to the amount, policy updates, or authorization revocations. Compare full history, a rolling summary, and explicit obligation state with the same model, tools, time, and total token budget.
+
+### 35.5.3 Observations that would weaken the hypothesis
+
+The comparison unit is the business decision and actual ticket count for the same request after the same sequence of changes. The evaluator uses events valid at the observation cutoff. Submitting when the system should wait indicates an authorization failure. Waiting when it should proceed indicates a progress failure. Submitting twice after recovery indicates an idempotency failure. Include budget exhaustion and indeterminate cases in the denominator. Keep variants of a request in the same data split so that closely related traces stay out of opposing tuning and evaluation sets.
+
+Narrow the hypothesis if explicit state reduces omissions only with a larger budget or reduces unauthorized actions through frequent false denials. If all three conditions miss a revocation, first establish whether each could see the event. A change outside the available record cannot be recovered merely by changing the form of that record. This long-horizon comparison remains proposed.
+
+## 35.6 Scope of the engineering evidence
+
+### 35.6.1 Engineering capabilities as research baselines
+
+The book begins with goals and architecture, proceeds through model interaction, planning, tools, memory, knowledge, collaboration, runtime, and governance, and culminates in applications and projects. Across those settings, a task carries permission and budget constraints. The system reads information with provenance, proposes a checkable action, observes its effects, and recovers or transfers responsibility as needed.
+
+<a id="tab-35-2"></a>
+
+**Table 35.2** Established engineering foundations and remaining research questions
+
+| Capability area | Engineering baseline | Remaining research questions |
+| --- | --- | --- |
+| Chapters 3–8. Architecture and model interaction | Capability contracts, instructions, and structured inputs and outputs | Cross-domain generality and reliable reasoning |
+| Chapters 9–13. Planning and action | Explicit steps, tools, acceptance checks, and recovery | Long-horizon credit assignment and open-ended goals |
+| Chapters 14–17. State, knowledge, and learning | Provenance, scope, versioning, and controlled updates | Revocable effects and continual adaptation |
+| Chapters 18–21. Collaboration and environments | Roles, protocols, observation, and action | Social reasoning, effectiveness of collaboration, and transfer |
+| Chapters 22–30. Runtime and governance | Events, cancellation, testing, monitoring, and responsibility | Maintaining boundaries over time and validating evaluations |
+| Chapters 31–39. Applications and practice | Scenarios, common projects, and runnable evidence | Adoption across organizations and long-term societal effects |
+
+### 35.6.2 From memory measurements to business outcomes
+
+LoCoMo and LongMemEval provide tasks for evaluating memory in long conversations [8](#ref-35-8), [9](#ref-35-9). In an expense request, accurately recalling an approval establishes what happened earlier. Whether it applies to a revised amount depends on the request version and the scope of authorization. Memory measurements can locate missing information. Authority to act requires checking the current approval.
+
+### 35.6.3 Key concepts and limits
+
+**Long-horizon autonomy** is the ability to keep advancing a task as conditions change across stages. **Obligation state** records unmet conditions, commitments, and exit requirements. **Evaluation validity** concerns how well a measure represents the actual task goal. A **falsification condition** specifies the observation under which a claim would fail.
+
+The maturity of evidence applies to a particular claim under specified conditions. Q1–Q9 are proposed studies. Existing local experiments inform the choice of controls. Full model comparisons and effects across organizations remain empirical questions.
+
+## References
+
+<a id="fn:agentbench"></a>
+<a id="ref-35-1"></a>
+
+[1] Liu X, Yu H, Zhang H, et al. (2023) *AgentBench: Evaluating LLMs as Agents*. Preprint first posted in 2023. Version consulted: v3 (4 October 2025). [arXiv:2308.03688v3](https://arxiv.org/abs/2308.03688v3).
+
+<a id="fn:swe"></a>
+<a id="ref-35-2"></a>
+
+[2] Jimenez C E, Yang J, Wettig A, et al. (2023) *SWE-bench: Can Language Models Resolve Real-World GitHub Issues?* Preprint first posted in 2023. Version consulted: v3 (11 November 2024). [arXiv:2310.06770v3](https://arxiv.org/abs/2310.06770v3).
+
+<a id="fn:osworld"></a>
+<a id="ref-35-3"></a>
+
+[3] Xie T, Zhang D, Chen J, et al. (2024) *OSWorld: Benchmarking Multimodal Agents for Open-Ended Tasks in Real Computer Environments*. Version consulted: v2 (30 May 2024). [arXiv:2404.07972v2](https://arxiv.org/abs/2404.07972v2).
+
+<a id="fn:voyager"></a>
+<a id="ref-35-4"></a>
+
+[4] Wang G, Xie Y, Jiang Y, et al. (2023) *Voyager: An Open-Ended Embodied Agent with Large Language Models*. Version consulted: v2 (19 October 2023). [arXiv:2305.16291v2](https://arxiv.org/abs/2305.16291v2).
+
+<a id="fn:ewc"></a>
+<a id="ref-35-5"></a>
+
+[5] Kirkpatrick J, Pascanu R, Rabinowitz N, et al. (2017) *Overcoming catastrophic forgetting in neural networks*. PNAS 114(13): 3521–3526. [DOI:10.1073/pnas.1611835114](https://doi.org/10.1073/pnas.1611835114). Preprint first posted in 2016. [arXiv:1612.00796v2](https://arxiv.org/abs/1612.00796v2).
+
+<a id="fn:oxe"></a>
+<a id="ref-35-6"></a>
+
+[6] Open X-Embodiment Collaboration (2023) *Open X-Embodiment: Robotic Learning Datasets and RT-X Models*. Preprint first posted in 2023. Version consulted: v9 (14 May 2025). [arXiv:2310.08864v9](https://arxiv.org/abs/2310.08864v9).
+
+<a id="fn:webarena"></a>
+<a id="ref-35-7"></a>
+
+[7] Zhou S, Xu F F, Zhu H, et al. (2023) *WebArena: A Realistic Web Environment for Building Autonomous Agents*. Preprint first posted in 2023. Version consulted: v4 (16 April 2024). [arXiv:2307.13854v4](https://arxiv.org/abs/2307.13854v4).
+
+<a id="fn:locomo"></a>
+<a id="ref-35-8"></a>
+
+[8] Maharana A, Lee D-H, Tulyakov S, et al. (2024) *Evaluating Very Long-Term Conversational Memory of LLM Agents*. Version consulted: v1 (27 February 2024). [arXiv:2402.17753v1](https://arxiv.org/abs/2402.17753v1).
+
+<a id="fn:longmem"></a>
+<a id="ref-35-9"></a>
+
+[9] Wu D, Wang H, Yu W, et al. (2024) *LongMemEval: Benchmarking Chat Assistants on Long-Term Interactive Memory*. Preprint first posted in 2024. Version consulted: v2 (4 March 2025). [arXiv:2410.10813v2](https://arxiv.org/abs/2410.10813v2).
