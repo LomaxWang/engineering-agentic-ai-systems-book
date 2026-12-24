@@ -2,15 +2,27 @@
 
 ## Abstract
 
-Agents use observations to choose actions. Each observation covers a limited scope and time, so it can reveal only part of the environment state. Starting with a stale coordinate after a layout change, this chapter distinguishes state, observation, and estimation. It compares digital interfaces, browsers, simulations, and physical environments and develops an adapter contract for observation, action, reset, and verification. It then examines delay, occlusion, noise, unknown execution outcomes, and safe stopping. A local form and grid task illustrate closed-loop design, the cost of additional observation, recovery metrics, and limits on simulation transfer. Constructed traces explain the mechanisms. The chapter concludes with an actual comparison in bounded local environments and specifies which parts would require real desktop, model, or device validation.
+An agent estimates environmental state from limited, delayed observations. This chapter relates measurement error, timing and action feedback across digital interfaces, browsers, simulations and physical environments. Form and grid experiments separate goal attainment, protective stops and unintended effects.
 
 ## Keywords
 
 Observation · State estimation · Partial observability · Environment adapter · Observation freshness · Postcondition · Safe stop · Distribution shift
 
-## 21.1 Stale observations and incorrect actions
+## 21.1 Partial observation and closed-loop interaction
 
-### 21.1.1 The Save button has moved
+### 21.1.1 What observations reveal about state
+
+Interaction runs in both directions. Actions change the environment and observations convey signals about those changes. Let $x_t$ denote state, $a_t$ action and $o_t$ observation. A transition model describes the next state given $x_t,a_t$. An observation model describes what a sensor or interface may return given the state. Even deterministic transitions may leave several states observationally indistinguishable.
+
+Partial visibility and measurement noise require different remedies. If two interfaces look identical in the viewport but a hidden field determines permission to submit, repeated inspection of the same region cannot distinguish them. Multiple frames may help when the field is visible but recognition is noisy. Shared occlusion or systematic bias prevents uncertainty from falling at the rate expected under independent sampling. A different viewpoint or a structured read may yield more information.
+
+### 21.1.2 From measurement error to an action margin
+
+Suppose position error is bounded by $\epsilon$, target speed by $v$ and the interval from observation to action taking effect by $\Delta$. In a common coordinate system the triangle inequality bounds displacement from the original estimate by $\epsilon+v\Delta$. With an error bound of 2 units, speed up to 30 units per second and a delay of 0.2 seconds, uncertainty can reach 8 units. A tolerance of 5 units leaves insufficient evidence to guarantee a hit.
+
+The bound depends on the motion assumptions. Page reflow can instantly relocate a control or put another object under the same coordinates. Digital environments often require object identity and interface revision checks. Physical systems also require consideration of actuator error, stopping distance and safety interlocks. Satisfying a position bound in simulation establishes behavior only under the specified dynamics and observation model.
+
+### 21.1.3 The Save button has moved
 
 A policy assistant has finished assembling its evidence and is about to save a draft ticket in a local interface. At time t₀, a screenshot shows “Save draft” at (500,350). A banner appears at t₁ after planning and rearranges the buttons. At t₂ the agent clicks the old coordinate. The new occupant is “Delete draft.” The correct intent has become an incorrect action request.
 
@@ -18,7 +30,7 @@ The interface and coordinates are fictional. Three checks failed. Recognition wa
 
 An element name or stable ID reduces sensitivity to coordinates. Still check the page, object, and version. Two windows may have Save buttons, someone else may have modified the ticket, or the button may be disabled. Localization is one component of checking the current conditions and outcome.
 
-### 21.1.2 Three times describe different facts
+### 21.1.4 Three times describe different facts
 
 Capture time identifies when the material reflects the environment. Receipt time identifies when the system obtains it. Execution time identifies when the action can take effect. Processing and transmission separate the three. A newly received screenshot could be a cached frame, and a newly sent action could sit in a queue.
 
@@ -26,7 +38,7 @@ Recently observed and currently valid require different evidence. A short delay 
 
 Observing at every step offers more chances to correct an error and adds time and cost. Changes can still occur between the observation and the action. A service with an atomic version check can reject stale writes. Screenshot and mouse input only provide separate observation and action steps. Specify the guarantees the interface can enforce.
 
-### 21.1.3 Preserving decision conditions during action
+### 21.1.5 Preserving decision conditions during action
 
 [Chapter 20](ch20_collective_reasoning.md) covers reaching an evidence-based decision. Here the question is how its conditions stay valid when acted on. The discussion uses the system boundary from [Chapter 3](../part1/ch03_agent_architecture.md) and the authorization and acceptance rules of [Chapter 12](../part3/ch12_action_execution.md). The focus is interaction at the adapter boundary. Controller safety requires separate evidence from model judgments.
 
@@ -439,6 +451,8 @@ If an A06 query also times out, retain the operation ID, target, payload digest,
 The controller uses one `EnvironmentAdapter` and chooses actions using only observations, action feedback, and query results. Fault names and full scoring state are hidden. Independent scoring checks actual fields, position, receipts, and precondition snapshots for committed actions. It counts rejected requests separately from effects and preserves unrecovered flags and null recovery times.
 
 The 200 trials record injected events, observations, actions, feedback, queries, and independent results. The local run supports closed-loop analysis in these fixtures. Real desktop use, robotics, asynchronous device control, and general planning under partial observability need their own validation. See [Part IX](../part9/index.md) for the implementation environments and tests.
+
+In Table 21.6 both closed-loop policies achieve 40/50 business successes, yet the two environments require 155 and 165 action requests. Equal completions conceal different control costs. A closer comparison separates recovery actions from information queries and checks for actions still capable of taking effect after a stop.
 
 ## Chapter summary
 

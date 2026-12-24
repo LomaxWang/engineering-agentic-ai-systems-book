@@ -2,15 +2,27 @@
 
 ## Abstract
 
-The benefits of a multi-agent system depend on how work is divided, how permissions are assigned, and who is accountable for delivering the result. Starting from a coordination failure in an enterprise policy-research assistant, this chapter distinguishes organizational topology, role responsibilities, and task allocation. It compares the conditions that favor supervisor-led and peer-to-peer topologies, role-based specialization, and market-based allocation. It then uses role contracts to define inputs, permissions, outputs, acceptance, and exit conditions, along with bounded budgets, delegation depth, and escalation rules. A worked comparison across twelve original policy tasks examines the benefits of parallel work, coordination overhead, and the responsibility and budget boundaries that apply after a failure.
+Multi-agent organizations allocate work, decision rights and responsibility for acceptance. This chapter derives limits on time savings from dependencies and resource constraints, compares supervisory, peer and market allocation, and examines coordination costs, completion time and takeover across twelve policy tasks.
 
 ## Keywords
 
 Role · Organizational structure · Delegation · Accountable role · Role contract · Task allocation · Coordination cost
 
-## 18.1 When a larger team brings no benefit
+## 18.1 Organization and the returns to collaboration
 
-### 18.1.1 A policy answer that never reached the applicant
+### 18.1.1 Task structure and the division of work
+
+A task graph describes dependencies between products. An organization specifies who can assign, perform and accept work. Allocation connects the two. A single role can process several nodes in sequence, while several workers can inspect the same artifact. The former reduces handoffs. The latter can expose omissions if reviewers have independent grounds for judgment and a rule for resolving disagreement. Node counts alone cannot determine team size.
+
+Three dimensions distinguish organizations. Centralized decision rights allow a supervisor to track progress and settle conflicts, but its processing capacity limits throughput. Distributed authority lets peers negotiate using local information and requires rules for shared resources. Assignments can be fixed or awarded through bids reflecting load and expected completion time. Bidding reallocates work while authority to accept the result follows the task contract. Centralized acceptance can coexist with dynamic bidding.
+
+### 18.1.2 Limits on parallel speedup
+
+Suppose total work is $W$, the longest dependency path takes time $L$, and each of $p$ identical workers processes one unit of work per unit time. Even without communication, completion takes at least $\max(W/p,L)$. Aggregate capacity gives the first bound and sequential dependencies give the second. Shared rate limits, waits and handoffs can further constrain parallelism.
+
+Suppose preparation takes 2 units, two independent checks take 6 and 4, and synthesis takes 3. Serial execution takes 15. Two workers can finish by time 11 if both checks start immediately after preparation. Adding 5 units of dispatch and handoff on the critical path raises completion time to 16. A third worker cannot shorten that fixed dependency chain. Assigning an independent review to that worker calls for measuring defects found and the cost of review.
+
+### 18.1.3 A policy answer that never reached the applicant
 
 An enterprise wants a policy-research and ticketing assistant. Employees submit expense facts. The assistant consults the specified policy version, explains eligibility, and prepares the draft ticket needed for further processing. The team initially assigns the work to one agent. It reads the task, retrieves policies, prepares an answer, checks the evidence, and delivers the result to the applicant. To improve reliability, the developers add research, preparation, and verification roles and let them discuss their work. This fictional case illustrates an organizational problem.
 
@@ -20,7 +32,7 @@ Three problems contributed to the failure. First, the task left the scope of res
 
 Another expert might contribute more explanation, but acceptance still requires an owner. Organizational design begins with who accepts a task, which work they can delegate, who determines whether the evidence suffices, who can close the task, and who must arrange the next step after a failure. Resolve these questions before choosing role names, conversation limits, or model sizes.
 
-### 18.1.2 Turning symptoms into checks
+### 18.1.4 Turning symptoms into checks
 
 To diagnose this kind of failure, fix the task and policy version, then examine the trace. An independent verifier may reread the original clause to catch omissions in a summary. Count a repeated read as wasted work only if it addresses no new question, uses the same version, and yields no new verification record. Two members who cite different policy versions can sound consistent while failing to coordinate.
 
@@ -410,6 +422,8 @@ Over the task order of Table 18.5, the peers take 40 extra ticks on the four sin
 The three-slot schedule for T12 follows directly from the dependencies and is outside Table 18.4. If the roles have the same read permissions and the three reads share no rate limit, raising single-agent concurrency can eliminate this waiting. If the sources must be read in isolated permission domains, the three-slot design becomes infeasible. Compare only designs that satisfy the required isolation.
 
 If read waiting is the bottleneck, compare single-agent and team concurrency first. If verification or material permissions are the bottleneck, revise the division of work. Keep inputs, budget ceilings, and acceptance criteria fixed across comparisons.
+
+In Table 18.4, peer coordination consumes 24 more work units than supervision but finishes the sequential batch 20 ticks sooner. Work and elapsed time rank the organizations differently. Start, wait and join records are needed to identify handoffs removed from the critical path. Passing 12/12 tasks with fixed answers controls for deliverable content without establishing any improvement in reasoning quality.
 
 ## Chapter summary
 
