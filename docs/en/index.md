@@ -4,9 +4,9 @@ Delegating a task to an agent leaves some decisions open until execution. An age
 
 ## Structure of the handbook
 
-![The nine parts progress from goals and model interaction through action, memory, coordination and runtime design to evaluation, applications and deployment. Operational evidence feeds back into design.](../images/Yu-FrontMatter-Fig01-EN.svg)
+![An agent interprets a task, plans, acts, verifies the outcome and updates memory. Verification can trigger replanning. The nine parts and their chapter ranges appear between this cycle and shared platform services. Engineering principles span all nine parts.](../images/Yu-FrontMatter-Fig01-EN.svg)
 
-*Fig. FM-1. From model interaction to production, test results and operational evidence inform the next design cycle.*
+*Fig. FM-1. The nine parts of the handbook and the agent execution cycle*
 
 ## Contents at a glance
 
