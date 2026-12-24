@@ -30,6 +30,14 @@ A seed controls only the designated random source. Remote models, external datab
 
 Chapter 37 checks the results with independent assertions. Chapters 38 and 39 connect the checks to fault regression and release gates.
 
+### 36.1.3 Equivalence between runs
+
+The first choice in comparing two runs is the object of comparison. Detecting packaging omissions requires matching file inventories and content digests. Checking whether the same rules governed an application may permit different temporary paths, run identifiers and wall-clock times. For scheduling studies, relative event order may be the most important evidence. Defining equality before execution prevents discrepancies from being dismissed after the fact.
+
+Consider two ticket receipts. Fresh databases may assign different internal identifiers to the same business object. A file comparison flags a difference, while dropping every identifier could conceal duplicate writes. Linking applications and receipts by business operation allows comparison of distinct ticket counts, ownership and final states. Internal identifiers can be renamed while reference relationships and cardinalities remain invariant.
+
+To localize variation, repeat the run in independent empty directories with identical materials, then replace one dependency or setting at a time. Business differences in the first comparison warrant investigation of residual state, implicit defaults and unrecorded inputs. Differences appearing only after substitution call for both resolved environments and the earliest divergence point.
+
 ## 36.2 Repository and module boundaries
 
 ### 36.2.1 Reading responsibilities from the directory structure
@@ -367,6 +375,8 @@ Include schema version, field meanings, success and rejection examples, allowed 
 The local `demo-1` uses `(tenant, task_id)` as the session key and binds the entire task digest. Incrementing `revision` alone does not authorize resume in the existing session. Use a fresh task ID and output or migrate explicitly. A public version protocol must define revision branching, settlement of old actions, and the point when new approval takes effect. Test those choices.
 
 Let independent operators retain their own reproduction records. The author can supply assets and explain expected evidence. If a run fails, keep its original conditions and before-and-after differences to distinguish ambiguous documentation, configuration mismatch, and defects.
+
+Archiving raw outputs separately from their comparison projections allows later checks when a projection omitted approval status. A single equality flag cannot recover discarded fields even if the original program version is known.
 
 ## Chapter summary
 

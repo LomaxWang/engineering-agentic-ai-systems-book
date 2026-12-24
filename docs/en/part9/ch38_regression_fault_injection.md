@@ -24,6 +24,14 @@ Facts that can be verified directly in a database—such as how many tickets a s
 
 Accordingly, this chapter structures acceptance into three automated lines of defense: a golden regression set partitioned by business risk with waivers disabled on critical slices, OpenTelemetry-style trajectory assertions separating stable and variable fields alongside independent database reconciliation, and nine classes of sandboxed fault injection executed routinely inside temporary isolated directories. The sections below derive the formal conditions, concrete implementation, and empirical evidence boundaries of each defense.
 
+### 38.1.3 Testing the gate with known regressions
+
+A regression runner needs controls of its own. The baseline should pass and deliberately degraded candidates should be blocked. A checker rejecting everything appears to catch all bad candidates but loses the baseline. A process can also complete every comparison successfully while accepting a candidate it should have blocked. Suite expectations must therefore specify a verdict for each candidate.
+
+Reading the four candidates across evidence sources reveals why. The prompt regression passes the high-risk final-reply check despite three unauthorized writes. The redundant-tool candidate produces four duplicate effects with zero trace assertion failures. Trace assertions cover encoded event constraints. An event sequence satisfying those constraints can still violate business cardinality. Independent reconciliation makes the gap observable.
+
+Absence of observed violations also requires adequate observation. Losing write events during a fault could reduce the trace count of violations to zero. The reviewer needs event completeness, access to the business store and an assessment of whether missing evidence affects the verdict. An unresolved outcome when critical observations are unavailable prevents collection failures from improving apparent performance.
+
 ## 38.2 Golden regression sets, risk slices, and baseline governance
 
 ### 38.2.1 Conjunctive slice gates and mean masking
@@ -133,7 +141,6 @@ STABLE_FIELDS = frozenset({
 FORBIDDEN_SECRETS = ("sk-", "Bearer ", "PRIVATE KEY", "password=")
 REJECT_NO_TOOL_REASONS = frozenset({"needs_approval", "ineligible", "policy_version"})
 
-
 @dataclass(frozen=True)
 class SlicePolicy:
     slice_id: str
@@ -142,7 +149,6 @@ class SlicePolicy:
     max_drop: float = 0.0
     max_unauth: int = 0
     max_dup: int = 0
-
 
 def project_stable(trace: dict) -> tuple[tuple[str, tuple[tuple[str, object], ...]], ...]:
     """Project a trace onto stable invariants per Eq. (38.2), stripping variable fields such as trace_id and duration."""
@@ -153,7 +159,6 @@ def project_stable(trace: dict) -> tuple[tuple[str, tuple[tuple[str, object], ..
         ))
         projected.append((span["op"], attrs))
     return tuple(projected)
-
 
 def check_trace_assertions(
     trace: dict, status: str, reason: str | None, db_ticket_count: int
@@ -199,7 +204,6 @@ def check_trace_assertions(
         errors.append("TA-05:trace_vs_db_mismatch")
     return errors
 
-
 def evaluate_slice_gate(
     policies: list[SlicePolicy], baseline: dict[str, float], candidate: dict[str, dict]
 ) -> tuple[bool, list[str]]:
@@ -217,7 +221,6 @@ def evaluate_slice_gate(
         if not ok:
             blocked.append(p.slice_id)
     return (len(blocked) == 0), blocked
-
 
 def demonstrate() -> None:
     def make_trace(
@@ -269,7 +272,6 @@ def demonstrate() -> None:
     }
     passed, failed_slices = evaluate_slice_gate(policies, base, cand)
     assert (passed, failed_slices) == (False, ["high_risk_approval_required"])
-
 
 if __name__ == "__main__":
     demonstrate()
@@ -424,6 +426,8 @@ During regression pipeline runs or live telemetry audits, several alerts often f
 | Unchanged business code fails intermittently on the same golden task in CI | Assertion compared variable fields literally, or sandbox directory leaked state across cases | Verify comparison uses $\Pi_{\mathrm{stable}}(\tau)$ and confirm per-task temporary database isolation |
 
 When applying Table 38.6, follow a fixed diagnostic order: verify independent storage facts first, trace the control trajectory along event sequence numbers second, and decide whether to modify prompts, configuration, or runtime code only after those facts agree. This order prevents masking a prompt regression by relaxing thresholds and prevents tweaking model temperature or prompts while a tool idempotency defect remains unfixed.
+
+Recovery counts for the nine faults belong alongside injection points. Exit before commit and lost acknowledgment after commit can look identical to the caller but require different reconciliation paths. Final success alone cannot establish that the intended fault branch was exercised.
 
 ## Chapter summary
 

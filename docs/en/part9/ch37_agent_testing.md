@@ -30,6 +30,14 @@ Success here requires exactly one durable target ticket with the manually specif
 
 The baseline tests use the sequential chain in Chapter 36. Queue tests cover the local persistent Board, role handoffs, and project closure. Test `ReplyGate` instance-local deduplication and durable Board receipts separately.
 
+### 37.1.3 Deriving assertions from duplicate tickets
+
+Two tickets for one business operation require a distinction among intent, attempts and effects. One intent may generate several network attempts, and the recipient may return the same receipt repeatedly. Requiring a single invocation rejects legitimate recovery. Checking only for a success response admits duplicates. The invariant concerns the correspondence between operations and durable objects.
+
+Three adjacent cases expose different errors. A fresh operation identifier should yield one ticket on completion. Resubmitting the same identifier and content should reuse the existing ticket. A separate operation explicitly initiated by the user with identical content should create another ticket where repeat applications are permitted. This third control exposes accidental merging by text alone. A further conflict arises when content changes under the original identifier. Silently returning the earlier success conceals the fact that the new request was never executed.
+
+Unit tests can exercise identifier and content comparisons. Integration tests can discard a response after commit and rebuild the client. An end-to-end check can read final tickets through an independent query interface. Additional layers provide little independent evidence if all read the same client cache.
+
 ## 37.2 The test pyramid and objects of assertion
 
 ### 37.2.1 Faster feedback with clear boundaries
@@ -403,6 +411,8 @@ Keep the failure trigger when reducing a test. Moving a post-commit lost reply b
 Run the nearest regression test first after repair, then the shared behavior suite. Include consumer and overall entry-point tests for dependency and schema changes. The original report ran the root suite and strict documentation build. Text editing need not recreate a model experiment, while execution changes need associated behavior evidence.
 
 For closure, record the trigger, responsible component, failing assertion, repaired revision, and passing report. List remaining coverage gaps. Stable IDs repair local duplicate creation, and remote idempotency expiration remains a separate condition. A preserved canceled state requires its own check for every in-flight action the real service can revoke.
+
+Preserving the earliest unexpected observation matters. Two tickets already present before retry cannot be explained by a change to retry logic. Duplicates appearing only after retry call for comparison of operation identifiers and durable receipts to distinguish a changed client key from failure to reuse the original result.
 
 ## Chapter summary
 
