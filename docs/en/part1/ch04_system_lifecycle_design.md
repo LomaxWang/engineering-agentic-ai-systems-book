@@ -775,6 +775,41 @@ The readiness review also checks consistency across documents. An ADR selects a 
 
 The review conclusion likewise uses pass, conditional pass, or return, with conditions bound to an owner and a date. The package can still change after entering implementation, but changes must go through impact analysis, update the affected materials, and notify all users; verbal synchronization is not enough.
 
+## 4.7 Quality attributes, risk, and evidence
+
+Lifecycle gates can be organized with quality-attribute scenarios. A quality attribute is not a free-standing adjective. It is an agreement about a class of operating conditions, the system response, and an acceptable result. For example, “recoverable” can mean that after a process restart the system continues from the last consistent checkpoint without repeating a confirmed external side effect. “Auditable” can mean that a reviewer can reconstruct a critical action from its goal, authorization, tool result, and state version.
+
+A quality-attribute scenario usually identifies a source, triggering event, operating condition, system response, and response measure. This turns a principle into a testable proposition. It also lets a team compare proof burdens. Design A may provide higher throughput while requiring more evidence about concurrent consistency. Design B may reduce throughput while making write isolation and replay easier. Quality attributes have no single ranking independent of task and risk.
+
+A simplified decision expression can help discuss risk. Let $p(e)$ be the likelihood of event $e$ and $L(e)$ its impact. Expected loss can be written as follows.
+
+$$
+\mathbb E[L]=\sum_e p(e)L(e).
+\tag{4.1}
+$$
+
+In a real system, there may be insufficient data to estimate $p(e)$ precisely. Equation (4.1) should therefore not be presented as false precision. Its purpose is to require discussion of the event, the basis for the likelihood estimate, the scope of impact, and mitigation. For low-frequency events with irreversible consequences, an average success rate is especially inadequate. Risk limits, hard gates, human approval, or controlled drills can restrict the consequences of such events.
+
+Evidence also has levels. A concept experiment can show that a mechanism merits further work under controlled conditions. A contract test can show that components interoperate at an interface. A representative task evaluation can describe behavior under a specified task distribution. A pre-production drill can test permissions, capacity, rollback, and handoff. Each level supports claims within its own scope. Passing unit tests cannot be written as proof that the complete system is reliable.
+
+Table 4.17 connects quality attributes, risk, and lifecycle evidence.
+
+<a id="tab-4-17"></a>
+
+**Table 4.17** Quality-attribute scenarios and lifecycle evidence
+
+| Quality attribute | Trigger condition | Observable response | Main evidence | What it does not establish |
+| --- | --- | --- | --- | --- |
+| Recoverability | Process interruption or unknown outcome | Continue from consistent state while preserving idempotency | Recovery tests, event trace, and side-effect verification | That every external system can recover automatically |
+| Auditability | A critical action requires investigation | Locate goal, principal, authorization, tool, and outcome | Complete event chain, versions, and access records | That complete records imply compliant behavior |
+| Reproducibility | An evaluation or incident must be reconstructed | Obtain comparable results from the same assets | Versions, configuration, environment, and raw output | That every model output will be identical |
+| Scalability | Concurrency or task volume increases | Keep latency, errors, and resource use within gates | Load tests, capacity model, and tail latency | That a small experiment predicts every production load |
+| Controllability | A risk event or permission change occurs | Restrict, pause, hand off, or roll back | Policy rejection, cancellation drill, and rollback record | That a stop button prevents every side effect |
+
+Quality attributes can trade off. Complete traces aid audit while increasing privacy and storage work. Higher concurrency can reduce waiting while increasing state conflicts. Stricter human confirmation can reduce high-impact errors while increasing handling time. A design decision should state the objects being traded, the protected risk, the cost, and compensating measures. Lifecycle gates require these decisions to leave reviewable evidence before the system's impact is expanded.
+
+This theoretical section also supplies interfaces for later chapters. Chapter 26 turns quality attributes into evaluation metrics. Chapter 27 measures capacity and latency. Chapter 28 verifies recovery after faults. Chapter 29 examines threats and permissions. Chapter 30 places evidence into continuous operation and change governance. Design principles therefore become a traceable line of argument rather than a list of slogans.
+
 ## Chapter summary
 
 The agentic system lifecycle extends the functional verification of a prototype into complete requirements on system evidence, action boundaries, and failure handling. Definition, architecture, build, evaluation, and deployment respectively establish goal accountability, control structure, runnable assets, acceptance evidence, and operational capability; every stage has entry criteria, exit artifacts, an owner, evidence, and a return path. Monitoring, change, and retirement after deployment keep feeding back into these stages.

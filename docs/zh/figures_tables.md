@@ -18,6 +18,7 @@
 | [表1.7](part1/ch01_agentic_ai_overview.md#tab-1-7) | 从失败现象定位修复对象 |
 | [表1.8](part1/ch01_agentic_ai_overview.md#tab-1-8) | 任务环境与主要系统要求 |
 | [表1.9](part1/ch01_agentic_ai_overview.md#tab-1-9) | 九篇内容与工程能力之间的衔接 |
+| [表1.10](part1/ch01_agentic_ai_overview.md#tab-1-10) | 决策变量与工程对象 |
 
 ## 第2章 从大语言模型到 AI 智能体
 
@@ -39,6 +40,7 @@
 | [表2.12](part1/ch02_from_llms_to_agents.md#tab-2-12) | 三路对照实验的任务级结果记录模板 |
 | [表2.13](part1/ch02_from_llms_to_agents.md#tab-2-13) | 六个工程层次承担不同责任 |
 | [表2.14](part1/ch02_from_llms_to_agents.md#tab-2-14) | 依据任务条件选择最小充分方案 |
+| [表2.15](part1/ch02_from_llms_to_agents.md#tab-2-15) | 模型—控制器—环境分层中的错误类型 |
 
 ## 第3章 智能体架构基础
 
@@ -59,6 +61,7 @@
 | [表3.11](part1/ch03_agent_architecture.md#tab-3-11) | 公共对象的主要生产章与消费章 |
 | [表3.12](part1/ch03_agent_architecture.md#tab-3-12) | 参考实现的组成与验证重点 |
 | [表3.13](part1/ch03_agent_architecture.md#tab-3-13) | 公共契约变更门禁 |
+| [表3.14](part1/ch03_agent_architecture.md#tab-3-14) | 控制结构在状态转移模型中的表示 |
 
 ## 第4章 智能体系统生命周期与设计原则
 
@@ -82,6 +85,7 @@
 | [表4.14](part1/ch04_system_lifecycle_design.md#tab-4-14) | 向 Ch28—30 的风险与治理交接 |
 | [表4.15](part1/ch04_system_lifecycle_design.md#tab-4-15) | 工程启动包的组成与验证重点 |
 | [表4.16](part1/ch04_system_lifecycle_design.md#tab-4-16) | 工程启动包就绪检查 |
+| [表4.17](part1/ch04_system_lifecycle_design.md#tab-4-17) | 质量属性场景与生命周期证据 |
 
 ## 第5章 提示与指令层级
 

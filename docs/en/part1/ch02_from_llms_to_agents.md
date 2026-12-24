@@ -800,6 +800,43 @@ Chapters 22–25 place the action loop within a runtime that supports sessions, 
 
 **Fig. 2.2** Six-stage engineering evolution from prompts to production governance
 
+## 2.7 The layered relation among model, controller, and environment
+
+The preceding sections discussed model output, tool feedback, and state management separately. Placed in one theoretical frame, they form three layers of responsibility. The model produces text or structured candidates from the current context. The controller restricts the request and determines state transitions from the goal, state, and policy. The environment returns observations through tools, users, or external services. Each layer can fail, and the nature of the failure differs.
+
+The model layer can be represented by a conditional distribution over candidate outputs.
+
+$$
+y\sim p_\theta(\,\cdot\mid c_t),
+$$
+
+Here $c_t$ is the context actually visible in one request, and $\theta$ denotes the model version and decoding configuration. The expression describes how a candidate is generated from an input. It does not establish that $y$ is a fact, an authorized action, or proof that the task is complete. The controller layer can be represented as follows.
+
+$$
+(r_t,s_{t+1})=C(g,s_t,y_t,o_t,\pi),
+$$
+
+Here $r_t$ is the permitted control result, $C$ is the controller, and $\pi$ contains authorization, budget, termination, and verification policies. The environment executes an allowed request and produces $o_{t+1}$. If the model proposes an unknown tool, the controller can reject the candidate and record a contract error. If a tool may already have executed while its result is unknown, the controller should retain the unknown state and arrange a lookup or handoff. Passing the error text to the model again does not by itself mean that the control layer has repaired the failure.
+
+This layering separates four errors that are often conflated. A model error concerns candidate content that does not match the current input. An interface error concerns a mismatch between a candidate and a tool contract. A state error concerns an inconsistent record of facts, versions, or progress. An objective error means that the acceptance condition does not express what the user actually needs. Several types can occur together, while their repair responsibilities usually belong to different components.
+
+Table 2.15 summarizes errors and evidence under the layered model.
+
+<a id="tab-2-15"></a>
+
+**Table 2.15** Error types in the model–controller–environment layers
+
+| Error type | Typical location | Observable signal | First repair target | What it does not establish |
+| --- | --- | --- | --- | --- |
+| Model error | Candidate content, arguments, or explanation | Conflict with known facts, schema, or task conditions | Context, model configuration, parsing, and verifier | That changing the model will remove system risk |
+| Interface error | Candidate and tool, version, or protocol | Unknown tool, missing field, type, or version error | Registry, adapter, contract, and rejection path | That the model understood the tool's actual capability |
+| State error | State update, version, or event reduction | Stale write, duplicate event, or summary overwriting evidence | State manager, idempotency, events, and recovery | That another explanation can repair authoritative state |
+| Objective error | Requirements, acceptance conditions, and action scope | Required format is met while the user goal is not | Task definition, confirmation flow, and responsible owner | That longer reasoning has clarified the goal |
+
+The layering also explains why “agent capability” cannot be assigned to one component. A model may improve candidate quality, a controller may improve constraint adherence, a tool may provide more reliable observations, and a verifier may reduce erroneous actions. System behavior is the combination of these components under a particular task distribution and resource budget. A capability statement should therefore name at least the model version, control policy, tool set, task distribution, budget, and judgment procedure.
+
+The layers also provide an experimental design principle. To estimate model capability, hold the controller, tools, and judgment procedure fixed. To evaluate a controller, hold the model fixed and use a deterministic model substitute or frozen configuration. To evaluate a tool adapter, use fixed candidates and positive and negative contract tests. If several layers change at once, the observed difference cannot be attributed to one change. Chapter 26 extends this principle into evaluation design and threats to validity.
+
 ## Chapter summary
 
 LLMs give agentic systems the ability to handle open-ended language and generate candidate solutions, but a model's knowledge, reasoning, instruction following, and self-reported confidence each have conditions and limits. Model output must be interpreted together with current state and authoritative evidence, tool requests must pass execution policy and permission checks, and action results must be verified through independent evidence. Feedback constitutes an engineering loop only when it genuinely changes state, the candidate set, and subsequent control branches; a loop must also have semantics for budget, cancellation, failure, escalation, and termination.

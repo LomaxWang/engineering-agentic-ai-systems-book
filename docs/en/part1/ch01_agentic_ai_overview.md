@@ -334,6 +334,47 @@ For the refund assistant, Part II addresses how to convert open-ended language i
 
 The dependencies run both ways. Task contracts constrain models, tools, and state. Runtime capacity and recovery in turn limit what behavior the system can promise. Evaluation and governance establish whether the evidence supports these promises. Each part examines a different aspect of the same system. Architectural choices need to account for functional benefits, resource costs, and added risks together.
 
+## 1.7 Rational choice and partially observable decisions
+
+The preceding control loop can also be understood through a more abstract decision model. Let $x_t$ be the environment state at time $t$, $o_t$ the observation actually available to the system, and $s_t$ the internal task state it retains. When the system cannot directly see $x_t$, $s_t$ is only a limited representation of the environment or a belief state annotated with evidence. A policy uses $s_t$ and the goal $g$ to propose an action, and the environment produces a new state and observation.
+
+$$
+x_{t+1}\sim P(\,\cdot\mid x_t,a_t),\qquad o_{t+1}\sim P(\,\cdot\mid x_{t+1}),\qquad s_{t+1}=U(s_t,a_t,o_{t+1}).
+\tag{1.3}
+$$
+
+Here $P$ is analytical notation for possible environmental change. An engineering system does not have to compute this probability model explicitly. Network delay, user input, and external business updates can make the same action produce different outcomes. The state update function $U$ should preserve known facts, sources, times, and unresolved items. If an unknown item is filled with a guess, the next policy loses the ability to recognize an information gap.
+
+A fully observable simplified task can choose the next step directly from the current state. A partially observable task requires a belief state $b_t$. It may be a probability distribution or a finite set of evidence-bearing states. A refund service may know an order identifier while remaining unable to determine whether the service accepted an application. The system can record “sent, outcome unknown, last lookup time, and operation identifier” and then choose whether to query, wait, or hand off. This engineering representation does not claim an exact probability. It retains the information required for action selection.
+
+In this book, rational choice means selecting an acceptable action under current evidence, goals, and constraints. It does not mean selecting the response with the highest model probability. If the expected value, cost, and risk of action $a$ are $V(a)$, $C(a)$, and $R(a)$, the system first forms a constrained action set.
+
+$$
+\mathcal A^*(s_t)=\{a\in\mathcal A_{\mathrm{allowed}}(s_t)\mid C(a)\leq C_{\max},\ R(a)\leq R_{\max}\}.
+\tag{1.4}
+$$
+
+Only then does the policy choose within the feasible set according to the task goal. Permissions and risk limits precede model preference. For a high-impact operation, human confirmation can be a precondition, and “awaiting confirmation” should be an explicit control result.
+
+Information acquisition is also an action. Searching, querying a status, asking for clarification, and reading a policy version may leave the business object unchanged while changing the system's judgment about later actions. Such information has value when it reduces decision-relevant uncertainty, changes the permitted action set, or supports independent verification. Retrieval without one of these effects adds cost and delay. This explains why an open research task may need several searches while stable field extraction may require only one restricted lookup.
+
+Table 1.10 maps decision variables to engineering objects.
+
+<a id="tab-1-10"></a>
+
+**Table 1.10** Decision variables and engineering objects
+
+| Theoretical variable | Question expressed | Engineering object | Common misuse |
+| --- | --- | --- | --- |
+| Environment state $x_t$ | What is the actual external state? | Business record, file system, sensor, or service state | Treating a model guess as authoritative |
+| Observation $o_t$ | What did the system observe this time? | Tool result, user message, test output, and timestamp | Recording an absent observation as a negative fact |
+| Internal state $s_t$ | Which facts and control progress are retained? | AgentState, sources, versions, budget, and unresolved items | Letting a summary overwrite source evidence |
+| Belief state $b_t$ | Which evidence-constrained judgments remain uncertain? | Confirmed, unknown, conflicting, and pending records | Compressing uncertainty into one Boolean |
+| Permitted action set | What may the current principal do in this state? | Tool registry, policy, and authorization reference | Relying only on the model to follow a prompt |
+| Termination condition | What evidence permits continuation, success, or handoff? | Acceptance assertions, budget, cancellation, and escalation states | Treating a model stop token as task completion |
+
+This model explains the relation among state, action, feedback, and constraints. It cannot prove that a model will reason correctly, and it cannot replace business rules, identity services, or external outcome verification. Its purpose is to expose the responsibilities that components and evidence must carry. Later chapters discuss state interfaces, plan representations, tool contracts, and acceptance mechanisms.
+
 ## Chapter summary
 
 Agentic control relates goals, observations, internal state, and actions so that a system can use information from execution to decide what to do next. Model capability affects the proposals, control structure governs choices and feedback, and autonomy determines what the system may execute on its own. Each requires separate design and evaluation.

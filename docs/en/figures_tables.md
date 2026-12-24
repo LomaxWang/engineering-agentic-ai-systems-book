@@ -18,6 +18,7 @@
 | [Table 1.8](part1/ch01_agentic_ai_overview.md#tab-1-8) | Task environments and their main system requirements |
 | [Table 1.9](part1/ch01_agentic_ai_overview.md#tab-1-9) | How the nine parts support the design of agentic AI systems |
 | [Fig. 1.3](part1/ch01_agentic_ai_overview.md#fig-1-3) | Relationship among the nine parts. Tests and observations from engineering practice inform architectural choices |
+| [Table 1.10](part1/ch01_agentic_ai_overview.md#tab-1-10) | Decision variables and engineering objects |
 
 ## [Chapter 2: From Large Language Models to AI Agents](part1/ch02_from_llms_to_agents.md)
 
@@ -39,6 +40,7 @@
 | [Table 2.13](part1/ch02_from_llms_to_agents.md#tab-2-13) | Six engineering layers carry different responsibilities |
 | [Table 2.14](part1/ch02_from_llms_to_agents.md#tab-2-14) | Choosing the minimal sufficient design based on task conditions |
 | [Fig. 2.2](part1/ch02_from_llms_to_agents.md#fig-2-2) | Six-stage engineering evolution from prompts to production governance |
+| [Table 2.15](part1/ch02_from_llms_to_agents.md#tab-2-15) | Error types in the model–controller–environment layers |
 
 ## [Chapter 3: Foundations of Agent Architectures](part1/ch03_agent_architecture.md)
 
@@ -59,6 +61,7 @@
 | [Table 3.11](part1/ch03_agent_architecture.md#tab-3-11) | Primary producing and consuming chapters for shared objects |
 | [Table 3.12](part1/ch03_agent_architecture.md#tab-3-12) | Components of the reference implementation and verification focus |
 | [Table 3.13](part1/ch03_agent_architecture.md#tab-3-13) | Shared contract change gates |
+| [Table 3.14](part1/ch03_agent_architecture.md#tab-3-14) | Control structures in the transition-system model |
 
 ## [Chapter 4: Agentic AI System Lifecycle and Design Principles](part1/ch04_system_lifecycle_design.md)
 
@@ -82,6 +85,7 @@
 | [Table 4.14](part1/ch04_system_lifecycle_design.md#tab-4-14) | Risk and governance handoff to Chapters 28–30 |
 | [Table 4.15](part1/ch04_system_lifecycle_design.md#tab-4-15) | Composition and verification focus of the engineering launch package |
 | [Table 4.16](part1/ch04_system_lifecycle_design.md#tab-4-16) | Engineering launch package readiness check |
+| [Table 4.17](part1/ch04_system_lifecycle_design.md#tab-4-17) | Quality-attribute scenarios and lifecycle evidence |
 
 ## [Chapter 5: Prompting and Instruction Hierarchies](part2/ch05_prompt_instruction_hierarchies.md)
 

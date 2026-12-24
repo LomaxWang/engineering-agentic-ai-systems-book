@@ -764,6 +764,45 @@ Contract governance should also prevent documentation and code from drifting apa
 | Rollback | How to recover if the new version fails | Dual-version or configuration rollback drill |
 | Acceptance | Which examples and chapters show the change works | Regression report and review record |
 
+## 3.7 Transition systems and architecture choices
+
+The four control structures can also be described with one transition-system model. Let $S$ be the set of task states, $A(s)$ the set of actions permitted in state $s$, $T$ the transition relation, and $O$ the set of observations. A controlled run can be represented as follows.
+
+$$
+s_t\xrightarrow[\ o_{t+1}\ ]{a_t}s_{t+1},\qquad a_t\in A(s_t).
+\tag{3.1}
+$$
+
+This notation places “what the system did” and “why it was allowed to do it” in one model. An action must produce a result while satisfying the current state's authorization, preconditions, budget, and version requirements. The transition relation may be deterministic or may depend on an external observation. When the result is unknown, the transition should enter a pending-verification state instead of moving directly to success or failure.
+
+The system also needs a set of invariants $I$. Examples include requiring an authorization reference for a write, preventing a cancelled task from producing a new external side effect, preventing a state version from moving backward, and preventing source-free summaries from replacing verified evidence. Every transition should satisfy the following condition.
+
+$$
+s_t\in I\quad\land\quad(s_t,a_t,o_{t+1},s_{t+1})\in T\quad\Longrightarrow\quad s_{t+1}\in I.
+\tag{3.2}
+$$
+
+Equation (3.2) expresses a safety and consistency condition the architecture is expected to preserve. It does not mean that the program has proved the condition. The implementation still needs schemas, policy checks, unit and contract tests, and replay validation. The theoretical model makes illegal successor states explicit and prevents a team from reducing every failure to the wording of a model response.
+
+The main difference among the four architectures is how $T$ is represented and who owns the choice. A reactive structure chooses a local action from the current state and observation. A planning–execution structure adds a plan and dependencies to the state. A fixed workflow represents legal transitions as a finite state graph. A layered structure decomposes one transition across time scales and responsibility domains. All four can share the same object contracts, and all must preserve the invariants.
+
+Table 3.14 maps the patterns to variables in the transition model.
+
+<a id="tab-3-14"></a>
+
+**Table 3.14** Control structures in the transition-system model
+
+| Control structure | Main state variables added | Who proposes the transition | How feedback takes effect | Typical invariant |
+| --- | --- | --- | --- | --- |
+| Reactive | Current facts, counters, and unresolved items | Current controller with a candidate | Directly changes the next candidate set | No repeated action without information gain |
+| Planning–execution | Plan, dependencies, step status, and revision version | Planner proposes, executor accepts step by step | Marks step results and triggers revision | Each step still satisfies current authorization |
+| Fixed workflow | Nodes, transition conditions, and node data | Workflow defines legal successors | Enters only defined branches | Cannot skip approval or required nodes |
+| Layered | Per-layer state, goal summaries, and resource leases | Each layer within its boundary | Lower-layer results are summarized by contract | Lower layer cannot rewrite the higher-level goal |
+
+This representation also explains the costs of architecture choices. Adding more information to state helps replay and global judgment while increasing the burden of versioning, privacy, and consistency. Making transitions more open helps adaptation while expanding the test space and termination risk. Distributing control across layers can isolate responsibility while adding interfaces, latency, and coordination cost. An architecture review should state which capability is enlarged and which new proof burden is introduced.
+
+The transition model also sets conditions for comparison. If two architectures use different state variables, tools, or termination rules, their results cannot be attributed directly to control structure. A fair comparison holds the goal, initial state, permitted actions, environmental feedback, resource budget, and acceptance rules fixed, then compares how each architecture represents and selects transitions. The adapter experiment in Section 3.5 and the evaluation protocol in Chapter 26 can both follow this condition.
+
 ## Chapter summary
 
 Agent architecture must first make clear the semantics and ownership of goals, state, requests, actions, results, and events. `Goal` fixes acceptance and boundaries, `AgentState` stores authoritative facts and control progress, `ModelRequest` isolates model provider differences, `ToolCall` expresses an action awaiting review, `ToolResult` records environmental facts, and `Event` provides causal and replay evidence. The six objects connect through identifiers, versions, and invariants, so that model proposals enter business state only after control and verification.
