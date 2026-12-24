@@ -469,9 +469,11 @@ Both groups share inputs and intended faults. Each uses its own acknowledgment a
 | Unresolved tasks | 0 | 4 |
 | Budget | Authoritative RPC requests 83/240 | Per-task sends are reported separately from the protocol budget |
 
-The protocol group attempted 84 requests and 83 receipts. The authority received 83 requests and charged them against the RPC budget. The lost request still counts as a send attempt. All 20/20 per-task acceptance checks passed. These include rejection exactly at expiry, rejection of stale renewal and overwrite, prevention of closure based on old verification, no repeated effect on replay, and continued verification after an executor exits with a durable candidate. The baseline's 8 completions characterize the application and fault script used here.
+Table 19.6 admits two readings. Along the timeline, an obsolete generation cannot renew a lease or overwrite a result after takeover, and an old verification cannot close a new candidate. These safeguards protect exclusive authority. A coordinator that never dispatches work also avoids conflict. Progress requires a second reading, tracing each task to its owner and state at the deadline.
 
-The records contain each task input, message schema, fault location, and state transition. Check state, failure reason, send and receipt attempts, recovery start, and unresolved outcomes for each task. Duplicate sends and duplicate business effects are distinct. Local SQLite state supplies neither real network identity checks nor multimaster replication.
+The protocol completed 18 tasks. Cancellation took effect before the candidate in T19, so accepting the late candidate would violate the cancellation. In T20 isolation lasted to the deadline and the owner could still record escalation. Both outcomes satisfy their respective termination conditions, giving 20/20 protocol acceptances and 18/20 business completions. If the T20 owner also lost access, escalation would lack an authoritative record and the outcome would remain unresolved.
+
+The protocol attempted 84 request transmissions and 83 acknowledgments. The 83 requests reaching the authority consumed the RPC budget. Retransmissions measure communication cost, whereas repeated effects measure business consequences. The simplified application completed eight tasks. The gap reflects the protocol as a whole under this fault schedule. Local SQLite cannot establish exclusive authority under multi-primary replication.
 
 See the [local study entry point in Chapter 36](../part9/ch36_reference_implementation.md#local-study-entry) for commands and reports. Tables 19.3–19.6 document the tasks, faults, and metrics.
 

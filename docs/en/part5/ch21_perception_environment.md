@@ -444,7 +444,9 @@ Each row of Table 21.6 contains five runs of ten tasks.
 | Grid O | 15/50 | 50/50 | 110 | 0 | 0 | 15 | 0 |
 | Grid C | 40/50 | 50/50 | 165 | 165 | 55 | 0 | 0 |
 
-C re-observes after button movement, overlays, and version changes and queries after delayed save or lost receipts. O follows its plan and stops after rejection, explicit failure, or an unknown result. Both avoid forbidden effects, with different observation and query costs. Action counts include recovery and cancel attempts. Device performance needs actual timing measurements.
+Both O and C met constraints in 50/50 runs per environment, yet business completions differed by 35 on the form and 25 on the grid. Shared atomic checks blocked stale requests. C could also gather evidence after rejection and resume some work that would otherwise stop. It incurred 155 new observations and 45 queries on the form and 165 observations and 55 queries on the grid. Action counts include recovery and cancellation attempts.
+
+Reflow can instantly put another button at the same coordinates. A shorter delay cannot establish identity from a continuous speed bound. Resolving the control again and comparing revisions at submission binds the action to the intended version. On the grid a new observation rules out some occupancy states. If the next cell might still be blocked, advancing lies outside the intersection of admissible actions. One observation repairs a reference, the other narrows a state set. Both rely on adapter information, and a virtual clock gives no physical braking margin.
 
 In A02 with seed 11, both stale writes were rejected. O stopped. C re-observed 4 times, relocated, and obtained one authorized submission. B06 and B07 are triggered by the second observation, which O never makes, so those slices do not offer recovery under identical realized faults.
 
