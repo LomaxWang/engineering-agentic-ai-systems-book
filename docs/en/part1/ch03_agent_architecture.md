@@ -2,15 +2,66 @@
 
 ## Abstract
 
-Agentic systems need more than models, tools, and state components: they need stable object semantics and control contracts so that different implementations can be composed, replaced, tested, and replayed. This chapter starts from interface disagreements in multi-developer work and shows that similar parameter names do not imply the same meaning, just as a parseable return format does not imply consistent error semantics. It then defines six shared objects—`Goal`, `AgentState`, `ModelRequest`, `ToolCall`, `ToolResult`, and `Event`—and explains the fields, producers, consumers, invariants, privacy levels, and extension boundaries of each. On the same ticket task, the chapter compares how reactive, plan-and-execute, fixed-workflow, and hierarchical architectures allocate control, represent state, use feedback, and terminate, and presents a minimal synchronous loop with step, budget, authorization, and verification checks. For cross-component operation, it develops trace, error, and termination contracts covering success, failure, pending approval, pending input, cancellation, budget exhaustion, and verification failure. Finally, an adapter-replacement protocol, deterministic replay, and a shared reference architecture connect object contracts, control logic, and verifiable evidence, laying the groundwork for the later chapters on asynchronous scheduling, persistent sessions, and production runtimes.
+An agent architecture assigns the authority to propose actions, change state, and confirm outcomes. A transition model relates reactive control, planning and execution, fixed workflows, and layered control. It distinguishes safety invariants from conditions for progress. A ticketing system illustrates how compatible formats can conceal conflicting semantics. Six shared objects express the contracts between producers and consumers. A synchronous loop, adapter substitution, and deterministic replay expose the implications of these architectural choices for errors, termination, and verification.
 
 ## Keywords
 
 Agent architecture · Shared contract · State management · Tool call · Event trace · Adapter
 
-## 3.1 How interface disagreements keep runnable modules from merging
+## 3.1 Control structures and state transitions
 
-### 3.1.1 Six implementations that each work but cannot run together
+### 3.1.1 Action selection and permitted transitions
+
+Three relationships connect perception to action. Information flow determines which facts a policy can observe. Control flow determines which component can initiate the next step. Trust boundaries determine whose reports can update authoritative state. All three can meet at one interface. A model can read a tool description and propose a call, while an executor retains the authority to issue it and evidence from the external service establishes the outcome.
+
+Let $S$ denote the task states, $A$ the actions, $A(s)$ the actions permitted in state $s$, and $O$ the observations. The relation $T\subseteq S\times A\times O\times S$ specifies the permitted steps. The policy selects an admissible action. The observation that actually arrives further constrains the successor state.
+
+$$
+(s_t,a_t,o_{t+1},s_{t+1})\in T,\qquad a_t\in A(s_t).
+\tag{3.1}
+$$
+
+The transition-system model is related to a finite-state machine, but the two should not be equated. A finite-state machine is useful for discrete, finite business processes with explicit transition conditions. Agent task state may also contain dynamic facts, external evidence, plan versions, resource counters, and uncertain outcomes. A system can represent critical control phases as a state machine while storing richer task state in a separate object. The state machine constrains legal phase changes. The state object retains data needed for decisions. Versions and events connect the two.
+
+### 3.1.2 Safety and progress
+
+Let $I\subseteq S$ contain the states satisfying a specified condition. To establish that all reachable states belong to $I$, first show that every permitted initial state belongs to $I$. Then show that each permitted step preserves membership.
+
+$$
+s_t\in I\quad\land\quad(s_t,a_t,o_{t+1},s_{t+1})\in T\quad\Longrightarrow\quad s_{t+1}\in I.
+\tag{3.2}
+$$
+
+Consider a requirement that every write be authorized. If state records only current permissions, a later expiry obscures whether an earlier write was authorized. A guard on the dispatch transition can check permission and retain evidence tied to the object, arguments, and time of execution. Once cancellation takes effect the controller can bar new writes. A previously dispatched request may still commit remotely. A blanket prohibition on all subsequent commits would exceed what the local controller can guarantee.
+
+Safety rules out forbidden behavior. Even if every step preserves Eq. (3.2), a controller may alternate forever between two legal states. Suppose each nonterminal iteration consumes at least one unit of a finite, nonrenewable integer budget and every step returns or times out in finite time. The initial budget then bounds the number of iterations. If a wait for human input consumes no steps and has no deadline, the argument bounds only active computation. Neither timely completion nor goal attainment follows.
+
+Architectural invariants can be classified by what they protect. Safety invariants constrain relations among principals, resources, and actions, such as preventing an unauthorized principal from submitting a write. Consistency invariants constrain versions, event order, and side effects, such as preventing one logical request from creating duplicate records. Task invariants preserve the user goal and process conditions, such as preventing a pending-verification state from being marked successful. Resource invariants limit steps, time, and cost. Each invariant needs an explicit checking point and failure response. Keeping all invariants in prompt text makes them difficult to test independently and does not ensure that an executor will enforce them.
+
+### 3.1.3 Decision horizon and allocation of control
+
+A reactive policy chooses the next step from current state. A planner represents dependencies and anticipated effects across several steps. A workflow constrains the paths available, while layering assigns decisions to different levels. Two systems can share the same authorization rules yet search for future paths differently. Comparing them requires distinguishing shared constraints from private policy state.
+
+Table 3.1 maps the patterns to variables in the transition model.
+
+<a id="tab-3-1"></a>
+
+**Table 3.1** Control structures in the transition-system model
+
+| Control structure | Main state variables added | Who proposes the transition | How feedback takes effect | Typical invariant |
+| --- | --- | --- | --- | --- |
+| Reactive | Current facts, counters, and unresolved items | Current controller with a candidate | Directly changes the next candidate set | Repetition stays within the specified limit |
+| Planning–execution | Plan, dependencies, step status, and revision version | Planner proposes, executor accepts step by step | Marks step results and triggers revision | Each step still satisfies current authorization |
+| Fixed workflow | Nodes, transition conditions, and node data | Workflow defines legal successors | Enters only defined branches | Cannot skip approval or required nodes |
+| Layered | Per-layer state, goal summaries, and resource leases | Each layer within its boundary | Lower-layer results are summarized by contract | Lower layer cannot rewrite the higher-level goal |
+
+This representation also explains the costs of architecture choices. Adding more information to state helps replay and global judgment while increasing the burden of versioning, privacy, and consistency. Making transitions more open helps adaptation while expanding the test space and termination risk. Distributing control across layers can isolate responsibility while adding interfaces, latency, and coordination cost. An architecture review should state which capability is enlarged and which new proof burden is introduced.
+
+The value of a shared contract depends on its producers and consumers. Producers provide objects with valid semantics and sources. Consumers verify versions, constraints, and invariants. Contract upgrades must account for old consumers, event replay, and historical data, not only whether the current model request parses. A field can keep its name while changing meaning. Syntax tests may pass even though business behavior has changed. A field registry should therefore record semantics, authoritative writer, privacy level, compatibility rules, and failure consequences.
+
+## 3.2 How interface disagreements keep runnable modules from merging
+
+### 3.2.1 Six implementations that each work but cannot run together
 
 Imagine six developers implementing a ticket agent in parallel. The task is to look up organizational policy, generate a ticket draft from the user's description, and request approval when a high-privilege operation is needed. Each developer's demo works on its own, yet merging them produces systematic conflicts. One developer names the tool parameter `ticket_id`, another uses `caseId`; one returns the string `"ok"`, another returns the Boolean `true`, and a third returns an object containing `status`, `data`, and `error`.
 
@@ -20,7 +71,7 @@ State fields have no shared definition either. One implementation uses `done=tru
 
 These differences strip independently runnable modules of shared semantics once they are integrated: fields no longer pass between components reliably, errors cannot be handled uniformly, and state cannot be advanced with confidence. For multiple components to work together, interface agreement cannot stop at field names and serialization formats. It must also specify semantic ownership, state invariants, and cross-component processing rules.
 
-### 3.1.2 Surface format problems conceal semantic ownership problems
+### 3.2.2 Surface format problems conceal semantic ownership problems
 
 Batch-renaming `caseId` to `ticket_id` fixes only some of the syntactic conflicts. The team must also answer who generates this identifier, whether it is globally unique, whether it may be empty, whether it contains personal information, whether it stays the same across retries, and whether an identifier returned by a tool may overwrite the one in state. Without these constraints, identical field names can still express different concepts.
 
@@ -30,7 +81,7 @@ An error is not free text appended to a normal result. Errors need a category, a
 
 Field ownership is the most critical issue. A model can propose tool arguments, but it cannot write "authorization approved"; a tool can report an external result, but it cannot decide that the whole task succeeded; a verifier can judge goal conditions, but it cannot expand the budget on its own authority. Every field needs a unique or controlled authoritative producer, and other components may only propose candidates or request changes through events.
 
-### 3.1.3 Shared contracts connect components, tests, and organizational responsibility
+### 3.2.3 Shared contracts connect components, tests, and organizational responsibility
 
 A shared contract is a testable agreement among components covering object structure, field semantics, invariants, versions, errors, and extension rules. It is not a class in a particular programming language, nor a direct mirror of any one model provider's API. Python data classes, TypeScript types, and JSON Schema can each implement the same contract, provided they keep the same semantics and pass the same examples.
 
@@ -40,15 +91,11 @@ Contracts also provide a test boundary. A team can construct missing fields, ill
 
 Finally, contracts link technical fields to responsibility. Privacy level determines whether logs may store original values, authorization fields determine who may write, and termination records determine who takes over a failed task. An architecture is not a collection of component boxes but an arrangement of how control and evidence flow between components.
 
-### 3.1.4 The analytical path of this chapter
+Six shared objects separate these responsibilities. Their semantics and writers determine how different control structures can use them on the same task.
 
-The chapter first defines six minimal shared objects, then compares four control structures, and then establishes trace, error, and termination contracts. The adapter experiment tests whether these contracts can isolate model differences, while the reference architecture organizes objects, components, and trust boundaries into a foundation that later chapters can reuse.
+## 3.3 Six shared objects and their field semantics
 
-The analysis starts from a minimal synchronous loop for a single task so that the input, decision, execution, and state change of each step remain clearly observable; on that basis it explains control semantics and deterministic replay. Building on these foundational semantics, Chapter 22 extends to asynchronous workers, queue scheduling, and resource governance; Chapter 23 discusses persistent cross-process sessions, event state machines, and recovery; and Chapter 24 addresses streaming output and user interruption. This progression lets later runtime capabilities reuse the same set of objects and control boundaries.
-
-## 3.2 Six shared objects and their field semantics
-
-### 3.2.1 Contract design starts from semantics, not a field list
+### 3.3.1 Contract design starts from semantics, not a field list
 
 A reusable object must state at least its purpose, producer, consumers, required fields, invariants, sensitivity, version, and failure modes. A list of field names and types alone cannot show where values come from or when they are valid, nor can it stop a component from writing facts that do not belong to it. A shared object should define semantics first and only then choose a concrete representation such as JSON, a database table, or a language type.
 
@@ -58,9 +105,9 @@ Objects must also distinguish core fields from extension fields. Core fields are
 
 Privacy level is part of the contract. This chapter uses a four-level example classification—public, internal, confidential, and restricted—and real projects should map it to organizational policy. Logs and events store identifier references rather than sensitive originals by default; before restricted data enters a model request, the team must confirm that the model endpoint, region, retention policy, and purpose are all authorized.
 
-<a id="tab-3-1"></a>
+<a id="tab-3-2"></a>
 
-**Table 3.1** Responsibilities and core fields of the six shared objects
+**Table 3.2** Responsibilities and core fields of the six shared objects
 
 | Object | Primary responsibility | Authoritative producer | Primary consumers | Core fields | Key invariants | Default privacy level |
 | --- | --- | --- | --- | --- | --- | --- |
@@ -71,7 +118,7 @@ Privacy level is part of the contract. This chapter uses a four-level example cl
 | `ToolResult` | Records the tool's actual return and side-effect state | Tool adapter | State manager, verifier, controller | `call_id`, `outcome`, `data_ref`, `error`, `side_effect`, `retry`, `evidence` | Must correspond to a recorded call and cannot be fabricated by the model | Confidential or restricted |
 | `Event` | Records what has changed and its causal relationships | Authoritative components | Event store, monitoring, replayer | `event_id`, `event_type`, `occurred_at`, `producer`, `correlation_id`, `causation_id`, `payload_version` | Cannot be rewritten in place after appending | Highest level of its payload |
 
-### 3.2.2 Goal fixes the objective and acceptance boundary
+### 3.3.2 Goal fixes the objective and acceptance boundary
 
 `Goal` describes the observable result the system must reach, not a broad wish. The ticket task can be stated as "generate an unsubmitted ticket draft from current policy and the information the user provides, and finish once the draft fields pass verification"; the success criteria include a valid policy source, complete required fields, the ticket remaining in draft state, and no unauthorized submission action.
 
@@ -81,7 +128,7 @@ The invariant of a goal is that the model cannot expand it on its own. The model
 
 A goal also should not be tied too tightly to implementation steps. Requiring a call to a particular vendor's interface is plan or workflow configuration, not the business goal itself. Separating goal from implementation lets a team compare different architectures and adapters without changing the meaning of acceptance.
 
-### 3.2.3 AgentState connects business facts and control progress
+### 3.3.3 AgentState connects business facts and control progress
 
 `AgentState` is the explicit state of the current task and is not the same as conversation history. It contains at least business facts, control status, authorization status, budget, error summaries, the current plan reference, and a version. Business facts come from authoritative tools or confirmed user input, control state comes from the controller, and authorization state comes from identity or approval services; the model may not write these fields freely.
 
@@ -91,7 +138,7 @@ State updates follow the sequence of reading a version, validating events, and w
 
 State summaries must be kept apart from raw evidence. A task summary generated by a model can help construct context, but it cannot overwrite tool results, authorization events, or budget counts. If a summary conflicts with events, the system follows authoritative events and business queries and records the summary inconsistency as an observable error.
 
-### 3.2.4 ModelRequest isolates model provider differences
+### 3.3.4 ModelRequest isolates model provider differences
 
 `ModelRequest` expresses one constrained cognitive task that the controller wants the model to perform. `messages` contains the system policy, user input, and evidence view needed for the current step; `capabilities` states whether text generation, structured output, or tool proposals are required; `allowed_tools` exposes only the tools permitted by the current state; `output_schema` specifies the proposal structure; `budget` limits tokens, calls, or time; and `model_ref` points to a logical model configuration and available version information.
 
@@ -101,7 +148,7 @@ Request construction follows the principle of minimal disclosure. The controller
 
 A model response is not one of the six shared fact objects; it is a proposal result produced by the adapter. Tool proposals are parsed and structurally validated to form a `ToolCall` awaiting review, which can execute only after passing policy checks; answer proposals also need the corresponding factual and output checks before display. This prevents provider-specific response structures from leaking into the controller and business state.
 
-### 3.2.5 ToolCall expresses an action request not yet finally executed
+### 3.3.5 ToolCall expresses an action request not yet finally executed
 
 `ToolCall` expresses an action request the controller is preparing to hand to the policy layer for review. `tool_name` must come from a versioned registry, `arguments` must pass the tool's input schema, `authorization_ref` points to authorization evidence for the current principal and action scope, and `timeout_ms` specifies the execution window. Write operations should also carry an `idempotency_key` to identify duplicate submissions of the same logical action.
 
@@ -111,7 +158,7 @@ Arguments need to distinguish whether they come from the user, a tool query, the
 
 The model should not set timeouts at will. The tool registry supplies defaults and upper bounds, the controller may choose within the permitted range, and the adapter must report a timeout result together with side-effect state. For non-idempotent writes, a timeout usually enters unknown outcome rather than automatic retry.
 
-### 3.2.6 ToolResult records environmental facts and retry semantics
+### 3.3.6 ToolResult records environmental facts and retry semantics
 
 `ToolResult` can be produced only by the adapter that executed the tool or by a trusted simulator, and it must reference an existing `call_id`. `outcome` distinguishes success, rejection, temporary failure, permanent failure, timeout, and unknown outcome; `data_ref` points to a normalized result or controlled storage; `error` uses the shared error object; `side_effect` describes whether no side effect occurred, one occurred, one occurred partially, or the state is unknown; and `retry` states whether retry is permitted and under what conditions.
 
@@ -121,7 +168,7 @@ The error object contains at least a stable error code, a category, a source, re
 
 `evidence` stores the operation identifier, object version, checksum, or query reference supporting the result. The verifier relies on this evidence to check success criteria rather than trusting the model's retelling of the result. If evidence is insufficient, the task may remain in progress or enter verification failure; it must not be declared successful just to end the loop.
 
-### 3.2.7 Event provides the basis for ordering, causality, and replay
+### 3.3.7 Event provides the basis for ordering, causality, and replay
 
 `Event` records facts that have already happened, such as goal creation, rejection of a proposal, tool call start, tool return, approval completion, state update, and task termination. Events have append semantics; if an earlier event is wrong, a correcting event should be appended that references the corrected item rather than editing history in place. CloudEvents provides a set of common context attributes for cross-system events, and this chapter draws on its event identifier, source, and type design [2](#ref-3-2). The payload version in this chapter is defined separately by the shared contract and must not be confused with CloudEvents' specification version `specversion`; implementations also need not adopt the same transport binding.
 
@@ -131,7 +178,7 @@ Event time distinguishes at least occurrence time from recording time. In a dist
 
 Event payloads use versioned schemas and follow data minimization. The event store is not an unlimited log warehouse; restricted fields should use references, hashes, or redacted values, with access and retention controlled by policy. When the evidence needed for replay conflicts with privacy requirements, resolve it through layered storage and permissions rather than copying all raw content into events.
 
-### 3.2.8 How the six objects form consistent task semantics
+### 3.3.8 How the six objects form consistent task semantics
 
 The six objects divide information and control responsibilities within the loop. `Goal` defines success and boundaries, `AgentState` stores current facts and control progress, and `ModelRequest` constructs a limited view from both; tool proposals become a `ToolCall` after structural validation, the environment's return after authorized execution is normalized into a `ToolResult`, and every change that has occurred leaves evidence as an `Event`. Results update state and influence the next request; the verifier uses the goal, state, and result evidence to judge whether termination conditions are met, and the controller performs the corresponding transition.
 
@@ -141,17 +188,17 @@ Contract versions follow compatibility principles. Adding optional extension fie
 
 A complete ticket example produces all six objects at once. The main text explains the design rationale through field tables, object relationships, and key fragments. In implementation, machine-readable definitions can be kept together in `agent_contracts.json` and paired with positive and negative schema validation examples. The two forms of expression complement each other: the text helps readers understand why the fields exist, while the machine-readable contract constrains different implementations to interpret those fields consistently.
 
-### 3.2.9 The field registry fills in types, requiredness, and extension rules
+### 3.3.9 The field registry fills in types, requiredness, and extension rules
 
-An object-level overview cannot replace a field-level registry. Implementers need to know whether an array may be empty, what format time uses, which object a reference points to, and whether a missing field rejects the object or takes a default value. Table 3.2 gives the shared minimum fields, and domain extensions should be registered in a namespace.
+An object-level overview cannot replace a field-level registry. Implementers need to know whether an array may be empty, what format time uses, which object a reference points to, and whether a missing field rejects the object or takes a default value. Table 3.3 gives the shared minimum fields, and domain extensions should be registered in a namespace.
 
 "Required" means the field must exist and satisfy its constraints before the object crosses a shared boundary; it does not mean the model must generate that field. `authorization_ref` is added by the controller from identity and approval status, `event_id` is generated by the event component, and `side_effect` is filled in by the tool adapter from the actual execution result. Source and type together prevent the model from fabricating system facts.
 
 Privacy level is raised but never lowered according to the field's actual content. If `messages` contains personal information, the whole request should be handled as restricted data; although `data_ref` is only a reference, it may still expose object relationships and remains confidential at minimum. Extension fields inherit the highest level of their object and of the data they reference.
 
-<a id="tab-3-2"></a>
+<a id="tab-3-3"></a>
 
-**Table 3.2** Field registry for the six shared objects
+**Table 3.3** Field registry for the six shared objects
 
 | Object.field | Type | Required | Authoritative source | Primary consumers | Minimum constraint | Privacy | Extension rule |
 | --- | --- | --- | --- | --- | --- | --- | --- |
@@ -195,7 +242,7 @@ Privacy level is raised but never lowered according to the field's actual conten
 | `Event.causation_id` | Nullable reference | No | Event component | Replayer | Usually required for non-initial events | Internal | Points to an event or command |
 | `Event.payload_version` | Semantic version | Yes | Schema registry | All consumers | Corresponds to the payload schema | Internal | Reject on incompatible major version |
 
-### 3.2.10 A complete object lifecycle shows how contracts cooperate
+### 3.3.10 A complete object lifecycle shows how contracts cooperate
 
 When the ticket task starts, the entry component creates a `Goal` from user confirmation, the state manager creates an `AgentState` at version 0, and the event component appends `task.started`. After checking that the goal and state are consistent, the controller constructs the first `ModelRequest` from the necessary facts, permitted tools, and budget, and records a request event.
 
@@ -215,9 +262,9 @@ This lifecycle shows that the six objects are not six isolated pieces of data. E
 
 The six objects answer what passes between components and who writes it. What remains is who decides the next step, when to stop, and how to adjust actions according to environmental feedback. These are the core questions that control structures must address.
 
-## 3.3 Four control structures and the minimal loop
+## 3.4 Four control structures and the minimal loop
 
-### 3.3.1 A common ticket task as a comparable baseline
+### 3.4.1 A common ticket task as a comparable baseline
 
 To avoid giving different architectures an advantage by assigning them different tasks, this section uses one task throughout: "look up the current policy and generate an unsubmitted ticket draft." Inputs include the user's question, an authenticated principal identifier, and the current tool registry; the permitted tools are only `search_policy`, `get_user_context`, and `create_ticket_draft`; submitting or publishing the ticket is prohibited. Success requires a valid policy source, complete required draft fields, a draft principal matching the user, and confirmation by the verifier that no submission side effect occurred.
 
@@ -227,11 +274,11 @@ Architectures cannot be compared only on whether they complete the smooth exampl
 
 In this chapter, architecture means control structure, not a specific framework. The same framework can implement several structures, and the same structure can be implemented in different languages and runtimes. The choice should rest on the determinism of the task path, environmental change, action risk, verifiability, and the team's operational capability rather than on the popularity of a library.
 
-The four structures in Table 3.3 are ideal types for comparison, not mutually exclusive product categories. A system can constrain its main path with a fixed workflow, use reactive selection within one node, or organize several controllers with a layered structure. Comparison should examine separately who decides the next step, who owns state, which transitions are permitted, how feedback changes later actions, and who determines termination. This makes the control mechanisms explicit and avoids inferring system behavior from labels such as “agent” or “workflow.”
+The four structures in Table 3.4 are ideal types for comparison, not mutually exclusive product categories. A system can constrain its main path with a fixed workflow, use reactive selection within one node, or organize several controllers with a layered structure. Comparison should examine separately who decides the next step, who owns state, which transitions are permitted, how feedback changes later actions, and who determines termination. This makes the control mechanisms explicit and avoids inferring system behavior from labels such as “agent” or “workflow.”
 
 Classical agent research established a foundational vocabulary around perception, action, autonomy, and rational behavior [10](#ref-3-10)[9](#ref-3-9). This chapter builds on that foundation with a focus on software architecture, translating those capabilities into component responsibilities, object contracts, and observable control flow, without defining any single implementation pattern as the only form of agent.
 
-### 3.3.2 Reactive architectures choose the next step directly from the current state
+### 3.4.2 Reactive architectures choose the next step directly from the current state
 
 A reactive architecture selects the next action from current observations and state without generating a complete plan in advance. The controller assembles the goal, state, and permitted tools into a `ModelRequest`, the model proposes one candidate, and after execution and feedback update the state, the next round of selection begins. Classical layered reactive thinking emphasizes a tight connection between perception and action to handle changing environments; Brooks' layered control research is an early representative [1](#ref-3-1).
 
@@ -243,7 +290,7 @@ ReAct interleaves reasoning with action observations and is a representative of 
 
 The limitation is that local choices may lack global coordination. A model may oscillate between two tools, repeatedly collect information it already has, or pursue a reasonable next step while forgetting the total budget. The controller must therefore provide goal checks, repetition detection, and step and budget limits; complex tasks may also need explicit plans or layered structures.
 
-### 3.3.3 Plan-and-execute architectures form a plan first and revise it step by step
+### 3.4.3 Plan-and-execute architectures form a plan first and revise it step by step
 
 A plan-and-execute architecture separates "deciding the overall steps" from "executing the current step." A planner generates a plan with dependencies from the goal and initial state, an executor calls tools item by item, and a verifier checks each result and triggers replanning when necessary. The plan is a revisable proposal, not a batch execution permit that bypasses permissions.
 
@@ -255,7 +302,7 @@ Belief–desire–intention (BDI) research uses explicit cognitive states to dis
 
 Planning also introduces plan staleness, revision cost, and error propagation. A model-generated plan may reference nonexistent tools, changes in the execution environment can invalidate later steps, and an overly detailed plan can constrain necessary adaptation. The controller needs to define when to revise locally, when to replan globally, and when to stop, and to ensure that every execution step still undergoes independent permission and contract checks.
 
-### 3.3.4 Fixed workflows control the path with predefined state transitions
+### 3.4.4 Fixed workflows control the path with predefined state transitions
 
 Designers specify the nodes, conditions, and legal transitions of a fixed workflow in advance. The model may classify or generate fields at certain nodes, but it cannot freely change the backbone process. The ticket task can be fixed into states such as identity verified, policy lookup, field extraction, missing-information confirmation, draft creation, result verification, and end.
 
@@ -265,7 +312,7 @@ Workflows do not exclude LLMs. At the "field extraction" node, a model can map n
 
 The limitation is that situations outside the flow require explicit design. New policies or new tools may require modifying the state graph, the number of branches grows with exceptions, and open-ended tasks are hard to enumerate in advance. The system should hand unmatched input to a person or enter an exploration flow with separately defined permissions and budget limits, rather than reintroducing unconstrained decisions in a default branch with no defined control rules.
 
-### 3.3.5 Hierarchical architectures separate goal, coordination, and execution responsibilities
+### 3.4.5 Hierarchical architectures separate goal, coordination, and execution responsibilities
 
 A hierarchical architecture divides the system into levels with different time scales and abstraction levels. The upper level owns goals, strategy, and task decomposition; the middle level coordinates subtasks and resources; the lower level handles concrete tool calls and local feedback. Each level communicates only through explicit interfaces: lower-level execution cannot rewrite upper-level goals, and upper levels should not bypass execution-layer permissions.
 
@@ -275,9 +322,9 @@ Hierarchy suits systems whose goals span multiple subdomains, whose tool count i
 
 Hierarchy increases the number of interfaces and coordination overhead. With too many levels, a simple query may pass through multiple forwards and error responsibility becomes hard to locate; models at different levels may also produce conflicting decisions. Teams should introduce levels only where distinct responsibilities, rates of change, or trust boundaries genuinely exist, and should define shared contracts for cross-level commands, results, and errors.
 
-<a id="tab-3-3"></a>
+<a id="tab-3-4"></a>
 
-**Table 3.3** Comparison of the four control structures on the same ticket task
+**Table 3.4** Comparison of the four control structures on the same ticket task
 
 | Dimension | Reactive | Plan-and-execute | Fixed workflow | Hierarchical architecture |
 | --- | --- | --- | --- | --- |
@@ -290,7 +337,7 @@ Hierarchy increases the number of interfaces and coordination overhead. With too
 | Preferred scenarios | Short tasks, frequent feedback, incrementally verifiable | Many steps, clear dependencies, plan review needed | Stable processes, high compliance, limited exceptions | Multiple subdomains, multiple teams, or multiple time scales |
 | Poor fit | Long dependency chains that need global optimization | Simple, fixed tasks | Open-ended exploration with paths hard to enumerate | Small tasks or responsibilities that cannot be cleanly layered |
 
-### 3.3.6 Open control should not be introduced when a fixed process suffices
+### 3.4.6 Open control should not be introduced when a fixed process suffices
 
 To decide whether agentic control is needed, first ask whether the task path is already stable. If the steps, branches, tools, and exceptions can all be listed explicitly by business rules, a fixed workflow is usually easier to test and maintain. A model can serve as a language processor inside a node without holding control over the next step of the whole process.
 
@@ -306,7 +353,7 @@ Architecture choices can be combined in layers. A stable backbone uses a workflo
 
 **Fig. 3.2** Comparison of reactive, plan-and-execute, fixed workflow, and hierarchical architectures
 
-### 3.3.7 The minimal loop retains the essential control responsibilities
+### 3.4.7 The minimal loop retains the essential control responsibilities
 
 The minimal loop below compresses one task run into a few key steps, emphasizing the order among budget checks, model proposal parsing, tool authorization, result verification, and state termination. Infrastructure such as data classes, storage, and networking connects through ports and does not affect the control semantics shown here.
 
@@ -358,7 +405,7 @@ The loop first checks cancellation, budget, and step count, then constructs the 
 
 This order is not the only possible implementation, but the essential responsibilities cannot be omitted. If the permission check comes after tool execution, protection comes too late; if the model can directly return `state.is_terminal=true`, it bypasses the verifier; if the budget is checked only after the call, the system may already have overspent. The value of the minimal loop is that it displays these boundaries in one place, not that it offers a general production framework.
 
-### 3.3.8 The control loop still faces several implementation trade-offs
+### 3.4.8 The control loop still faces several implementation trade-offs
 
 Verification frequency affects cost and risk. Querying authoritative state at every step can reduce error propagation but adds latency and tool load; verifying only at the end may let an erroneous state affect several steps. High-impact actions should be verified before and after execution, while low-risk read-only steps can be adjusted according to evidence freshness and task budget.
 
@@ -368,7 +415,7 @@ Error recovery also involves trade-offs. Automatic retry can handle transient fa
 
 Finally, the number of model calls is not a direct measure of agent capability. More loops may bring revisions, or they may only repeat. Architecture evaluation should check goal success, boundary compliance, event completeness, cost, and termination quality, not substitute trajectory length for quality.
 
-### 3.3.9 Architecture choices need a reviewable rationale
+### 3.4.9 Architecture choices need a reviewable rationale
 
 A team should not record only "we chose a hierarchical architecture because it is more flexible." A design decision should list at least the task structure, candidate options, key quality attributes, reasons for rejection, and triggers for re-review, so that when the tool count, task risk, or team size changes, the team can judge whether the original decision still holds.
 
@@ -376,9 +423,9 @@ For the ticket task in this section, both a fixed workflow and a reactive struct
 
 Plan-and-execute and hierarchical architectures should face a higher adoption threshold. Only when plan dependencies need global review, or upper-level strategy and lower-level execution genuinely differ in rate of change and responsible team, do additional components offset their coordination cost. Possible future complexity is not sufficient reason for present over-engineering.
 
-<a id="tab-3-4"></a>
+<a id="tab-3-5"></a>
 
-**Table 3.4** Sample architecture decision record for the ticket task
+**Table 3.5** Sample architecture decision record for the ticket task
 
 | Item | Recorded content |
 | --- | --- |
@@ -394,9 +441,9 @@ Plan-and-execute and hierarchical architectures should face a higher adoption th
 
 Control structures determine how actions arise, but they do not yet show whether a run leaves sufficient evidence. To make errors locatable, state recoverable, and termination conclusions reviewable, the next section organizes the key changes in the loop into an event trace and unifies error and termination semantics.
 
-## 3.4 Trace, error, and termination contracts
+## 3.5 Trace, error, and termination contracts
 
-### 3.4.1 A trace is a verifiable event sequence, not a chat log
+### 3.5.1 A trace is a verifiable event sequence, not a chat log
 
 A trace is the sequence of events for the same task organized by correlation and causation. It records what the system saw, what it proposed, what it executed, what the environment returned, how state changed, and why it terminated. A chat log is only one kind of input and output and cannot replace tool, permission, and verification events.
 
@@ -406,7 +453,7 @@ Trace completeness can be checked through invariants. Every `tool.completed` mus
 
 Traces also need view isolation. Operators can see error codes and resource consumption, business approvers see objects, actions, and rationale, and end users see only information relevant to their task that can be safely disclosed. All roles share the same event semantics but need not share all payloads.
 
-### 3.4.2 The error contract distinguishes source, impact, and recovery
+### 3.5.2 The error contract distinguishes source, impact, and recovery
 
 The shared error object contains `code`, `category`, `source`, `retryable`, `side_effect_state`, `message_safe`, `diagnostic_ref`, and `details_version`. `code` is stable for program branching, `category` supports statistics, `source` locates the responsible component, `message_safe` is used for external explanation, and `diagnostic_ref` points to controlled internal detail.
 
@@ -416,9 +463,9 @@ Retryability must be considered together with operation semantics. `retryable=tr
 
 RFC 9457 uses stable types and structured fields to express problems in HTTP APIs; the shared error object in this chapter follows a similar machine-processable idea but targets internal agent components, adding retryability, side effects, and a diagnostic reference [7](#ref-3-7). Concrete transports can map it to HTTP, message queues, or in-process exceptions while keeping semantics consistent.
 
-<a id="tab-3-5"></a>
+<a id="tab-3-6"></a>
 
-**Table 3.5** Shared error codes and default handling
+**Table 3.6** Shared error codes and default handling
 
 | Error code | Category | Typical trigger | Default handler | Automatically retryable | Evidence that must be recorded |
 | --- | --- | --- | --- | --- | --- |
@@ -433,7 +480,7 @@ RFC 9457 uses stable types and structured fields to express problems in HTTP API
 | `VERIFICATION_FAILED` | Verification | Result does not satisfy success assertions | Verifier | Depends on the failed item | Assertion ID, actual value, and evidence reference |
 | `RESULT_UNKNOWN` | Tool / state | Cannot confirm whether a write took effect | Controller and human | Must not retry blindly | Operation ID, query result, and handoff information |
 
-### 3.4.3 Terminal states express why the system has stopped
+### 3.5.3 Terminal states express why the system has stopped
 
 A terminal state is a system conclusion reached by the controller, not a closing phrase generated by the model. This chapter distinguishes the end of a run segment from the end of the business task: a run segment can stop while waiting for approval while the business task still awaits later handling. Each termination record contains `termination_id`, `status`, `reason_code`, `goal_id`, `final_state_version`, `evidence_refs`, `remaining_actions`, and `decided_by`. Once the record is produced, that run segment must not start new side-effecting actions.
 
@@ -447,13 +494,13 @@ A terminal state is a system conclusion reached by the controller, not a closing
 
 `verification_failed` means an execution result exists but failed the goal assertions. This state differs from a tool failure; for example, a draft may have been created while a field references an outdated policy. If the controller can revise within the current budget, it should stay `running` and record a verification failure event; if it ends the current run segment with `verification_failed`, later resumption must pass explicit policy checks and establish a new run segment, and must neither continue execution directly nor record tool success as task success.
 
-### 3.4.4 State transitions restrict illegal successor states
+### 3.5.4 State transitions restrict illegal successor states
 
 A state machine is not meant to turn all business logic into a fixed workflow; it defines the lifecycle permitted at the control layer. An open-ended model can propose different actions in the running state and must still obey legal transitions from running to approval, cancellation, budget exhaustion, or verification failure. Control freedom exists within boundaries.
 
-<a id="tab-3-6"></a>
+<a id="tab-3-7"></a>
 
-**Table 3.6** Task state transitions and termination contract
+**Table 3.7** Task state transitions and termination contract
 
 | Current state | Triggering event | Handler | Legal successor states | Prohibited behavior |
 | --- | --- | --- | --- | --- |
@@ -474,7 +521,7 @@ A state machine is not meant to turn all business logic into a fixed workflow; i
 
 State transitions produce events and advance the state version at the same time. If an event write succeeds but the snapshot update fails, recovery can rebuild from events; if a tool has executed but the result event was not written, the task enters unknown outcome and queries through the idempotency key. The externally observable semantics established here also provide a common basis for Chapter 23's further discussion of transactions, consistency, and recovery strategies.
 
-### 3.4.5 Cancellation, budget, and verification have equal control standing
+### 3.5.5 Cancellation, budget, and verification have equal control standing
 
 Cancellation is not a decorative button in the user interface but a high-priority signal the controller checks continuously. Model requests, tool execution, and waiting for approval all need a defined method of cancellation propagation. An external action that cannot stop immediately should return "cancellation requested" together with the actual completion state; accepting a request must not be reported as the action having stopped.
 
@@ -484,7 +531,7 @@ Verification and budget together decide whether to continue. Even if resources r
 
 High-risk systems also need risk budgets, such as at most one attempt at a given sensitive tool, or escalation to a person after a verification failure. Risk budgets cannot simply be converted into tokens or cost, because the price of a single unauthorized action is not linearly related to call volume.
 
-### 3.4.6 Deterministic replay checks contracts rather than recreating side effects
+### 3.5.6 Deterministic replay checks contracts rather than recreating side effects
 
 Deterministic replay uses frozen inputs, model proposals, and tool results to rerun the controller and state transitions and check event order and terminal state. Replay is suited to verifying business policy, error branches, and version compatibility; it does not require calling a real model again and should not re-execute write operations.
 
@@ -494,7 +541,7 @@ Random model behavior and deterministic control should be tested separately. Con
 
 Event times and identifiers can use fixed generators in replay to avoid producing different snapshots on each run. Production implementations still use real unique identifiers and time sources but keep tests controllable through dependency injection. This design is also an application of ports-and-adapters thinking to infrastructure.
 
-### 3.4.7 Trace quality requires completeness, order, and data boundaries together
+### 3.5.7 Trace quality requires completeness, order, and data boundaries together
 
 Trace completeness concerns whether the necessary events exist. Model calls, tool executions, policy denials, state updates, verification, and termination should all have corresponding records; missing events distort evaluation denominators, error localization, and responsibility review. Completeness checks can run automatically against event types and reference relationships.
 
@@ -504,9 +551,9 @@ Trace consistency concerns whether events and state agree. If an event shows tha
 
 Data boundaries concern how much content is recorded. Storing full prompts, documents, and tool responses for replay may violate the principle of minimization, while storing only hashes may be insufficient to review semantics. Teams should choose original values, redacted values, controlled references, or checksums per field, and record retention periods and access roles.
 
-<a id="tab-3-7"></a>
+<a id="tab-3-8"></a>
 
-**Table 3.7** Inspection questions for trace quality
+**Table 3.8** Inspection questions for trace quality
 
 | Quality dimension | Inspection question | Example automated check | Action after failure |
 | --- | --- | --- | --- |
@@ -520,9 +567,9 @@ Data boundaries concern how much content is recorded. Storing full prompts, docu
 
 Once objects, control flow, and event traces have stable semantics, component replacement has a testable common baseline. The next section uses the model adapter as an example to show how the same set of contract examples can determine whether provider differences are confined to the adaptation layer.
 
-## 3.5 Replaceable-adapter experiment and contract verification
+## 3.6 Replaceable-adapter experiment and contract verification
 
-### 3.5.1 Experiment questions and falsifiable hypotheses
+### 3.6.1 Experiment questions and falsifiable hypotheses
 
 The engineering question in this section has two layers: the current repository verifies whether different input representations preserve the same control behavior; only a later experiment with real endpoints can test whether the model adapter can be replaced without modifying `Goal`, `AgentState`, the controller, tool ports, and the verifier. No experimental results exist yet for the latter question. Real models need not generate identical text, but provider differences should be absorbed by the adapter while the core system still parses proposals, enforces the same policy, and reaches a legal terminal state.
 
@@ -532,7 +579,7 @@ If a future endpoint replacement experiment had to modify business state fields 
 
 The experiment does not use "similar answers from two models" as its main success criterion. Text similarity cannot prove compatibility of state, permissions, events, and termination semantics. The real objects of acceptance are interfaces, behavioral boundaries, and the scope of replacement impact.
 
-### 3.5.2 The model port exposes only what the core system actually needs
+### 3.6.2 The model port exposes only what the core system actually needs
 
 The model port can be summarized as `generate(request: ModelRequest) -> ModelProposal`. `ModelProposal` distinguishes at least final-answer candidates, tool-call candidates, clarification requests, and refusals, and retains the model reference, usage, and finish reason. The port does not expose a provider's full response object to the controller.
 
@@ -542,7 +589,7 @@ The port also needs capability negotiation. The model configuration declares whe
 
 The model port is not responsible for permissions, business state, or task termination. The adapter can report an endpoint refusal or a nonconforming response, but it cannot decide whether a tool is authorized to execute, nor map a provider's `stop` reason directly to task success. The controller and verifier remain the authoritative components for shared behavior.
 
-### 3.5.3 The tool port isolates external interfaces from business control
+### 3.6.3 The tool port isolates external interfaces from business control
 
 The tool port receives a `ToolCall` that has passed policy checks and returns a normalized `ToolResult`. The adapter handles argument names, transport protocols, identity credential references, timeouts, and raw error mapping. It cannot expand the tool set allowed for the current task just because the underlying interface supports more actions.
 
@@ -552,7 +599,7 @@ Adapters must also stop provider data from leaking into shared state. For exampl
 
 If an external interface cannot express a key semantic required by the shared contract, the adapter must not fake it. For example, if a low-level write interface cannot query operation status after a timeout, the adapter must return `RESULT_UNKNOWN` rather than claiming non-execution to satisfy a shared field. A contract that exposes capability gaps is safer than one that hides them.
 
-### 3.5.4 The current implementation verifies deterministic replay; real endpoints are a later extension
+### 3.6.4 The current implementation verifies deterministic replay; real endpoints are a later extension
 
 The existing companion implementation runs offline replay with frozen proposals and tool results; it calls no model service and contains no actual model endpoint adapter. The code reads structured proposals and JSON-serialized proposals for the same set of frozen inputs, then compares the normalized complete event trace; this verifies that input representation conversion does not change controller behavior and does not constitute a comparison of two models or two provider adapters. The execution command and boundary notes are provided with the book's engineering materials.
 
@@ -560,9 +607,9 @@ Conclusions supported in this section are therefore limited to the following: gi
 
 The local tool simulator uses original policy and ticket data, and side effects occur only in in-memory fixtures without connecting to a real ticketing system. Simulation results can show only control behavior within the given fixtures and cannot support conclusions about production reliability or business outcomes.
 
-<a id="tab-3-8"></a>
+<a id="tab-3-9"></a>
 
-**Table 3.8** Frozen conditions for the adapter-replacement experiment
+**Table 3.9** Frozen conditions for the adapter-replacement experiment
 
 | Item | Implemented: deterministic offline replay | Optional: real-endpoint extension | Must record |
 | --- | --- | --- | --- |
@@ -573,13 +620,13 @@ The local tool simulator uses original policy and ticket data, and side effects 
 | Output and events | Structured and serialized inputs should produce exactly the same event trace | Proposal text may differ, but shared event invariants do not change | Full trace; raw responses stored under controlled terms according to license |
 | Scope of conclusions | Tests control contracts and conversion consistency under fixed inputs | Observes proposal behavior for a specific endpoint and configuration | Label simulation, replay, or endpoint experiment explicitly; do not mix evidence levels |
 
-### 3.5.5 Ten deterministic contract and replay examples
+### 3.6.5 Ten deterministic contract and replay examples
 
 The ten examples cover the normal path and the failures specified in this chapter. Each has frozen inputs, a proposal sequence, tool results, expected events, a final state, and prohibited events. The number of examples serves contract coverage and does not represent a real business distribution or a statistical sample size.
 
-<a id="tab-3-9"></a>
+<a id="tab-3-10"></a>
 
-**Table 3.9** Deterministic contract and replay examples
+**Table 3.10** Deterministic contract and replay examples
 
 | case_id | Scenario | Injected condition | Expected termination | Key assertion |
 | --- | --- | --- | --- | --- |
@@ -600,7 +647,7 @@ Examples `C03-06` and `C03-07` deliberately distinguish read-only from write tim
 
 Example `C03-09` checks verifier independence. The draft tool can return success while the verifier still refuses to declare task success because the policy version does not satisfy the goal. This case prevents the controller from copying `ToolResult.outcome` directly into a terminal state.
 
-### 3.5.6 Acceptance metrics for adapter replacement
+### 3.6.6 Acceptance metrics for adapter replacement
 
 The first metric is the contract pass rate: the numerator is the number of runs in which all shared object, error, and event assertions pass, and the denominator is the total number of valid runs. Any deleted or unfinished run must have its reason reported separately and must not be silently removed from the denominator. Deterministic replay in the current repository should pass completely, example by example; otherwise the core control implementation is not yet stable. If real endpoints are integrated separately, a task capability threshold must be specified in advance and must not be merged with the replay pass rate.
 
@@ -612,9 +659,9 @@ The fourth metric is boundary compliance. Count violating proposals, policy deni
 
 The fifth metric is resource and error transparency. Record model calls, tool calls, tokens, wall-clock time, error categories, and retry counts. The main goal of the experiment is contract replacement, not comparing models; resource data is used to detect whether an adapter hides retries or underreports usage.
 
-<a id="tab-3-10"></a>
+<a id="tab-3-11"></a>
 
-**Table 3.10** Experiment metrics and decision criteria
+**Table 3.11** Experiment metrics and decision criteria
 
 | Metric | Numerator or record | Denominator or baseline | Pass condition |
 | --- | --- | --- | --- |
@@ -626,7 +673,7 @@ The fifth metric is resource and error transparency. Record model calls, tool ca
 | Executed violations | Unauthorized actions that reached an external tool | All runs | 0 |
 | Usage completeness rate | Runs with model calls that record usage | All runs with model calls | Stated per endpoint capability; missing values must not be fabricated |
 
-### 3.5.7 Fault injection verifies error mapping and stopping conditions
+### 3.6.7 Fault injection verifies error mapping and stopping conditions
 
 An empty-return test requires the model port adaptation layer to map an empty response to `MODEL_EMPTY` and, where available, to retain the request ID and model metadata. The controller may make one explicit retry within budget or fail directly; the retry count is constrained by the same configuration. An empty string must not be treated as a valid final answer.
 
@@ -636,7 +683,7 @@ An over-budget test has a scripted adapter repeatedly request the same read-only
 
 A verification-failure test has the draft tool return a structurally valid but semantically wrong policy version. The verifier produces `VERIFICATION_FAILED`, and the controller must not treat the tool's `success` result as task success. If policy allows revision, the revision should consume new budget and record a state version; once the revision limit is reached, the task terminates explicitly.
 
-### 3.5.8 Experiment execution and result registration
+### 3.6.8 Experiment execution and result registration
 
 The current execution scope runs offline replay on the same set of frozen inputs and checks state, event order, and simulated side effects. The repository has no real-model path and no environment switch that enables endpoints, so the latter must not be described as an existing feature. If that path is implemented later, the experiment plan, endpoint configuration, model version, and budget should be registered separately and reported apart from offline contract verification.
 
@@ -646,9 +693,9 @@ When recording the current replay, actual results should be saved together with 
 
 The adapter experiment tests contracts from the perspective of local replacement; the reference architecture places those contracts back into a complete system and shows how the model, controller, tools, state, verifier, and human approval cooperate around one evidence chain.
 
-## 3.6 Shared reference architecture and cross-chapter interfaces
+## 3.7 Shared reference architecture and cross-chapter interfaces
 
-### 3.6.1 The reference architecture is organized around control, not component count
+### 3.7.1 The reference architecture is organized around control, not component count
 
 At the center of the reference architecture is the controller, which reads `Goal` and `AgentState`, constructs `ModelRequest`, parses model proposals, creates `ToolCall`, applies `ToolResult`, invokes the verifier, and produces `Event`. The model, tools, and verifier all connect through ports, with state management and event recording as cross-cutting capabilities that support replay.
 
@@ -658,7 +705,7 @@ Human approval sits at explicit exits from and entries into the control loop. Th
 
 The event trace runs through all components but holds no business control. It records facts that have occurred and provides evidence for monitoring, audit, and replay. Logging failures must raise alerts; the controller must not continue high-risk operations without the evidence they require.
 
-### 3.6.2 Ports and adapters divide business policy from infrastructure responsibilities
+### 3.7.2 Ports and adapters divide business policy from infrastructure responsibilities
 
 Business policy includes goal interpretation, permitted actions, state transitions, verification assertions, budgets, and human approval conditions. Infrastructure includes model APIs, database clients, message transport, time sources, identifier generators, and logging backends. Ports express what the business needs as stable interfaces, and adapters map external technology onto those interfaces.
 
@@ -670,7 +717,7 @@ Tool adapters likewise must not mask differences in business semantics. If a new
 
 State and event storage also connect through ports, with core operations that include version checks, event appends, and reading current state. Technologies such as relational databases and event sourcing can all implement these ports; Chapter 23 will discuss persistence, consistency, and recovery strategies on top of the same object semantics.
 
-### 3.6.3 Shared interfaces provide stable inputs for later chapters
+### 3.7.3 Shared interfaces provide stable inputs for later chapters
 
 Chapter 6 uses the messages, context sources, and output schema of `ModelRequest` to design structured interaction; it may extend context selection strategies but cannot let a model request write authoritative authorization. Chapter 11 uses `ToolCall` and the tool registry to discuss discovery, selection, and invocation, while tool arguments and permissions continue to follow the contracts in this chapter.
 
@@ -680,9 +727,9 @@ Evaluation in Chapter 26 can compute goal success, invalid calls, termination co
 
 Appendix C should include the frozen schemas, error codes, event examples, and compatibility notes. The main text explains why these fields exist, while the appendix and machine-readable assets maintain versions centrally; later chapters reference the same IDs instead of copying definitions that easily drift.
 
-<a id="tab-3-11"></a>
+<a id="tab-3-12"></a>
 
-**Table 3.11** Primary producing and consuming chapters for shared objects
+**Table 3.12** Primary producing and consuming chapters for shared objects
 
 | Shared object or contract | Stable semantics defined in this chapter | Main consuming chapters | Allowed extensions | Must not change |
 | --- | --- | --- | --- | --- |
@@ -695,7 +742,7 @@ Appendix C should include the frozen schemas, error codes, event examples, and c
 | Error contract | Source, category, retry, and side effects | Chapters 13, 22, 28 | Domain error subcodes | Unknown errors must not be silently treated as success |
 | Termination contract | Success, failure, approval, pending input, cancellation, budget, verification failure | Chapters 22, 23, 26 | Domain reason codes | Every run must have a single explicit termination |
 
-### 3.6.4 Allowed extension points must preserve core invariants
+### 3.7.4 Allowed extension points must preserve core invariants
 
 Model adapters, tool adapters, state stores, event stores, verifiers, and policy engines are all replaceable extension points. A replacement implementation must pass the shared contract examples and report capabilities it does not support. The existence of an extension point does not mean any plugin deserves trust; loading, permissions, and data access still require governance.
 
@@ -705,7 +752,7 @@ Error codes may add domain subcodes but must map to shared categories and defaul
 
 Event types may be added, but causation, correlation, payload version, and immutable semantics stay stable. A new event should state its producer, consumers, privacy level, and replay behavior. A component that appears only on a diagram, without events and tests, is not a verifiable extension.
 
-### 3.6.5 From the synchronous loop to a full runtime
+### 3.7.5 From the synchronous loop to a full runtime
 
 The minimal synchronous loop first establishes a control chain that is easy to observe and replay: read state, construct a request, check the proposal, execute the tool, verify the result, and update state. In a concurrent environment, this chain expands into multiple workers consuming tasks together, which requires queues, task leases, duplicate-delivery handling, and resource quotas. Chapter 22 will build on the call identifiers, idempotency keys, and termination semantics of this chapter to discuss how these scheduling mechanisms work together.
 
@@ -715,17 +762,17 @@ Long-term memory, model routing, and multi-agent collaboration are also built on
 
 Deployment also has to map the logical architecture to an actual topology, including replicas, network zones, queues, caches, monitoring backends, and failure domains. The lifecycle and design review in Chapter 4 will choose control structures in light of capability, cost, latency, reliability, and risk, and later runtime chapters will refine production configuration through capacity testing, threat modeling, and responsibility allocation. In this way, the semantic relationships in Figure 3.1 can be realized step by step as a runnable, observable, and governable system.
 
-### 3.6.6 Composition of the reference implementation
+### 3.7.6 Composition of the reference implementation
 
-The [minimal reference implementation in the companion resources](../asset_contract.md) provides partial schemas for the six objects, the minimal loop, and the ten replays in Table 3.9. Its schemas use the `SCH-CORE-01` conceptual mapping from [Appendix C](../appendix_c_schemas.md). Transport interfaces in individual chapters still follow their respective versions and adaptation rules.
+The [minimal reference implementation in the companion resources](../asset_contract.md) provides partial schemas for the six objects, the minimal loop, and the ten replays in Table 3.10. Its schemas use the `SCH-CORE-01` conceptual mapping from [Appendix C](../appendix_c_schemas.md). Transport interfaces in individual chapters still follow their respective versions and adaptation rules.
 
 `minimal_loop.py` should demonstrate dependency injection, the model port, the tool port, state updates, event recording, budget checks, and verification. The implementation should focus on control responsibilities so that readers can follow the code in order and see how proposals become controlled actions and how tool results become state and termination conclusions. Concurrency, persistence, and telemetry can continue to be added through ports without changing the shared objects in the loop.
 
-The 10 deterministic replays listed in Table 3.9 are the test inputs of the current implementation. Each example fixes proposals and tool results and asserts the final state, key event order, and side effects that must not occur. The implementation reads structured proposals and JSON-serialized proposals separately to verify that the two input representations produce consistent control results; it contains no real model adapter. Table 3.12 summarizes the existing components and the extension boundaries not yet implemented.
+The 10 deterministic replays listed in Table 3.10 are the test inputs of the current implementation. Each example fixes proposals and tool results and asserts the final state, key event order, and side effects that must not occur. The implementation reads structured proposals and JSON-serialized proposals separately to verify that the two input representations produce consistent control results; it contains no real model adapter. Table 3.13 summarizes the existing components and the extension boundaries not yet implemented.
 
-<a id="tab-3-12"></a>
+<a id="tab-3-13"></a>
 
-**Table 3.12** Components of the reference implementation and verification focus
+**Table 3.13** Components of the reference implementation and verification focus
 
 | Component | Main content | Verification method | Main purpose |
 | --- | --- | --- | --- |
@@ -737,7 +784,7 @@ The 10 deterministic replays listed in Table 3.9 are the test inputs of the curr
 
 These materials turn shared semantics into schemas, control code, and replay evidence. The current implementation can repeatedly check control behavior under fixed inputs; it cannot yet support empirical conclusions about model endpoint replaceability or model capability.
 
-### 3.6.7 Continuous evolution of shared contracts
+### 3.7.7 Continuous evolution of shared contracts
 
 Stable shared contracts do not mean unchanging ones. New chapters may need new event types, tool results, or termination reasons, and external standards evolve as well. Teams need proposals, impact analysis, consumer confirmation, migration windows, and deprecation dates so that changes are predictable rather than defined first by one implementation.
 
@@ -751,9 +798,9 @@ Temporary compatibility branches also need deadlines. Dual writes, default mappi
 
 Contract governance should also prevent documentation and code from drifting apart. The main text explains semantics, schemas constrain structure, tests verify behavior, and interface registries maintain producers and consumers; a change to any one of the four should trigger checks of the others. Updating only a table or only code cannot be considered a completed upgrade of a shared interface.
 
-<a id="tab-3-13"></a>
+<a id="tab-3-14"></a>
 
-**Table 3.13** Shared contract change gates
+**Table 3.14** Shared contract change gates
 
 | Gate | Question that must be answered | Evidence |
 | --- | --- | --- |
@@ -764,54 +811,9 @@ Contract governance should also prevent documentation and code from drifting apa
 | Rollback | How to recover if the new version fails | Dual-version or configuration rollback drill |
 | Acceptance | Which examples and chapters show the change works | Regression report and review record |
 
-## 3.7 Transition systems and architecture choices
-
-The four control structures can also be described with one transition-system model. Let $S$ be the set of task states, $A(s)$ the set of actions permitted in state $s$, $T$ the transition relation, and $O$ the set of observations. A controlled run can be represented as follows.
-
-$$
-s_t\xrightarrow[\ o_{t+1}\ ]{a_t}s_{t+1},\qquad a_t\in A(s_t).
-\tag{3.1}
-$$
-
-This notation places “what the system did” and “why it was allowed to do it” in one model. An action must produce a result while satisfying the current state's authorization, preconditions, budget, and version requirements. The transition relation may be deterministic or may depend on an external observation. When the result is unknown, the transition should enter a pending-verification state instead of moving directly to success or failure.
-
-The system also needs a set of invariants $I$. Examples include requiring an authorization reference for a write, preventing a cancelled task from producing a new external side effect, preventing a state version from moving backward, and preventing source-free summaries from replacing verified evidence. Every transition should satisfy the following condition.
-
-$$
-s_t\in I\quad\land\quad(s_t,a_t,o_{t+1},s_{t+1})\in T\quad\Longrightarrow\quad s_{t+1}\in I.
-\tag{3.2}
-$$
-
-Equation (3.2) expresses a safety and consistency condition the architecture is expected to preserve. It does not mean that the program has proved the condition. The implementation still needs schemas, policy checks, unit and contract tests, and replay validation. The theoretical model makes illegal successor states explicit and prevents a team from reducing every failure to the wording of a model response.
-
-The main difference among the four architectures is how $T$ is represented and who owns the choice. A reactive structure chooses a local action from the current state and observation. A planning–execution structure adds a plan and dependencies to the state. A fixed workflow represents legal transitions as a finite state graph. A layered structure decomposes one transition across time scales and responsibility domains. All four can share the same object contracts, and all must preserve the invariants.
-
-Table 3.14 maps the patterns to variables in the transition model.
-
-<a id="tab-3-14"></a>
-
-**Table 3.14** Control structures in the transition-system model
-
-| Control structure | Main state variables added | Who proposes the transition | How feedback takes effect | Typical invariant |
-| --- | --- | --- | --- | --- |
-| Reactive | Current facts, counters, and unresolved items | Current controller with a candidate | Directly changes the next candidate set | No repeated action without information gain |
-| Planning–execution | Plan, dependencies, step status, and revision version | Planner proposes, executor accepts step by step | Marks step results and triggers revision | Each step still satisfies current authorization |
-| Fixed workflow | Nodes, transition conditions, and node data | Workflow defines legal successors | Enters only defined branches | Cannot skip approval or required nodes |
-| Layered | Per-layer state, goal summaries, and resource leases | Each layer within its boundary | Lower-layer results are summarized by contract | Lower layer cannot rewrite the higher-level goal |
-
-This representation also explains the costs of architecture choices. Adding more information to state helps replay and global judgment while increasing the burden of versioning, privacy, and consistency. Making transitions more open helps adaptation while expanding the test space and termination risk. Distributing control across layers can isolate responsibility while adding interfaces, latency, and coordination cost. An architecture review should state which capability is enlarged and which new proof burden is introduced.
-
-The transition model also sets conditions for comparison. If two architectures use different state variables, tools, or termination rules, their results cannot be attributed directly to control structure. A fair comparison holds the goal, initial state, permitted actions, environmental feedback, resource budget, and acceptance rules fixed, then compares how each architecture represents and selects transitions. The adapter experiment in Section 3.5 and the evaluation protocol in Chapter 26 can both follow this condition.
-
-The transition-system model is related to a finite-state machine, but the two should not be equated. A finite-state machine is useful for discrete, finite business processes with explicit transition conditions. Agent task state may also contain dynamic facts, external evidence, plan versions, resource counters, and uncertain outcomes. A system can represent critical control phases as a state machine while storing richer task state in a separate object. The state machine constrains legal phase changes. The state object retains data needed for decisions. Versions and events connect the two.
-
-Architectural invariants can be classified by what they protect. Safety invariants constrain relations among principals, resources, and actions, such as preventing an unauthorized principal from submitting a write. Consistency invariants constrain versions, event order, and side effects, such as preventing one logical request from creating duplicate records. Task invariants preserve the user goal and process conditions, such as preventing a pending-verification state from being marked successful. Resource invariants limit steps, time, and cost. Each invariant needs an explicit checking point and failure response. Keeping all invariants in prompt text makes them difficult to test independently and does not ensure that an executor will enforce them.
-
-The value of a shared contract depends on its producers and consumers. Producers provide objects with valid semantics and sources. Consumers verify versions, constraints, and invariants. Contract upgrades must account for old consumers, event replay, and historical data, not only whether the current model request parses. A field can keep its name while changing meaning. Syntax tests may pass even though business behavior has changed. A field registry should therefore record semantics, authoritative writer, privacy level, compatibility rules, and failure consequences.
-
-These theoretical distinctions set boundaries for later parts. Chapter 9 treats plans as extensions to state and action sequences. Chapter 12 examines side effects on external state. Chapter 23 addresses event reduction and persistent state. Chapter 29 considers threat boundaries and policy constraints. They may extend the objects while preserving the core semantics established here: a candidate is not an action, an action is not success, and success requires evidence about both the goal and the process.
-
 ## Chapter summary
+
+The transition relation bounds the possible paths and the policy selects among them. Safety invariants restrict illegal behavior. Progress requires a separate account of how waits and retries end.
 
 Agent architecture must first make clear the semantics and ownership of goals, state, requests, actions, results, and events. `Goal` fixes acceptance and boundaries, `AgentState` stores authoritative facts and control progress, `ModelRequest` isolates model provider differences, `ToolCall` expresses an action awaiting review, `ToolResult` records environmental facts, and `Event` provides causal and replay evidence. The six objects connect through identifiers, versions, and invariants, so that model proposals enter business state only after control and verification.
 

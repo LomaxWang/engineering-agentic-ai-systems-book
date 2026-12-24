@@ -31,6 +31,7 @@
 | JSON | JavaScript Object Notation | 结构化数据表示格式 | 第6章 |
 | LLM | Large Language Model | 大语言模型 | 第2章 |
 | MCP | Model Context Protocol | 模型上下文协议 | 第11章 |
+| MDP | Markov decision process | 马尔可夫决策过程 | 第1章 |
 | MRR | Mean Reciprocal Rank | 平均倒数排名 | 附录B |
 | NDCG | Normalized Discounted Cumulative Gain | 归一化折损累积增益 | 附录B |
 | NIST | National Institute of Standards and Technology | 美国国家标准与技术研究院 | 第29章 |
@@ -38,6 +39,7 @@
 | OTel | OpenTelemetry | 开放遥测项目及其规范 | 第38章 |
 | OWASP | Open Worldwide Application Security Project | 开放全球应用安全项目 | 第29章 |
 | PII | Personally Identifiable Information | 个人可识别信息 | 第29章 |
+| POMDP | Partially observable Markov decision process | 部分可观测马尔可夫决策过程 | 第1章 |
 | PRJ | Project | 综合项目编号前缀，跨章沿用编号，具体实现见各章 | 第34、36章 |
 | RACI | Responsible, Accountable, Consulted, Informed | 执行、最终负责、咨询、知会责任划分 | 第33章 |
 | RAG | Retrieval-Augmented Generation | 检索增强生成 | 第16章 |

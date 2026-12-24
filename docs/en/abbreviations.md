@@ -31,6 +31,7 @@
 | JSON | JavaScript Object Notation | 6 |
 | LLM | Large Language Model | 2 |
 | MCP | Model Context Protocol | 11 |
+| MDP | Markov decision process | 1 |
 | MRR | Mean Reciprocal Rank | Appendix B |
 | NDCG | Normalized Discounted Cumulative Gain | Appendix B |
 | NIST | National Institute of Standards and Technology | 29 |
@@ -38,6 +39,7 @@
 | OTel | OpenTelemetry | 38 |
 | OWASP | Open Worldwide Application Security Project | 29 |
 | PII | Personally Identifiable Information | 29 |
+| POMDP | Partially observable Markov decision process | 1 |
 | PRJ | Project | 34, 36 |
 | RACI | Responsible, Accountable, Consulted, Informed | 33 |
 | RAG | Retrieval-Augmented Generation | 16 |

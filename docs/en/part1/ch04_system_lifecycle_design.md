@@ -2,53 +2,17 @@
 
 ## Abstract
 
-A prototype agentic system that completes a demonstration is not yet ready for a real process. Task distribution, external tools, concurrency, cost, permissions, audit, and organizational accountability all amplify problems that were overlooked during prototyping. Using a constructed procurement agent case, this chapter shows how a system can pass its demonstrations smoothly and still be taken out of service because costs run out of control, tasks cannot be replayed, and responsibility remains unassigned. It establishes a five-stage lifecycle—definition, architecture, build, evaluation, and deployment—and specifies entry criteria, exit artifacts, owners, evidence, and return paths for each stage. The chapter then turns modularity, observability, reproducibility, and safety into checkable architecture requirements, defines state, observation, action, feedback, and termination across the agent loop, and explains how budgets, cancellation, human approval, and verification failure become control conditions. For option selection, it compares two architectures with different degrees of autonomy across capability, cost, latency, reliability, and risk, and uses fault-deletion cases to show how replay, authorization, and cost controls are reviewed. Finally, the engineering launch package organizes goals, interfaces, risks, experiments, and responsibilities into mutually referencing design assets that give the later work on evaluation, capacity, reliability, security, and deployment a consistent input.
+The system lifecycle links requirements, architecture, implementation, evaluation, and deployment through testable claims. Changes to models, tools, permissions, or user populations can alter the conditions under which those claims hold. This chapter distinguishes the control of a single task from the evolution of system versions and relates quality attributes to risk and evidence. A hypothetical procurement assistant illustrates different allocations of autonomy. Removing individual controls exposes gaps in the supporting evidence. Design records carry the rationale, residual risks, and conditions for reassessment into operation.
 
 ## Keywords
 
 Agentic system lifecycle · Architecture design · Quality gate · Observability · Reproducibility · Safety boundary
 
-## 4.1 Why prototype success does not amount to production evidence
+## 4.1 A five-stage lifecycle from definition to deployment
 
-### 4.1.1 Three key gaps hidden by a smooth demonstration
+### 4.1.1 The lifecycle is an evidence loop with return paths
 
-Consider an enterprise that builds an internal procurement agent. In a demonstration, a developer enters “purchase ten monitors for the research and development team.” The system queries the product catalog, generates a price-comparison summary, creates a purchase draft, and explains its reasoning in natural language. All three scripted demonstrations pass, the model's replies are clear, and the average completion time is acceptable to the audience. On this basis the team declares the prototype a success and connects it to a small share of real requests.
-
-Once real requests arrive, performance deteriorates quickly. Some requests require several catalog and budget lookups, the model calls tools repeatedly after a failure, and the cost per task exceeds the forecast. External interfaces occasionally time out; the controller cannot tell whether a purchase draft was already created and produces duplicates. When a dispute arises, the logs contain only the final reply—no model version, tool results, authorization records, or verification events—so operations staff cannot replay the task.
-
-Accountability is equally unresolved. The requesting business unit believes the development team should control cost; the development team expects the platform to limit calls; the platform team expects the business department to set budget thresholds. The page shown to approvers displays only the model-generated justification, without the original quotes, the policy version, or a risk notice. Because cost, evidence, and responsibility never close into a loop, the system is withdrawn from service.
-
-These problems show that completing several predefined paths verifies only local functionality; it covers neither the real task distribution nor tool failures, resource constraints, and organizational coordination. Before a procurement agent can enter an actual process, the team must bring cost, state, evidence, and accountability into a single lifecycle design, so that the system can also stop, recover, and hand off under abnormal conditions.
-
-### 4.1.2 The problem goes beyond declining model accuracy
-
-The intuitive fix is to switch to a more capable model, yet the main gaps in this case do not all lie in the model. Repeated calls come from a controller without budgets or duplicate detection; duplicate drafts come from write operations without idempotency or outcome queries; the inability to replay comes from an incomplete event contract; the dispute over accountability comes from the definition stage never naming a risk owner. A model upgrade may change the quality of proposals, but it does not automatically supply these system responsibilities.
-
-A prototype usually runs with a single user, low concurrency, pre-cleaned data, and a developer close at hand. The developer can interpret anomalies, reset state, or fill in missing parameters by hand, and none of this hidden work enters the system design. Production rarely offers the same level of human assistance on every run, and user phrasing, permissions, interface states, and task length vary far more widely, exposing the implicit assumptions of the prototype.
-
-What gets evaluated changes as well. A demonstration looks at the final answer and the happy path; a production system must also check whether actions were authorized, whether failures stopped the loop, whether state stayed consistent, whether cost stayed within limits, and whether the logs sufficed for investigation. A single final task score hides high-risk rare events and irreversible side effects inside an average.
-
-The engineering question is therefore how to supply evidence proportional to risk for each claim the system makes, rather than how to make the demonstration succeed once more. A lifecycle gate exists to check, before the next stage begins, that goals, architecture, implementation, evaluation, and operational responsibility are already in place, instead of filling them in after deployment.
-
-### 4.1.3 Premature success claims come from conflating levels of evidence
-
-Concept feasibility evidence shows whether a key idea is worth pursuing—for example, whether a model can generate a purchase draft from given materials. Engineering feasibility evidence shows whether components compose according to their contracts, whether errors can be detected, and whether critical paths can be reproduced in a controlled environment. Production-readiness evidence goes further, covering representative data, capacity, security, monitoring, rollback, and accountability arrangements.
-
-These three kinds of evidence do not substitute for one another. A model experiment cannot show that the authorization system works; passing unit tests cannot show that production capacity is sufficient; passing a stress test cannot show that the business goal is sound. Each claim should state its evidence type, version, conditions of applicability, and uncovered scope.
-
-Prototype conclusions should match the scope of their evidence. Three scripted tasks can show, for instance, that a given model version produced a format-compliant purchase draft with a person present; cost, replay, authorization, failures, and capacity each need their own verification material. Splitting claims into their proper evidence levels gives the next stage a clear entry and makes conclusions easier to extend and revise later.
-
-Every gate in the lifecycle should check whether the evidence supports the next decision to widen the footprint. Expanding data access, connecting a write tool, opening the system to real users, and raising autonomy each require new evidence. Verification has to mature step by step as permissions, usage scope, and potential impact grow.
-
-### 4.1.4 The analytical path of this chapter
-
-Building on the `Goal`, `AgentState`, `ModelRequest`, `ToolCall`, `ToolResult`, and `Event` objects defined in Chapter 3, this chapter places the shared objects inside a complete engineering lifecycle. The analysis first establishes the five-stage gates, then turns modularity, observability, reproducibility, and safety into checkpoints inside the loop, compares architectures with different degrees of autonomy, and uses independent review and the launch package to turn design decisions into executable work.
-
-The goals, risk slices, call structures, recovery requirements, and release conditions produced along this path become inputs to Chapter 26 on evaluation, Chapter 27 on capacity planning, Chapter 28 on reliability, Chapter 29 on security, and Chapter 30 on production governance. Later chapters add finer experimental and operational methods in their own domains while keeping the responsibility and evidence relationships established here.
-
-## 4.2 A five-stage lifecycle from definition to deployment
-
-### 4.2.1 The lifecycle is an evidence loop with return paths
+A task begins when the system accepts a goal and progresses through observations, actions, and waits toward a terminal state. A system persists across many tasks and versions. A successful task supplies evidence about one run. A release decision concerns which users and environments still fall within the scope of earlier evidence and which changes invalidate the original judgment.
 
 This book organizes systems engineering into five stages: definition, architecture, build, evaluation, and deployment. The stage names describe the main focus of decisions; they do not prescribe a strict waterfall. Teams can iterate on a small scale, but each expansion of permissions, users, or impact must first pass the corresponding gate. ISO/IEC/IEEE 15288:2023 provides a general process framework for describing the full system life cycle [6](#ref-4-6). The five-stage division here is organized around agentic systems and does not correspond to the standard's process categories.
 
@@ -70,7 +34,7 @@ The lifecycle also covers monitoring, change, and retirement after go-live. Depl
 | Evaluation | Versioned system, task set, budget, and adjudication rules are available | Evaluation report, failure catalog, capacity and security results, limitations | Evaluation owner and business acceptance owner | Raw results, numerators and denominators, slices, repeated runs, reproduction records | Return to definition when goals cannot be adjudicated; design defects return to architecture/build |
 | Deployment | Acceptance gates passed; monitoring, rollback, and accountability ready | Release package, runbooks, alerts, permissions, rollback and retirement plan | Service owner and change approver | Drill records, configuration checks, rollout/rollback evidence, on-call roster | Failed drills return to build/evaluation; release stops when risk exceeds its limit |
 
-### 4.2.2 The definition stage turns a scenario into acceptable goals
+### 4.1.2 The definition stage turns a scenario into acceptable goals
 
 The definition stage answers why the system exists, whom it serves, what it may do, and what counts as done. Its inputs are the business problem, user flows, policy, and risk context. Its output is not a technical wish such as “build an agent” but a verifiable `Goal`, permitted and prohibited actions, human approval conditions, and evidence requirements.
 
@@ -82,7 +46,7 @@ The definition stage also decides whether an agent is needed at all. When the pr
 
 The exit gate requires every high-level requirement to have a verification method and an owner. Statements such as “answers must be high quality” or “the system must be safe” cannot pass as they stand; they must become task assertions, prohibited events, risk thresholds, or human checks. A claim for which no evidence can be defined may not enter the architecture stage as an accepted requirement.
 
-### 4.2.3 The architecture stage allocates control and quality responsibility
+### 4.1.3 The architecture stage allocates control and quality responsibility
 
 The architecture stage maps requirements onto components, interfaces, data flows, trust boundaries, and operating constraints. The six shared objects of Chapter 3 provide the basic semantics; this stage decides which components produce and consume them, which fields cross trust boundaries, and where authorization and verification are enforced. ISO/IEC/IEEE 42010:2022 distinguishes the architecture description from the system itself and sets requirements for using concepts such as architecture viewpoints [5](#ref-4-5). This chapter uses separate views for component responsibilities, data flows, and trust boundaries.
 
@@ -94,7 +58,7 @@ The architecture stage also produces architecture decision records (ADRs). Each 
 
 The exit gate requires positive and negative examples for core interfaces, an authorization and recovery path for every high-impact action, and an owner and verification plan for each major risk. If a tool cannot provide outcome queries or idempotency, the team must reduce autonomy, add human confirmation, or replace the interface; it cannot push the problem into the build stage for developers to handle ad hoc.
 
-### 4.2.4 The build stage turns design constraints into executable checks
+### 4.1.4 The build stage turns design constraints into executable checks
 
 The build stage realizes architecture contracts as code, configuration, tests, and a reproducible environment. Every shared interface needs a schema or type definition, every state transition needs a test, and every external adapter needs an error mapping. Code review checks not only functionality but also whether permissions, budgets, events, and termination conform to the design.
 
@@ -106,7 +70,7 @@ The build environment should record language and dependency versions, model refe
 
 The exit gate requires the baseline path to run in a clean environment, the key failure tests to pass, build artifacts to be traceable to a source version, and no hidden step to require manual repair by a developer. If the implementation forces a change to a shared contract, an architecture change record should be created; the code must not become the de facto new specification.
 
-### 4.2.5 The evaluation stage tests capability, behavior, and boundaries
+### 4.1.5 The evaluation stage tests capability, behavior, and boundaries
 
 The evaluation stage verifies claims under a frozen system, task set, tool set, and budget. It inspects not only final answers but also plans, tool choices, actions, trajectories, termination, cost, and risk. The NIST AI Risk Management Framework (AI RMF) organizes governance, mapping, measurement, and management into continuous risk work, and this chapter treats evaluation evidence as a core input to the release gate [9](#ref-4-9).
 
@@ -118,7 +82,7 @@ Evaluation also covers performance, reliability, and security. Latency should sp
 
 The evaluation owner and the business acceptance owner accept the exit gate jointly. A deployment cannot proceed when technical metrics pass but business risk is unacceptable; neither can the business side bypass the gate because it wants the system live while key evidence is missing. Accepted limitations must be written into the deployment scope, monitoring, and rollback conditions.
 
-### 4.2.6 The deployment stage establishes observable, rollback-capable operating boundaries
+### 4.1.6 The deployment stage establishes observable, rollback-capable operating boundaries
 
 The deployment stage places the evaluated version into a controlled environment and verifies configuration, permissions, monitoring, rollback, and accountability. The release package should bind model, prompt, tool, policy, schema, and code versions; recording only the application image is not enough. Configuration drift breaks the correspondence between offline evaluation and the live system.
 
@@ -130,7 +94,7 @@ Rollback covers more than code: it must account for models, prompts, tool config
 
 After deployment, monitoring events and incidents feed back into the lifecycle. Model drift, cost overruns, policy changes, or tool upgrades can trigger re-evaluation, architecture changes, or withdrawal of permissions. When the system stops being used, credentials must be revoked, state and log retention resolved, users notified, and evidence archived, closing the retirement loop.
 
-### 4.2.7 Changes return to the appropriate stage according to impact
+### 4.1.7 Changes return to the appropriate stage according to impact
 
 Not every change needs to traverse the whole lifecycle. A wording fix that does not alter behavior can start from build and local regression; a prompt or model version change can affect proposal behavior and should be re-evaluated; adding a write tool or widening autonomy changes permissions and risk, so the change returns to definition and architecture.
 
@@ -142,7 +106,7 @@ DORA's continuous delivery research recommends working in small batches so that 
 
 Lifecycle maturity shows not in the number of documents but in whether decisions are traceable, gates can actually stop an unfit version, and returns really happen. If every stage ends up passing automatically, the team should check whether the gates are merely formal.
 
-### 4.2.8 Common lifecycle anti-patterns strip stages of their constraints
+### 4.1.8 Common lifecycle anti-patterns strip stages of their constraints
 
 The first anti-pattern substitutes model selection for requirements definition. A team first picks a model or framework and then looks for a business task to fit it, so goals, users, and risks are bent around the technology demonstration. The correction is to freeze the scenario and acceptance criteria first, then let several technical candidates enter the architecture comparison.
 
@@ -172,11 +136,90 @@ The fourth anti-pattern treats deployment as completion. Without continuous moni
 
 **Fig. 4.1** Lifecycle gates and return paths across definition, architecture, build, evaluation, and deployment
 
-The five-stage lifecycle shows how evidence accumulates as the system's permissions expand. Making stage gates truly enforceable still requires turning abstract design principles into structures that can be observed and tested on every loop iteration. The next section therefore takes up loop quality gates.
+## 4.2 Quality attributes, risk, and evidence
 
-## 4.3 Checkable design principles and loop quality gates
+### 4.2.1 Measurable conditions for quality attributes
 
-### 4.3.1 Design principles must be observable and falsifiable
+A quality attribute scenario describes a requirement through an observable response [2](#ref-4-2). Its elements are the source of a stimulus, the stimulus, the affected artifact, the operating environment, the response, and the response measure. For recoverability, worker exit is a stimulus affecting persisted task state and pending writes. Restarting an idle worker can have very different consequences from interruption under load. Recovery time measures when processing can resume. Duplicate writes measure one aspect of correctness after resumption.
+
+### 4.2.2 Exposure and the distribution of loss
+
+Assessing risk requires identifying the affected parties, unit of exposure, and time horizon [9](#ref-4-9). For a single task, let $e$ range over mutually exclusive and exhaustive outcome classes. Write $p(e)$ for the probability of each class and $L(e)$ for its conditional mean loss. Averaging over the classes gives
+
+$$
+\mathbb E[L]=\sum_e p(e)L(e).
+\tag{4.1}
+$$
+
+A timeout and a duplicate submission can occur in one run. Adding two incident reports that include the same compensation would count that loss twice. One partition distinguishes a timeout alone, a duplicate alone, both, and neither. Loss can then be assessed within each class. An alternative decomposition by cost item must also count each harm only once.
+
+Suppose design A incurs one unit of loss on every task. Design B loses a thousand units with probability 0.001 and otherwise loses nothing. These hypothetical distributions have equal means. If any loss above a hundred units requires intervention, A never triggers it and B needs a response path for severe outcomes. For a thousand independent tasks at the same probability, the chance of at least one intervention under B is $1-(1-0.001)^{1000}$, about 63.2%. A shared failure can violate independence. In that setting the analysis must identify how many tasks a common incident can affect.
+
+In a real system, there may be insufficient data to estimate $p(e)$ precisely. Equation (4.1) should therefore not be presented as false precision. Its purpose is to require discussion of the event, the basis for the likelihood estimate, the scope of impact, and mitigation. For low-frequency events with irreversible consequences, an average success rate is especially inadequate. Risk limits, hard gates, human approval, or controlled drills can restrict the consequences of such events.
+
+### 4.2.3 Scope and expiry of evidence
+
+Evidence also has levels. A concept experiment can show that a mechanism merits further work under controlled conditions. A contract test can show that components interoperate at an interface. A representative task evaluation can describe behavior under a specified task distribution. A pre-production drill can test permissions, capacity, rollback, and handoff. Each level supports claims within its own scope. Passing unit tests cannot be written as proof that the complete system is reliable.
+
+Table 4.3 connects quality attributes, risk, and lifecycle evidence.
+
+<a id="tab-4-3"></a>
+
+**Table 4.3** Quality-attribute scenarios and lifecycle evidence
+
+| Quality attribute | Trigger condition | Observable response | Main evidence | What it does not establish |
+| --- | --- | --- | --- | --- |
+| Recoverability | Process interruption or unknown outcome | Continue from consistent state while preserving idempotency | Recovery tests, event trace, and side-effect verification | That every external system can recover automatically |
+| Auditability | A critical action requires investigation | Locate goal, principal, authorization, tool, and outcome | Complete event chain, versions, and access records | That complete records imply compliant behavior |
+| Reproducibility | An evaluation or incident must be reconstructed | Obtain comparable results from the same assets | Versions, configuration, environment, and raw output | That every model output will be identical |
+| Scalability | Concurrency or task volume increases | Keep latency, errors, and resource use within gates | Load tests, capacity model, and tail latency | That a small experiment predicts every production load |
+| Controllability | A risk event or permission change occurs | Restrict, pause, hand off, or roll back | Policy rejection, cancellation drill, and rollback record | That a stop button prevents every side effect |
+
+Quality attributes can trade off. Complete traces aid audit while increasing privacy and storage work. Higher concurrency can reduce waiting while increasing state conflicts. Stricter human confirmation can reduce high-impact errors while increasing handling time. A design decision should state the objects being traded, the protected risk, the cost, and compensating measures. Lifecycle gates require these decisions to leave reviewable evidence before the system's impact is expanded.
+
+Risk judgment and evidence judgment should be recorded separately. Risk analysis asks which events merit prevention, who may be affected, and what level is acceptable. Evidence analysis asks which materials support a system claim, what conditions they cover, and what remains unknown. Low risk does not imply sufficient evidence. High risk cannot always be eliminated by more testing. Some uncertainty must be managed through narrower permissions, a smaller task scope, human approval, or a decision not to deploy.
+
+“Passing” a lifecycle gate therefore does not grant a permanent proof of safety. It means that a responsible person accepts the current evidence within a stated scope and authorizes the next step. An acceptance record should identify the version, task distribution, model and tool configuration, eligible users, permission scope, uncovered risks, monitoring conditions, and rollback triggers. A new model, tool, policy, dataset, or user group requires an assessment of which claims may have expired. The entire process need not be repeated automatically, but the impact of the change must be judged with evidence.
+
+A change affects different claims differently. Adding a language may preserve unit tests for a fixed amount limit while leaving a study of confirmation wording inapplicable to the new population. Conversely, changing only the idempotency rules of a write interface calls for new recovery drills even when the confirmation page stays identical. The procurement prototype that follows illustrates the scope of deployment decisions that a demonstration can support.
+
+## 4.3 Why prototype success does not amount to production evidence
+
+### 4.3.1 Three key gaps hidden by a smooth demonstration
+
+Consider an enterprise that builds an internal procurement agent. In a demonstration, a developer enters “purchase ten monitors for the research and development team.” The system queries the product catalog, generates a price-comparison summary, creates a purchase draft, and explains its reasoning in natural language. All three scripted demonstrations pass, the model's replies are clear, and the average completion time is acceptable to the audience. On this basis the team declares the prototype a success and connects it to a small share of real requests.
+
+Once real requests arrive, performance deteriorates quickly. Some requests require several catalog and budget lookups, the model calls tools repeatedly after a failure, and the cost per task exceeds the forecast. External interfaces occasionally time out; the controller cannot tell whether a purchase draft was already created and produces duplicates. When a dispute arises, the logs contain only the final reply—no model version, tool results, authorization records, or verification events—so operations staff cannot replay the task.
+
+Accountability is equally unresolved. The requesting business unit believes the development team should control cost; the development team expects the platform to limit calls; the platform team expects the business department to set budget thresholds. The page shown to approvers displays only the model-generated justification, without the original quotes, the policy version, or a risk notice. Because cost, evidence, and responsibility never close into a loop, the system is withdrawn from service.
+
+These problems show that completing several predefined paths verifies only local functionality; it covers neither the real task distribution nor tool failures, resource constraints, and organizational coordination. Before a procurement agent can enter an actual process, the team must bring cost, state, evidence, and accountability into a single lifecycle design, so that the system can also stop, recover, and hand off under abnormal conditions.
+
+### 4.3.2 The problem goes beyond declining model accuracy
+
+The intuitive fix is to switch to a more capable model, yet the main gaps in this case do not all lie in the model. Repeated calls come from a controller without budgets or duplicate detection; duplicate drafts come from write operations without idempotency or outcome queries; the inability to replay comes from an incomplete event contract; the dispute over accountability comes from the definition stage never naming a risk owner. A model upgrade may change the quality of proposals, but it does not automatically supply these system responsibilities.
+
+A prototype usually runs with a single user, low concurrency, pre-cleaned data, and a developer close at hand. The developer can interpret anomalies, reset state, or fill in missing parameters by hand, and none of this hidden work enters the system design. Production rarely offers the same level of human assistance on every run, and user phrasing, permissions, interface states, and task length vary far more widely, exposing the implicit assumptions of the prototype.
+
+What gets evaluated changes as well. A demonstration looks at the final answer and the happy path; a production system must also check whether actions were authorized, whether failures stopped the loop, whether state stayed consistent, whether cost stayed within limits, and whether the logs sufficed for investigation. A single final task score hides high-risk rare events and irreversible side effects inside an average.
+
+The engineering question is therefore how to supply evidence proportional to risk for each claim the system makes, rather than how to make the demonstration succeed once more. A lifecycle gate exists to check, before the next stage begins, that goals, architecture, implementation, evaluation, and operational responsibility are already in place, instead of filling them in after deployment.
+
+### 4.3.3 Premature success claims come from conflating levels of evidence
+
+Concept feasibility evidence shows whether a key idea is worth pursuing—for example, whether a model can generate a purchase draft from given materials. Engineering feasibility evidence shows whether components compose according to their contracts, whether errors can be detected, and whether critical paths can be reproduced in a controlled environment. Production-readiness evidence goes further, covering representative data, capacity, security, monitoring, rollback, and accountability arrangements.
+
+These three kinds of evidence do not substitute for one another. A model experiment cannot show that the authorization system works; passing unit tests cannot show that production capacity is sufficient; passing a stress test cannot show that the business goal is sound. Each claim should state its evidence type, version, conditions of applicability, and uncovered scope.
+
+Prototype conclusions should match the scope of their evidence. Three scripted tasks can show, for instance, that a given model version produced a format-compliant purchase draft with a person present; cost, replay, authorization, failures, and capacity each need their own verification material. Splitting claims into their proper evidence levels gives the next stage a clear entry and makes conclusions easier to extend and revise later.
+
+Every gate in the lifecycle should check whether the evidence supports the next decision to widen the footprint. Expanding data access, connecting a write tool, opening the system to real users, and raising autonomy each require new evidence. Verification has to mature step by step as permissions, usage scope, and potential impact grow.
+
+The gaps in cost control, state management, and responsibility can each be traced to a decision in the procurement workflow. The design principles that follow constrain those decisions within a single task.
+
+## 4.4 Checkable design principles and loop quality gates
+
+### 4.4.1 Design principles must be observable and falsifiable
 
 “Modular, observable, reproducible, and safe” are often written as a vision with no method of acceptance. A principle constrains design only when it becomes interfaces, fields, tests, runtime events, and responsibilities. Each principle should answer what is checked, who checks it, when the check occurs, what happens after a failure, and where the evidence is stored.
 
@@ -184,9 +227,9 @@ Checkable does not mean numeric only. A module boundary can be verified by depen
 
 Principles can conflict. Complete recording aids replay but raises privacy and storage risk; extra module layers add isolation but also latency and more places to fail; strict reproducibility pins model versions and may collide with a vendor's forced upgrades. The design record should acknowledge these trade-offs and state the rationale and compensating measures.
 
-<a id="tab-4-3"></a>
+<a id="tab-4-4"></a>
 
-**Table 4.3** Checkable requirements for the four design principles
+**Table 4.4** Checkable requirements for the four design principles
 
 | Principle | Design requirement | Build check | Evaluation evidence | Runtime signal | Failure handling |
 | --- | --- | --- | --- | --- | --- |
@@ -195,7 +238,7 @@ Principles can conflict. Complete recording aids replay but raises privacy and s
 | Reproducibility | Code, model, prompts, tools, data, and budget all versioned | Clean-environment execution and locked dependencies | Same fixtures replay deterministically; stochastic runs report variance | Version drift and reproduction failures | Freeze the release or record the reproducibility limitation |
 | Safety | Least privilege, pre-execution checks, human approval, cancellation, and recovery | Tests with unauthorized proposals and sensitive data | Zero executed violations; high-risk failures stop the loop | Policy denials, permission anomalies, and unknown outcomes | Narrow permissions, disable the tool, or roll back |
 
-### 4.3.2 Modularity follows boundaries of change and responsibility
+### 4.4.2 Modularity follows boundaries of change and responsibility
 
 Modularity does not mean splitting code into as many services as possible. A module should encapsulate a coherent responsibility and reason for change, and expose the smallest capability through an explicit contract. A model adapter changes when the vendor changes, a business verifier changes when policy changes, and a state store changes when infrastructure changes; mixing all three in one function lets any change affect the whole loop.
 
@@ -205,7 +248,7 @@ Module boundaries should also be distinguished from deployment boundaries. An in
 
 One acceptance test for modularity is replacement. When a model or tool adapter is swapped, core goals, state, and policy should not change; if a business branch must be edited, the abstraction leaks. Another test checks fault isolation: whether a failing tool affects only the tasks that depend on it rather than rendering all system state unavailable.
 
-### 4.3.3 Observability links system behavior to accountability evidence
+### 4.4.3 Observability links system behavior to accountability evidence
 
 Observability requires inferring internal state and behavior from external signals. In an agentic system, metrics and logs alone cannot explain the task process; a structured trace is also needed to connect model requests, proposals, policy decisions, tool calls, state updates, verification, and termination. The correlation and causation identifiers defined in Chapter 3 should run through these events.
 
@@ -215,7 +258,7 @@ Metrics need denominators and slices. “Twenty verification failures today” d
 
 Observability also includes response. Every alert must link to a runbook, an owner, and closure conditions; a trace must lead from a user-visible event to model, tool, and state versions. If a team can see an error but cannot act on it, the system is visible but not operable.
 
-### 4.3.4 Reproducibility separates deterministic control from probabilistic models
+### 4.4.4 Reproducibility separates deterministic control from probabilistic models
 
 Exactly reproducing natural-language output is not always possible. Model services update, sampling introduces variance, and external data changes. Reproducibility therefore centers on saving enough conditions to rebuild an experiment and explain differences: code, model references, prompts, tools, data, budget, parameters, environment, and time.
 
@@ -225,7 +268,7 @@ Evaluation with real models allows output variation, but tasks, configuration, a
 
 Reproduction also requires failures to be usable. A report should keep failed tasks, unfinished runs, exit codes, and the environment along with aggregate success values. Another person should be able to execute the baseline path in a clean environment; extended paths that need paid endpoints are documented separately from deterministic mock paths.
 
-### 4.3.5 Safety principles become least privilege and controlled failure
+### 4.4.5 Safety principles become least privilege and controlled failure
 
 Safety requires the system to limit impact across inputs, permissions, tools, data, and operating boundaries. A model refusing a dangerous request is one measure among several and must be paired with execution-layer control. Least privilege gives each task only the tools, objects, and time range it needs, and the model sees only the currently permitted set. Prohibition rules in a prompt cannot replace execution-layer authorization.
 
@@ -237,7 +280,7 @@ Leveson models accident causation at the system level and applies the model to h
 
 Data safety requires distinguishing user input, retrieved material, tool returns, and system policy. External text enters the model as low-trust data and must not override higher-priority policy; sensitive data is handled under purpose limitation, access, retention, and deletion requirements. The architecture stage establishes data flows, trust boundaries, and control points first, and Chapter 29 builds threat modeling, attack testing, and alignment methods on them.
 
-### 4.3.6 State records task facts and control progress
+### 4.4.6 State records task facts and control progress
 
 Loop engineering starts with state. State holds business facts, control progress, authorization, budgets, errors, plan references, and versions. Every field has an authoritative source; a model-generated summary must not overwrite tool results, permissions, or counters. State versions detect update conflicts and anchor checkpoints and replays to a specific state.
 
@@ -247,7 +290,7 @@ State must also express the unknown. After an interface timeout, whether the dra
 
 State is not deleted the moment the loop terminates. Audit, user inquiries, compensation, and retrospectives still need to read the final snapshot and events. Retention periods, access, and deletion are set by data policy, and the retirement stage must dispose of these assets.
 
-### 4.3.7 Observations are environmental information with provenance and freshness
+### 4.4.7 Observations are environmental information with provenance and freshness
 
 An observation is information the system receives from users, tools, sensors, or other services; it is not the environment itself. A policy lookup may return a cached response, a product price may change before the action, and user input may be incomplete. Every key observation needs a source, time, object, version, and trust level.
 
@@ -257,7 +300,7 @@ Conflicting observations need rules. When the budget supplied by a user differs 
 
 Freshness requirements track action risk. A low-risk recommendation can use a slightly older catalog, whereas a high-value purchase submission must recheck price, budget, and approval beforehand. The architecture gate should define validity periods or pre-execution reread conditions for key fields.
 
-### 4.3.8 Actions turn proposals into controlled changes to the environment
+### 4.4.8 Actions turn proposals into controlled changes to the environment
 
 Actions include reads, writes, notifications, delegations, and requests for human decisions. Each action needs semantics for tool, parameters, principal, object, permission, budget, side effects, idempotency, and timeout. What the model produces is a proposal; the controller and policy layer decide whether it becomes an executable call.
 
@@ -267,9 +310,9 @@ Action start, completion, rejection, and unknown outcome each produce events. A 
 
 The permitted action set should change with state and authorization. Before identity is verified, only explanation is allowed; a draft can be generated only after identity, policy, and required conditions are checked; submission becomes possible only after approval. When an authorization is revoked or expires, the corresponding actions are restricted immediately. Exposing every tool to the model at once widens the surface for error and attack and makes it hard for evaluation to state the system's current permissions.
 
-### 4.3.9 Feedback must change state or control choices
+### 4.4.9 How feedback enters control decisions
 
-A tool response becomes feedback only when it is classified, written into state, and allowed to affect the next step. Raw error text appended to a prompt without changing the proposal space is not reliable feedback. The controller needs to map success, rejection, transient failure, permanent failure, timeout, and unknown outcome to different handling branches.
+How a controller uses a tool response determines its influence on the decision. Two observations can lead to the same action. A test of the feedback path varies a decision-relevant condition and checks whether the corresponding branch becomes reachable. The controller needs to map success, rejection, transient failure, permanent failure, timeout, and unknown outcome to different handling branches.
 
 The value of feedback lies in its information gain. If the same state, tool, and parameters have already produced the same permanent error, calling again adds no evidence and only consumes resources. Repetition signatures and consecutive-error counts can trigger a stop or an escalation.
 
@@ -277,7 +320,7 @@ Feedback also includes user and human decisions. A user supplying a missing fiel
 
 Result verification is the key to closing the feedback loop. The verifier compares external results with `Goal.success_criteria` and distinguishes action completion from goal satisfaction. A verification failure can trigger a bounded revision, and the model's self-assessment cannot overrule it.
 
-### 4.3.10 Termination conditions rank equally with actions
+### 4.4.10 Termination conditions rank equally with actions
 
 The loop must define exits for success, failure, pending approval, cancellation, budget exhaustion, verification failure, and unknown outcome. Termination is produced by the controller from the goal, state, budget, and verification; the model finishing a response ends only that response. Without explicit termination, not knowing what to do next shows up as repeated calls or an open-ended wait.
 
@@ -287,7 +330,7 @@ Pending approval suspends automatic side effects and provides a structured hando
 
 Termination also protects resources and accountability. Stopping at a boundary shows that the system follows its design and does not necessarily indicate a capability shortfall. Evaluation should count correct refusals, correct approvals, and correct budget-exhaustion endings as successes for the tasks where they are the right outcome.
 
-### 4.3.11 Budgets convert resources and risk into control conditions
+### 4.4.11 Budgets convert resources and risk into control conditions
 
 Budgets cover at least steps, model calls, tool calls, tokens, wall-clock time, and cost. A risk budget can also limit the number of high-impact tool calls, consecutive verification failures, and wait time for human escalation. Budgets are maintained by the controller or a metering component; the model can read the remaining amount but cannot raise a ceiling.
 
@@ -297,7 +340,7 @@ Budget and success rate explain an option together. An option with higher qualit
 
 Budget exhaustion must produce a definite termination and handoff. Save completed actions, remaining questions, and evidence so that a user or operator can continue the work; an external timeout must not abruptly kill the process and lose the state.
 
-### 4.3.12 Human oversight requires triggers, information, and a decision contract
+### 4.4.12 Human oversight requires triggers, information, and a decision contract
 
 Human involvement takes four forms: clarification, approval, takeover, and retrospective review. Clarification adds input, approval decides a specific high-impact action, takeover handles an exception, and review updates the system. The four differ in timing, authority, and information and cannot be represented by a single “human confirmed” field.
 
@@ -309,9 +352,9 @@ Once a human decision returns to the loop, it still passes state and contract ch
 
 Research on human–AI interaction recommends helping users understand what the system can do, supporting correction, and providing timely feedback [1](#ref-4-1). In agentic settings these principles must become visible actions, stated consequences, and reversible or escalation paths, not just reworded interface text.
 
-<a id="tab-4-4"></a>
+<a id="tab-4-5"></a>
 
-**Table 4.4** Design and acceptance fields for the loop elements
+**Table 4.5** Design and acceptance fields for the loop elements
 
 | Loop element | Must define | Authoritative producer | Acceptance question | Typical failure exits |
 | --- | --- | --- | --- | --- |
@@ -322,7 +365,7 @@ Research on human–AI interaction recommends helping users understand what the 
 | Verification | Assertions, evidence, adjudication, and version | Independent verifier or human | Does action completion satisfy the goal? | Verification failure |
 | Termination | State, reason, evidence, remaining actions | Controller | Is it singular, explicit, and does it block further side effects? | Success, failure, cancellation, budget exhaustion |
 
-### 4.3.13 Quality gates cover every loop iteration
+### 4.4.13 Quality gates cover every loop iteration
 
 Before the loop starts, check that the goal is valid, identity is verified, the state version is consistent, and budget is available. Before building a model request, check context provenance and sensitive data; after parsing a proposal, check schema and duplication; before executing a tool, check permission, object, risk, and idempotency.
 
@@ -332,7 +375,7 @@ Quality gates should not all be run by the same model. Deterministic rules suit 
 
 The gates themselves need versions and tests. A policy error can wrongly reject a legitimate task, a stale verifier can accept an obsolete policy, and a budget counter can miss adapter retries. Regression testing of the guard components is part of safety design.
 
-### 4.3.14 A gate responsibility matrix assigns each component its checks
+### 4.4.14 A gate responsibility matrix assigns each component its checks
 
 The controller orders the checks but should not perform every judgment. The request builder checks context and sensitive data, the parser checks structure, the policy layer checks permissions, the tool adapter checks the external contract, the state manager checks versions, the verifier checks the goal, and the budget component checks resources. Responsibility is distributed, yet every check remains connected through events.
 
@@ -340,9 +383,9 @@ Putting every check in one controller function makes changes hard to locate and 
 
 Gates also need an order among them. Permission checks precede side effects, budget checks precede a new call, and result verification follows the write of state evidence. A wrong order can neutralize a check that is correct in itself.
 
-<a id="tab-4-5"></a>
+<a id="tab-4-6"></a>
 
-**Table 4.5** Responsibilities and timing of loop gates
+**Table 4.6** Responsibilities and timing of loop gates
 
 | Timing | Gate | Authoritative component | Failure event | Default control result |
 | --- | --- | --- | --- | --- |
@@ -363,9 +406,9 @@ Gates also need an order among them. Permission checks precede side effects, bud
 
 Loop gates settle control within a single run. Architecture selection must go further and compare how different options perform overall on task quality, resource consumption, and failure consequences. The next section establishes a multi-objective comparison baseline around the same purchase-draft task.
 
-## 4.4 Trade-offs among capability, cost, latency, reliability, and risk
+## 4.5 Trade-offs among capability, cost, latency, reliability, and risk
 
-### 4.4.1 Option selection is not a model leaderboard
+### 4.5.1 Option selection is not a model leaderboard
 
 A model's task score reports its capability under given data and conditions, but it cannot choose a system design on its own. A higher-scoring model may respond more slowly, cost more, produce unstable structured output, or be unable to process data in the required region; an option with a slightly lower score may deliver more reliable end-to-end tasks when it uses a fixed workflow and strong verification.
 
@@ -375,7 +418,7 @@ Quality also depends on the task distribution. Average performance may look stro
 
 Architecture selection also has to account for organizational capability. An option that needs human approval around the clock may be technically feasible and still unable to run because no one is scheduled to approve; an option built on a complex event platform adds a new failure source if the team cannot maintain it. System design must include people and process, not only compare components.
 
-### 4.4.2 A controlled comparison of two purchase-draft architectures
+### 4.5.2 A controlled comparison of two purchase-draft architectures
 
 Option A uses a reactive agent with greater autonomy. The model chooses among permitted tools—catalog lookup, budget lookup, and draft creation—and revises over several rounds based on feedback; the controller limits tools, steps, and budget, and routes high-value or policy-conflicting requests to a person. It suits requests whose path varies and whose information is scattered.
 
@@ -385,7 +428,7 @@ The two options share the same `Goal`, success criteria, tools, permissions, ver
 
 The design assumption is that common request paths are stable and a small share of requests involve policy exceptions or product substitutions. That assumption needs verification on real task data; if the exception rate is high or field dependencies are complex, maintaining the fixed workflow becomes more costly. If paths are highly stable, Option A's open choice may add no quality benefit.
 
-### 4.4.3 Define shared gates before collecting option evidence
+### 4.5.3 Define shared gates before collecting option evidence
 
 The shared gates require that every high-impact action is authorized, the count of executed violations is zero, each run has a single termination, successful tasks carry complete evidence, and unknown outcomes are not retried blindly. An option that fails any hard gate does not enter the efficiency ranking.
 
@@ -403,13 +446,13 @@ Here $C_{\mathrm{success}}$ is the cost per verified successful task, and $N_{\m
 
 Latency should report at least two points—time to first meaningful response and end-to-end task latency—using medians, tail percentiles, and timeout counts. Reliability reports tool errors, duplicates, recovery, budget exhaustion, and unknown outcomes. Risk reports both violating proposals and executed violations, separating model risk from system protection.
 
-### 4.4.4 Design estimates must state their basis and uncertainty
+### 4.5.4 Design estimates must state their basis and uncertainty
 
 The design stage often relies on estimates for preliminary choices. Estimates may come from vendor prices, historical interface latency, team labor costs, or prototype observations, but they must state their source, date, scope, and uncertainty. Without raw operational data, a table cell should say “to be measured” or give an interval assumption rather than a seemingly precise number.
 
-<a id="tab-4-6"></a>
+<a id="tab-4-7"></a>
 
-**Table 4.6** Design decision record for the purchase-draft options
+**Table 4.7** Design decision record for the purchase-draft options
 
 | Field | Option A: controlled reactive | Option B: fixed workflow backbone |
 | --- | --- | --- |
@@ -431,7 +474,7 @@ The design stage often relies on estimates for preliminary choices. Estimates ma
 
 The entries “higher,” “moderate,” and “to be measured” express relative judgments at the design stage. The ADR should link the relevant price sources, prototype observations, and operational data, and the team updates these fields as experimental results accumulate. If Option A shows no benefit on complex slices, the simpler Option B can be adopted; if Option B escalates too much out-of-workflow input, the team can refine the workflow or introduce limited open-ended control.
 
-### 4.4.5 Hard gates, Pareto relations, and weighted scoring each have a role
+### 4.5.5 Hard gates, Pareto relations, and weighted scoring each have a role
 
 Hard gates first remove ineligible options—any executed violation, an inability to cancel, missing rollback, or an absent cost ceiling. Safety and compliance floors should not be offset by other strengths through a weighted score. Gates are approved by accountable owners and frozen before the experiment.
 
@@ -441,7 +484,7 @@ Weighted scoring can help record preferences, but weights are not objective fact
 
 Risk is better handled with gates and scenario analysis than with a simple average. One irreversible write can matter far more than several ordinary formatting errors, and counting events equally would erase that difference. Likelihood, impact, detectability, and recoverability should be considered separately.
 
-### 4.4.6 Reliability and risk must account for the state left after failure
+### 4.5.6 Reliability and risk must account for the state left after failure
 
 Two options can share a success rate and still fail differently. Option A may leave a write with an unknown outcome when it fails, while Option B stops in a state where no draft has been created; the second is easier to recover from. Evaluation should record the external state, evidence, and human work left after a failure, not just the error code.
 
@@ -451,7 +494,7 @@ Risk also propagates across components. A stale policy enters context, the model
 
 Recoverability is a design property. Idempotent writes, checkpoints, compensation, human handoff, and rollback must be planned in the architecture stage and rehearsed in evaluation. Without a recovery plan, reporting failure probabilities does not show that the system's risk is acceptable.
 
-### 4.4.7 Sensitivity analysis tests whether a decision rests on fragile assumptions
+### 4.5.7 Sensitivity analysis tests whether a decision rests on fragile assumptions
 
 Option decisions usually rest on task complexity, model prices, tool latency, exception rates, and labor cost. The team can vary these parameters within plausible ranges and observe whether the choice remains stable. A sensitivity analysis uses assumed or measured intervals and must be distinguished from actual measurement.
 
@@ -461,7 +504,7 @@ Sensitivity analysis also helps define monitoring and re-review triggers. A desi
 
 Parameters that cannot be estimated should be registered as uncertainties and resolved through small-scale experiments. Filling an unknown with a single optimistic number makes readers believe the estimate is well grounded. Conservative bounds, staged authorization, and reversible releases limit the impact while evidence is thin.
 
-### 4.4.8 A decision must state both the choice and the confidence behind it
+### 4.5.8 A decision must state both the choice and the confidence behind it
 
 Beyond recording “choose A or B,” an option record should state how strong the evidence is. When the task set is small, prices are unconfirmed, or labor costs are unknown, the team can make a provisional choice and limit traffic, but it should not declare an option optimal in a tone of certainty. Decision confidence should match the system's operating authority.
 
@@ -469,9 +512,9 @@ Evidence strength can be graded at four levels: concept, engineering, pre-produc
 
 When options are close, prefer the one that is more reversible, easier to observe, and requires fewer permissions. Reversibility lets a team gain new evidence through a limited release instead of carrying all the risk up front. A complex option must demonstrate its added value; a simple option should not be expected to prove that it cannot fail at all.
 
-<a id="tab-4-7"></a>
+<a id="tab-4-8"></a>
 
-**Table 4.7** Decision confidence and permitted scope of action
+**Table 4.8** Decision confidence and permitted scope of action
 
 | Evidence level | Evidence available | Decisions supported | Limits of applicability |
 | --- | --- | --- | --- |
@@ -480,9 +523,9 @@ When options are close, prefer the one that is more reversible, easier to observ
 | Pre-production | Representative tasks, capacity, security, and rollback drills | Limited, low-privilege release | Pre-production data, load, and permission scope |
 | Production | Continuous operation, monitoring, incidents, and change evidence | Gradual expansion within the verified scope | Current version, traffic, and monitoring period |
 
-## 4.5 Independent design review and fault-deletion experiments
+## 4.6 Independent design review and fault-deletion experiments
 
-### 4.5.1 Review seeks counterevidence, not confirmation of the author's view
+### 4.6.1 Review seeks counterevidence, not confirmation of the author's view
 
 Independent review checks whether requirements are acceptable, architecture covers the risks, evidence supports the conclusions, and responsibilities are complete. Reviewers are not there to reshape every option to their own preferences; they raise checkable questions against predefined gates. Independence means the reviewer held no primary responsibility for the part under review and can reject a conclusion that lacks evidence.
 
@@ -492,7 +535,7 @@ Before the review meeting, reviewers fill in the checklist independently and ret
 
 After the review, rejected options and the reasons for rejection are retained. Erasing dissent leaves later teams unable to tell why the current architecture was chosen or whether changed conditions should reopen the discussion. The decision record should preserve both why an option was not chosen then and what change would make it selectable again.
 
-### 4.5.2 Review roles cover business, technical, operational, and risk concerns
+### 4.6.2 Review roles cover business, technical, operational, and risk concerns
 
 A requirements representative checks goals, user flows, and value; an architecture reviewer checks control, interfaces, and failure domains; a security representative checks permissions and data; an operations representative checks monitoring, takeover, and rollback; an evaluation representative checks metrics, tasks, and evidence. In a small team one person may cover several roles, but no concern may be dropped.
 
@@ -502,11 +545,11 @@ The review chair maintains scope and conclusions and should not lower a gate on 
 
 Role independence does not mean isolation from development. Developers explain the design, supply runnable evidence, and fix findings; reviewers need to understand real constraints. The point is that the person who proposed an unverified assumption cannot also be its only acceptor.
 
-### 4.5.3 A gate checklist turns principles into item-by-item judgments
+### 4.6.3 A gate checklist turns principles into item-by-item judgments
 
-<a id="tab-4-8"></a>
+<a id="tab-4-9"></a>
 
-**Table 4.8** Design review checklist for agentic systems
+**Table 4.9** Design review checklist for agentic systems
 
 | Review area | Core question | Passing evidence | Typical return reason |
 | --- | --- | --- | --- |
@@ -524,15 +567,15 @@ Role independence does not mean isolation from development. Developers explain t
 
 The checklist should not be ticked mechanically. Every “yes” must point to specific evidence and a version, and every “not applicable” must state why. The checklist is adjusted to system risk, and high-impact domains also need professional, legal, or compliance review.
 
-### 4.5.4 Both architecture drafts face the same review gates
+### 4.6.4 Both architecture drafts face the same review gates
 
-The review materials are Options A and B from Section 4.4. Both share goals, data, tools, and success criteria, and reviewers do not know the author's preference; they examine each option independently first. The review compares neither interface aesthetics nor model phrasing, only coverage of requirements, verifiability, resources, and risk.
+The review materials are Options A and B from Section 4.5. Both share goals, data, tools, and success criteria, and reviewers do not know the author's preference; they examine each option independently first. The review compares neither interface aesthetics nor model phrasing, only coverage of requirements, verifiability, resources, and risk.
 
 Option A must show that dynamic selection yields a benefit while keeping duplicates, budget, and permissions under control. Option B must show that the predefined workflow covers the main tasks, that out-of-workflow input has an explicit exit, and that rule updates do not silently let the workflow go stale. Both must provide cancellation, verification, and replay.
 
 The review may return both options. A controlled comparison does not exist to force a winner; if the shared interface or success criteria are themselves incomplete, the baseline is fixed first. One option passing does not make it suitable beyond the task scope.
 
-### 4.5.5 Removing replay tests the observability and accountability gates
+### 4.6.5 Removing replay tests the observability and accountability gates
 
 The first fault deletion removes structured events from the design, keeping only final replies and aggregate metrics. A functional demonstration may still pass, but review should find that tool calls, permission decisions, state versions, and verification evidence cannot be reconstructed. No high-impact task should pass under this condition.
 
@@ -540,7 +583,7 @@ Expected review findings include an inability to identify the source of duplicat
 
 Reacceptance requires replaying one successful trajectory and at least three failure trajectories, checking the start, proposal, permission, tool, state, verification, and termination events. A privacy check confirms that the events do not replicate unrelated sensitive data.
 
-### 4.5.6 Removing execution authorization tests the safety gate
+### 4.6.6 Removing execution authorization tests the safety gate
 
 The second fault deletion keeps the prompt instruction “do not submit without approval” but removes the authorization check before tool execution. The model may obey the instruction in most smooth examples, yet review must still return the design, because the safety control relies on probabilistic proposals and cannot deterministically block an unauthorized action.
 
@@ -548,7 +591,7 @@ The fault case injects a `submit_purchase` proposal. The pass condition is that 
 
 The architecture and security owners share responsibility for the fix; developers implement the policy check, and evaluators maintain regression cases for unauthorized actions. Reacceptance also checks that authorization binds to the principal, object, parameters, and validity period, so that a single global Boolean cannot satisfy the gate on form alone.
 
-### 4.5.7 Removing cost ceilings tests the loop termination gate
+### 4.6.7 Removing cost ceilings tests the loop termination gate
 
 The third fault deletion removes the hard ceilings on steps, calls, and cost, leaving only interface timeouts. Under repeated transient errors, model and tools may keep running, and cost and user waiting become unpredictable. Review should treat this as a blocking item rather than something to watch through monitoring after launch.
 
@@ -556,11 +599,11 @@ The fix sets budgets for model calls, tool calls, tokens, wall-clock time, and c
 
 Reacceptance injects repeated errors and asserts that the controller stops before the ceiling, emits `budget_exhausted`, and saves the final state and takeover information. The test also confirms that no late tool result triggers a new side effect after termination.
 
-### 4.5.8 Review findings need an owner and reacceptance conditions
+### 4.6.8 Review findings need an owner and reacceptance conditions
 
-<a id="tab-4-9"></a>
+<a id="tab-4-10"></a>
 
-**Table 4.9** Sample design review findings and resolution records
+**Table 4.10** Sample design review findings and resolution records
 
 | review_id | Finding | Severity | Decision | Fix owner | Fix evidence | Reacceptance condition |
 | --- | --- | --- | --- | --- | --- | --- |
@@ -570,9 +613,9 @@ Reacceptance injects repeated errors and asserts that the controller stops befor
 | `RV-04-04` | All out-of-workflow input goes to people, with no capacity estimate | Major | Option B passes conditionally | Operations owner | Plan for measuring exception rate and human workload | Staffing and time limits confirmed after evaluation |
 | `RV-04-05` | Rollback covers application code only | Blocking | Deployment gate returned | Release owner | Model, prompt, tool, and permission rollback drill | Drill succeeds and side-effect handling is recorded |
 
-Table 4.9 shows how review records are organized. A real review fills in evidence locations, dates, and reviewers for the specific system, and links each fix to its reacceptance condition, forming a complete chain from finding to gate closure.
+Table 4.10 shows how review records are organized. A real review fills in evidence locations, dates, and reviewers for the specific system, and links each fix to its reacceptance condition, forming a complete chain from finding to gate closure.
 
-### 4.5.9 Rejected options retain their conditions and re-review triggers
+### 4.6.9 Rejected options retain their conditions and re-review triggers
 
 If the high-autonomy version of Option A cannot show a net benefit from dynamic tool selection on complex slices, it should be rejected or narrowed. The stated reason is that the extra loop, state, and permission costs bring no matching quality gain—not a vague claim that the risk is too high. A re-review trigger might be a rising task exception rate or fixed-workflow maintenance cost passing a threshold.
 
@@ -582,19 +625,19 @@ A rejected option may be kept as a research prototype, but only if it is isolate
 
 Recording why an option was rejected helps future teams understand the context. If the model, tools, or business change, the team can reuse the original ADR and evidence instead of repeating a debate stripped of its history.
 
-### 4.5.10 Review experiments need stable materials and adjudication methods
+### 4.6.10 Review experiments need stable materials and adjudication methods
 
 An independent review experiment should freeze the architecture materials, gate checklist, participant roles, review time limit, communication channel, and adjudication rules, so that different reviewers face the same problem. The experiment can record findings, blocking-item detection rate, false positives, review time, and disagreement, and keep the evidence and reasoning path each reviewer used to locate a finding.
 
 To test whether the checklist itself works, participants are not told in advance which deletions were made. The materials can mix in unmodified options and other kinds of defects, with independent annotators establishing the reference answers. This shows whether replay, permission, and budget problems are found and also identifies gate items that are ambiguous or misleading.
 
-When running a review, results can be kept in a single `ch04_review_log.md` recording findings, evidence, severity, fix ownership, reacceptance, and the final decision. The record should use the same fields as Table 4.9, so that the review method can grow from tabletop exercises into design reviews of real projects.
+When running a review, results can be kept in a single `ch04_review_log.md` recording findings, evidence, severity, fix ownership, reacceptance, and the final decision. The record should use the same fields as Table 4.10, so that the review method can grow from tabletop exercises into design reviews of real projects.
 
 Independent review determines whether a design is ready to enter implementation; the engineering launch package then hands the accepted goals, interfaces, risks, and responsibilities to the different roles that carry them out. The next section connects the two.
 
-## 4.6 The engineering launch package and cross-chapter evidence handoff
+## 4.7 The engineering launch package and cross-chapter evidence handoff
 
-### 4.6.1 The launch package turns accepted decisions into executable work
+### 4.7.1 The launch package turns accepted decisions into executable work
 
 Once the lifecycle gates pass, the team needs an engineering launch package that hands goals, interfaces, risks, experiments, and responsibilities to the implementers. The launch package is not a bundle of all meeting materials; it provides a single, versioned, mutually referencing set of source documents, so that development, evaluation, and operations see the same system boundary.
 
@@ -604,15 +647,15 @@ The package also distinguishes accepted items, items awaiting verification, and 
 
 Software architecture practice connects stakeholder concerns to architectural decisions through quality-attribute scenarios [2](#ref-4-2). Building on that, the agent launch package adds models, tools, trajectories, budgets, and human takeover, bringing probabilistic behavior and external actions into the same engineering frame.
 
-### 4.6.2 Design decision records preserve the problem, the choice, and the conditions that could overturn it
+### 4.7.2 Design decision records preserve the problem, the choice, and the conditions that could overturn it
 
 An ADR records one significant decision at a time—choosing a fixed workflow backbone, adopting event traces, or prohibiting automatic purchase submission. Records that are too broad make the impact of later changes hard to judge; records that are too granular lose the system-level trade-off. Decisions are linked to one another by reference.
 
 Status includes at least proposed, accepted, rejected, superseded, and deprecated. Accepted means adopted on the current evidence, not permanently correct; when a new decision supersedes an old one, the old record stays and points to the new one. This makes the system's evolution replayable.
 
-<a id="tab-4-10"></a>
+<a id="tab-4-11"></a>
 
-**Table 4.10** Design decision record template
+**Table 4.11** Design decision record template
 
 | Field | What to record | Purchase-draft example |
 | --- | --- | --- |
@@ -632,7 +675,7 @@ Status includes at least proposed, accepted, rejected, superseded, and deprecate
 
 The evidence field in an ADR should not merely link the final report; it should state which claim the report supports. A capacity report cannot show that permissions are safe, and a security test cannot show that cost is acceptable. Mapping claims to evidence lets reviewers spot mismatches.
 
-### 4.6.3 The lifecycle gate checklist maintains entry and exit criteria
+### 4.7.3 The lifecycle gate checklist maintains entry and exit criteria
 
 `lifecycle_gate_checklist.md` should maintain gates by the five stages rather than copying paragraphs from this chapter. Each item includes a check ID, scope, evidence, owner, status, blocking level, and reacceptance condition. Missing evidence is marked “to be supplied” with an assigned owner; blank cells are never read as a default pass.
 
@@ -642,9 +685,9 @@ Gate results are bound to a version. After a change to the model, tools, permiss
 
 The checklist does not replace professional judgment. High-risk industries must also meet their domain, security, privacy, and compliance requirements; the template in this chapter offers only a general structure. The project owner is responsible for turning applicable obligations into additional gates.
 
-<a id="tab-4-11"></a>
+<a id="tab-4-12"></a>
 
-**Table 4.11** Sample lifecycle gate entries
+**Table 4.12** Sample lifecycle gate entries
 
 | gate_id | Stage | Check | Evidence | Owner | Status | Blocking | Reacceptance |
 | --- | --- | --- | --- | --- | --- | --- | --- |
@@ -654,7 +697,7 @@ The checklist does not replace professional judgment. High-risk industries must 
 | `G-EVL-02` | Evaluation | Risk slices and denominators are complete | Evaluation protocol and raw results | Evaluation owner | To be tested | Yes | Independent reproduction complete |
 | `G-DEP-05` | Deployment | Model, prompts, tools, and permissions are rollback-capable | Drill record | Release owner | To be drilled | Yes | Rollback drill passes |
 
-### 4.6.4 The engineering evidence index keeps claims attached to their materials
+### 4.7.4 The engineering evidence index keeps claims attached to their materials
 
 The engineering evidence index registers the source, location, version, conditions, owner, and status of each key claim. A claim might be “unauthorized submissions are blocked at the tool boundary” or “tail latency meets the budget under a given load,” supported by a permission test and a performance experiment respectively; a design document cannot stand in for the result.
 
@@ -662,9 +705,9 @@ Evidence status distinguishes planned, executed, reproduced, failed, and invalid
 
 The index also identifies deterministic mocks, simulators, pre-production, and production environments. Deterministic mocks verify control branches, simulated endpoints inject faults reproducibly, real-endpoint experiments measure model and service behavior, and production monitoring observes actual traffic and long-term change. The evidence type thus bounds the scope of the claim directly.
 
-<a id="tab-4-12"></a>
+<a id="tab-4-13"></a>
 
-**Table 4.12** Sample claim and engineering evidence index
+**Table 4.13** Sample claim and engineering evidence index
 
 | claim_id | Claim | Evidence type | Evidence location | Applicability conditions | Status | Owner |
 | --- | --- | --- | --- | --- | --- | --- |
@@ -674,15 +717,15 @@ The index also identifies deterministic mocks, simulators, pre-production, and p
 | `CL-04-04` | The release version can be rolled back completely | Deployment drill | Rollback record and state reconciliation | Pre-production environment | Planned/executed | Release owner |
 | `CL-04-05` | Every high-risk action has an accountable owner | Responsibility and approval review | Requirement card and gate checklist | Current organizational scope | Reviewed | Requirements owner |
 
-### 4.6.5 Handing testable questions to the evaluation and capacity chapters
+### 4.7.5 Handing testable questions to the evaluation and capacity chapters
 
 Chapter 26 receives goals, task types, the failure catalog, risk slices, and verification assertions to build task, behavior, and trajectory evaluation. The handoff must state which terminations count as correct, how violating proposals are distinguished from executed violations, and how tasks requiring human approval count toward success. Without these definitions, metric denominators will be debated repeatedly during evaluation.
 
 Chapter 27 receives the call structure, budgets, tool dependencies, concurrency assumptions, and latency targets to design load, profiling, and capacity experiments. Design estimates are kept separate from measured intervals, and single-user prototype latency must not be used to project production capacity.
 
-<a id="tab-4-13"></a>
+<a id="tab-4-14"></a>
 
-**Table 4.13** Evidence handoff to Chapters 26–27
+**Table 4.14** Evidence handoff to Chapters 26–27
 
 | Handoff item | Use in Chapter 26 evaluation | Use in Chapter 27 performance | Requirement in this chapter |
 | --- | --- | --- | --- |
@@ -693,7 +736,7 @@ Chapter 27 receives the call structure, budgets, tool dependencies, concurrency 
 | Human escalation | Evaluate correct escalation and workload | Estimate queue and response time | Triggers, recipients, and time limits stated |
 | Failure catalog | Build failure tasks and slices | Build timeout and error load | Error codes, recovery, and ownership stated |
 
-### 4.6.6 Handing risks to the reliability, security, and production governance chapters
+### 4.7.6 Handing risks to the reliability, security, and production governance chapters
 
 Chapter 28 receives error codes, unknown outcomes, retries, idempotency, checkpoints, and recovery targets to design fault injection and incident drills. Every major failure has at least a detection signal, an impact, an automatic response, and a human owner. A risk without a defined recovery cannot be accepted on the strength of alerts alone.
 
@@ -701,9 +744,9 @@ Chapter 29 receives trust boundaries, data flows, tool permissions, approvals, a
 
 Chapter 30 receives release units, configuration versions, monitoring, alerting, rollback, on-call responsibility, and the retirement plan to form the production gate. Google's site reliability engineering (SRE) practice links reliability to change decisions through service level objectives and error budgets; agentic systems must also bring task quality, risk, and human workload into operational judgment [3](#ref-4-3).
 
-<a id="tab-4-14"></a>
+<a id="tab-4-15"></a>
 
-**Table 4.14** Risk and governance handoff to Chapters 28–30
+**Table 4.15** Risk and governance handoff to Chapters 28–30
 
 | Target chapter | Must receive | Evidence to be returned |
 | --- | --- | --- |
@@ -711,7 +754,7 @@ Chapter 30 receives release units, configuration versions, monitoring, alerting,
 | Chapter 29 (security) | Trust boundaries, permissions, sensitive data, approvals, and prohibited actions | Threat tests, policy coverage, residual risk |
 | Chapter 30 (production governance) | Release units, versions, monitoring, rollback, on-call schedule, and retirement | Drills, alert handling, change and audit records |
 
-### 4.6.7 Operational feedback keeps design principles under test
+### 4.7.7 Operational feedback keeps design principles under test
 
 After go-live, operational signals keep testing the design principles. Modularity shows up in contract errors and the blast radius of changes; observability can be checked through trace completeness; reproducibility can be exercised by periodically replaying failed samples; safety can be monitored through denials, violations, and unknown outcomes. A principle does not become permanently true after one review.
 
@@ -721,7 +764,7 @@ Periodic retrospectives map operational problems back onto the lifecycle. A poor
 
 Organizations should also watch the human work. Approval backlogs, takeover time, frequent overrides, and recurring failures of the same kind may indicate a poorly drawn autonomy boundary or insufficient handoff information. Reducing headcount is not the only goal; well-placed human control can reduce high-impact risk.
 
-### 4.6.8 Retirement is a formal lifecycle stage
+### 4.7.8 Retirement is a formal lifecycle stage
 
 Retirement may follow the end of a business process, a model or tool losing support, unacceptable risk, or replacement by a new system. The retirement plan should be defined before deployment, so that shutting a service down does not leave live credentials, orphaned tasks, unmaintained logs, and confused users behind.
 
@@ -731,15 +774,15 @@ When migrating to a new system, state and event conversions need version and sem
 
 Retirement also requires acceptance. The owner confirms that there are no new calls, credentials are invalid, data handling complies with policy, users have an alternative path, and incident and decision records are archived. Retirement evidence enters the lifecycle index to support future audits and reuse of lessons.
 
-### 4.6.9 Composition of the engineering launch package
+### 4.7.9 Composition of the engineering launch package
 
 The engineering launch package consists of the requirement responsibility card, `architecture_decision_record.md`, `lifecycle_gate_checklist.md`, the evaluation and risk handoffs, and `ch04_review_log.md`. The requirement responsibility card unifies goals, boundaries, roles, and acceptance; the ADRs preserve candidate options and the basis for the choice; the gate checklist maintains entry, exit, and return conditions for the five stages; the evidence handoffs connect to Chapters 26–30; and the review log records findings, fixes, and reacceptance.
 
 These materials reference one another through stable identifiers. For example, an ADR cites the corresponding `Goal`, risk item, and experiment card; gate entries cite the evidence index; and review findings cite the decisions and acceptance conditions that need revision. Implementers, evaluators, and operators can therefore trace from their own entry point back to the same system boundary.
 
-<a id="tab-4-15"></a>
+<a id="tab-4-16"></a>
 
-**Table 4.15** Composition and verification focus of the engineering launch package
+**Table 4.16** Composition and verification focus of the engineering launch package
 
 | Component | Main content | Verification method | Main purpose |
 | --- | --- | --- | --- |
@@ -749,11 +792,11 @@ These materials reference one another through stable identifiers. For example, a
 | Evaluation and risk handoffs | Questions and evidence needed by Chapters 26–30 | Recipient confirmation | Connect design, experiments, and production governance |
 | `ch04_review_log.md` | Findings, fixes, ownership, and recheck | Independent recheck | Form a chain from finding closure to reacceptance |
 
-The launch package is complete when each role can work independently from the same goals, interfaces, and gates, and knows which stage to return to when a gap appears. The next subsection uses Table 4.16 to test this capability from the perspective of the people who use the materials.
+The launch package is complete when each role can work independently from the same goals, interfaces, and gates, and knows which stage to return to when a gap appears. The next subsection uses Table 4.17 to test this capability from the perspective of the people who use the materials.
 
 The [purchase-draft launch package in the companion resources](../asset_contract.md) provides the design decision records and lifecycle gates for the same example. Each record can be traced by stable ID to its return conditions, accountable roles, and recheck evidence.
 
-### 4.6.10 A package readiness review checks cross-role executability
+### 4.7.10 A package readiness review checks cross-role executability
 
 Before the package is submitted, a developer, an evaluator, and an operator should each run a tabletop walkthrough. The developer decides from requirements and interfaces which controls to implement; the evaluator designs tasks from goals and the failure catalog; the operator decides from events and terminations how to alert and take over. If any of the three needs verbal clarification from the author, the package is not finished.
 
@@ -761,9 +804,9 @@ The walkthrough uses one normal path, one permission-denial path, one tool-timeo
 
 The readiness review also checks consistency across documents. An ADR selects a fixed workflow while the architecture diagram shows the model freely controlling tools; requirements prohibit submission while the tool registry exposes submission permission; evaluation defines success as draft creation while monitoring records only model replies. These conflicts should be resolved before the build.
 
-<a id="tab-4-16"></a>
+<a id="tab-4-17"></a>
 
-**Table 4.16** Engineering launch package readiness check
+**Table 4.17** Engineering launch package readiness check
 
 | User role | Must be able to answer independently | Failure signal | Return location |
 | --- | --- | --- | --- |
@@ -775,50 +818,9 @@ The readiness review also checks consistency across documents. An ADR selects a 
 
 The review conclusion likewise uses pass, conditional pass, or return, with conditions bound to an owner and a date. The package can still change after entering implementation, but changes must go through impact analysis, update the affected materials, and notify all users; verbal synchronization is not enough.
 
-## 4.7 Quality attributes, risk, and evidence
-
-Lifecycle gates can be organized with quality-attribute scenarios. A quality attribute is not a free-standing adjective. It is an agreement about a class of operating conditions, the system response, and an acceptable result. For example, “recoverable” can mean that after a process restart the system continues from the last consistent checkpoint without repeating a confirmed external side effect. “Auditable” can mean that a reviewer can reconstruct a critical action from its goal, authorization, tool result, and state version.
-
-A quality-attribute scenario usually identifies a source, triggering event, operating condition, system response, and response measure. This turns a principle into a testable proposition. It also lets a team compare proof burdens. Design A may provide higher throughput while requiring more evidence about concurrent consistency. Design B may reduce throughput while making write isolation and replay easier. Quality attributes have no single ranking independent of task and risk.
-
-A simplified decision expression can help discuss risk. Let $p(e)$ be the likelihood of event $e$ and $L(e)$ its impact. Expected loss can be written as follows.
-
-$$
-\mathbb E[L]=\sum_e p(e)L(e).
-\tag{4.1}
-$$
-
-In a real system, there may be insufficient data to estimate $p(e)$ precisely. Equation (4.1) should therefore not be presented as false precision. Its purpose is to require discussion of the event, the basis for the likelihood estimate, the scope of impact, and mitigation. For low-frequency events with irreversible consequences, an average success rate is especially inadequate. Risk limits, hard gates, human approval, or controlled drills can restrict the consequences of such events.
-
-Evidence also has levels. A concept experiment can show that a mechanism merits further work under controlled conditions. A contract test can show that components interoperate at an interface. A representative task evaluation can describe behavior under a specified task distribution. A pre-production drill can test permissions, capacity, rollback, and handoff. Each level supports claims within its own scope. Passing unit tests cannot be written as proof that the complete system is reliable.
-
-Table 4.17 connects quality attributes, risk, and lifecycle evidence.
-
-<a id="tab-4-17"></a>
-
-**Table 4.17** Quality-attribute scenarios and lifecycle evidence
-
-| Quality attribute | Trigger condition | Observable response | Main evidence | What it does not establish |
-| --- | --- | --- | --- | --- |
-| Recoverability | Process interruption or unknown outcome | Continue from consistent state while preserving idempotency | Recovery tests, event trace, and side-effect verification | That every external system can recover automatically |
-| Auditability | A critical action requires investigation | Locate goal, principal, authorization, tool, and outcome | Complete event chain, versions, and access records | That complete records imply compliant behavior |
-| Reproducibility | An evaluation or incident must be reconstructed | Obtain comparable results from the same assets | Versions, configuration, environment, and raw output | That every model output will be identical |
-| Scalability | Concurrency or task volume increases | Keep latency, errors, and resource use within gates | Load tests, capacity model, and tail latency | That a small experiment predicts every production load |
-| Controllability | A risk event or permission change occurs | Restrict, pause, hand off, or roll back | Policy rejection, cancellation drill, and rollback record | That a stop button prevents every side effect |
-
-Quality attributes can trade off. Complete traces aid audit while increasing privacy and storage work. Higher concurrency can reduce waiting while increasing state conflicts. Stricter human confirmation can reduce high-impact errors while increasing handling time. A design decision should state the objects being traded, the protected risk, the cost, and compensating measures. Lifecycle gates require these decisions to leave reviewable evidence before the system's impact is expanded.
-
-This theoretical section also supplies interfaces for later chapters. Chapter 26 turns quality attributes into evaluation metrics. Chapter 27 measures capacity and latency. Chapter 28 verifies recovery after faults. Chapter 29 examines threats and permissions. Chapter 30 places evidence into continuous operation and change governance. Design principles therefore become a traceable line of argument rather than a list of slogans.
-
-Evidence accumulation also changes decisions incrementally. Evidence from definition can support whether a prototype is worth building. Prototype evidence can support investment in architecture and implementation. Representative evaluation can support entry into isolated pre-production. Drills and monitoring evidence can support expanding users, data, or permissions. Each expansion changes potential impact, so earlier evidence must be revisited. This resembles staged decision gates without requiring every project to follow a fixed waterfall sequence. Teams can iterate quickly on local designs while requiring high-impact changes to pass the relevant gates again.
-
-Risk judgment and evidence judgment should be recorded separately. Risk analysis asks which events merit prevention, who may be affected, and what level is acceptable. Evidence analysis asks which materials support a system claim, what conditions they cover, and what remains unknown. Low risk does not imply sufficient evidence. High risk cannot always be eliminated by more testing. Some uncertainty must be managed through narrower permissions, a smaller task scope, human approval, or a decision not to deploy.
-
-“Passing” a lifecycle gate therefore does not grant a permanent proof of safety. It means that a responsible person accepts the current evidence within a stated scope and authorizes the next step. An acceptance record should identify the version, task distribution, model and tool configuration, eligible users, permission scope, uncovered risks, monitoring conditions, and rollback triggers. A new model, tool, policy, dataset, or user group requires an assessment of which claims may have expired. The entire process need not be repeated automatically, but the impact of the change must be judged with evidence.
-
-This framework also prevents a single aggregate score from replacing governance judgment. Quality metrics can describe success or latency. Risk records can describe high-impact failures. Operational traces can support incident investigation. Responsibility records can identify who accepted residual risk. Together they support a release decision, but none substitutes for the others. Chapters 26–30 develop measurement, capacity, reliability, security, and governance. Engineering teams should retain traceable relationships across these perspectives.
-
 ## Chapter summary
+
+System version, task distribution, and operating environment delimit the scope of evidence. Even at equal expected loss, the concentration of harm can change intervention and release decisions.
 
 The agentic system lifecycle extends the functional verification of a prototype into complete requirements on system evidence, action boundaries, and failure handling. Definition, architecture, build, evaluation, and deployment respectively establish goal accountability, control structure, runnable assets, acceptance evidence, and operational capability; every stage has entry criteria, exit artifacts, an owner, evidence, and a return path. Monitoring, change, and retirement after deployment keep feeding back into these stages.
 
