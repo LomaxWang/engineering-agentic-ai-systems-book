@@ -2,29 +2,35 @@
 
 ## Abstract
 
-Streaming output allows users to receive partial content before a complete response is generated, yet time to first token (TTFT) still depends on model decoding, server-side queueing, network transmission, and client-side buffering. Across the 15 live calls measured in this chapter, median TTFT is approximately 2.38 s. Streaming presentation also chains protocol parsing, buffer queues, speech synthesis, and external tool calls into a single asynchronous pipeline. When a user stops mid-stream or preempts with a new question, updating frontend state alone cannot terminate upstream production; stale chunks queued in intermediate buffers keep presenting at the consumer's cadence, and late tool callbacks can cross turn boundaries to contaminate the next turn's context. Starting from an interrupt failure in a dual-stage streaming assistant, this chapter distinguishes commit boundaries across reasoning deltas, text chunks, tool events, and media audio chunks, then formalizes a producer–consumer rate-mismatch backlog model, high/low watermark hysteresis backpressure conditions, generation-fence admission predicates, and a five-timestamp latency decomposition. Self-contained asynchronous code and a three-tier validation—a 40-case deterministic discrete-event simulation, local loopback HTTP SSE wall-clock measurements, and live LLM HTTPS SSE wall-clock measurements—compare tail latency and leakage across UI-only stop, upstream stream cancellation only, and out-of-band cancellation combined with generation fencing and buffer flushing. The chapter concludes with architecture selection, verification design, and diagnostic signals for deployed services.
+Streaming allows users to receive part of a response while generation continues. Two questions then arise. How much output is waiting for presentation, and which fragments still belong to the active turn? Production and consumption rates govern the backlog. Turn state and commit boundaries determine whether a fragment remains eligible for use. This chapter derives the relation between queue depth and drain time and examines watermark backpressure, out-of-band cancellation, and generation checks. A voice assistant illustrates why residual audio and late tool results require different responses. Five timestamps distinguish the end of user-visible output from producer exit. Forty deterministic simulations, local loopback measurements, and live streaming calls provide distinct evidence about event timing, connection behavior, and service response.
 
 ## Keywords
 
 Streaming pipelines · Backpressure · High/low buffer watermarks · User interrupts · Out-of-band cancellation propagation · Generation fencing · Visible stop latency · Stale-output cleanup
 
-Before reading this chapter, familiarity with [structured output validation in Chapter 6](../part2/ch06_context_structured_outputs.md), [external action boundaries in Chapter 12](../part3/ch12_action_execution.md), [execution runtimes and control-plane cancellation in Chapter 22](ch22_orchestration_runtime.md), and [session and turn state in Chapter 23](ch23_sessions_events_state.md) is recommended. This chapter first develops a formal model of streaming buffers and interrupts, then examines latency, leakage, and resource cleanup through a minimal asynchronous implementation and a three-tier experimental comparison. Multimodal dual-clock synchronization spanning vision and sensors is addressed in [Chapter 25](ch25_multimodal_realtime.md).
+## 24.1 Streaming computation and incremental interaction
 
-## 24.1 Interrupt failures and responsibility boundaries in streaming interaction
+### 24.1.1 Units of generation, transmission, and commitment
 
-### 24.1.1 Failure case: interface state decoupled from pipeline state
+Streaming lets a downstream stage process part of its input while the rest is still arriving. During response generation, the model completes a token, the client receives a message, and the user sees text at three distinct instants. Even at a constant decoding rate, a gateway that batches small messages or a client that waits for a full sentence changes when the user first sees content. The endpoint of a time-to-first-token (TTFT) measurement determines which part of the wait it explains. Model output, client receipt, and screen presentation call for separate timestamps.
 
-Consider a constructed scenario. An enterprise policy assistant supports streaming text rendering, streaming speech playback, and travel-expense ticket tool calls. Product requirements call for delivering the first token and the first spoken sentence as soon as possible after a query, while letting the user click Stop or barge in at any time so stale output falls silent within tens of milliseconds and never leaks into the next answer. The initial implementation assumes that resetting the frontend button and hiding the active message bubble completes cancellation, and that backend tasks will exit automatically once the browser closes the stream connection.
+A pipeline consists of processing stages and the channels between them. Each stage can change both the representation and the number of items. A decoder emits tokens, a protocol parser reconstructs events from bytes, a segmenter groups text fragments into sentences, and a synthesizer converts each sentence into multiple audio blocks. A network packet may contain part of one event or several events. Rates and queue depths become comparable only after the input and output units at each stage have been specified.
 
-A voice query exposes the flaw in that assumption. A user asks, “Look up the 2026 overseas business-travel lodging cap and draft an expense ticket.” The model begins streaming explanatory text to the speech synthesizer while issuing a slower overseas-policy lookup tool call. At 150 ms, the user realizes they named the wrong destination and immediately barges in to ask about domestic travel instead. The interface switches to “Stopped” at once, yet the speaker keeps playing 8 stale audio segments already queued for playback for nearly a second. After 95 ms, the stale overseas-policy tool returns; because the backend callback entry point does not verify the turn generation, the overseas lodging cap is written directly into the active domestic-travel context, causing the new answer to cite the wrong region's limit.
+Whether a stage can act early depends on what later input could change. An append-only display can usually show characters as soon as they have been decoded. A speech synthesizer may benefit from waiting for punctuation to place a pause. Even when a prefix of a structured call parses successfully, subsequent input may alter the meaning of the request. The executor needs a reliable end-of-call signal and must check the scope of the operation against the complete arguments. A common transport can thus support consumers with very different waiting requirements.
 
-Comparing timestamps across the model producer, parse buffer, speech-synthesis queue, playback sink, and tool callback isolates three independent failure points. First, the frontend state transition produced no cancellation signal propagating downstream, so the upstream model and speech synthesizer kept consuming compute and enqueuing new chunks. Second, an unflushed first-in, first-out (FIFO) queue sat between the producer and the playback sink; even if upstream production stopped, queued audio chunks still drained one by one at a fixed physical cadence. Third, asynchronous tool callbacks and streaming chunks lacked a monotonic generation identifier and admission filter, allowing late results to cross turn boundaries.
+A **commit boundary** marks the point at which a stage releases a result for use and loses the ability to retract it unilaterally. The boundary depends on the operation. An application can erase text from the screen, but a user may already have acted on it. A remote service may have changed a record before the client reads the response. Discarding a fragment locally establishes only that local processing of the fragment has stopped.
 
-Fixing this failure class requires four coordinated mechanisms: attaching an immutable turn and generation identity to every streaming chunk and tool call; placing bounded buffers with high and low watermarks between asynchronous stages; operating an out-of-band control channel decoupled from data queues to advance the active generation atomically, abort upstream production, and flush stale buffers; and enforcing a generation fence at tool callback entry points while routing remote writes already committed before cancellation to a separate audit and reconciliation path.
+### 24.1.2 Pipeline concurrency and control signals
 
-### 24.1.2 Four incremental stream classes and commit boundaries
+Pipeline stages can work on different fragments at the same time. Suppose two stages take 10 ms and 30 ms per fragment, respectively, with one output per input. In the absence of queueing and transport overhead, the first fragment still needs 40 ms to traverse both stages. With a continuous supply of work, the second stage then finishes a fragment every 30 ms. For $n$ fragments, serial processing takes $40n$ ms and pipelined processing takes $40+30(n-1)$ ms. Overlap reduces total processing time while leaving the first fragment on the full path through both stages.
 
-A conventional request–response service returns only after generating a complete result, keeping intermediate state hidden. To reduce time to first token (TTFT), a real-time agent must organize LLM decoding, protocol framing, sentence segmentation, speech synthesis, and tool invocation into a concurrent pipeline. Pipecat's frame-processing pipeline [3](#ref-24-3) and LiveKit Agents' cascaded real-time architecture [4](#ref-24-4) offer two engineering reference points. For the system studied in this chapter, the central challenge of interruption is identifying stale data distributed across multiple asynchronous buffers.
+This calculation assumes concurrent stages, fixed service times, and sufficient input downstream. If the second stage needs the entire batch before it can start, the benefit of overlap within that batch disappears. If the first stage runs continuously at peak rate, unfinished work accumulates between the stages. A larger buffer absorbs short bursts. The slower stage still limits sustained throughput.
+
+A data channel carries content for consumption in order. A control channel carries demand, pause requests, and cancellations. Pausing generally preserves queued data for later use. Cancelling a turn may invalidate its entire backlog. If a stop request must wait behind the content it invalidates, control delay peaks precisely when a prompt response matters most. Scheduling control signals separately reduces that wait but creates an ordering problem. A cancellation can overtake earlier data, so each receiver needs to identify the turn to which each fragment belongs.
+
+### 24.1.3 Four incremental stream classes and commit boundaries
+
+[Chapter 22](ch22_orchestration_runtime.md) examines how cancellation reaches a running task. [Chapter 23](ch23_sessions_events_state.md) defines session and turn identity. Streaming adds a decision at each consumer about whether an arriving fragment remains valid. The Pipecat pipeline [3](#ref-24-3) and the LiveKit Agents cascade [4](#ref-24-4) illustrate different ways to divide processing into stages. Table 24.1 classifies four types of increments by downstream use.
 
 The DeepSeek-R1 paper discusses how reasoning traces and final answers are generated [1](#ref-24-1), whereas the serving interface governs which fields an application actually receives. In DeepSeek Chat Completions streaming responses, depending on the model and request options, a delta object can carry `reasoning_content`, `content`, or `tool_calls` [2](#ref-24-2). Server-Sent Events (SSE) specifies how event streams are framed and parsed [6](#ref-24-6), not the order in which those fields appear. A voice system additionally synthesizes audio chunks from speakable text. Tool design requires explicit invocation conditions and argument semantics [7](#ref-24-7); this chapter permits tool execution only after argument fragments assemble into a complete payload that passes schema and authorization checks.
 
@@ -37,7 +43,7 @@ The DeepSeek-R1 paper discusses how reasoning traces and final answers are gener
 | Internal reasoning delta | SSE `reasoning_content` | Collapsible display in a controlled UI only; never a basis for authorization or business state | Stop rendering immediately and discard unread fragments | Already displayed text only; no external write state involved |
 | User-facing text chunk | SSE `content` | Incremental rendering by token or punctuation; segmented into semantic clauses for synthesis | Stop incremental rendering immediately and flush pending clause buffers | Characters already rendered on screen remain historical fact |
 | Structured tool-call event | SSE `tool_calls` argument fragments | Must wait for fragment closure and pass JSON parsing, schema validation, and authorization before dispatch | Discard unclosed fragments immediately and forbid execution; route dispatched calls through cancellation and outcome reconciliation | Remote write operations already committed to storage before cancellation |
-| Media audio chunk | 20–40 ms synthesized audio frames | Constrained by physical time: 1 s of audio requires 1 s of playback | Abort synthesis requests and flush the pending playback queue | In-flight frames already submitted to sound-card hardware buffers (at most 1 frame) |
+| Media audio chunk | 20–40 ms synthesized audio frames | Constrained by physical time: 1 s of audio requires 1 s of playback | Abort synthesis requests and flush the pending playback queue | In-flight frames already submitted to sound-card hardware buffers (in the simulation, at most 1 frame) |
 
 Table 24.1 defines the cross-chapter interface floor. Consistent with structured output validation in [Chapter 6](../part2/ch06_context_structured_outputs.md) and external side-effect semantics in [Chapter 12](../part3/ch12_action_execution.md), an unclosed tool-argument stream must never trigger an external write. If streaming fragments have arrived only up to `{"op":"create_ticket","amount":350` without a closing brace when the user interrupts, the parser must invalidate the incomplete invocation in full rather than guessing missing fields or submitting a partial ticket.
 
@@ -45,7 +51,7 @@ Table 24.1 defines the cross-chapter interface floor. Consistent with structured
 
 ### 24.2.1 Backlog model under producer–consumer rate mismatch
 
-The most frequent source of congestion in a streaming agent is rate mismatch between upstream and downstream stages. LLM decoding and text chunking often emit tens to hundreds of chunks per second, whereas speech playback is bound by physical time, and mobile clients on weak links or low-frame-rate displays also consume slowly. Placing an unbounded queue between producer and consumer rapidly accumulates unpresented output: it raises peak process memory, wastes inference cost on tokens decoded far ahead of playback, and pushes interrupt tail latency to hundreds of milliseconds or several seconds.
+Production and consumption rates must use the same unit at the same queue boundary. There is no fixed conversion between generated tokens per second and audio frames played per second. For variable-duration blocks, summing their unplayed durations estimates the remaining wait at normal playback speed. With equal frame durations, the frame count suffices to describe this workload.
 
 Let a single buffer stage have bounded capacity $B$ (in frames or chunks), effective upstream production rate $r_p$ (frames/s), and downstream consumption rate $r_c$ (frames/s, with per-frame consumption period $\tau_c = 1/r_c$). Over an interval $[0, t]$ of continuous production without backpressure or proactive drops, the backlog depth $Q(t)$ evolving from initial depth $Q(0)$ and the natural drain time $T_{\mathrm{drain}}$ required after upstream production stops at time $t_s$ satisfy
 
@@ -57,6 +63,8 @@ T_{\mathrm{drain}}(Q) = Q\,\tau_c = \frac{Q}{r_c}.
 $$
 
 For an unbounded queue, Eq. (24.1) corresponds to $B \to \infty$: whenever $r_p > r_c$, both backlog depth $Q(t)$ and natural drain time $T_{\mathrm{drain}}$ grow linearly with elapsed time. Equation (24.1) assumes approximately stationary rates over a short window; actual models produce bursty output and networks introduce jitter, so real peak backlogs often exceed mean-rate estimates.
+
+Clipping at capacity describes only the contents of this queue. Once it fills, excess arrivals must wait, be rejected, or accumulate elsewhere. An unbounded buffer at the inlet can keep the local depth stable while end-to-end delay continues to grow. The drain estimate assumes a positive consumption rate, no further arrivals, and no flushing. It excludes the remaining service time of a frame already playing.
 
 **Example 24.1. How rate mismatch pushes cancellation latency beyond half a second.** Suppose upstream streaming produces at $r_p = 125$ frames/s (1 frame every 8 ms on average) and downstream speech playback consumes at $\tau_c = 35$ ms/frame ($r_c \approx 28.57$ frames/s). The net backlog rate is $r_p - r_c \approx 96.43$ frames/s. With an unbounded queue, just $t = 0.20$ s of continuous generation from an empty queue accumulates roughly 19 frames, whose natural drain time reaches $19 \times 35 = 665$ ms. Even with a hard capacity limit $B = 16$ frames, the queue saturates in $16 / 96.43 \approx 0.166$ s; if the user clicks Stop at saturation and the system halts upstream production without flushing that buffer, draining the 16 queued frames alone takes $T_{\mathrm{drain}}(16) = 16 \times 35 = 560$ ms. Adding a 10 ms ingress detection delay raises visible stop latency to 570 ms.
 
@@ -73,11 +81,11 @@ $$
 \qquad
 \Delta_{\mathrm{hyst}} = L_{\mathrm{high}} - L_{\mathrm{low}} \ge 1,
 \qquad
-T_{\mathrm{cool}} \ge \frac{L_{\mathrm{high}} - L_{\mathrm{low}}}{r_c} = \Delta_{\mathrm{hyst}}\,\tau_c.
+T_{\mathrm{cool}} = \frac{L_{\mathrm{high}} - L_{\mathrm{low}}}{r_c} = \Delta_{\mathrm{hyst}}\,\tau_c.
 \tag{24.2}
 $$
 
-Each bound in Eq. (24.2) has a concrete operational role. The hysteresis width $\Delta_{\mathrm{hyst}} = L_{\mathrm{high}} - L_{\mathrm{low}}$ sets the minimum cooldown window $T_{\mathrm{cool}}$ between consecutive pause–resume transitions, suppressing oscillation around the threshold. The lower bound $L_{\mathrm{low}} > 0$ retains a prefetch reserve of $L_{\mathrm{low}}\tau_c$ before resuming pulls so playback does not stall while upstream restarts. The upper headroom $B - L_{\mathrm{high}}$ absorbs frames already in flight before the backpressure signal reaches the producer, preventing hard-capacity overflow. With $B = 16$, $L_{\mathrm{high}} = 12$, $L_{\mathrm{low}} = 4$, and $\tau_c = 24$ ms, the minimum cooldown window is $8 \times 24 = 192$ ms, the underflow reserve is $4 \times 24 = 96$ ms, and 4 frames remain available for in-flight pushes.
+In Eq. (24.2), $T_{\mathrm{cool}}$ denotes the nominal pause duration. With continuous consumption at a constant rate and no arrivals during the pause, the nominal time from the high to the low watermark is $\Delta_{\mathrm{hyst}}/r_c$ seconds. In-flight arrivals can extend it. With discrete frames, the first dequeue may follow immediately after the pause, so frame timing also matters. The low watermark should cover the wait from resuming pulls to receiving the first new frame. Free slots above the high watermark accommodate arrivals already in flight. With $B=16$, watermarks of 12 and 4, and 24 ms per frame, the nominal drain interval is 192 ms, the reserve is 96 ms, and four slots remain free. If resumption takes 120 ms, playback may stall for about 24 ms even though the buffer never overflowed.
 
 ![Streaming pipeline from model to UI and playback sink with watermarked buffers Q1 and Q2, upstream backpressure feedback, and an out-of-band interrupt bus bypassing FIFO queues](../../images/ch24/fig-24-01-streaming-pipeline-buffers-en.svg)
 
@@ -96,7 +104,7 @@ As Fig. 24.1 illustrates, an end-to-end streaming chain spans multiple buffer bo
 | Model SSE parse buffer (`Q0`) | Capacity 8 frames; high 6, low 2 | Pause reading the network socket to trigger transport-layer receive-window flow control | Close upstream stream connection and discard unclosed tool JSON fragments | Model streaming adapter |
 | Text segmentation and action routing buffer (`Q1`) | Capacity 16 frames; high 12, low 4 | Set backpressure pause flag and notify upstream to pause pulling | Flush immediately by obsolete `generation_id` | Stream coordinator (this chapter) |
 | Speech synthesis and audio chunk buffer (`Q2`) | Capacity 16 frames (approx. 320–560 ms of audio); high 12, low 4 | Pause feeding new clauses to the speech synthesizer | Abort synthesis requests, reset word-level timestamps, and flush pending playback queue | Media subsystem (Chapter 25) |
-| Client presentation and sound-card DMA buffer | 1 to 2 frames at minimum hardware granularity | Cannot backpressure upstream; drop stale frames directly | Stop writing new frames; at most 1 audio frame already in sound-card DMA plays to completion | Frontend UI and playback sink |
+| Client presentation and sound-card DMA buffer | 1 to 2 frames at minimum hardware granularity | Cannot backpressure upstream; drop stale frames directly | Stop writing new frames; in the simulation, at most 1 audio frame already in sound-card DMA plays to completion | Frontend UI and playback sink |
 
 Backpressure propagation has protocol limits. When `Q1` applies backpressure to `Q0` and pauses socket reads, TCP receive-window shrinkage does slow the remote sender [8](#ref-24-8), yet commercial LLM gateways typically enforce write timeouts or internal server-side buffers, so holding reads paused for too long can cause the server to terminate the connection. Watermark backpressure is therefore suited to absorbing transient rate fluctuations rather than suspending upstream inference connections indefinitely.
 
@@ -116,11 +124,21 @@ $$
 \tag{24.3}
 $$
 
-Equation (24.3) gives every downstream node a lock-free, constant-time filtering invariant. Any stale chunk or late tool callback with $\mathcal{A} = 0$ is barred from entering the active rendering channel or the next turn's dialogue context. Late returns from external tools that already executed are not silently discarded; instead, they are routed to a separate audit log so outcomes remain traceable. Likewise, every cancellation command carries a target generation $g_{\mathrm{target}}$: if $g_{\mathrm{target}} < g_{\mathrm{act}}$ upon arrival, the coordinator treats it as an idempotent no-op rather than terminating a newly started generation.
+Equation (24.3) establishes eligibility at the instant of the check. A consumer that waits for another coroutine after passing the check may resume after cancellation and write a stale result into the next turn. Local state can be protected by serializing the check and write in one step or by conditioning the write on the version. Cross-process commits require cooperation from the receiver. Late results stay out of the active context, while evidence of external effects remains available for reconciliation. A cancellation also carries a target generation. Requests for an earlier generation are idempotent no-ops.
 
-### 24.3.2 Minimal runnable implementation: watermark backpressure, out-of-band interrupts, and generation fencing
+### 24.3.2 Residual playback and late results in a voice assistant
 
-Listing 24.1 constructs a self-contained bounded interruptible stream using the Python 3.11+ standard library. It verifies four core mechanisms: high/low watermark hysteresis backpressure, out-of-band cancellation wakeup while blocked on backpressure, stale-generation queue flushing with idempotent duplicate cancellation, and gating of unclosed tool arguments alongside generation-fence blocking of late callbacks.
+Consider a constructed scenario. An enterprise policy assistant supports streaming text rendering, streaming speech playback, and travel-expense ticket tool calls. Product requirements call for delivering the first token and the first spoken sentence as soon as possible after a query, while letting the user click Stop or barge in at any time so stale output falls silent within tens of milliseconds and never leaks into the next answer. The initial implementation assumes that resetting the frontend button and hiding the active message bubble completes cancellation, and that backend tasks will exit automatically once the browser closes the stream connection.
+
+A voice query exposes the flaw in that assumption. A user asks, “Look up the 2026 overseas business-travel lodging cap and draft an expense ticket.” The model begins streaming explanatory text to the speech synthesizer while issuing a slower overseas-policy lookup tool call. At 150 ms, the user realizes they named the wrong destination and immediately barges in to ask about domestic travel instead. The interface switches to “Stopped” at once, yet the speaker keeps playing eight queued audio segments, each containing several frames, for nearly a second. After 95 ms, the stale overseas-policy tool returns; because the backend callback entry point does not verify the turn generation, the overseas lodging cap is written directly into the active domestic-travel context, causing the new answer to cite the wrong region's limit.
+
+Comparing timestamps across the model producer, parse buffer, speech-synthesis queue, playback sink, and tool callback isolates three independent failure points. First, the frontend state transition produced no cancellation signal propagating downstream, so the upstream model and speech synthesizer kept consuming compute and enqueuing new chunks. Second, an unflushed first-in, first-out (FIFO) queue sat between the producer and the playback sink; even if upstream production stopped, queued audio chunks still drained one by one at a fixed physical cadence. Third, asynchronous tool callbacks and streaming chunks lacked a monotonic generation identifier and admission filter, allowing late results to cross turn boundaries.
+
+The two effects can occur independently. Flushing pending audio still allows a late lookup to change the evidence for the new turn. Checking the generation only at the tool callback leaves stale audio playing. Evaluation therefore requires both the playback time of the last old frame and a record of the results admitted to the new turn. Producer exit is a third, distinct observation.
+
+### 24.3.3 Minimal runnable implementation: watermark backpressure, out-of-band interrupts, and generation fencing
+
+Listing 24.1 models one session with a single producer and a single consumer on one event loop. The queue carries text. A separate path receives results from an authorized read-only policy query. A protocol adapter correlates requests, assembles messages and sets `final` on receipt of the end event. A parseable JSON prefix alone cannot establish completeness. The receiver checks generation, completion, fields and values without invoking a tool.
 
 ```python
 import asyncio
@@ -132,12 +150,13 @@ import json
 class Chunk:
     generation_id: int
     seq: int
-    channel: str  # "text" | "tool_delta"
     payload: str
 
 
 class BoundedInterruptibleStream:
     def __init__(self, cap: int = 16, high: int = 12, low: int = 4) -> None:
+        if not 0 < low < high <= cap:
+            raise ValueError("expected 0 < low < high <= cap")
         self.queue: asyncio.Queue[Chunk] = asyncio.Queue(maxsize=cap)
         self.high, self.low = high, low
         self.active_gen = 1
@@ -147,9 +166,8 @@ class BoundedInterruptibleStream:
         self.paused = False
         self.bp_pauses = self.bp_resumes = 0
         self.flushed = 0
-        self.active_context: list[str] = []
-        self.audit_rejected: list[tuple[int, str]] = []
-        self.executed_tools: list[dict] = []
+        self.accepted_results: list[dict] = []
+        self.stale_count = 0
 
     async def push(self, chunk: Chunk) -> bool:
         if chunk.generation_id != self.active_gen:
@@ -162,19 +180,21 @@ class BoundedInterruptibleStream:
         if self.paused:
             wait_bp = asyncio.create_task(self.bp_allow.wait())
             wait_cancel = asyncio.create_task(gen_cancel.wait())
-            _, pending = await asyncio.wait(
-                {wait_bp, wait_cancel}, return_when=asyncio.FIRST_COMPLETED
-            )
-            for task in pending:
-                task.cancel()
-            await asyncio.gather(*pending, return_exceptions=True)
+            tasks = (wait_bp, wait_cancel)
+            try:
+                await asyncio.wait(tasks, return_when=asyncio.FIRST_COMPLETED)
+            finally:
+                for task in tasks:
+                    task.cancel()
+                await asyncio.gather(*tasks, return_exceptions=True)
             if chunk.generation_id != self.active_gen or gen_cancel.is_set():
                 return False
-        await self.queue.put(chunk)
+        self.queue.put_nowait(chunk)
         return True
 
     async def pull(self) -> Chunk:
         chunk = await self.queue.get()
+        self.queue.task_done()  # Queue tracks handoff only.
         if self.paused and self.queue.qsize() <= self.low:
             self.paused = False
             self.bp_resumes += 1
@@ -183,68 +203,80 @@ class BoundedInterruptibleStream:
 
     def interrupt(self, target_gen: int) -> bool:
         if target_gen != self.active_gen:
-            return False  # Duplicate cancellation for an obsolete generation remains idempotent
+            return False
         old_cancel = self.cancel_event
         self.active_gen += 1
         self.cancel_event = asyncio.Event()
         old_cancel.set()
-        while True:
-            try:
-                stale = self.queue.get_nowait()
-            except asyncio.QueueEmpty:
-                break
-            if stale.generation_id != self.active_gen:
-                self.flushed += 1
+        self.accepted_results.clear()
+        while not self.queue.empty():
+            self.queue.get_nowait()
+            self.queue.task_done()
+            self.flushed += 1
         self.paused = False
         self.bp_allow.set()
         return True
 
-    def admit_tool_callback(self, gen_id: int, raw_json: str) -> bool:
-        if gen_id != self.active_gen:
-            self.audit_rejected.append((gen_id, raw_json))
+    def admit_result(self, gen: int, raw: str, *, final: bool) -> bool:
+        if gen != self.active_gen:
+            self.stale_count += 1
+            return False
+        if not final:
             return False
         try:
-            parsed = json.loads(raw_json)
+            data = json.loads(raw)
         except json.JSONDecodeError:
-            return False  # Unclosed tool arguments must not enter the executor
-        self.executed_tools.append(parsed)
-        self.active_context.append(raw_json)
+            return False
+        if not isinstance(data, dict) or set(data) != {"policy", "limit"}:
+            return False
+        if data["policy"] not in ("domestic", "overseas"):
+            return False
+        if type(data["limit"]) is not int or data["limit"] <= 0:
+            return False
+        self.accepted_results.append(data)
         return True
 
 
 async def demonstrate() -> None:
     stream = BoundedInterruptibleStream(cap=16, high=12, low=4)
-    # 1. Verify hysteresis backpressure: pause at high watermark, resume at low watermark
+
     for seq in range(12):
-        assert await stream.push(Chunk(1, seq, "text", f"tok-{seq}"))
-    blocked_1 = asyncio.create_task(stream.push(Chunk(1, 12, "text", "tok-12")))
+        ok = await stream.push(Chunk(1, seq, f"tok-{seq}"))
+        assert ok
+    blocked_1 = asyncio.create_task(stream.push(Chunk(1, 12, "tok-12")))
     await asyncio.sleep(0)
     assert stream.paused and stream.bp_pauses == 1
     for _ in range(8):
         await stream.pull()
-    assert await blocked_1 is True
+    resumed = await blocked_1
+    assert resumed
     assert not stream.paused and stream.bp_resumes == 1 and stream.queue.qsize() == 5
 
-    # 2. Verify unclosed tool JSON fragments cannot trigger execution
-    assert stream.admit_tool_callback(1, '{"op":"create_ticket","amount":') is False
-    assert len(stream.executed_tools) == 0
+    result = '{"policy":"overseas","limit":2200}'
+    assert not stream.admit_result(1, result, final=False)
+    assert not stream.admit_result(1, result[:-1], final=True)
+    assert not stream.admit_result(1, '{"policy":"domestic","limit":true}', final=True)
+    assert stream.admit_result(1, result, final=True)
 
-    # 3. Refill to high watermark and test out-of-band interrupt: wakeup, flush, and idempotent retry
     for seq in range(13, 20):
-        assert await stream.push(Chunk(1, seq, "text", f"tok-{seq}"))
-    blocked_2 = asyncio.create_task(stream.push(Chunk(1, 20, "text", "tok-20")))
+        ok = await stream.push(Chunk(1, seq, f"tok-{seq}"))
+        assert ok
+    blocked_2 = asyncio.create_task(stream.push(Chunk(1, 20, "tok-20")))
     await asyncio.sleep(0)
     assert stream.paused and stream.bp_pauses == 2
-    assert stream.interrupt(target_gen=1) is True
-    assert await blocked_2 is False
+    interrupted = stream.interrupt(target_gen=1)
+    assert interrupted
+    accepted = await blocked_2
+    assert not accepted
     assert stream.active_gen == 2 and stream.flushed == 12 and stream.queue.empty()
     assert stream.interrupt(target_gen=1) is False and stream.active_gen == 2
 
-    # 4. Verify generation fence blocks stale late tool callbacks and admits valid new-turn callbacks
-    assert stream.admit_tool_callback(1, '{"policy":"overseas","limit":2200}') is False
-    assert len(stream.audit_rejected) == 1 and len(stream.active_context) == 0
-    assert stream.admit_tool_callback(2, '{"policy":"domestic","limit":600}') is True
-    assert len(stream.executed_tools) == 1 and len(stream.active_context) == 1
+    assert not stream.accepted_results
+    assert not stream.admit_result(1, result, final=True)
+    assert stream.stale_count == 1
+    current = '{"policy":"domestic","limit":600}'
+    assert stream.admit_result(2, current, final=True)
+    assert stream.accepted_results == [json.loads(current)]
 
 
 if __name__ == "__main__":
@@ -253,11 +285,11 @@ if __name__ == "__main__":
 
 *Listing 24.1 Minimal asynchronous implementation of high/low watermark hysteresis backpressure, out-of-band cancellation wakeup, queue flushing, and generation fencing (Python 3.11+ standard library).*
 
-Two details in Listing 24.1 are easily missed in production code. First, while `push()` is paused under backpressure, the coroutine waits on both `bp_allow` and the generation-scoped `gen_cancel` event; waiting on `bp_allow` alone leaves a producer suspended or causes stale enqueues when cancellation strikes at high-watermark saturation. Second, `interrupt()` saves the prior `cancel_event`, increments `active_gen`, installs a fresh event, and only then calls `old_cancel.set()`, waking obsolete-generation waiters immediately without affecting the next generation `active_gen = 2` that starts right afterward.
+At depth 12 the next push pauses. Eight pulls reduce the depth to 4, releasing the pending push and bringing the depth back to 5. At the second high-watermark pause, interruption rejects the pending write and clears 12 chunks and the current query results. A suspended writer may observe both cancellation and permission to resume, so it checks the generation again. The sole producer does not yield between that check and insertion. Multiple producers would need to coordinate capacity reservations.
 
-This listing stays deliberately within a single-process, in-memory scope to test watermark and generation state-machine invariants. It omits real network socket shutdowns (such as using `SHUT_RDWR` to wake blocked reads), hardware audio direct memory access (DMA) in-flight frames, and durable external-write ledgers. Real network stream aborts and cross-process cleanup boundaries are examined in Sects. 24.5 and 24.6.
+Dequeue marks handoff only. A consumer that suspends before rendering must check the generation again at the commit point. A consumer waiting on an empty queue can serve the next generation until the caller cancels it at session shutdown. Only temporary context is cleared. Durable receipts for external writes belong in a separate store. Run the assertions with Python optimization disabled. They establish no timing guarantees for network shutdown or device silence.
 
-### 24.3.3 Four frequent race conditions and irreversible boundaries
+### 24.3.4 Four frequent race conditions and irreversible boundaries
 
 In interactive dialogue streams, user interrupts routinely interleave with natural completion, duplicate triggers, slow tool returns, and new-turn preemptions. Table 24.3 summarizes the timing signatures, failure consequences, and deterministic handling rules for four frequent races.
 
@@ -272,36 +304,34 @@ In interactive dialogue streams, user interrupts routinely interleave with natur
 | Late tool callback (`late_tool_callback`) | A tool from the prior turn returns a success response 95 to 210 ms after stop | Stale data enters the active dialogue context and contaminates new-turn reasoning | Intercept obsolete generations at callback entry via Eq. (24.3); bar injection into active context and write to the audit log only |
 | Next-turn preemption (`next_turn_preempt`) | User submits a new question without clicking Stop first | Text from two turns interleaves, or two audio streams overlap | Synthesize an implicit out-of-band interrupt for the prior generation before admitting the new turn; strictly flush the old stream before starting the new one |
 
-An engineering contract must also acknowledge two irreversible boundaries rather than making promises that physics or distributed execution cannot keep. First, chunks already painted to the screen or submitted to sound-card hardware DMA buffers (at most 1 in-flight audio frame) before the stop request arrived are physical history; stream cancellation can only prevent unplayed queued frames from rendering. Second, if a remote ticketing or payment interface committed to its database before cancellation arrived, stream cancellation can only halt further generation, release local connection handles, and keep the response out of the new turn; the system must retain `tool_already_committed=true`, notify the user explicitly, and proceed through the compensation or manual reconciliation paths in [Chapter 12](../part3/ch12_action_execution.md) and [Chapter 13](../part3/ch13_action_traces_recovery.md).
+An engineering contract must also acknowledge two irreversible boundaries rather than making promises that physics or distributed execution cannot keep. First, chunks already painted to the screen or submitted to sound-card hardware DMA buffers (in the simulation, at most 1 in-flight audio frame) before the stop request arrived are physical history; stream cancellation can only prevent unplayed queued frames from rendering. Second, if a remote ticketing or payment interface committed to its database before cancellation arrived, stream cancellation can only halt further generation, release local connection handles, and keep the response out of the new turn; the system must retain `tool_already_committed=true`, notify the user explicitly, and proceed through the compensation or manual reconciliation paths in [Chapter 12](../part3/ch12_action_execution.md) and [Chapter 13](../part3/ch13_action_traces_recovery.md).
 
 ## 24.4 Five-timestamp interrupt latency decomposition and observability definitions
 
 ### 24.4.1 Five-timestamp model from the user's physical trigger
 
-A common reporting error in streaming benchmarks is measuring the return time of an in-memory `cancel_token.set()` call and reporting that figure as “interrupt latency.” Such numbers typically fall below 1 ms while omitting input detection, control propagation, upstream shutdown, and buffer drainage—diverging by one to two orders of magnitude from the moment the user actually hears silence. Extending the phased cancellation accounting in [Chapter 22](ch22_orchestration_runtime.md), this chapter decomposes the streaming interrupt path into five independently recordable timestamps (Fig. 24.2):
+The duration of a `cancel_token.set()` call measures local notification cost. Locating residual output requires separate observations of input detection, control handling, resource release and presentation. Figure 24.2 shows one possible ordering.
 
-- **$t_0$ (user physical trigger)**: the instant the user presses Stop or begins an effective spoken barge-in;
-- **$t_1$ (ingress detection)**: the instant the frontend event handler or voice activity detection (VAD) recognizes the interrupt intent;
-- **$t_2$ (control arrival)**: the instant the out-of-band cancellation signal reaches the upstream producer and all buffer stages, incrementing the active generation and flushing queued frames;
-- **$t_3$ (upstream production stop)**: the instant the model stream or tool producer exits and releases its network connection and execution slot handles;
-- **$t_4$ (visible stop)**: the instant the UI or playback sink finishes rendering the last stale chunk—the moment the user perceives complete silence.
+- $t_0$ marks a button press or the onset of a valid voice interruption. A test that injects a stop event should identify this proxy origin and exclude physical input detection from its claim.
+- $t_1$ marks detection at the ingress.
+- $t_2$ marks receipt by a designated control handler. A UI-only stop records local handling. An upstream component that never receives the signal has no such timestamp. Record flush completion separately at each stage.
+- $t_3$ marks exit of the observed producer. A client reader can exit while remote inference continues.
+- $t_4$ marks the end of the last stale presentation in the observation window. Set $t_4=t_0$ if no stale output follows the interrupt. If playback continues through the end of observation, only a lower bound is available.
 
-Within a single clock domain, control propagation latency $T_{\mathrm{ctrl}}$, upstream production stop latency $T_{\mathrm{prod}}$, and end-to-end visible stop latency $T_{\mathrm{vis}}$ decompose as follows:
+The three intervals share an origin within one clock domain. A producer may complete naturally before control arrives. Playback can also stop before the producer exits.
 
 $$
 \begin{aligned}
-T_{\mathrm{ctrl}} &= t_2 - t_0 = (t_1 - t_0) + (t_2 - t_1), \\
-T_{\mathrm{prod}} &= t_3 - t_0 = T_{\mathrm{ctrl}} + (t_3 - t_2), \\
-T_{\mathrm{vis}}  &= t_4 - t_0 =
-\begin{cases}
-T_{\mathrm{ctrl}} + \tau_{\mathrm{in\text{-}flight}}, & \text{with out-of-band flush and generation fence } (\tau_{\mathrm{in\text{-}flight}} \le \tau_c), \\
-\max\!\Big((t_1 - t_0) + Q_{\mathrm{rem}}\,\tau_c,\; t_{\mathrm{late}} - t_0\Big), & \text{without buffer flush or generation fence.}
-\end{cases}
+T_{\mathrm{ctrl}} &= t_2-t_0=(t_1-t_0)+(t_2-t_1), \\
+T_{\mathrm{prod}} &= t_3-t_0, \\
+T_{\mathrm{vis}} &= t_4-t_0.
 \end{aligned}
 \tag{24.4}
 $$
 
-In Eq. (24.4), $\tau_{\mathrm{in\text{-}flight}}$ is the remaining playback duration of the single in-flight frame already inside the playback sink or hardware buffer at $t_2$; $Q_{\mathrm{rem}}$ is the count of remaining frames the consumer must drain sequentially when buffers are not flushed (including any frames produced after stop if upstream does not terminate); and $t_{\mathrm{late}}$ is the instant a late tool callback leaks into presentation when no generation fence is present. When collecting timestamps across client and server hosts, system clocks can drift relative to each other; distributed instrumentation should record client-side and server-side intervals separately, or sum monotonic deltas per host, rather than subtracting raw wall-clock readings across machines.
+Equation (24.4) defines the measurements. Predicting residual playback requires a service model. Suppose $t_1$ falls on a frame boundary with $Q>0$ queued frames, no further arrivals and uninterrupted playback at a fixed period. Natural draining gives $T_{\mathrm{vis}}=(t_1-t_0)+Q\tau_c$. If flushing and fencing finish at $t_f$ with $d$ seconds of old audio still playing continuously, then $T_{\mathrm{vis}}=(t_f-t_0)+d$. Substituting $t_2$ for $t_f$ requires simultaneous control receipt and flush completion. The simulation allows one in-flight frame, so $d\leq\tau_c$. A device may buffer several frames.
+
+A late callback extends visible latency only if it causes additional presentation. Use the latest presentation end across channels. An incorrect context write still counts as leakage even if never displayed. Report local monotonic intervals separately across hosts. One-way transit estimates require clock calibration and an uncertainty estimate. Summing stage P95 values generally does not yield the end-to-end P95.
 
 ![Five-timestamp decomposition of user interrupt propagation from t0 to t4 and isolation of late tool callbacks via generation fencing](../../images/ch24/fig-24-02-interrupt-propagation-timeline-en.svg)
 
@@ -311,14 +341,11 @@ In Eq. (24.4), $\tau_{\mathrm{in\text{-}flight}}$ is the remaining playback dura
 
 ### 24.4.2 Worked example: latency accounting under full-watermark backpressure and late callbacks
 
-**Example 24.2. Five-timestamp decomposition under full-watermark backpressure and a late callback.** Consider two boundary parameter sets to evaluate how policies differ under Eq. (24.4):
+**Example 24.2. Two stop paths with the same backlog.** Detection occurs 10 ms after interruption, just as the first of 16 queued frames begins playback. Each frame lasts 35 ms and no more arrive. With propagation alone, control arrives 18 ms after detection and the producer exits another 8 ms later. Control latency is 28 ms and producer exit latency is 36 ms, yet playback ends only after $10+16\times35=570$ ms.
 
-1. **Full-watermark backpressure case.** Suppose the user triggers Stop at $t_0 = 210$ ms, ingress detection takes $t_1 - t_0 = 10$ ms, the 16-frame buffer is saturated ($Q = 16$), the consumer plays at $\tau_c = 35$ ms/frame, and upstream emits one frame every 8 ms.
-   - Under **cancellation propagation only (no flush)**, the control signal experiences queueing delay under backpressure ($t_2 - t_1 = 18$ ms), giving $T_{\mathrm{ctrl}} = 28$ ms; upstream exits at an 8 ms checkpoint, so $T_{\mathrm{prod}} = 36$ ms. Because the 16 queued frames are never flushed, draining them one by one yields $T_{\mathrm{vis}} = 10 + 16 \times 35 = 570$ ms.
-   - Under **out-of-band cancellation with generation fencing and flushing**, the out-of-band bus bypasses the saturated data queue ($t_2 - t_1 = 5$ ms), yielding $T_{\mathrm{ctrl}} = 15$ ms; early upstream abort yields $T_{\mathrm{prod}} = 19$ ms. Fifteen queued stale frames are flushed immediately, and only 1 frame already in hardware DMA finishes its remaining playback (capped at 6 ms in flight), resulting in $T_{\mathrm{vis}} = 15 + 6 = 21$ ms.
-2. **Combined with a late tool callback.** Suppose the buffer holds only 4 frames ($\tau_c = 24$ ms), while an asynchronous query from the prior turn returns at $t_0 + 95$ ms. Even after the 4 queued frames are flushed, omitting the generation fence of Eq. (24.3) lets that late result cross into the new turn after $t_0 + 95$ ms, causing cross-turn contamination. With the fence enabled, the stale generation mismatches the active generation and is intercepted in constant time for audit logging, leaving the new turn uncontaminated.
+Now let out-of-band control arrive 5 ms after detection and immediately flush the 15 waiting frames. The producer exits 4 ms later, giving latencies of 15 and 19 ms respectively. The first frame has played for 5 ms and has 30 ms left. Old audio therefore ends **45 ms** after interruption. A different device or frame phase leaving only 6 ms of residual playback would give $15+6=21$ ms. The simulation statistics in Table 24.4 cannot bound latency for every device playing 35 ms frames.
 
-This worked example shows that upstream stop speed $T_{\mathrm{prod}}$ and user-perceived stop speed $T_{\mathrm{vis}}$ are distinct engineering targets: optimizing only the former while neglecting intermediate queue flushing and generation filtering still exposes users to hundreds of milliseconds of residual output and cross-turn leakage under full watermarks or slow tools.
+Suppose the query returns 95 ms after interruption. Writing the result into the new turn without rendering it leaves playback latency unchanged but adds one leak. Rejecting it by generation leaves both measurements unchanged. Visible stopping and context isolation require separate acceptance checks.
 
 ## 24.5 Three-tier controlled experiments and evidence boundaries
 
@@ -363,7 +390,7 @@ Table 24.4 summarizes the complete metrics for the three policies across the 40 
 
 **Fig. 24.3** Distribution of end-to-end visible interrupt latency across the three policies (generated from the 120 discrete-event simulation logs in Sect. 24.5.1). The dashed line marks the 60 ms interactive acceptance threshold; `cancel_propagation_only` halts upstream production yet leaves visible stop P95 at 570.0 ms because queues are not flushed and no generation fence is enforced, whereas `cancel_plus_gen_and_flush` keeps all 40 cases within 21.0 ms with zero leakage
 
-Table 24.4 confirms the analytical decomposition in Sect. 24.4.2. The second policy, `cancel_propagation_only`, reduces upstream stop P95 from 290.0 ms to 36.0 ms and achieves 100.0% resource release, yet passes only 2 of 40 cases (the two shallowest-queue cases, `C24-05` at 50.0 ms and `C24-10` at 52.0 ms). The remaining 38 failures stem from three gaps. First, 299 unflushed stale frames keep draining, pushing visible stop P95 to 570.0 ms in full-watermark backpressure cases. Second, omitting a generation fence allows all 14 cases containing late tool returns (7 plain late callbacks, 5 cancel-after-commit cases, and 2 next-turn preemptions) to leak across turn boundaries. Third, in all 5 duplicate-cancellation cases (`C24-26` to `C24-30`), the second cancel arriving 12 ms later lacks a target-generation binding and terminates the newly started generation (`duplicate_cancel_idempotent = false`).
+Table 24.4 illustrates the gap between producer exit and presentation ending. The second policy, `cancel_propagation_only`, reduces upstream stop P95 from 290.0 ms to 36.0 ms and achieves 100.0% resource release, yet passes only 2 of 40 cases (the two shallowest-queue cases, `C24-05` at 50.0 ms and `C24-10` at 52.0 ms). The remaining 38 failures stem from three gaps. First, 299 unflushed stale frames keep draining, pushing visible stop P95 to 570.0 ms in full-watermark backpressure cases. Second, omitting a generation fence allows all 14 cases containing late tool returns (7 plain late callbacks, 5 cancel-after-commit cases, and 2 next-turn preemptions) to leak across turn boundaries. Third, in all 5 duplicate-cancellation cases (`C24-26` to `C24-30`), the second cancel arriving 12 ms later lacks a target-generation binding and terminates the newly started generation (`duplicate_cancel_idempotent = false`).
 
 The full scheme `cancel_plus_gen_and_flush` proactively flushes or fences 262 stale items, brings visible stop P95 down to 21.0 ms (maximum 21.0 ms), passes 40/40 cases, and eliminates late-callback leakage. Its 37 rendered frames correspond to at most 1 in-flight hardware DMA frame per case across the 37 non-race cases. At the same time, the full scheme makes an explicit engineering trade-off visible: in the 3 cancel–complete race cases (`C24-36` to `C24-38`), upstream completed naturally at $t_0 + 4.0$ ms, yet the out-of-band flush still discarded 3 unrendered trailing frames per case, producing 3 cases of useful tail loss. For interactive voice and streaming interfaces, prioritizing rapid silence after an explicit user stop and transparently logging tail loss is generally preferable to finishing a stale reply against the user's stated intent. Across all three policies, all 5/5 cancel-after-commit cases retain complete records of committed external side effects without altering historical facts upon stream cancellation.
 
@@ -396,9 +423,9 @@ The second wall-clock tier is a **live model HTTPS/TLS SSE measurement** ($n = 5
 | Stale chunks still rendered / proactively flushed (total chunks) | 357 / 0 | 33 / 0 | 5 / 34 |
 | Late async callback leaks | 5 / 5 | 5 / 5 | 0 / 5 |
 
-Both wall-clock tiers exhibit the same structural ordering observed in the discrete-event simulation while adding concrete asynchronous and network behaviors. In local loopback HTTP SSE, all 36 runs achieved zero mis-executions of unclosed tool JSON fragments through closure validation. Under `ui_only_stop`, continued upstream pushing triggered 23 high-watermark backpressure pauses and drove visible stop P95 to 618.69 ms. Neither cancellation-enabled policy crossed the high watermark of 12 before the 120 ms interrupt (having skipped reasoning and unclosed tool frames), so neither triggered a backpressure pause. Even so, `cancel_propagation_only` closed the upstream connection within 0.63 ms yet still drained 94 queued frames, holding visible stop P95 at 187.47 ms alongside 12/12 late-callback leaks. The full scheme flushed 84 queued frames immediately, left only 1 in-flight frame per run (12 total), reduced visible stop P95 to 8.51 ms (maximum 8.56 ms), and eliminated leakage.
+Both wall-clock tiers exhibit the same structural ordering observed in the discrete-event simulation while adding concrete asynchronous and network behaviors. In local loopback HTTP SSE, all 36 runs achieved zero mis-executions of unclosed tool JSON fragments through closure validation. Under `ui_only_stop`, continued upstream pushing triggered 23 high-watermark backpressure pauses and drove visible stop P95 to 618.69 ms. Neither cancellation-enabled policy crossed the high watermark of 12 before the 120 ms interrupt (having skipped reasoning and unclosed tool frames), so neither triggered a backpressure pause. Even so, `cancel_propagation_only` had a producer exit P95 of 0.63 ms yet still rendered 94 stale frames across runs, holding visible stop P95 at 187.47 ms alongside 12/12 late-callback leaks. The full scheme flushed 84 queued frames immediately, left only one in-flight frame per run (12 total), reduced visible stop P95 to 8.51 ms (maximum 8.56 ms), and eliminated leakage.
 
-In the live public-network `gpt-6.2-astra` HTTPS SSE runs, rate mismatch and network bursts widened the gap further. Under `ui_only_stop`, the client received 323 unwanted chunks after stop and rendered 357 stale chunks, pushing visible stop P95 to 2,414.25 ms (maximum 2,426.89 ms). Under `cancel_propagation_only`, client-side socket shutdown stopped the local reader thread and reception at P95 = 2.32 ms (0 unwanted post-stop chunks), yet real model bursts left up to 17 residual chunks across the bounded queue and in-flight consumer in a single trial, raising natural-drain visible stop P95 to 439.00 ms (maximum 513.66 ms) with 5/5 late-callback leaks. The full scheme combined local TLS abort, generation advancement, and flushing of 34 queued chunks, bringing visible stop P95 down to 28.55 ms (P50 = 9.66 ms, maximum 29.44 ms—close to the 25 ms single-frame consumption floor) and cutting late-callback leaks to 0/5; a single chunk arrived inside the concurrent socket-abort window and was caught immediately by the generation fence and queue flush, illustrating microsecond-level races in real concurrent network I/O. Crucially, this metric in Table 24.5 measures local reader-thread exit and client TLS socket-abort latency; it does not by itself establish that the remote inference node or billing system ceased computation in the same millisecond.
+In the live public-network `gpt-6.2-astra` HTTPS SSE runs, rate mismatch and network bursts widened the gap further. Under `ui_only_stop`, the client received 323 unwanted chunks after stop and rendered 357 stale chunks, pushing visible stop P95 to 2,414.25 ms (maximum 2,426.89 ms). Under `cancel_propagation_only`, client-side socket shutdown stopped the local reader thread and reception at P95 = 2.32 ms (0 unwanted post-stop chunks), yet real model bursts left up to 17 residual chunks across the bounded queue and in-flight consumer in a single trial, raising natural-drain visible stop P95 to 439.00 ms (maximum 513.66 ms) with 5/5 late-callback leaks. The full scheme combined local TLS abort, generation advancement, and flushing of 34 queued chunks, bringing visible stop P95 down to 28.55 ms (P50 = 9.66 ms, maximum 29.44 ms) and cutting late-callback leaks to 0/5; a single chunk arrived inside the concurrent socket-abort window and was caught immediately by the generation fence and queue flush. Crucially, this metric in Table 24.5 measures local reader-thread exit and client TLS socket-abort latency; it does not by itself establish that the remote inference node or billing system ceased computation in the same millisecond.
 
 ### 24.5.4 Measurement definitions, reproducibility, and evidence boundaries
 
@@ -468,9 +495,9 @@ Suppose a receipt for a ticket created during the prior turn arrives after the u
 
 ## Chapter summary
 
-Streaming lowers initial waiting time in interactive agents while introducing multi-channel boundaries, producer–consumer rate mismatches, and cross-stage interrupt races. Governing reasoning deltas, user-facing text chunks, tool-call events, and media audio chunks by their respective commit boundaries keeps unclosed structured arguments from triggering external side effects. Constraining asynchronous buffers with bounded capacities and high/low watermark hysteresis bands controls memory growth and suppresses high-frequency start–stop oscillation, yet neither backpressure nor stopping upstream production alone removes tail latency caused by draining queued frames.
+Streaming gains throughput by overlapping stages. First-fragment latency, sustained throughput, and residual playback after interruption depend on different conditions. Watermark backpressure limits the backlog of valid data. Cancellation changes which data remain valid. Commit boundaries determine which effects can still be withdrawn. Device output and external writes require separate measurement and reconciliation.
 
-Across the scenarios examined in this chapter, an out-of-band cancellation channel, a monotonically increasing generation fence, buffer flushing, and five-timestamp instrumentation jointly controlled visible stop latency and stale-result leakage. The three validation tiers demonstrate the effect of cancellation propagation, generation checks, and buffer cleanup within their respective scopes: the discrete-event simulation covers prescribed races, the local loopback benchmark exercises real asynchronous streams in that implementation, and the small live sample records client-side behavior against a specific endpoint. These results do not establish identical latency across arbitrary services or devices, nor do they prove that remote inference stops the instant a client aborts its socket. Content already played and remote writes already committed still require separate handling. The next chapter extends these flow-control and interruption mechanisms to multimodal dual-clock synchronization and real-time interaction coordination.
+Across the scenarios examined in this chapter, the five timestamps exposed the gap between producer exit and the end of stale output. The three validation tiers demonstrate the effect of cancellation propagation, generation checks, and buffer cleanup within their respective scopes: the discrete-event simulation covers prescribed races, the local loopback benchmark exercises real asynchronous streams in that implementation, and the small live sample records client-side behavior against a specific endpoint. These results do not establish identical latency across arbitrary services or devices, nor do they prove that remote inference stops the instant a client aborts its socket. Content already played and remote writes already committed still require separate handling. The next chapter extends these flow-control and interruption mechanisms to multimodal dual-clock synchronization and real-time interaction coordination.
 
 ## References
 
