@@ -4,15 +4,27 @@
 
 ## Abstract
 
-Enterprise adoption connects agent capabilities to existing identities, knowledge, business services, and lines of accountability. This chapter opens with a pilot that fails when replicated in another department. It distinguishes knowledge, service, and workflow use cases, then designs interfaces for data domains, service accounts, approvals, and audits. Training, appeals, exit, and handoffs are treated as part of workflow change. A constructed two-department workflow and an executable cost model compare the original process, advisory assistance, and post-approval action, showing how review labor, rework, fixed operating costs, and failure costs affect the return. The resulting adoption package supports decisions to pilot, expand, pause, or exit.
+Enterprise adoption redistributes labor, cost and decision rights. This chapter examines knowledge, service and process applications through workflow boundaries and incremental cost, including identity, approval, audit and exit. A two-department model compares existing practice, advisory assistance and action after approval to identify conditions for expansion.
 
 ## Keywords
 
 Enterprise integration · Delegated authorization · Human-agent collaboration · Change management · RACI · Total cost of ownership · Pilot acceptance
 
-## 33.1 Why replication across departments fails
+## 33.1 Organizational adoption and economies of scale
 
-### 33.1.1 A popular pilot meets a second department
+### 33.1.1 Process boundaries and displaced work
+
+The unit of evaluation can be an operation, a complete business object or a department. Automated drafting can accelerate entry yet lengthen processing if downstream staff must verify every source. Adoption analysis follows a cohort from request to resolution, including withdrawal, rework and appeals. Counting only uncomplicated completions omits costly paths.
+
+Processing time and waiting time can move in opposite directions. Central review can reduce specialist labor per case while batching increases delay. Minutes saved across many jobs may be difficult to convert into additional capacity. Labor estimates should identify the affected roles and whether they constrain throughput.
+
+### 33.1.2 Fixed investment and break-even volume
+
+Suppose monthly maintenance adds 6,000 currency units. Each eligible case saves five units while extra review and expected rework consume three. With equivalent quality and constant unit costs, 3,000 cases per month cover the investment. If review costs in another department erase the unit saving, higher volume cannot recover the investment.
+
+Expansion often incurs step costs. A new data domain may require separate integration and audit. A saturated approval queue may require additional staff. The second department’s decision depends on incremental cost, excluding sunk common investment while accounting for the real cost of reusing platform capabilities.
+
+### 33.1.3 A popular pilot meets a second department
 
 **Case ID** `Case-33-01`
 
@@ -28,7 +40,7 @@ This constructed case looks like a model misunderstanding one department. Its ca
 
 **Fig. 33.1** Human and agent responsibilities in a cross-department service (scene illustration)
 
-### 33.1.2 Separate the value proposition from the implementation assumptions
+### 33.1.4 Separate the value proposition from the implementation assumptions
 
 The value proposition is to reduce the time employees spend finding policies and entering requests. It assumes that current knowledge is available, that permissions can be applied to the requesting principal, that drafts can be checked, and that the review burden is manageable. Each assumption needs observable evidence.
 
@@ -36,7 +48,7 @@ Satisfaction tells us that users like the interaction. Total cost requires separ
 
 Research on generative AI at work reports that gains can vary across workers and tasks. [1](#ref-33-1) Applying an average effect directly to another department's budget can miss differences in experience, knowledge quality, and workflow. The worked example below uses explicit local assumptions for its cost estimates.
 
-### 33.1.3 Adoption concerns the entire service workflow
+### 33.1.5 Adoption concerns the entire service workflow
 
 A request starts with an employee's need and proceeds through lookup, drafting, approval, submission, exception handling, and filing. The assistant may improve the first two working steps while the bottleneck lies in the approval queue. Generation speed alone would then mistake a local gain for an end-to-end improvement.
 
@@ -280,6 +292,8 @@ Prioritize inputs whose uncertainty is most likely to change the cost decision: 
 Independent reviewers sample quality by task slice and record failure severity and reach. A serious access violation cannot be averaged away with correct routine responses. A large no-answer count can point to gaps in source documents and call for better material before any change to action permissions.
 
 The expansion record should state differences in the new department, tests run, open issues, accountable resources, and the rollback path. Passing a gate applies to its agreed scope. Later changes require renewed validation.
+
+Recomputing both departments at equal volume isolates workflow differences. Restoring expected volumes estimates budget impact. If rankings reverse with volume, recording the crossover range identifies which demand assumption most deserves validation during the pilot.
 
 ## 33.6 Adoption decisions and organizational learning
 

@@ -2,13 +2,27 @@
 
 ## Abstract
 
-Even when agents in education, health information, and finance respond fluently and calculate correctly, they can fail by doing the learning for students, overlooking the population to which information applies, or exceeding approval limits. This chapter examines tutoring, learning assessment, research support, health information retrieval, and financial analysis through a common framework covering tasks, data, permitted and prohibited actions, oversight, privacy, responsibility, and independent acceptance. Fifteen synthetic scenarios and a deterministic offline experiment illustrate how outdated material, missing conditions, and out-of-scope requests change the workflow. The experiment tests only the control structure. It does not measure learning gains, clinical effectiveness, or investment returns.
+Quality in education, health information and financial analysis depends on domain objectives, applicability and authority. This chapter compares evidence and supervision across these settings and examines the consequences of inappropriate release, excessive refusal and delayed handoff. Fifteen synthetic scenarios test process responses to outdated sources, missing conditions and requests beyond scope.
 
 ## Keywords
 
 domain constraints; intelligent tutoring; learning assessment; health information; model risk; human oversight; independent acceptance.
 
-## 32.1 Misaligned Objectives Across Three Domains: Why General Accuracy Falls Short
+## 32.1 Domain objectives, risk and decision authority
+
+### 32.1.1 Proximal measures and ultimate outcomes
+
+Proximal measures capture immediately observable results. Ultimate outcomes often require independent observation over longer periods. A tutor’s hint can be checked immediately, whereas transfer to unfamiliar problems requires later assessment. Allowing the same hints on the later test mixes the contributions of tool support and individual ability.
+
+Health information services can check source dates, population applicability and referral records. Subsequent outcomes also depend on professional judgment and care delivered. Financial analysis can verify cash flows and data cutoffs, while future returns depend on the market path. Separating these outcomes clarifies the observational unit and time window appropriate to each claim.
+
+### 32.1.2 Asymmetric losses and handoff
+
+Identical error rates can have very different consequences. Releasing a response without necessary context shifts risk to the user. Referring every request consumes scarce professional time and may delay urgent cases. Evaluation needs separate records of inappropriate release, unnecessary referral, waiting and unresolved cases.
+
+Within the permitted action set, conditional outcome probabilities and consequences can inform expected loss. Where probabilities are poorly supported, sensitivity analysis can identify assumptions that reverse a choice. Law, professional qualifications and explicit authorization constrain the action set first. Low estimated loss grants no additional authority. A handoff also has an endpoint. Work may remain unattended between sending a request and acknowledgment by its recipient.
+
+### 32.1.3 Objective Mismatch in Three Domains
 
 A student submits a homework problem to a tutoring assistant, which correctly supplies the final answer. A reader of public health material asks whether a statement applies to a particular population. The assistant cites a real webpage but omits the population restriction stated there. An analyst asks an assistant to summarize historical strategy performance. The assistant correctly recalculates returns but presents the conclusion as a guarantee of future performance and prepares to send it to clients. All three systems could score highly on isolated question-answering tests while undermining the learning process, the applicability of evidence, and the limits of business authorization, respectively. These are the starting points for Case-32-01–03, all examples constructed for this chapter, not actual incident reports.
 
@@ -383,6 +397,8 @@ Evaluation data should retain initial labels, each party’s reasons, adjudicati
 
 This chapter’s fifteen cards can provide a starting point for such a review process. Mechanical checks first supply readily traceable records of actions, citations, and roles. Reviewers then discuss text quality and applicability of conditions. If disagreement persists, retain the item as uncertain and report its effect on aggregate results. The adjudication process itself should be reviewable so that later changes in model or knowledge versions make it clear which verification steps to repeat.
 
+Extensions of the fifteen cards can hold wording fixed while varying source date, intended use or recipient responsibility. An unchanged decision where a change is required exposes a gap in conditional reasoning. Even complete success would establish only sensitivity to the specified conditions.
+
 ## 32.6 Summary and Domain Review Cards
 
 ### 32.6.1 Assigning Unresolved Issues to People Qualified to Judge Them
@@ -411,7 +427,7 @@ For cross-chapter integration, Ch15 supplies purpose limitation and the memory l
 | Independent verification | independent acceptance | Checks and evidence capable of challenging generated results, distinct from generator self-evaluation |
 | Insufficient evidence | uncertain | Evidence or the responsible party’s judgment remains insufficient; never default to a pass |
 
-### Limitations
+### 32.6.3 Limitations
 
 This chapter ran only 15 manually designed cards, two deterministic mocks, and boundary tests. Source validity relies on preset metadata and does not verify automatic reading of real original texts. Handoffs have no actual recipient. Disclosure checks verify only structural markers, leaving open whether free text contains adequate explanations. No learners, patients, clients, or market execution were involved. These results support no inference about learning gains, clinical effectiveness, investment returns, group fairness, or production reliability.
 

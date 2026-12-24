@@ -4,15 +4,27 @@
 
 ## Abstract
 
-Three architectures make the same decision on an expense request. What changes when teams add specialized roles and durable state? This chapter compares a single-agent assistant, a multi-role system, and a runtime platform with checkpoints. All three use the same 50 policies, 60 expense requests, deterministic rules, and local ticket service. They differ in how they transfer responsibility, retain state, and handle failures. Decisions on ordinary requests, recorded events, and ticket counts under faults provide distinct measures of these mechanisms.
+Reference architectures translate business requirements into testable component relationships. Fifty policies and sixty expense requests provide common inputs for a single agent, a multi-role system and a checkpointed platform. Shared rules and a local ticket service make handoffs, persistence and recovery separately observable.
 
 ## Keywords
 
 Reference architecture · End-to-end acceptance · Role handoff · Durable checkpoint · Cancellation generation · Idempotency · Release rollback
 
-## 34.1 Common task and boundaries
+## 34.1 Deriving reference architectures from quality attributes
 
-### 34.1.1 From correct modules to a completed request
+### 34.1.1 How quality attributes shape boundaries
+
+Functional requirements specify business outcomes. Quality attributes identify properties to preserve under disturbances and resource constraints. The same expense decision can run within one process or span several services. Boundaries depend on who must review independently, which state must survive failure and which effects require a particular principal.
+
+Observable scenarios expose necessary components. Suppose a process exits after ticket creation but before acknowledgment. Recovery must locate the original ticket and prevent duplication. An operation identifier must survive restart, and the business service must support lookup or deduplication against it. A checkpoint can preserve local progress while leaving the remote outcome unknown.
+
+### 34.1.2 Identifying the benefits of structural change
+
+Role separation changes decision rights, persistence changes the information available after failure, and redundant execution changes candidate counts. These can vary independently. Increasing roles, model calls and retries together makes a change in completion difficult to attribute.
+
+A useful comparison fixes tasks, rules, budgets and business postconditions before selecting a disturbance that exercises the mechanism. Matching normal results provides evidence of preserved semantics. Rejections during faulty handoffs test acceptance controls. Ticket counts after process exit test recovery. Each observation addresses a distinct architectural question.
+
+### 34.1.3 From correct modules to a completed request
 
 **Case ID** `Case-34-01`
 
@@ -20,7 +32,7 @@ A retriever returns `source_id` where the verifier expects `chunk_id`. A schedul
 
 This constructed case motivates a common contract. Define task identity, evidence versions, the object covered by approval, and the point at which cancellation takes effect. Changing the questions, tools, and acceptance criteria between projects makes it impossible to attribute observed differences to the architecture.
 
-### 34.1.2 A task with an explicit postcondition
+### 34.1.4 A task with an explicit postcondition
 
 The user supplies an expense category, purpose, amount, and department. The system retrieves the applicable standard policy and explains the limit. It holds the request when approval is missing or the amount exceeds the limit, and explains the outstanding conditions. An approved request within the limit produces one simulated ticket. The assistant has no authority to make payments, amend policy, or approve its own requests.
 
@@ -34,7 +46,7 @@ The `topic` field represents the business category selected by the user and narr
 
 **Fig. 34.1** From a desktop assistant to a collaboration studio and runtime platform
 
-### 34.1.3 Common interfaces and limits on operations
+### 34.1.5 Common interfaces and limits on operations
 
 <a id="tab-34-1"></a>
 
@@ -57,7 +69,7 @@ The original policy dataset is `original-policies-0.1`, with a reference date of
 
 **Fig. 34.2** Architecture progression across the three projects
 
-### 34.1.4 Interpreting the evidence
+### 34.1.6 Interpreting the evidence
 
 The chapter combines results from runnable code, constructed tasks and faults, and designs for production extensions. The deterministic reference path tests interfaces and the conditions under which side effects can occur. Model planning and production readiness require different evidence.
 
@@ -312,6 +324,8 @@ A separate concurrency test makes eight submissions compete for the same task. I
 A study of whether multiple roles improve complex tasks should compare them with a single-controller baseline under the same model, tools, and total budget. A study of reliable platform recovery should fix the proposer and measure fault outcomes and state invariants. Open-task quality and deterministic correctness answer different questions from recovery and general reliability.
 
 The minimal path uses a fixed candidate-step budget without search or sampling variation. An extended report should add tokens, tool calls, retries, human time, cold and warm starts, and tail latency. Chapter 33's review and maintenance cost model connects those comparisons to adoption decisions.
+
+To isolate checkpoint effects, a further comparison could vary checkpoint policy on the same platform while holding external deduplication and fault timing fixed. Recording recomputation separately from final ticket counts can reveal recovery savings even when both groups produce exactly one ticket.
 
 ## 34.6 Conditions and costs of architectural evolution
 
