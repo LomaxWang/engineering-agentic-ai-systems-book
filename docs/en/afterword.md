@@ -1,6 +1,6 @@
 # Afterword and Version Notes
 
-The audit explains the missing request in the preface. The draft receipt identifies the operation the service performed. The absence of submission evidence leaves the assistant’s promise unsupported. If a later release gains authority to submit, the draft test remains useful but says little about duplicate submissions after interruption. Each extension of authority calls for a decision about who observes consequences and who resolves uncertain outcomes.
+A design principle may apply across many systems, but an experimental result depends on the models, tools and data used at the time. To help readers revisit these results, the following notes explain how to identify the corresponding versions of the manuscript and supporting materials and what records to keep when reproducing an experiment.
 
 ## Manuscript and supporting materials
 
