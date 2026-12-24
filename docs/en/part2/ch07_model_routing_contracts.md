@@ -2,21 +2,48 @@
 
 ## Abstract
 
-Model selection begins with the capabilities, quality, deadline, and cost of the complete task. This chapter defines capability contracts for interchangeable endpoints and distinguishes static routing, quality escalation, and service failover. A cascade cost formula shows how the escalation rate affects expenditure. A CPU simulation of 60 tasks compares three strategies and reconstructs the ledger from individual calls. A model registry, failover drills, and version records connect routing decisions to subsequent operations.
+Model routing selects a processing path for each request under capability and permission constraints. This chapter uses feasible sets and Pareto frontiers to analyze quality, cost and latency, distinguishing initial selection, quality escalation and failover. A ticketing example and a CPU simulation of 60 tasks illustrate how to reconstruct task costs from individual calls and assess the evidence for substituting an endpoint.
 
 **Keywords:** model routing, capability contracts, model cascades, failover, total cost, version management
 
-## 7.1 Defining the Model Selection Problem from the Call Sequence
+## 7.1 Constraints and Multiple Objectives in Model Selection
+
+### 7.1.1 From Endpoint Capabilities to Routing Policies
+
+The operational unit of model selection is a callable endpoint. Deployments of identical weights can support different input lengths, tool protocols and processing regions. Even identical interfaces can differ in queueing delays and rate limits. A capability contract ties observable properties to the model version, service configuration and evaluation scope. Substitutability depends on the intended use of a request.
+
+Model selection involves three decisions. Before requests arrive, the registry identifies available endpoints, adapters, and reviewed versions. Before a call, routing rules determine which endpoints are eligible and their order. After a result arrives, validation and runtime controls determine whether to accept it, repair it, escalate, or stop. Each decision uses different evidence and may refer to a different version.
+
+A static policy can assign an endpoint to each task class. Conditional routing uses features available before invocation, such as modality, length or estimated difficulty. A cascade also uses evidence produced by an earlier call, such as a field that failed validation. Failover addresses service unavailability. Conditional routing and cascading may send difficult requests to the same endpoint. The former must predict difficulty in advance. The latter can observe a failure but has already paid for the first call. Their relative merits depend on the costs of prediction errors and additional calls [1](#ref-7-1) [2](#ref-7-2).
+
+### 7.1.2 Feasible Sets and Pareto Frontiers
+
+Let $r$ denote a request and $p$ a proposed path, possibly including generation, verification and escalation. Let $H_j(p,r)$ indicate whether requirement $j$ holds. For a specified task population, let $Q_p$ be the fraction of arrivals delivered to specification, $C_p$ the mean cost per arrival and $L_p$ the 95th percentile of end-to-end latency. Under fixed service conditions, one decision rule is
+
+$$
+\begin{aligned}
+\mathcal F(r)&=\{p\mid H_j(p,r)=1\ \text{for all }j\},\\
+p^*&\in\arg\min_{p\in\mathcal F(r)} C_p
+\quad\text{subject to } Q_p\ge q_0,\ L_p\le \ell_0 .
+\end{aligned}
+\tag{7.1}
+$$
+
+In Eq. (7.1), $q_0$ and $\ell_0$ are the quality floor and latency ceiling for that population. Region, permitted data use and protocol compatibility are checked per request. Population statistics cannot guarantee timely completion for one call. A hard deadline requires a remaining-time check at each stage. If every path is excluded, the optimization has no feasible solution. The controller records the reason and can defer or refer the task for review where authorized.
+
+On a common task set, one path dominates another if it has at least equal quality, no higher cost and no higher latency, with a strict advantage on at least one dimension. The nondominated alternatives form the Pareto frontier. Consider three hypothetical triples, $(0.94,2,800)$, $(0.96,3,700)$ and $(0.93,3,900)$, with costs in common units and latency in milliseconds. Both earlier paths dominate the third. The first costs less, while the second delivers higher quality and lower latency. With a quality floor of 0.95 and a latency ceiling of 850 ms, only the second qualifies. Lowering the floor to 0.93 makes the first the least expensive eligible path.
+
+An empirical frontier depends on sample composition and load. When two paths differ by one successful delivery, paired results reveal which requests changed from failure to success and which changed in the opposite direction. Totals alone cannot reveal whether losses cluster among high-risk tasks. For a cascade, retaining every initial request also prevents the performance of the escalated subset from being mistaken for the performance of the entire policy.
+
+### 7.1.3 Billing and Protocol Boundaries in Ticket Classification
 
 The service below is a hypothetical example for analyzing billing boundaries in cascaded calls. It does not represent actual cost measurements from real companies.
 
-A ticket-classification service first calls the smaller model. If confidence is below a threshold, the controller retries the same model once. If confidence remains low, it calls a stronger model and then sends that result to a verifier. The billing records charge only the first request to the ?routing cost? category; the next three calls are assigned to separate service accounts. The team therefore mistakenly concludes that the small-model path saved money.
+A ticket-classification service first calls the smaller model. If confidence is below a threshold, the controller retries the same model once. If confidence remains low, it calls a stronger model and then sends that result to a verifier. The billing records charge only the first request to the “routing cost” category; the next three calls are assigned to separate service accounts. The team therefore mistakenly concludes that the small-model path saved money.
 
 Tracing the calls reveals two primary model attempts, one escalation, and one verification for a single task. A timed-out task also consumed its full input allocation without producing a successful result. Compare cost per successfully completed task and include resources spent on failures. A list price estimates one request; a cascade consists of the full sequence of calls.
 
 A second issue arises during failover. The primary model returns objects that conform to `ticket_decision@3`, while the backup supports only plain text. If the adapter continues to parse responses as v3 objects, a service failure also becomes a protocol failure. Check the output schema against the capability contract before routing; if no compatible endpoint is available, switch to a read-only summary, hand off to a person, or stop explicitly.
-
-Model selection involves three decisions. Before requests arrive, the registry identifies available endpoints, adapters, and reviewed versions. Before a call, routing rules determine which endpoints are eligible and their order. After a result arrives, validation and runtime controls determine whether to accept it, repair it, escalate, or stop. Each decision uses different evidence and may refer to a different version.
 
 Separating these decisions reduces ad hoc choices at runtime. Suppose the team has approved S and L for internal text, but has not completed a retention-policy review for B. If L is throttled, the router checks whether S can handle the task. It must not send internal material to B just because B is inexpensive or easy to integrate. Candidates are limited to approved scopes; if none is feasible, queue or stop the task. A failure does not automatically expand data-processing permissions.
 
@@ -43,25 +70,25 @@ Maintain the model registry with automated probes and human review. At a minimum
 | Operations | Rate limits, timeouts, availability zones | Current health and remaining budget | Fail over or queue |
 | Cost | Input, output, cache, and batch pricing | Lookup date and billing unit | Include in estimates and avoid hard-coded conclusions |
 
-?Supports JSON? is too vague. Document which schema features the endpoint supports, how it handles additional properties, how it signals refusals, and how it marks the end of a stream. An endpoint upgrade invalidates earlier probe results; rerun contract tests as part of the release.
+“Supports JSON” is too vague. Document which schema features the endpoint supports, how it handles additional properties, how it signals refusals, and how it marks the end of a stream. An endpoint upgrade invalidates earlier probe results; rerun contract tests as part of the release.
 
 Do not route a task to an endpoint that lacks an essential capability. If a task requires images and the endpoint accepts text only, another retry cannot make it support images. Optional capabilities that affect quality or efficiency can degrade gracefully: return a complete response when streaming is unavailable, and continue billing normally when caching is unavailable.
 
-Capability labels need task-level evidence. ?Good at reasoning? has no testable criterion. ?Meets the release threshold on medium-difficulty constraint problems in `reasoning_eval@4`? is suitable for the registry. Revalidate the label whenever the evaluation set, prompt, or budget changes.
+Capability labels need task-level evidence. “Good at reasoning” has no testable criterion. “Meets the release threshold on medium-difficulty constraint problems in `reasoning_eval@4`” is suitable for the registry. Revalidate the label whenever the evaluation set, prompt, or budget changes.
 
 Tool-use capabilities include supported call names and parameters, tool-result handling, and error events. The registry records whether serial and parallel calls are supported and whether long-running calls have been tested. Each consumer can then request the capabilities its task requires.
 
 The capability table records both interface maxima and effective budgets validated by the application. Provider documentation supplies the former; application task tests establish the latter. Process materials that exceed a validated budget in separate stages or send them for human review.
 
-For multimodal tasks, specify how modalities relate. Reading figures in images and interpreting multipage scans involve different difficulties and errors. Speech tasks may depend on speakers, timestamps, and background noise. A generic ?image? tag can filter candidates, but quality labels must match the task.
+For multimodal tasks, specify how modalities relate. Reading figures in images and interpreting multipage scans involve different difficulties and errors. Speech tasks may depend on speakers, timestamps, and background noise. A generic “image” tag can filter candidates, but quality labels must match the task.
 
 The registry should allow a capability value of `unknown`. Endpoint capabilities may be declared, declared but untested, or verified by a probe. Treating untested items as supported delays risk until production; treating them as unsupported requires an owner to provide evidence. Record when and why a capability state changes instead of maintaining it by assumption.
 
-Turn capability declarations into executable probes where possible. A short request tests text input. Testing tool-result correlation requires making a call, returning a result with an ID, and checking subsequent events. To test refusals and truncation, inspect the finish reason. Keep the request schema and expected events for each test. A ?hello? probe does not cover long objects, parallel tool calls, or schema rejection.
+Turn capability declarations into executable probes where possible. A short request tests text input. Testing tool-result correlation requires making a call, returning a result with an ID, and checking subsequent events. To test refusals and truncation, inspect the finish reason. Keep the request schema and expected events for each test. A “hello” probe does not cover long objects, parallel tool calls, or schema rejection.
 
-Use separate registry fields for provider declarations, probe results, and business evaluations. A provider?s schema-support claim describes the intended interface; a passing probe shows that the current adapter completed one interaction; only meeting the ticketing benchmark establishes suitability for that task. All three kinds of evidence matter. After an endpoint upgrade, identify stale evidence and rerun affected tests. Updating only the model name is not enough.
+Use separate registry fields for provider declarations, probe results, and business evaluations. A provider’s schema-support claim describes the intended interface; a passing probe shows that the current adapter completed one interaction; only meeting the ticketing benchmark establishes suitability for that task. All three kinds of evidence matter. After an endpoint upgrade, identify stale evidence and rerun affected tests. Updating only the model name is not enough.
 
-Clarify the meanings of output limits. The task?s maximum response length supports business control; the provider?s parameter limit supports interface validation; typical actual output length supports cost estimates. A model?s ability to accept long input does not show that the application tested that length, and a high output limit does not mean the model should fill it. Routing requests carry estimated input and output budgets; adapters check interface limits and quality policies check the validated range.
+Clarify the meanings of output limits. The task’s maximum response length supports business control; the provider’s parameter limit supports interface validation; typical actual output length supports cost estimates. A model’s ability to accept long input does not show that the application tested that length, and a high output limit does not mean the model should fill it. Routing requests carry estimated input and output budgets; adapters check interface limits and quality policies check the validated range.
 
 Do not reduce data policy to a `private=true` field. Processing region, retention, training use, log access, and tenant agreements may all differ. Each request states its requirements; endpoints are registered under specific conditions. Compare each condition separately. If one is unregistered, return a missing-evidence result instead of guessing from another field. This explains why endpoints with similar technical capabilities may have different eligibility.
 
@@ -117,7 +144,7 @@ If the threshold is raised, the verifier rejects all 20 errors but also 20 corre
 
 Train thresholds on data that represents the decisions the router will face in production. Sampling only tasks S got wrong omits the easy cases needed to learn the boundary; relying on user reports misses unreported errors. Collect outputs from S and L on a fixed task set and score each independently against the objective. Record whether both, only S, only L, or neither was correct. Use preference labels for style and field-level checks for business data [1](#ref-7-1) [2](#ref-7-2).
 
-Escalation has path dependencies. If L receives both S?s error classification and the raw materials, it may be influenced by S?s candidate; if it receives only the raw materials, it must repeat the analysis. Both designs are possible, but record which intermediate objects were used. Fix this condition during comparisons to determine whether gains came from model capability, added evidence, or candidate prompts. Keep rejected candidates as verification feedback, not as facts for the next call.
+Escalation has path dependencies. If L receives both S’s error classification and the raw materials, it may be influenced by S’s candidate; if it receives only the raw materials, it must repeat the analysis. Both designs are possible, but record which intermediate objects were used. Fix this condition during comparisons to determine whether gains came from model capability, added evidence, or candidate prompts. Keep rejected candidates as verification feedback, not as facts for the next call.
 
 ### 7.3.2 Service Failures and Compatible Failover
 
@@ -133,7 +160,7 @@ A healthy endpoint without image support cannot perform a vision task, no matter
 
 A successful probe shows only that one request worked at that moment. It may miss peak-load rate limits, schema-specific errors, and regional outages. Track health, capabilities, and quota separately. If an endpoint is healthy but out of quota, queue the request or route it elsewhere. Stop sending new traffic to unhealthy endpoints.
 
-Recheck the task?s remaining time before failover. The primary call may have used most of the deadline; even a healthy secondary endpoint may not finish in time. Return a recoverable status rather than start a call that is certain to time out. Background processing needs its own authorization and result-delivery method; do not silently continue after the front-end deadline.
+Recheck the task’s remaining time before failover. The primary call may have used most of the deadline; even a healthy secondary endpoint may not finish in time. Return a recoverable status rather than start a call that is certain to time out. Background processing needs its own authorization and result-delivery method; do not silently continue after the front-end deadline.
 
 ### 7.3.3 Routing Decisions and Call Outcomes
 
@@ -143,21 +170,21 @@ Record the selected endpoint, candidate list, routing-rule version, estimated co
 
 Route errors fall into five categories: missing capability, policy exclusion, insufficient budget, service failure, and unsatisfactory result. Missing capability requires changing the task or registry; policy exclusion requires an authorized alternative; insufficient budget requires reducing scope or obtaining a new budget; service failure may permit a safe retry; and a bad result calls for checking evidence, generation, or verification.
 
-A generic `model_error` leaves upstream callers unable to choose a recovery path. Use stable error codes with readable descriptions: programs handle the code, while users see the current state and available next steps. Keep the provider?s original error in a controlled diagnostic field; do not expose it to users or discard it with associated IDs.
+A generic `model_error` leaves upstream callers unable to choose a recovery path. Use stable error codes with readable descriptions: programs handle the code, while users see the current state and available next steps. Keep the provider’s original error in a controlled diagnostic field; do not expose it to users or discard it with associated IDs.
 
 The response can state what has been guaranteed so far. Passing contract filtering guarantees only that the endpoint meets interface and policy conditions. Passing candidate verification confirms that relevant business fields were checked. Delivery is final only after the external result is successfully saved. Callers process these stages separately: endpoint selection is not completion, and generation alone must not trigger a business-success notice. Stage-specific fields let the controller continue correctly through failures.
 
 Log enough detail to reconstruct failed decisions. For `budget_exhausted`, list reservations, settled charges, and pending charges. For `no_compatible_endpoint`, list missing required capabilities. For `verification_failed`, link to checker findings. Restrict diagnostic access and show users what they can do next. Upstream components can then select recovery without parsing provider messages whose wording may change.
 
-Failover must preserve established context. Suppose the primary endpoint initiates a tool call but fails before the tool returns a result. The secondary endpoint cannot consume half-finished events in the primary?s private format. The adapter reconstructs confirmed facts from internal task objects, retains the original call and associated results, and builds a new request in the secondary protocol. Incomplete candidates are not executed plans. If a tool call was already submitted externally, verify its status before failover to avoid repeating the action.
+Failover must preserve established context. Suppose the primary endpoint initiates a tool call but fails before the tool returns a result. The secondary endpoint cannot consume half-finished events in the primary’s private format. The adapter reconstructs confirmed facts from internal task objects, retains the original call and associated results, and builds a new request in the secondary protocol. Incomplete candidates are not executed plans. If a tool call was already submitted externally, verify its status before failover to avoid repeating the action.
 
-Some protocol state cannot be migrated without loss. For example, if endpoints use server-side sessions and the application has not saved all required inputs and tool events, a backup cannot continue the original session. Record this limitation in the registry?s recovery capabilities. The router can reject such long tasks at entry, or restart from a checkpoint or hand off manually after a failure. Do not assume that a backup can continue any intermediate state.
+Some protocol state cannot be migrated without loss. For example, if endpoints use server-side sessions and the application has not saved all required inputs and tool events, a backup cannot continue the original session. Record this limitation in the registry’s recovery capabilities. The router can reject such long tasks at entry, or restart from a checkpoint or hand off manually after a failure. Do not assume that a backup can continue any intermediate state.
 
 Streaming services need a clear delivery boundary. If the primary has displayed a partial draft, backup regeneration may change the wording. Mark the fragment incomplete and replace it with a complete result. Downstream consumers of fragments need revocation or versioning. Buffer machine-readable objects until the completion event, then validate them against the schema. This prevents failover from splicing two generations into one object.
 
 ## 7.4 Total Cost, Deadlines, and Adoption Criteria
 
-Total task cost is the sum of primary invocation, retries, escalation, verification, and cache or storage costs. Allocate costs from failed tasks across successfully completed tasks when reporting cost per success. If every attempt fails, report ?no successful tasks? and total consumption; do not substitute zero.
+Total task cost is the sum of primary invocation, retries, escalation, verification, and cache or storage costs. Allocate costs from failed tasks across successfully completed tasks when reporting cost per success. If every attempt fails, report “no successful tasks” and total consumption; do not substitute zero.
 
 <a id="tab-7-2"></a>
 
@@ -189,23 +216,23 @@ If task quality cannot be estimated reliably, restrict routing to known cases. F
 
 Manual review can be included in a cost function, but specify how it is measured. An assumed unit price for a review is not the same as staff time actually spent. For production estimates, use role, duration, and a defined measurement window rather than arbitrary weights that create a false sense of precision.
 
-Suppose two paths cost 2 and 5 units, with assumed error probabilities of 4% and 1%. If each error causes a measurable loss of 100 units, expected total costs are 2 + 0.04 ? 100 = 6 and 5 + 0.01 ? 100 = 6. Under these assumptions they are equal. If the loss rises to 1,000 units, expected costs become 42 and 15, respectively, changing the choice.
+Suppose two paths cost 2 and 5 units, with assumed error probabilities of 4% and 1%. If each error causes a measurable loss of 100 units, expected total costs are 2 + 0.04 × 100 = 6 and 5 + 0.01 × 100 = 6. Under these assumptions they are equal. If the loss rises to 1,000 units, expected costs become 42 and 15, respectively, changing the choice.
 
 As the cost of an error rises, the difference in expected cost between the paths grows. Use hard stops for privacy violations and irreversible actions; choose among other tasks by utility and budget within the permitted range.
 
 Error probability depends on the task mix. Estimates for simple tickets cannot be applied directly to financial reviews, and development-set estimates may understate changes after launch. Report the source of each estimate, the tasks it covers, and the request types without evidence. Keep unsupported slices unknown instead of filling them with a global average.
 
-The expected-cost formula 1.5 + 5.5q averages two paths: a fraction 1 ? q ends after S at a cost of 1.5, while a fraction q takes the full escalation path at a cost of 7. At q = 0.25, the weighted average is 2.875. This assumes fixed charges on each path; add rate-limited attempts, repeated retrieval, and human review separately when they occur.
+The expected-cost formula 1.5 + 5.5q averages two paths: a fraction 1 − q ends after S at a cost of 1.5, while a fraction q takes the full escalation path at a cost of 7. At q = 0.25, the weighted average is 2.875. This assumes fixed charges on each path; add rate-limited attempts, repeated retrieval, and human review separately when they occur.
 
-Task mix also affects escalation. Suppose 80% of tasks are easy, and 5% of those are escalated after a false rejection. Of the 20% that are difficult, 90% are identified and escalated. Then q = 0.8 ? 0.05 + 0.2 ? 0.9 = 0.22. The 2% of all tasks that are difficult but go undetected may be delivered incorrectly. A lower q may mean S is more accurate or that the verifier lets more errors through. Read the cost curve alongside incorrect deliveries.
+Task mix also affects escalation. Suppose 80% of tasks are easy, and 5% of those are escalated after a false rejection. Of the 20% that are difficult, 90% are identified and escalated. Then q = 0.8 × 0.05 + 0.2 × 0.9 = 0.22. The 2% of all tasks that are difficult but go undetected may be delivered incorrectly. A lower q may mean S is more accurate or that the verifier lets more errors through. Read the cost curve alongside incorrect deliveries.
 
 FrugalGPT optimizes cascades and cost configurations; RouteLLM learns model selection from preference data. Both address the trade-off between resources and response quality [1](#ref-7-1) [2](#ref-7-2). For practical evaluation, plot each strategy on the same fixed task set using success rate, cost per successful task, and latency. If strategy A is no worse than B on all three measures and better on at least one, B is dominated. Choose among the remaining strategies based on service requirements.
 
 A model update may change q and the error rate at the same threshold. The registry should retain the task-set version and measurement date behind each quality label, and routing rules should reference that record. If monitoring shows more difficult tasks, inspect the task distribution before changing the threshold or model combination. Explain cost changes separately through task mix, verification, and price so the next revision has a clear target.
 
-Conditional probabilities give the residual error rate of a cascade. Let e be S?s error rate, a the fraction of its errors the verifier misses, and b the fraction of correct answers it falsely rejects. The escalation rate is q = e(1 ? a) + (1 ? e)b, and the fraction of all tasks directly delivered with an error is ea. If L also errs on escalated tasks, add those errors to the final rate. Estimate all terms on the same task set; L?s accuracy on ordinary tasks does not establish its accuracy on the selected difficult subset.
+Conditional probabilities give the residual error rate of a cascade. Let e be S’s error rate, a the fraction of its errors the verifier misses, and b the fraction of correct answers it falsely rejects. The escalation rate is q = e(1 − a) + (1 − e)b, and the fraction of all tasks directly delivered with an error is ea. If L also errs on escalated tasks, add those errors to the final rate. Estimate all terms on the same task set; L’s accuracy on ordinary tasks does not establish its accuracy on the selected difficult subset.
 
-Using illustrative values e = 0.2, a = 0.1, and b = 0.1 gives q = 0.18 + 0.08 = 0.26, with 0.02 of all tasks delivered incorrectly without escalation. If S costs 1, verification 0.5, L 5, and a second verification 0.5, expected cost is 1.5 + 5.5 ? 0.26 = 2.93. This low-cost configuration still directly delivers errors on 2% of tasks, before accounting for L?s possible errors. A requirement below 1% error rules it out before comparing costs.
+Using illustrative values e = 0.2, a = 0.1, and b = 0.1 gives q = 0.18 + 0.08 = 0.26, with 0.02 of all tasks delivered incorrectly without escalation. If S costs 1, verification 0.5, L 5, and a second verification 0.5, expected cost is 1.5 + 5.5 × 0.26 = 2.93. This low-cost configuration still directly delivers errors on 2% of tasks, before accounting for L’s possible errors. A requirement below 1% error rules it out before comparing costs.
 
 The break-even condition is explicit. Calling L and verifying costs 5.5. The cascade is cheaper when 1.5 + 5.5q < 5.5, or q < 4/5.5, about 72.7%. If most tasks escalate, calling S first costs more. Recalculate for paths that include retries and retrieval. The formula explains which task mixes may favor a cascade; the runtime ledger shows whether current requests still fit that range.
 
@@ -217,7 +244,7 @@ Dean and Barroso discuss how tail latency affects overall service as scale and u
 
 Sequential cascade latency includes queueing, initial generation, verification, escalation, another verification, and result storage. Measuring only model generation omits queueing and verification. The slowest stage can change with load: model latency may dominate offline, while queue time may dominate at high concurrency.
 
-Parallel calls can reduce the time until the first candidate arrives but consume resources at multiple endpoints. The earliest result still needs validation; speed does not waive quality or authorization checks. Whether canceled candidates stop billing depends on the provider?s protocol. If usage is uncertain, retain it as unknown until settlement.
+Parallel calls can reduce the time until the first candidate arrives but consume resources at multiple endpoints. The earliest result still needs validation; speed does not waive quality or authorization checks. Whether canceled candidates stop billing depends on the provider’s protocol. If usage is uncertain, retain it as unknown until settlement.
 
 Do not add endpoint P95 values to claim task P95; percentiles depend on correlation. An illustrative analysis can sum the observed duration of one task or state a worst-case bound. Real tail latency requires task-level records. Adding published provider figures can produce a number with no statistical basis.
 
@@ -225,7 +252,7 @@ Suppose a task calls S for 1 unit and verification costs 0.5. Retrieval finds co
 
 Listing why each call occurred can reveal that the controller mistook conflicting evidence for inadequate model quality. If evidence still conflicts after retrieval, the right path may be clarification rather than another model. A stronger model cannot determine which of two conflicting facts is true without better evidence.
 
-Suppose ten tasks consume 40 units total: eight succeed and two fail. Cost per successful task is 5 units. If only the successful tasks? 30 units are counted, the result is 3.75, omitting the 10 units spent on failures. Both measures can be reported if their names and scope are clear. The system budget must include all actual spend; removing failed rows cannot reduce the real cost.
+Suppose ten tasks consume 40 units total: eight succeed and two fail. Cost per successful task is 5 units. If only the successful tasks’ 30 units are counted, the result is 3.75, omitting the 10 units spent on failures. Both measures can be reported if their names and scope are clear. The system budget must include all actual spend; removing failed rows cannot reduce the real cost.
 
 Cache hits may also have costs. If cached input uses a different billing unit, retain hit and miss usage separately and apply the corresponding price snapshots. List free credits, discounts, and batch rates separately so temporary promotions are not treated as an inherent model cost advantage.
 
@@ -235,13 +262,13 @@ Keep routing quality states distinct. Passing rule validation means the fields w
 
 After a model update, recheck endpoint capabilities, schemas, prices, and supported tasks. Interpret historical ledgers with their original snapshots and use the new registry for current decisions. A price reduction today does not change past charges. Report any repricing at current rates separately from the actual bill.
 
-The adoption record states which tasks use S, which require L, which await clarification, and which stop because of schema, region, or deadline constraints. The call tree and cost calculation let maintainers review each choice. Routing value is shown by task outcomes and cost ranges; a model?s list price is only one input.
+The adoption record states which tasks use S, which require L, which await clarification, and which stop because of schema, region, or deadline constraints. The call tree and cost calculation let maintainers review each choice. Routing value is shown by task outcomes and cost ranges; a model’s list price is only one input.
 
-A task may span accounting periods. If Q1 calls S at month-end and escalates to L the next month before completion, the task-cost report may assign all calls to its intake cohort, while the financial statement assigns charges by provider billing date. Reconcile the two through `call_id`. Dividing one month?s call charges by tasks completed that month can create misleading fluctuations for long-running tasks.
+A task may span accounting periods. If Q1 calls S at month-end and escalates to L the next month before completion, the task-cost report may assign all calls to its intake cohort, while the financial statement assigns charges by provider billing date. Reconcile the two through `call_id`. Dividing one month’s call charges by tasks completed that month can create misleading fluctuations for long-running tasks.
 
 Keep estimates separate from settlement adjustments. If the provider omits output usage, save the estimate and estimation-algorithm version. When official usage arrives, append a settlement event rather than overwriting the estimate. This supports bill reconciliation and measurement of estimation error. Repeated overruns may reflect output-length estimates or missing verification and cancellation costs; event records should distinguish them.
 
-Estimate tail latency from task-level samples. Suppose nine tasks call only S and one calls S, applies backoff, and then calls L. Record the full elapsed time for each task, sort the observations, and report the sample size and percentile method. Adding S?s and L?s P95 values says neither how many tasks escalated nor whether the slow calls occurred in the same task.
+Estimate tail latency from task-level samples. Suppose nine tasks call only S and one calls S, applies backoff, and then calls L. Record the full elapsed time for each task, sort the observations, and report the sample size and percentile method. Adding S’s and L’s P95 values says neither how many tasks escalated nor whether the slow calls occurred in the same task.
 
 Separate expected cost from a hard per-task limit. At q = 0.25, expected cascade cost is 2.875, but a full escalation path still costs 7. A tenant can plan a batch reserve from the task distribution; an individual task authorized for only 3 units cannot be promised escalation because the average is below 3. Enforce per-task limits before calls and coordinate the batch reservation separately.
 
@@ -265,13 +292,13 @@ The simulated registry in Table 7.3 uses the following settings; per-call costs 
 | L (multimodal-large) | text, image | ticket@3 | local | 5 |
 | B (legacy-backup) | text | ticket@2 | local | 0.5 |
 
-Simple text tasks may use S or L; image tasks require L. No endpoint supports `ticket@4` or the restricted region, so those tasks are ineligible. Tasks past their deadline stop. Difficult text tasks satisfy S?s interface contract, but deciding whether to escalate requires task-quality evidence. Compatibility means a call can be made, not that its result will be correct.
+Simple text tasks may use S or L; image tasks require L. No endpoint supports `ticket@4` or the restricted region, so those tasks are ineligible. Tasks past their deadline stop. Difficult text tasks satisfy S’s interface contract, but deciding whether to escalate requires task-quality evidence. Compatibility means a call can be made, not that its result will be correct.
 
 B is the least expensive endpoint, but it cannot directly replace a primary using `ticket@3`. It is eligible only if a reviewed converter can handle the migration. Without that converter, keep B out of the candidate set. Listing it as a healthy backup would create a schema failure during an outage.
 
 Before calling, check capabilities, data policy, schema, and deadline to decide whether the call is allowed. Afterward, check business conditions to decide whether the result can be delivered. For an incomplete object, identify the protocol state first; for a complete object based on bad evidence, use business validation and refresh the evidence.
 
-Suppose the task deadline is five seconds. Queueing uses one second, and calling S plus verification takes three more, leaving one second. L?s designed call limit is three seconds. Even with budget available, there is not enough time to start L. Preserve completed evidence and the failure state, then return a deferred-processing status or hand off to a person, as the business process permits.
+Suppose the task deadline is five seconds. Queueing uses one second, and calling S plus verification takes three more, leaving one second. L’s designed call limit is three seconds. Even with budget available, there is not enough time to start L. Preserve completed evidence and the failure state, then return a deferred-processing status or hand off to a person, as the business process permits.
 
 If the user agrees to asynchronous processing, establish a new deadline and delivery agreement while preserving the link to the original task. Leaving the foreground session does not authorize an indefinite background process. Ensure the new stage has budget and permission, then deliver its result through the agreed channel.
 
@@ -293,39 +320,41 @@ The program injects rate limiting on the first call every seven tasks and permit
 
 Static routing cost the least but failed on 10 difficult text tasks. Escalation after verification sent those tasks to L, completed all eligible tasks, and cost 17 units less than fixed L. Both fixed L and escalation also correctly stopped the 30 tasks that failed contract checks; report those stops separately as correct control decisions.
 
+Applying Eq. (7.1) to Table 7.4 with a requirement to complete all 30 eligible tasks eliminates static routing. A simulated P95 ceiling of 450 ms leaves fixed L as the only feasible policy. Relaxing the ceiling to 470 ms makes escalation after verification the less expensive qualifying option. Both ceilings are illustrative. Simulated times cannot establish a latency commitment for a live service.
+
 ![Simulated cost per successful business task on the horizontal axis and success rate on 30 eligible tasks on the vertical axis, comparing fixed L, static contract routing, and escalation after verification.](../../images/part2/fig_07_02_quality_cost_frontier-EN.png)
 
 <a id="fig-7-2"></a>
 
 **Fig. 7.2** Quality and cost in the CPU simulation. Costs are in simulated units. Success rates cover only the 30 eligible tasks.
 
-Figure 7.2 plots the same results. Use individual call events to account separately for retries, verification, escalation, and failure costs. Follow this section?s counting rules to reproduce the totals. For live models, replace simulated values with observed task pass rates, billable usage, and measured latency.
+Figure 7.2 plots the same results. Use individual call events to account separately for retries, verification, escalation, and failure costs. Follow this section’s counting rules to reproduce the totals. For live models, replace simulated values with observed task pass rates, billable usage, and measured latency.
 
-Reconstruct the CPU experiment?s costs from event counts. Fixed L made 35 model attempts: 30 normal responses and 5 rate-limited attempts. At 5 units per attempt, total cost was 175. Static contract routing made 23 attempts on S and 12 on L, for 23 ? 1 + 12 ? 5 = 83. It completed 20 tasks; the other 10 difficult text tasks failed after S returned a response.
+Reconstruct the CPU experiment’s costs from event counts. Fixed L made 35 model attempts: 30 normal responses and 5 rate-limited attempts. At 5 units per attempt, total cost was 175. Static contract routing made 23 attempts on S and 12 on L, for 23 × 1 + 12 × 5 = 83. It completed 20 tasks; the other 10 difficult text tasks failed after S returned a response.
 
-Escalation after verification recorded 23 attempts on S, 23 on L, and 40 verification calls. Model charges were 23 + 115 = 138; verification cost 40 ? 0.5 = 20, for a total of 158. The 40 checks comprise an initial check for each of 30 eligible tasks and a second check for 10 escalated tasks. The 30 ineligible tasks stopped at contract screening before any model call and incurred no model cost.
+Escalation after verification recorded 23 attempts on S, 23 on L, and 40 verification calls. Model charges were 23 + 115 = 138; verification cost 40 × 0.5 = 20, for a total of 158. The 40 checks comprise an initial check for each of 30 eligible tasks and a second check for 10 escalated tasks. The 30 ineligible tasks stopped at contract screening before any model call and incurred no model cost.
 
 Compared with fixed L, escalation saved 37 units in model calls and added 20 units in verification, for a net saving of 17. Static routing cost 83 but completed 10 fewer tasks. If every eligible task must succeed, only fixed L and escalation qualify for cost comparison. Apply the quality threshold before comparing the cost and latency points in Figure 7.2.
 
-The two strategies use different verification assumptions. The simulation judges fixed L by the endpoint response, while escalation explicitly charges for verification. The earlier 5.5-unit direct-L example includes a separate verification. Check the configuration?s verification count before comparing ledger entries; two paths both called ?direct L? may have different costs.
+The two strategies use different verification assumptions. The simulation judges fixed L by the endpoint response, while escalation explicitly charges for verification. The earlier 5.5-unit direct-L example includes a separate verification. Check the configuration’s verification count before comparing ledger entries; two paths both called “direct L” may have different costs.
 
 R15 illustrates a high-cost tail path. Its first S call was rate-limited and retried, costing 2 units total. Initial verification added 0.5 and detected a difficult-text failure. L was also rate-limited once, so its two attempts cost 10 units. Final verification added 0.5. Total cost was 13 units; simulated elapsed time was 80 + 80 + 20 + 220 + 220 + 20 = 640 ms. This exceeds the group P95 of 460 ms, as expected: a percentile allows a small number of slower tasks.
 
 Of the 60 simulated tasks, 30 should stop before any call. The 60/60 results for fixed L and escalation mean each completed all 30 eligible tasks and correctly stopped the other 30. This combined measure puts control decisions and completed business tasks in one numerator. Reporting only the 30 successes hides contract screening; Table 7.4 therefore retains both measures. The ledger counts actual calls.
 
-Fixed L made 35 attempts, including 5 rate-limit retries. Escalation used 23 attempts each on S and L, plus 40 verification calls. Model charges fell by 37 units; verification added 20, for a net saving of 17. If verification costs 1 unit instead of 0.5 and events stay the same, escalation costs 23 + 115 + 40 = 178, which is 3 more than fixed L?s 175. This sensitivity analysis changes costs only, not events or outcomes.
+Fixed L made 35 attempts, including 5 rate-limit retries. Escalation used 23 attempts each on S and L, plus 40 verification calls. Model charges fell by 37 units; verification added 20, for a net saving of 17. If verification costs 1 unit instead of 0.5 and events stay the same, escalation costs 23 + 115 + 40 = 178, which is 3 more than fixed L’s 175. This sensitivity analysis changes costs only, not events or outcomes.
 
-Changing quality assumptions requires a new simulation. Here S is configured to fail on difficult text and L to succeed. If S handles some difficult tasks, fewer requests escalate. If the verifier misses errors, escalation also falls but quality worsens. Both can lower cost, so retain verification events to distinguish them. Configure endpoint results and verifier judgments independently; one ?difficulty? switch cannot represent both.
+Changing quality assumptions requires a new simulation. Here S is configured to fail on difficult text and L to succeed. If S handles some difficult tasks, fewer requests escalate. If the verifier misses errors, escalation also falls but quality worsens. Both can lower cost, so retain verification events to distinguish them. Configure endpoint results and verifier judgments independently; one “difficulty” switch cannot represent both.
 
 The simulator can also check budget invariants: remaining calls never go below zero; cumulative cost stays within the approved limit; sub-call deadlines do not exceed the task deadline; and stopped tasks trigger no further model attempts. The configured rate limits reliably exercise tail paths. With live endpoints, results and durations come from responses, while the local controller still checks these invariants. Maintain tests of control logic separately from measurements of model quality.
 
-Consider a constructed set of 20 tasks: both S and L solve 16, only S solves 2, only L solves 1, and neither solves 1. S alone solves 18 and L alone solves 17. Choosing the better answer for each task after seeing the answer key would yield at most 19 successes. Calling L ?stronger? means it handles some tasks better, not that it beats S on every task. Routing must identify where each model performs best.
+Consider a constructed set of 20 tasks: both S and L solve 16, only S solves 2, only L solves 1, and neither solves 1. S alone solves 18 and L alone solves 17. Choosing the better answer for each task after seeing the answer key would yield at most 19 successes. Calling L “stronger” means it handles some tasks better, not that it beats S on every task. Routing must identify where each model performs best.
 
-The 19/20 result is an oracle upper bound because it assumes the answer key is known. A real controller does not know each task?s category before choosing an endpoint. Selecting endpoints from the answer key and reporting 19/20 as routing performance would leak evaluation labels. A deployable strategy can use only available task features, reviewed quality records, or later verification results. Keep final labels sealed, run and bill the actual strategy, and do not replace failed answers afterward.
+The 19/20 result is an oracle upper bound because it assumes the answer key is known. A real controller does not know each task’s category before choosing an endpoint. Selecting endpoints from the answer key and reporting 19/20 as routing performance would leak evaluation labels. A deployable strategy can use only available task features, reviewed quality records, or later verification results. Keep final labels sealed, run and bill the actual strategy, and do not replace failed answers afterward.
 
 The same set shows the cost of missed verification. On the 16 tasks both models solve, selection affects only cost. On the 2 tasks only S solves, automatic escalation may replace a correct answer with a wrong one. The router needs to identify and escalate the 1 task only L solves. For the 1 neither solves, gather new evidence or seek human help. Log verification before and after escalation to test the assumption that escalation always improves results.
 
-If S and L run in parallel, a selector chooses between them, and cost includes both generations and selection. Evaluate the selector on independent labels, especially the three tasks where answers disagree. If it favors L?s wording, it may discard the answer only S got right. Swap output order and hide model names to test for position or brand bias; judge business correctness against the original task labels.
+If S and L run in parallel, a selector chooses between them, and cost includes both generations and selection. Evaluate the selector on independent labels, especially the three tasks where answers disagree. If it favors L’s wording, it may discard the answer only S got right. Swap output order and hide model names to test for position or brand bias; judge business correctness against the original task labels.
 
 This analysis can guide sampling. Tasks where both models agree and pass deterministic checks may need less human review. Disagreements and cases where both are rejected need more diagnostic evidence. Record sampling probabilities and original task counts, then use the appropriate weighting when estimating overall quality. Applying the error rate from high-risk samples to all traffic overstates ordinary risk; relying only on random samples can miss rare severe paths.
 
@@ -339,9 +368,9 @@ Chapter 22 uses the model adapters and event codes defined here; Chapter 26 defi
 
 A backup endpoint that receives no traffic may become unusable as credentials expire, quotas change, or schemas evolve. Run periodic contract tests with synthetic tasks for authentication, structured output, refusal states, tool events, and cancellation. Even low-risk probes must comply with tenant and data policies. Never copy sensitive production inputs to an unapproved provider.
 
-After each drill, update the registry?s check time and applicable version. Remove a repeatedly failing backup from the eligible set; the router may then have only queue or stop options. Expose the reduced availability as an operational fact instead of relaxing data rules to preserve a success rate.
+After each drill, update the registry’s check time and applicable version. Remove a repeatedly failing backup from the eligible set; the router may then have only queue or stop options. Expose the reduced availability as an operational fact instead of relaxing data rules to preserve a success rate.
 
-For each routing decision, record required capabilities, candidate endpoints, exclusion reasons, the selected endpoint, routing-rule version, and any later escalation reason. Resolve model aliases to specific versions and save those too. This lets maintainers explain past choices without applying today?s rules to old tasks.
+For each routing decision, record required capabilities, candidate endpoints, exclusion reasons, the selected endpoint, routing-rule version, and any later escalation reason. Resolve model aliases to specific versions and save those too. This lets maintainers explain past choices without applying today’s rules to old tasks.
 
 The ledger links retries and escalations through parent and child call IDs. Each provider response has its own call ID, while the business task retains a stable `task_id`. Deduplicate repeated billing events by call ID, but do not merge distinct calls for one task. This avoids double-counting while preserving the full cascade cost.
 
@@ -353,7 +382,7 @@ Account for caches and in-flight tasks when updating the registry. A new endpoin
 
 Before retiring an endpoint, find every reference to it, including failover routes, offline batches, scheduled evaluations, and recovery scripts. First prevent new selections, then resolve in-flight calls and unsettled usage, and finally revoke credentials. Deleting the registry entry and history makes old ledgers hard to interpret. Mark it retired and retain its history under access controls.
 
-Monitor specific deviations. If S escalations rise, inspect task slices and verifier versions. If cost rises while escalation stays flat, check usage, prices, and retries. If candidate choices are unchanged but failures rise, inspect endpoint aliases and evidence sources. Several changes may occur together; retain the relevant versions so maintainers can compare them. A single ?model degraded? label rarely identifies a fix.
+Monitor specific deviations. If S escalations rise, inspect task slices and verifier versions. If cost rises while escalation stays flat, check usage, prices, and retries. If candidate choices are unchanged but failures rise, inspect endpoint aliases and evidence sources. Several changes may occur together; retain the relevant versions so maintainers can compare them. A single “model degraded” label rarely identifies a fix.
 
 Monitor quality drift with a fixed daily probe set using the same inputs, schemas, and scoring rules to detect endpoint or adapter changes. Separately track live tasks by source and category to detect workload shifts. If probes are stable but production quality drops, inspect new tasks and evidence first. If both decline, check model aliases and shared settings. The two signals help diagnose a lower overall success rate before retraining the router.
 
@@ -371,13 +400,13 @@ Routing methods differ in their signals and decision timing. Hybrid LLM routes b
 
 Shnitzer et al. used benchmark datasets to learn model routing, casting endpoint selection as binary classification [6](#ref-7-6). Benchmark tasks provide training labels, but new business languages, tools, and data scopes need fresh coverage so the labels remain relevant.
 
-FORC uses a meta-model to predict how candidate models will perform on an input, then selects models under cost and budget constraints [7](#ref-7-7). For a request batch, the objective may be to maximize overall performance within a fixed budget or minimize cost while completing all inputs. Before adoption, determine whether the constraint applies to the batch or each task and compare it with the application?s ledger.
+FORC uses a meta-model to predict how candidate models will perform on an input, then selects models under cost and budget constraints [7](#ref-7-7). For a request batch, the objective may be to maximize overall performance within a fixed budget or minimize cost while completing all inputs. Before adoption, determine whether the constraint applies to the batch or each task and compare it with the application’s ledger.
 
-When reviewing routing research, record the model combinations, task set, prompts, and billing assumptions first. Then examine the router?s signals and threshold selection. Re-measure quality and cost after replacing endpoints.
+When reviewing routing research, record the model combinations, task set, prompts, and billing assumptions first. Then examine the router’s signals and threshold selection. Re-measure quality and cost after replacing endpoints.
 
 FrugalGPT examines cascades and cost configurations; RouteLLM learns model selection from preference data. The former helps analyze call order and stopping thresholds; the latter helps analyze training labels and routing quality. Both need reevaluation on application-specific data.
 
-Quality labels may come from gold answers, human preferences, model judges, or execution outcomes. Use preference judgments for response style; evaluate tool actions against business constraints and external results. The router?s labels should match the service objective.
+Quality labels may come from gold answers, human preferences, model judges, or execution outcomes. Use preference judgments for response style; evaluate tool actions against business constraints and external results. The router’s labels should match the service objective.
 
 When a paper reports average quality, inspect task slices and failure examples. Many easy tasks can mask a few high-impact errors. Keep critical constraints as independent checks in production rather than collapsing everything into one score. Errors in the verifier can also shift the boundary learned by a router.
 
@@ -385,21 +414,21 @@ Learning-based routers require training data, threshold selection, and adaptatio
 
 Record matters that the literature does not establish: coverage of new languages, compatibility with new tool protocols, alignment of data policies, and whether long tasks exceed the validation scope. If the evidence is missing, use a restricted path. A result reported in a paper does not verify the whole application.
 
-Use the capability table to rule out incompatible calls, the call tree to calculate each path?s cost, and the deadline to decide whether another request can start. Record model quality and provider latency in separate measurement reports.
+Use the capability table to rule out incompatible calls, the call tree to calculate each path’s cost, and the deadline to decide whether another request can start. Record model quality and provider latency in separate measurement reports.
 
 Compare three simple baselines first: a fixed approved endpoint, static routing by clear task categories, and a validated cascade. Use the same task set, delivery criteria, and complete cost accounting for all three. Learning-based routing is useful only if its gains over these baselines justify its maintenance costs. Simpler strategies also offer fewer paths, easier fault localization, and clear rollback targets, making them suitable for low-volume services or sparse quality labels.
 
-Split data by business object. If near-duplicate tickets from one customer appear in both training and final evaluation, a router may memorize wording; changing only the order ID does not create a new condition. Group by source, time, or task family and evaluate each group?s model combinations. Until new tools or languages are tested, restrict routing scope. Make rollout decisions for specific task types so the scope can expand gradually.
+Split data by business object. If near-duplicate tickets from one customer appear in both training and final evaluation, a router may memorize wording; changing only the order ID does not create a new condition. Group by source, time, or task family and evaluate each group’s model combinations. Until new tools or languages are tested, restrict routing scope. Make rollout decisions for specific task types so the scope can expand gradually.
 
 Explain regions where both models fail. If S and L use the same expired document, selecting between them cannot restore the right facts. Route such tasks to evidence retrieval, clarification, or human review rather than adding model switches. Routing allocates resources among approved candidates; evidence engineering and business authorization keep their own roles. The review should identify which failures can be fixed by changing endpoints and which require changing the call chain.
 
-The best strategy in a study is also limited by the information available at decision time. Before a call, routing sees input features; after a call, a cascade can use the first candidate and verifier feedback; retrospective analysis can use gold labels. Mark when each decision occurs. A strategy that uses post-call scores cannot count only the selected model?s cost: generating and evaluating those scores also costs resources.
+The best strategy in a study is also limited by the information available at decision time. Before a call, routing sees input features; after a call, a cascade can use the first candidate and verifier feedback; retrospective analysis can use gold labels. Mark when each decision occurs. A strategy that uses post-call scores cannot count only the selected model’s cost: generating and evaluating those scores also costs resources.
 
 For long tasks, local routing must coordinate with the global budget. A ten-step task may allow up to 7 units per step while the parent has only 30 units total; each step can be locally valid while the whole task is not. The parent allocates stage budgets based on remaining objectives, and child steps report actual usage and unfinished work. Recheck the global deadline and budget before each new step. Do not omit required high-risk verification to save resources for later generation; reduce scope or stop when resources are insufficient.
 
 An adoption decision should be reconstructable as an execution path: what the request required, why B was excluded, why S was tried first, which check triggered L, where verification cost was charged, and why the task ended. Scoring functions can stay internal, while contracts, events, and costs remain explainable. After model combinations change, the same tasks and ledger can be used to revalidate the decision.
 
-Online routing also changes which labels are observed. If rules send only the hardest tasks to L, L?s observed average accuracy may be lower than S?s, even though they saw different tasks. Offline paired evaluation runs both on the same synthetic tasks for a fairer comparison. Online, analyze by task slice and retain the routing conditions. Do not infer which endpoint is generally stronger from averages over differently selected traffic.
+Online routing also changes which labels are observed. If rules send only the hardest tasks to L, L’s observed average accuracy may be lower than S’s, even though they saw different tasks. Offline paired evaluation runs both on the same synthetic tasks for a fairer comparison. Online, analyze by task slice and retain the routing conditions. Do not infer which endpoint is generally stronger from averages over differently selected traffic.
 
 Review decisions near the threshold. For tasks just below and just above it, check whether actual quality, escalation cost, and latency differ as expected. If only confidence of wording changes while correctness does not, the threshold may select style rather than quality. Human review of boundary cases and business labels can realign routing signals with the objective. Store score definitions and versions in the registry and reevaluate thresholds after updates.
 
@@ -407,7 +436,7 @@ A maintainable routing policy also defines stop conditions. Return distinct stat
 
 ## Chapter Summary
 
-The unit of model routing is a complete task. Before a call, capability contracts check modality, context, protocol, privacy, and budget. Quality escalation and service failover respond to different signals. The ledger records primary calls, retries, verification, escalation, and failure costs, with a lookup date for every price. Test model updates and backup endpoints against the same task set and protocol checks. Judge routing against the quality-cost frontier and individual risk slices.
+Endpoint contracts determine where a request may go. Path comparisons allocate resources within those limits. Initial routing uses predictions, escalation uses observed quality signals and failover uses service state. A task ledger includes first attempts, failures, verification and retries, distinguishing cost per arrival from cost per successful delivery. Changes in task mix, load or contract version warrant a fresh assessment of feasibility and of the quality, cost and latency frontier.
 
 ## References
 
