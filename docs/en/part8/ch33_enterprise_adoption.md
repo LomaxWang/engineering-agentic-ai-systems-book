@@ -219,7 +219,9 @@ Hold task categories and observation windows constant when comparing paths. Reco
 
 Random assignment or a phased crossover can reduce differences between staff and time periods. Where organizational rules preclude these designs, match tasks and state the limitations. Assign difficult tasks across paths and include failures to avoid making automation appear faster through exclusions.
 
-Here, costs come from assumed labor times, and a local identity directory checks access across two departments. The labor times, pass rates, and risk parameters below are configurable inputs. Employee productivity was not measured.
+The three-minute contrast in Section 33.1 illustrates adjustment for a common trend. The two-department scenario below has no before-and-after time records for treated and comparison groups. Directory tests establish access to attachments. Assumed labor times, acceptance rates and risks yield a break-even point. Neither establishes how much time adoption saved.
+
+A field pilot could track handling, waiting and rework for comparable requests by department and week, alongside rollout dates, approval changes and template sharing. If the comparison department borrows the new templates, it may already represent partial adoption. The resulting contrast could then compare full adoption with partial adoption.
 
 ### 33.5.2 Total cost and a worked example
 
