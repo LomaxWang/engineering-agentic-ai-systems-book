@@ -9,15 +9,16 @@
 | [图1.1](part1/ch01_agentic_ai_overview.md#fig-1-1) | 本章使用的最小控制闭环。等待和结束同样是合法的控制结果；候选动作必须经过执行前检查。示意图不规定某个框架的类或函数 |
 | [图1.2](part1/ch01_agentic_ai_overview.md#fig-1-2) | 五类概念对应的人机关系、过程结构、执行方式、反馈控制与行动裁量。同一系统可以同时具有这些属性 |
 | [图1.3](part1/ch01_agentic_ai_overview.md#fig-1-3) | 全书九篇的论述关系。工程实践的测试与运行结果为架构选择提供反馈 |
-| [表1.1](part1/ch01_agentic_ai_overview.md#tab-1-1) | 构造的文献研究任务轨迹 |
-| [表1.2](part1/ch01_agentic_ai_overview.md#tab-1-2) | 智能体系统的七个分析要素 |
-| [表1.3](part1/ch01_agentic_ai_overview.md#tab-1-3) | 相邻概念的关注点与工程判断 |
-| [表1.4](part1/ch01_agentic_ai_overview.md#tab-1-4) | 退款场景的三种实现方案 |
-| [表1.5](part1/ch01_agentic_ai_overview.md#tab-1-5) | 不同任务中的结果与继续条件 |
-| [表1.6](part1/ch01_agentic_ai_overview.md#tab-1-6) | 从使用需求形成任务约定 |
-| [表1.7](part1/ch01_agentic_ai_overview.md#tab-1-7) | 从失败现象定位修复对象 |
-| [表1.8](part1/ch01_agentic_ai_overview.md#tab-1-8) | 任务环境与主要系统要求 |
-| [表1.9](part1/ch01_agentic_ai_overview.md#tab-1-9) | 九篇内容与工程能力之间的衔接 |
+| [表1.1](part1/ch01_agentic_ai_overview.md#tab-1-1) | 智能体系统的七个分析要素 |
+| [表1.2](part1/ch01_agentic_ai_overview.md#tab-1-2) | 相邻概念的关注点与工程判断 |
+| [表1.3](part1/ch01_agentic_ai_overview.md#tab-1-3) | 决策变量与工程对象 |
+| [表1.4](part1/ch01_agentic_ai_overview.md#tab-1-4) | 构造的文献研究任务轨迹 |
+| [表1.5](part1/ch01_agentic_ai_overview.md#tab-1-5) | 退款场景的三种实现方案 |
+| [表1.6](part1/ch01_agentic_ai_overview.md#tab-1-6) | 不同任务中的结果与继续条件 |
+| [表1.7](part1/ch01_agentic_ai_overview.md#tab-1-7) | 从使用需求形成任务约定 |
+| [表1.8](part1/ch01_agentic_ai_overview.md#tab-1-8) | 从失败现象定位修复对象 |
+| [表1.9](part1/ch01_agentic_ai_overview.md#tab-1-9) | 任务环境与主要系统要求 |
+| [表1.10](part1/ch01_agentic_ai_overview.md#tab-1-10) | 九篇内容与工程能力之间的衔接 |
 
 ## 第2章 从大语言模型到 AI 智能体
 
@@ -25,20 +26,21 @@
 | --- | --- |
 | [图2.1](part1/ch02_from_llms_to_agents.md#fig-2-1) | 单轮模型与受控反馈循环 |
 | [图2.2](part1/ch02_from_llms_to_agents.md#fig-2-2) | 从提示到生产治理的六阶段工程演进 |
-| [表2.1](part1/ch02_from_llms_to_agents.md#tab-2-1) | 确定的语言表达不能保证接口可用 |
-| [表2.2](part1/ch02_from_llms_to_agents.md#tab-2-2) | 原始响应转化为控制反馈所需的信息 |
-| [表2.3](part1/ch02_from_llms_to_agents.md#tab-2-3) | 不确定性来自模型、任务和环境的共同作用 |
-| [表2.4](part1/ch02_from_llms_to_agents.md#tab-2-4) | Token、上下文与状态的概念对照 |
-| [表2.5](part1/ch02_from_llms_to_agents.md#tab-2-5) | 账户恢复任务中的最小状态字段 |
-| [表2.6](part1/ch02_from_llms_to_agents.md#tab-2-6) | 闭环中的主要对象及其责任边界 |
-| [表2.7](part1/ch02_from_llms_to_agents.md#tab-2-7) | 模型能力与典型失效的检测和防护矩阵 |
-| [表2.8](part1/ch02_from_llms_to_agents.md#tab-2-8) | 防护层次与可验收证据 |
-| [表2.9](part1/ch02_from_llms_to_agents.md#tab-2-9) | 失效目录的建议字段与完整样例 |
-| [表2.10](part1/ch02_from_llms_to_agents.md#tab-2-10) | 任务集与任务卡 |
-| [表2.11](part1/ch02_from_llms_to_agents.md#tab-2-11) | 实验预算与记录字段 |
-| [表2.12](part1/ch02_from_llms_to_agents.md#tab-2-12) | 三路对照实验的任务级结果记录模板 |
-| [表2.13](part1/ch02_from_llms_to_agents.md#tab-2-13) | 六个工程层次承担不同责任 |
-| [表2.14](part1/ch02_from_llms_to_agents.md#tab-2-14) | 依据任务条件选择最小充分方案 |
+| [表2.1](part1/ch02_from_llms_to_agents.md#tab-2-1) | 不确定性来自模型、任务和环境的共同作用 |
+| [表2.2](part1/ch02_from_llms_to_agents.md#tab-2-2) | Token、上下文与状态的概念对照 |
+| [表2.3](part1/ch02_from_llms_to_agents.md#tab-2-3) | 模型—控制器—环境分层中的错误类型 |
+| [表2.4](part1/ch02_from_llms_to_agents.md#tab-2-4) | 确定的语言表达不能保证接口可用 |
+| [表2.5](part1/ch02_from_llms_to_agents.md#tab-2-5) | 原始响应转化为控制反馈所需的信息 |
+| [表2.6](part1/ch02_from_llms_to_agents.md#tab-2-6) | 账户恢复任务中的最小状态字段 |
+| [表2.7](part1/ch02_from_llms_to_agents.md#tab-2-7) | 闭环中的主要对象及其责任边界 |
+| [表2.8](part1/ch02_from_llms_to_agents.md#tab-2-8) | 模型能力与典型失效的检测和防护矩阵 |
+| [表2.9](part1/ch02_from_llms_to_agents.md#tab-2-9) | 防护层次与可验收证据 |
+| [表2.10](part1/ch02_from_llms_to_agents.md#tab-2-10) | 失效目录的建议字段与完整样例 |
+| [表2.11](part1/ch02_from_llms_to_agents.md#tab-2-11) | 任务集与任务卡 |
+| [表2.12](part1/ch02_from_llms_to_agents.md#tab-2-12) | 实验预算与记录字段 |
+| [表2.13](part1/ch02_from_llms_to_agents.md#tab-2-13) | 三路对照实验的任务级结果记录模板 |
+| [表2.14](part1/ch02_from_llms_to_agents.md#tab-2-14) | 六个工程层次承担不同责任 |
+| [表2.15](part1/ch02_from_llms_to_agents.md#tab-2-15) | 依据任务条件选择最小充分方案 |
 
 ## 第3章 智能体架构基础
 
@@ -46,19 +48,20 @@
 | --- | --- |
 | [图3.1](part1/ch03_agent_architecture.md#fig-3-1) | 模型、控制器、工具、状态、验证器及信任边界参考架构 |
 | [图3.2](part1/ch03_agent_architecture.md#fig-3-2) | 反应式、规划—执行式、固定工作流和分层架构对照 |
-| [表3.1](part1/ch03_agent_architecture.md#tab-3-1) | 六类公共对象的责任与核心字段总览 |
-| [表3.2](part1/ch03_agent_architecture.md#tab-3-2) | 六类公共对象的字段注册表 |
-| [表3.3](part1/ch03_agent_architecture.md#tab-3-3) | 四种控制结构在同一工单任务上的比较 |
-| [表3.4](part1/ch03_agent_architecture.md#tab-3-4) | 工单任务的架构决定记录样例 |
-| [表3.5](part1/ch03_agent_architecture.md#tab-3-5) | 公共错误码与默认处理 |
-| [表3.6](part1/ch03_agent_architecture.md#tab-3-6) | 任务状态转换与终止契约 |
-| [表3.7](part1/ch03_agent_architecture.md#tab-3-7) | 轨迹质量的检查问题 |
-| [表3.8](part1/ch03_agent_architecture.md#tab-3-8) | 适配器替换实验的冻结条件 |
-| [表3.9](part1/ch03_agent_architecture.md#tab-3-9) | 确定性契约与回放样例 |
-| [表3.10](part1/ch03_agent_architecture.md#tab-3-10) | 实验指标与判定口径 |
-| [表3.11](part1/ch03_agent_architecture.md#tab-3-11) | 公共对象的主要生产章与消费章 |
-| [表3.12](part1/ch03_agent_architecture.md#tab-3-12) | 参考实现的组成与验证重点 |
-| [表3.13](part1/ch03_agent_architecture.md#tab-3-13) | 公共契约变更门禁 |
+| [表3.1](part1/ch03_agent_architecture.md#tab-3-1) | 控制结构在状态转移模型中的表示 |
+| [表3.2](part1/ch03_agent_architecture.md#tab-3-2) | 六类公共对象的责任与核心字段总览 |
+| [表3.3](part1/ch03_agent_architecture.md#tab-3-3) | 六类公共对象的字段注册表 |
+| [表3.4](part1/ch03_agent_architecture.md#tab-3-4) | 四种控制结构在同一工单任务上的比较 |
+| [表3.5](part1/ch03_agent_architecture.md#tab-3-5) | 工单任务的架构决定记录样例 |
+| [表3.6](part1/ch03_agent_architecture.md#tab-3-6) | 公共错误码与默认处理 |
+| [表3.7](part1/ch03_agent_architecture.md#tab-3-7) | 任务状态转换与终止契约 |
+| [表3.8](part1/ch03_agent_architecture.md#tab-3-8) | 轨迹质量的检查问题 |
+| [表3.9](part1/ch03_agent_architecture.md#tab-3-9) | 适配器替换实验的冻结条件 |
+| [表3.10](part1/ch03_agent_architecture.md#tab-3-10) | 确定性契约与回放样例 |
+| [表3.11](part1/ch03_agent_architecture.md#tab-3-11) | 实验指标与判定口径 |
+| [表3.12](part1/ch03_agent_architecture.md#tab-3-12) | 公共对象的主要生产章与消费章 |
+| [表3.13](part1/ch03_agent_architecture.md#tab-3-13) | 参考实现的组成与验证重点 |
+| [表3.14](part1/ch03_agent_architecture.md#tab-3-14) | 公共契约变更门禁 |
 
 ## 第4章 智能体系统生命周期与设计原则
 
@@ -68,20 +71,21 @@
 | [图4.2](part1/ch04_system_lifecycle_design.md#fig-4-2) | 循环控制、预算消耗、中止与升级出口 |
 | [表4.1](part1/ch04_system_lifecycle_design.md#tab-4-1) | 五阶段生命周期门禁 |
 | [表4.2](part1/ch04_system_lifecycle_design.md#tab-4-2) | 生命周期反模式与纠正门禁 |
-| [表4.3](part1/ch04_system_lifecycle_design.md#tab-4-3) | 四项设计原则的可检查要求 |
-| [表4.4](part1/ch04_system_lifecycle_design.md#tab-4-4) | 循环要素的设计与验收字段 |
-| [表4.5](part1/ch04_system_lifecycle_design.md#tab-4-5) | 循环门禁的责任与时点 |
-| [表4.6](part1/ch04_system_lifecycle_design.md#tab-4-6) | 采购草稿方案的设计决策记录 |
-| [表4.7](part1/ch04_system_lifecycle_design.md#tab-4-7) | 决定信心与允许行动范围 |
-| [表4.8](part1/ch04_system_lifecycle_design.md#tab-4-8) | 智能体系统设计评审清单 |
-| [表4.9](part1/ch04_system_lifecycle_design.md#tab-4-9) | 设计评审问题与处理记录样例 |
-| [表4.10](part1/ch04_system_lifecycle_design.md#tab-4-10) | 设计决策记录模板 |
-| [表4.11](part1/ch04_system_lifecycle_design.md#tab-4-11) | 生命周期门禁条目样例 |
-| [表4.12](part1/ch04_system_lifecycle_design.md#tab-4-12) | 主张与工程证据索引样例 |
-| [表4.13](part1/ch04_system_lifecycle_design.md#tab-4-13) | 向 Ch26—27 的证据交接 |
-| [表4.14](part1/ch04_system_lifecycle_design.md#tab-4-14) | 向 Ch28—30 的风险与治理交接 |
-| [表4.15](part1/ch04_system_lifecycle_design.md#tab-4-15) | 工程启动包的组成与验证重点 |
-| [表4.16](part1/ch04_system_lifecycle_design.md#tab-4-16) | 工程启动包就绪检查 |
+| [表4.3](part1/ch04_system_lifecycle_design.md#tab-4-3) | 质量属性场景与生命周期证据 |
+| [表4.4](part1/ch04_system_lifecycle_design.md#tab-4-4) | 四项设计原则的可检查要求 |
+| [表4.5](part1/ch04_system_lifecycle_design.md#tab-4-5) | 循环要素的设计与验收字段 |
+| [表4.6](part1/ch04_system_lifecycle_design.md#tab-4-6) | 循环门禁的责任与时点 |
+| [表4.7](part1/ch04_system_lifecycle_design.md#tab-4-7) | 采购草稿方案的设计决策记录 |
+| [表4.8](part1/ch04_system_lifecycle_design.md#tab-4-8) | 决定信心与允许行动范围 |
+| [表4.9](part1/ch04_system_lifecycle_design.md#tab-4-9) | 智能体系统设计评审清单 |
+| [表4.10](part1/ch04_system_lifecycle_design.md#tab-4-10) | 设计评审问题与处理记录样例 |
+| [表4.11](part1/ch04_system_lifecycle_design.md#tab-4-11) | 设计决策记录模板 |
+| [表4.12](part1/ch04_system_lifecycle_design.md#tab-4-12) | 生命周期门禁条目样例 |
+| [表4.13](part1/ch04_system_lifecycle_design.md#tab-4-13) | 主张与工程证据索引样例 |
+| [表4.14](part1/ch04_system_lifecycle_design.md#tab-4-14) | 向 Ch26—27 的证据交接 |
+| [表4.15](part1/ch04_system_lifecycle_design.md#tab-4-15) | 向 Ch28—30 的风险与治理交接 |
+| [表4.16](part1/ch04_system_lifecycle_design.md#tab-4-16) | 工程启动包的组成与验证重点 |
+| [表4.17](part1/ch04_system_lifecycle_design.md#tab-4-17) | 工程启动包就绪检查 |
 
 ## 第5章 提示与指令层级
 

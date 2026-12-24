@@ -6,59 +6,62 @@
 
 | Item | Caption |
 | --- | --- |
-| [Table 1.1](part1/ch01_agentic_ai_overview.md#tab-1-1) | A hypothetical literature search and the decisions it prompts |
 | [Fig. 1.1](part1/ch01_agentic_ai_overview.md#fig-1-1) | A minimal feedback loop. Waiting and stopping are valid outcomes. Each proposed action must pass a pre-execution check. The components are independent of any particular framework's classes or functions |
-| [Table 1.2](part1/ch01_agentic_ai_overview.md#tab-1-2) | Seven aspects of an agentic system |
-| [Table 1.3](part1/ch01_agentic_ai_overview.md#tab-1-3) | What each description tells us and what remains to be established |
+| [Table 1.1](part1/ch01_agentic_ai_overview.md#tab-1-1) | Seven aspects of an agentic system |
+| [Table 1.2](part1/ch01_agentic_ai_overview.md#tab-1-2) | What each description tells us and what remains to be established |
 | [Fig. 1.2](part1/ch01_agentic_ai_overview.md#fig-1-2) | Five dimensions of a single system. Human interaction, process structure, automation, feedback control, and discretion over actions can coexist |
-| [Table 1.4](part1/ch01_agentic_ai_overview.md#tab-1-4) | Three implementations for the refund scenario |
-| [Table 1.5](part1/ch01_agentic_ai_overview.md#tab-1-5) | Outcomes and conditions for proceeding |
-| [Table 1.6](part1/ch01_agentic_ai_overview.md#tab-1-6) | Deriving a task contract from user and operational needs |
-| [Table 1.7](part1/ch01_agentic_ai_overview.md#tab-1-7) | Tracing symptoms to components that may require repair |
-| [Table 1.8](part1/ch01_agentic_ai_overview.md#tab-1-8) | Task environments and their main system requirements |
-| [Table 1.9](part1/ch01_agentic_ai_overview.md#tab-1-9) | How the nine parts support the design of agentic AI systems |
+| [Table 1.3](part1/ch01_agentic_ai_overview.md#tab-1-3) | Decision variables and engineering objects |
+| [Table 1.4](part1/ch01_agentic_ai_overview.md#tab-1-4) | A hypothetical literature search and the decisions it prompts |
+| [Table 1.5](part1/ch01_agentic_ai_overview.md#tab-1-5) | Three implementations for the refund scenario |
+| [Table 1.6](part1/ch01_agentic_ai_overview.md#tab-1-6) | Outcomes and conditions for proceeding |
+| [Table 1.7](part1/ch01_agentic_ai_overview.md#tab-1-7) | Deriving a task contract from user and operational needs |
+| [Table 1.8](part1/ch01_agentic_ai_overview.md#tab-1-8) | Tracing symptoms to components that may require repair |
+| [Table 1.9](part1/ch01_agentic_ai_overview.md#tab-1-9) | Task environments and their main system requirements |
+| [Table 1.10](part1/ch01_agentic_ai_overview.md#tab-1-10) | How the nine parts support the design of agentic AI systems |
 | [Fig. 1.3](part1/ch01_agentic_ai_overview.md#fig-1-3) | Relationship among the nine parts. Tests and observations from engineering practice inform architectural choices |
 
 ## [Chapter 2: From Large Language Models to AI Agents](part1/ch02_from_llms_to_agents.md)
 
 | Item | Caption |
 | --- | --- |
-| [Table 2.1](part1/ch02_from_llms_to_agents.md#tab-2-1) | Confident phrasing does not guarantee interface availability |
-| [Table 2.2](part1/ch02_from_llms_to_agents.md#tab-2-2) | Information required to turn a raw response into control feedback |
-| [Table 2.3](part1/ch02_from_llms_to_agents.md#tab-2-3) | Uncertainty arises jointly from the model, the task, and the environment |
-| [Table 2.4](part1/ch02_from_llms_to_agents.md#tab-2-4) | Tokens, context, and state compared |
-| [Table 2.5](part1/ch02_from_llms_to_agents.md#tab-2-5) | Minimal state fields for an account recovery task |
+| [Table 2.1](part1/ch02_from_llms_to_agents.md#tab-2-1) | Uncertainty arises jointly from the model, the task, and the environment |
+| [Table 2.2](part1/ch02_from_llms_to_agents.md#tab-2-2) | Tokens, context, and state compared |
+| [Table 2.3](part1/ch02_from_llms_to_agents.md#tab-2-3) | Error types in the model–controller–environment layers |
+| [Table 2.4](part1/ch02_from_llms_to_agents.md#tab-2-4) | Confident phrasing does not guarantee interface availability |
+| [Table 2.5](part1/ch02_from_llms_to_agents.md#tab-2-5) | Information required to turn a raw response into control feedback |
+| [Table 2.6](part1/ch02_from_llms_to_agents.md#tab-2-6) | Minimal state fields for an account recovery task |
 | [Fig. 2.1](part1/ch02_from_llms_to_agents.md#fig-2-1) | Single-turn model versus controlled feedback loop |
-| [Table 2.6](part1/ch02_from_llms_to_agents.md#tab-2-6) | Main objects in the loop and their responsibility boundaries |
-| [Table 2.7](part1/ch02_from_llms_to_agents.md#tab-2-7) | Detection and protection matrix for model capabilities and typical failures |
-| [Table 2.8](part1/ch02_from_llms_to_agents.md#tab-2-8) | Protection layers and acceptable evidence |
-| [Table 2.9](part1/ch02_from_llms_to_agents.md#tab-2-9) | Recommended fields and a complete example for the failure catalog |
-| [Table 2.10](part1/ch02_from_llms_to_agents.md#tab-2-10) | Task set and task cards |
-| [Table 2.11](part1/ch02_from_llms_to_agents.md#tab-2-11) | Experimental budget and record fields |
-| [Table 2.12](part1/ch02_from_llms_to_agents.md#tab-2-12) | Task-level result record template for the three-way comparison experiment |
-| [Table 2.13](part1/ch02_from_llms_to_agents.md#tab-2-13) | Six engineering layers carry different responsibilities |
-| [Table 2.14](part1/ch02_from_llms_to_agents.md#tab-2-14) | Choosing the minimal sufficient design based on task conditions |
+| [Table 2.7](part1/ch02_from_llms_to_agents.md#tab-2-7) | Main objects in the loop and their responsibility boundaries |
+| [Table 2.8](part1/ch02_from_llms_to_agents.md#tab-2-8) | Detection and protection matrix for model capabilities and typical failures |
+| [Table 2.9](part1/ch02_from_llms_to_agents.md#tab-2-9) | Protection layers and acceptable evidence |
+| [Table 2.10](part1/ch02_from_llms_to_agents.md#tab-2-10) | Recommended fields and a complete example for the failure catalog |
+| [Table 2.11](part1/ch02_from_llms_to_agents.md#tab-2-11) | Task set and task cards |
+| [Table 2.12](part1/ch02_from_llms_to_agents.md#tab-2-12) | Experimental budget and record fields |
+| [Table 2.13](part1/ch02_from_llms_to_agents.md#tab-2-13) | Task-level result record template for the three-way comparison experiment |
+| [Table 2.14](part1/ch02_from_llms_to_agents.md#tab-2-14) | Six engineering layers carry different responsibilities |
+| [Table 2.15](part1/ch02_from_llms_to_agents.md#tab-2-15) | Choosing the minimal sufficient design based on task conditions |
 | [Fig. 2.2](part1/ch02_from_llms_to_agents.md#fig-2-2) | Six-stage engineering evolution from prompts to production governance |
 
 ## [Chapter 3: Foundations of Agent Architectures](part1/ch03_agent_architecture.md)
 
 | Item | Caption |
 | --- | --- |
-| [Table 3.1](part1/ch03_agent_architecture.md#tab-3-1) | Responsibilities and core fields of the six shared objects |
-| [Table 3.2](part1/ch03_agent_architecture.md#tab-3-2) | Field registry for the six shared objects |
+| [Table 3.1](part1/ch03_agent_architecture.md#tab-3-1) | Control structures in the transition-system model |
+| [Table 3.2](part1/ch03_agent_architecture.md#tab-3-2) | Responsibilities and core fields of the six shared objects |
+| [Table 3.3](part1/ch03_agent_architecture.md#tab-3-3) | Field registry for the six shared objects |
 | [Fig. 3.1](part1/ch03_agent_architecture.md#fig-3-1) | Reference architecture of the model, controller, tools, state, verifier, and trust boundaries |
-| [Table 3.3](part1/ch03_agent_architecture.md#tab-3-3) | Comparison of the four control structures on the same ticket task |
+| [Table 3.4](part1/ch03_agent_architecture.md#tab-3-4) | Comparison of the four control structures on the same ticket task |
 | [Fig. 3.2](part1/ch03_agent_architecture.md#fig-3-2) | Comparison of reactive, plan-and-execute, fixed workflow, and hierarchical architectures |
-| [Table 3.4](part1/ch03_agent_architecture.md#tab-3-4) | Sample architecture decision record for the ticket task |
-| [Table 3.5](part1/ch03_agent_architecture.md#tab-3-5) | Shared error codes and default handling |
-| [Table 3.6](part1/ch03_agent_architecture.md#tab-3-6) | Task state transitions and termination contract |
-| [Table 3.7](part1/ch03_agent_architecture.md#tab-3-7) | Inspection questions for trace quality |
-| [Table 3.8](part1/ch03_agent_architecture.md#tab-3-8) | Frozen conditions for the adapter-replacement experiment |
-| [Table 3.9](part1/ch03_agent_architecture.md#tab-3-9) | Deterministic contract and replay examples |
-| [Table 3.10](part1/ch03_agent_architecture.md#tab-3-10) | Experiment metrics and decision criteria |
-| [Table 3.11](part1/ch03_agent_architecture.md#tab-3-11) | Primary producing and consuming chapters for shared objects |
-| [Table 3.12](part1/ch03_agent_architecture.md#tab-3-12) | Components of the reference implementation and verification focus |
-| [Table 3.13](part1/ch03_agent_architecture.md#tab-3-13) | Shared contract change gates |
+| [Table 3.5](part1/ch03_agent_architecture.md#tab-3-5) | Sample architecture decision record for the ticket task |
+| [Table 3.6](part1/ch03_agent_architecture.md#tab-3-6) | Shared error codes and default handling |
+| [Table 3.7](part1/ch03_agent_architecture.md#tab-3-7) | Task state transitions and termination contract |
+| [Table 3.8](part1/ch03_agent_architecture.md#tab-3-8) | Inspection questions for trace quality |
+| [Table 3.9](part1/ch03_agent_architecture.md#tab-3-9) | Frozen conditions for the adapter-replacement experiment |
+| [Table 3.10](part1/ch03_agent_architecture.md#tab-3-10) | Deterministic contract and replay examples |
+| [Table 3.11](part1/ch03_agent_architecture.md#tab-3-11) | Experiment metrics and decision criteria |
+| [Table 3.12](part1/ch03_agent_architecture.md#tab-3-12) | Primary producing and consuming chapters for shared objects |
+| [Table 3.13](part1/ch03_agent_architecture.md#tab-3-13) | Components of the reference implementation and verification focus |
+| [Table 3.14](part1/ch03_agent_architecture.md#tab-3-14) | Shared contract change gates |
 
 ## [Chapter 4: Agentic AI System Lifecycle and Design Principles](part1/ch04_system_lifecycle_design.md)
 
@@ -67,21 +70,22 @@
 | [Table 4.1](part1/ch04_system_lifecycle_design.md#tab-4-1) | Five-stage lifecycle gates |
 | [Table 4.2](part1/ch04_system_lifecycle_design.md#tab-4-2) | Lifecycle anti-patterns and corrective gates |
 | [Fig. 4.1](part1/ch04_system_lifecycle_design.md#fig-4-1) | Lifecycle gates and return paths across definition, architecture, build, evaluation, and deployment |
-| [Table 4.3](part1/ch04_system_lifecycle_design.md#tab-4-3) | Checkable requirements for the four design principles |
-| [Table 4.4](part1/ch04_system_lifecycle_design.md#tab-4-4) | Design and acceptance fields for the loop elements |
-| [Table 4.5](part1/ch04_system_lifecycle_design.md#tab-4-5) | Responsibilities and timing of loop gates |
+| [Table 4.3](part1/ch04_system_lifecycle_design.md#tab-4-3) | Quality-attribute scenarios and lifecycle evidence |
+| [Table 4.4](part1/ch04_system_lifecycle_design.md#tab-4-4) | Checkable requirements for the four design principles |
+| [Table 4.5](part1/ch04_system_lifecycle_design.md#tab-4-5) | Design and acceptance fields for the loop elements |
+| [Table 4.6](part1/ch04_system_lifecycle_design.md#tab-4-6) | Responsibilities and timing of loop gates |
 | [Fig. 4.2](part1/ch04_system_lifecycle_design.md#fig-4-2) | Loop control, budget consumption, abort, and escalation exits |
-| [Table 4.6](part1/ch04_system_lifecycle_design.md#tab-4-6) | Design decision record for the purchase-draft options |
-| [Table 4.7](part1/ch04_system_lifecycle_design.md#tab-4-7) | Decision confidence and permitted scope of action |
-| [Table 4.8](part1/ch04_system_lifecycle_design.md#tab-4-8) | Design review checklist for agentic systems |
-| [Table 4.9](part1/ch04_system_lifecycle_design.md#tab-4-9) | Sample design review findings and resolution records |
-| [Table 4.10](part1/ch04_system_lifecycle_design.md#tab-4-10) | Design decision record template |
-| [Table 4.11](part1/ch04_system_lifecycle_design.md#tab-4-11) | Sample lifecycle gate entries |
-| [Table 4.12](part1/ch04_system_lifecycle_design.md#tab-4-12) | Sample claim and engineering evidence index |
-| [Table 4.13](part1/ch04_system_lifecycle_design.md#tab-4-13) | Evidence handoff to Chapters 26–27 |
-| [Table 4.14](part1/ch04_system_lifecycle_design.md#tab-4-14) | Risk and governance handoff to Chapters 28–30 |
-| [Table 4.15](part1/ch04_system_lifecycle_design.md#tab-4-15) | Composition and verification focus of the engineering launch package |
-| [Table 4.16](part1/ch04_system_lifecycle_design.md#tab-4-16) | Engineering launch package readiness check |
+| [Table 4.7](part1/ch04_system_lifecycle_design.md#tab-4-7) | Design decision record for the purchase-draft options |
+| [Table 4.8](part1/ch04_system_lifecycle_design.md#tab-4-8) | Decision confidence and permitted scope of action |
+| [Table 4.9](part1/ch04_system_lifecycle_design.md#tab-4-9) | Design review checklist for agentic systems |
+| [Table 4.10](part1/ch04_system_lifecycle_design.md#tab-4-10) | Sample design review findings and resolution records |
+| [Table 4.11](part1/ch04_system_lifecycle_design.md#tab-4-11) | Design decision record template |
+| [Table 4.12](part1/ch04_system_lifecycle_design.md#tab-4-12) | Sample lifecycle gate entries |
+| [Table 4.13](part1/ch04_system_lifecycle_design.md#tab-4-13) | Sample claim and engineering evidence index |
+| [Table 4.14](part1/ch04_system_lifecycle_design.md#tab-4-14) | Evidence handoff to Chapters 26–27 |
+| [Table 4.15](part1/ch04_system_lifecycle_design.md#tab-4-15) | Risk and governance handoff to Chapters 28–30 |
+| [Table 4.16](part1/ch04_system_lifecycle_design.md#tab-4-16) | Composition and verification focus of the engineering launch package |
+| [Table 4.17](part1/ch04_system_lifecycle_design.md#tab-4-17) | Engineering launch package readiness check |
 
 ## [Chapter 5: Prompting and Instruction Hierarchies](part2/ch05_prompt_instruction_hierarchies.md)
 
