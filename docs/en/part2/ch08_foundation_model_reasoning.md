@@ -336,6 +336,8 @@ Coverage in Eq. (8.1) depends on the permitted answer type. For a feasible insta
 
 With only 24 permutations, the checker can solve the problem by enumeration. It verifies people and positions in each proposed assignment, and enumerates the full space to check claims of infeasibility. This exact program provides verification for the three-candidate strategy.
 
+The 24 permutations provide a reference for two checks. Did the pool contain a valid answer, and did selection preserve it? L02 failed the first check. A different ranker would still face the same three invalid assignments. If a valid candidate were discarded, more sampling could mask a selection defect. Exhaustive search grows factorially with group size. Without a complete solver, budget exhaustion leaves feasibility unresolved.
+
 An exact checker can detect duplicate people, disallowed positions, and false claims of infeasibility. For factual investigations, program repair, or long-term planning, verification design and cost depend on evidence, the test environment, and the deadline.
 
 All three strategies produced parseable objects for all 30 tasks and answered 20, 26, and 26 correctly. Field rules can identify errors like L06; errors like L02 require checking all constraints. The records preserve every response, failed-task ID, and independent judgment.

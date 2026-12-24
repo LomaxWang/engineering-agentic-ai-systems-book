@@ -6,7 +6,7 @@ Consider a request to reimburse a hotel stay. An assistant may find a policy, qu
 
 This handbook approaches these questions from the perspective of system design. It is intended for researchers, graduate students, software and AI engineers, architects and technical leads. The discussion assumes familiarity with programming, data structures, APIs and the basic concepts of machine learning. Capacity analysis draws on elementary probability and statistics. The chapters on coordination and recovery use concepts from concurrency, persistence and distributed systems.
 
-A recurring distinction is between a proposed action, an authorized operation and a verified outcome. A model can propose a call. The host checks the arguments, the principal and the scope of the request. The service may then accept the operation for processing. In the reimbursement example, a receipt for submission establishes neither approval nor payment.
+A model proposes an action. The host checks its arguments, principal and scope. The service may then accept the operation for processing. In the reimbursement example, drafting, submission, approval and payment are four separate operations. A submission receipt establishes only one of them. [Table 1.10](part1/ch01_agentic_ai_overview.md#tab-1-10) maps these decisions to the capabilities they require.
 
 ## Reading by engineering problem
 

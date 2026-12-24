@@ -1,6 +1,6 @@
 # Afterword and Version Notes
 
-A system may retain its public interface across several releases while the policy it retrieves, the model it calls and the permissions of its tools all change. An earlier result remains useful when the record shows which of these conditions held. A later release needs its own evidence.
+The audit explains the missing request in the preface. The draft receipt identifies the operation the service performed. The absence of submission evidence leaves the assistant’s promise unsupported. If a later release gains authority to submit, the draft test remains useful but says little about duplicate submissions after interruption. Each extension of authority calls for a decision about who observes consequences and who resolves uncertain outcomes.
 
 ## Manuscript and supporting materials
 

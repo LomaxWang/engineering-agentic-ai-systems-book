@@ -2,11 +2,11 @@
 
 A user closes a conversation after an assistant reports that a request has been submitted. The service desk has no record of it. The transcript may contain a plausible explanation, a correctly formed tool call and a success message from a service that saved a draft. To find where the promise diverged from the outcome, an engineer needs to know what the user authorized, which operation ran and which observation justified the final report.
 
-That need for evidence motivates this handbook. We examine the decisions that connect a language model to an environment in which actions have consequences. Some decisions belong in a fixed workflow. Others depend on information that becomes available only as the task unfolds. The engineering question is where to allow discretion and how to recognize when its exercise has exceeded the evidence, authority or resources available.
+A service receipt for a saved draft explains the discrepancy. This handbook examines how to connect language models to environments where actions have consequences. Some decisions belong in a fixed workflow. Others depend on evidence acquired during execution. Designers must decide where to allow discretion and how to detect when it exceeds available evidence, authority or resources.
 
 ## Organization
 
-The first three parts follow a task from its definition through model interaction to external action. Parts IV–VI examine the information retained between decisions, the division of work among agents and the runtime that coordinates them. Parts VII and VIII consider evaluation and governance in specific applications. Part IX returns to the implementation and examines how a change can be tested, deployed and reversed. Figure FM-1 shows the relationship between these concerns.
+Figure FM-1 can be read in two directions. Following execution, a goal passes through model interpretation and system authorization to an external effect. Following evidence back, a failure can force designers to revise the goal or withdraw authority previously delegated.
 
 <a id="fig-fm-1"></a>
 

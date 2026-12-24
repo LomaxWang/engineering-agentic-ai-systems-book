@@ -677,9 +677,9 @@ The evidence field in an ADR should not merely link the final report; it should 
 
 ### 4.7.3 The lifecycle gate checklist maintains entry and exit criteria
 
-`lifecycle_gate_checklist.md` should maintain gates by the five stages rather than copying paragraphs from this chapter. Each item includes a check ID, scope, evidence, owner, status, blocking level, and reacceptance condition. Missing evidence is marked “to be supplied” with an assigned owner; blank cells are never read as a default pass.
+Suppose a procurement system has frozen model and prompt versions and passed capacity tests. A rollback rehearsal has no record and nobody is scheduled for handoff. Review must return the release for further work. In an approval failure, the team could establish neither recoverability nor ownership of pending requests.
 
-The checklist needs at least one fully worked example. The deployment gate for the procurement system might record that model and prompt versions are frozen, the rollback drill is still outstanding, and the human staffing roster is unconfirmed, so the overall status is returned. With one blocking item open, passing items cannot average the overall status into “essentially ready.”
+An image switch log answers only part of the question. Reviewers still need evidence that pending requests retain the original scope of approval, recovery avoids duplicate writes and the designated owner sees unresolved records in time. Those observations determine which release blockers can close.
 
 Gate results are bound to a version. After a change to the model, tools, permissions, or evaluation set, earlier checks do not automatically apply to the new version. Impact analysis decides which items reopen, and the reason is recorded in the checklist.
 

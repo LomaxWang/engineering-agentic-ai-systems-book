@@ -261,6 +261,10 @@ Measure use of retained items separately. Suppose six faithfully preserved facts
 
 The full structured state need not be shown to the user. Internal state includes authentication IDs, approval references, and versions; the model needs only the fields required for its decision. The user needs a disclosable account identifier and any conditions that remain. Assembly, validation, and display views can all reference the same trusted object while selecting different fields. Trim fields at an explicit interface boundary so reviewers can see which environment received sensitive information.
 
+A summary can accurately preserve an account ID from the previous turn. If the operator’s scope has since narrowed, assembly must reassess visibility under the current identity before reusing the summary. Removing the original passage while retaining its extracted ID can still carry the old account into the request.
+
+Every field in the resulting object can have the right type while the account falls outside the permitted set. Compression needs provenance and applicability conditions. Output validation must bind references back to the objects currently accessible.
+
 ## 6.4 From Constrained Generation to Business Validation and Authorization
 
 ### 6.4.1 Validation Layers and Constrained Generation

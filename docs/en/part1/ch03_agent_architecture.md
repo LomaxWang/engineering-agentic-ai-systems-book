@@ -717,15 +717,11 @@ Tool adapters likewise must not mask differences in business semantics. If a new
 
 State and event storage also connect through ports, with core operations that include version checks, event appends, and reading current state. Technologies such as relational databases and event sourcing can all implement these ports; Chapter 23 will discuss persistence, consistency, and recovery strategies on top of the same object semantics.
 
-### 3.7.3 Shared interfaces provide stable inputs for later chapters
+### 3.7.3 Six objects in one state transition
 
-Chapter 6 uses the messages, context sources, and output schema of `ModelRequest` to design structured interaction; it may extend context selection strategies but cannot let a model request write authoritative authorization. Chapter 11 uses `ToolCall` and the tool registry to discuss discovery, selection, and invocation, while tool arguments and permissions continue to follow the contracts in this chapter.
+For an application, `Goal` requires a submission receipt and `AgentState` records the draft revision and approval scope. The controller projects permitted fields into a `ModelRequest`. The resulting `ToolCall` awaits host authorization. If `ToolResult` reports only a timeout, an `Event` records the attempt and its unresolved outcome. The state moves to reconciliation.
 
-Chapter 14 extends the working memory and state management of `AgentState`, distinguishing current task state from long-term memory. Chapter 19 can extend `Event` into multi-agent messages and coordination events but must retain producer, correlation, causation, and payload version. Chapter 22 uses the same termination and error semantics for scheduling, and Chapter 23 implements persistent sessions and state machines.
-
-Evaluation in Chapter 26 can compute goal success, invalid calls, termination compliance, and verification failures from traces, but metric definitions must not retroactively change raw events. Fault engineering in Chapter 28 can inject the error codes from this chapter, Chapter 29 reuses authorization and trust boundaries, and Chapter 30 brings versions, audit, and change into production governance.
-
-Appendix C should include the frozen schemas, error codes, event examples, and compatibility notes. The main text explains why these fields exist, while the appendix and machine-readable assets maintain versions centrally; later chapters reference the same IDs instead of copying definitions that easily drift.
+A replacement adapter that interprets timeout as non-submission can trigger a duplicate write. Matching every field in Table 3.12 would still fail to preserve the transition. [Appendix C](../appendix_c_schemas.md) supplies sample interfaces and events. Substitution tests must also check which successor states each result permits.
 
 <a id="tab-3-12"></a>
 
