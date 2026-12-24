@@ -287,6 +287,8 @@ The controlled experiment covered eight fault classes: model timeout, format dri
 
 The program runs nested retry loops, parses malformed JSON, performs version-conditional writes, tracks queue acceptance, independently verifies commits, and controls admission with semaphores. Dependency delays use virtual time. The measurements cover attempt counts, write events, and task state.
 
+A script can force both the first and second calls to time out. The second failure is then fixed by design. The observation concerns whether execution stops at budget exhaustion. Estimating recurrence in production requires first failures actually retried, stratified by fault domain, delay and eligibility. Calls suppressed by an open circuit have no second outcome and cannot count as successful retries. This selection also limits generalization.
+
 <a id="tab-28-3"></a>
 
 **Table 28.3** Control assertions for eight fault classes

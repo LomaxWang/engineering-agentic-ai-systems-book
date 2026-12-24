@@ -179,6 +179,8 @@ Account for models, tools, storage, human annotation, and operational maintenanc
 
 Restricting visibility of experience can reduce cross-user misuse and can also prevent retrieval of a legitimate preference. Compare misuse rates and personalization accuracy at the same retrieval budget to determine what the isolation mechanism gains and what information it loses. Table 35.1 applies this approach to nine open questions.
 
+One hypothesis connects these questions. At a fixed reading budget, retaining approvals with object, expiry and revocation dependencies should reduce omissions across turns without increasing reuse of invalid approvals. This predicts two distinct responses to one memory. While approval remains valid, the system should forget less often than a summary-only baseline. After revocation, a retrievable record should lose its power to trigger action.
+
 <a id="tab-35-1"></a>
 
 **Table 35.1** Proposed comparisons and counterevidence for nine open questions
@@ -206,6 +208,8 @@ Q4 targets this distinction. Recording outstanding conditions and the versions o
 The comparison unit is the business decision and actual ticket count for the same request after the same sequence of changes. The evaluator uses events valid at the observation cutoff. Submitting when the system should wait indicates an authorization failure. Waiting when it should proceed indicates a progress failure. Submitting twice after recovery indicates an idempotency failure. Include budget exhaustion and indeterminate cases in the denominator. Keep variants of a request in the same data split so that closely related traces stay out of opposing tuning and evaluation sets.
 
 Narrow the hypothesis if explicit state reduces omissions only with a larger budget or reduces unauthorized actions through frequent false denials. If all three conditions miss a revocation, first establish whether each could see the event. A change outside the available record cannot be recovered merely by changing the form of that record. This long-horizon comparison remains proposed.
+
+A paired study can copy one application history and deliver a revocation to only one branch after the last read. Record the evidence available before revocation, after recovery and at commit. If both branches stop, blanket refusal may explain the apparent safety gain. If a stale approval resurfaces only after recovery, the order of snapshot and summary invalidation deserves scrutiny. This separates retention, visibility of change and continuing authority.
 
 Small differences can reflect limited measurement resolution. A dataset containing one revocation still covers a narrow range of revocation types after many repeat runs. More independent event types broaden the scope of inference, while repeated trials of one event estimate run-to-run variation.
 
@@ -236,7 +240,7 @@ LoCoMo and LongMemEval provide tasks for evaluating memory in long conversations
 
 **Long-horizon autonomy** is the ability to keep advancing a task as conditions change across stages. **Obligation state** records unmet conditions, commitments, and exit requirements. **Evaluation validity** concerns how well a measure represents the actual task goal. A **falsification condition** specifies the observation under which a claim would fail.
 
-The maturity of evidence applies to a particular claim under specified conditions. Q1–Q9 are proposed studies. Existing local experiments inform the choice of controls. Full model comparisons and effects across organizations remain empirical questions.
+Part IX makes several engineering conditions reproducible. Given a fixed initial state, one can vary interruption relative to commit and acknowledgment, inspect stored tickets and check whether stale permissions survive rollback. These checks give a memory study observable business endpoints. They leave long-term performance across memory strategies unmeasured. Model effects and cross-organizational claims in Q1–Q9 remain open.
 
 ## References
 

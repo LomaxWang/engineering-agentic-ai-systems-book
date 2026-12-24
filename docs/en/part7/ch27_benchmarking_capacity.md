@@ -307,6 +307,8 @@ When comparing concurrency options, keep load, tasks, and quality thresholds the
 
 ### 27.5.3 Queue capacity and task deadlines
 
+Suppose an idle slot completes one task per second. Five tasks arriving two seconds apart over ten seconds encounter no queue. If all five arrive together, the last waits four seconds to start. Both streams average 0.5 tasks per second, yet two tasks in the burst would exceed a two-second waiting allowance. Equal average utilization permits different volumes within the deadline.
+
 Within a queue boundary, the net queue change equals actual enqueues minus departures. Departures include tasks that obtain a resource and start processing, as well as tasks canceled or expired while waiting. Before the queue limit is reached, sustained net inflow grows the backlog. Once the queue is stable, successful throughput, timeouts, and quality thresholds should still be checked separately.
 
 The allowed waiting time and the stable departure rate of the same queue can estimate average queue size, and the queue limit is then set from deadlines, scheduling, and burst experiments. Tasks should carry a deadline when entering the queue; a task whose predicted start time is already later than its deadline can be rejected or degraded early, avoiding timeouts after resources have been consumed.
@@ -355,6 +357,8 @@ The model first establishes single-task resource demand from low-load measuremen
 The teaching example sets weekday peak arrivals at an estimated 120 tasks per minute, with short, medium, and long tasks accounting for 50%, 35%, and 15% and averaging 1, 2, and 4 quote-tool calls respectively. If each call occupies a connection for 0.75 s on average, the weighted average number of calls per task is $0.50\times1+0.35\times2+0.15\times4=1.8$, and the average tool service demand is $1.8\times0.75=1.35$ connection-seconds.
 
 With a global limit of 8 concurrent connections for the quote tool, ignoring tails and other overhead, the theoretical processing capacity is about 5.9 tasks per second, or about 356 tasks per minute. This number exceeds the expected peak, but it does not by itself show sufficient capacity, because the tool may also have a requests-per-minute limit and the four calls of a long task create stage-specific fan-out.
+
+The 356 tasks per minute are a planning estimate derived from connection time. If connections stay saturated and requests wait to acquire them, adding application replicas increases contention. If connections remain available while workers stay busy, a useful test adds one replica at a fixed tool quota and tracks both successful throughput and tail latency.
 
 To show how to leave margin, suppose further that mixed load passes all thresholds at 160 tasks per minute and that at 180 tasks per minute tool P95 exceeds the budget and 429 responses appear. Choose 160 tasks per minute as the planned arrival limit for this hypothetical scenario; the expected peak differs from the limit by 40 tasks/min, and the margin calculated against the limit is 25%. Successful throughput should also be recorded separately for each load level.
 
