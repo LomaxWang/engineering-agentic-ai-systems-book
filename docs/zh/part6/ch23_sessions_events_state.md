@@ -188,7 +188,11 @@ class IdempotencyConflictError(ValueError):
 def payload_digest(payload: dict) -> str:
     raw = json.dumps(payload, sort_keys=True, separators=(",", ":"), ensure_ascii=False)
     return hashlib.sha256(raw.encode("utf-8")).hexdigest()[:16]
+```
 
+同一清单的各段按顺序拼接即可运行，类内方法保留原缩进。归约前先把旧载荷转换到当前模式。若转换改写原事件，第二次重放的输入就已经不同。
+
+```python
 def upcast_event(raw_event: dict) -> dict:
     ev = deepcopy(raw_event)
     version = ev.get("schema_version")
@@ -209,7 +213,11 @@ def initial_state(session_id: str) -> dict:
         "session_id": session_id, "status": "created", "last_sequence": 0,
         "pending_intents": {}, "committed_effects": {}, "seen_event_ids": [],
     }
+```
 
+归约只推进连续的合法转换。若重放本身调用建单服务，每恢复一次就可能多创建一张工单。
+
+```python
 def apply_event(state: dict, raw_event: dict) -> dict:
     ev = upcast_event(raw_event)
     dedup_key = f"{ev.get('producer', 'session-authority')}:{ev['event_id']}"
@@ -236,7 +244,11 @@ def apply_event(state: dict, raw_event: dict) -> dict:
     nxt["last_sequence"] = ev["sequence"]
     nxt["seen_event_ids"].append(dedup_key)
     return nxt
+```
 
+快照省去前缀计算。命令重投则要查回执并比较载荷，同一个键不能让修改过的请求继承原批准。
+
+```python
 def replay_from_snapshot(session_id: str, events: list[dict], snapshot: dict | None = None) -> dict:
     state = deepcopy(snapshot) if snapshot is not None else initial_state(session_id)
     tail = sorted((e for e in events if e["sequence"] > state["last_sequence"]), key=lambda e: e["sequence"])
@@ -256,7 +268,11 @@ def check_command(
     if status in TERMINAL:
         return {"deduplicated": False, "accepted": False, "reason": "terminal_session"}
     return None
+```
 
+下面把同一段历史从空状态和第三条事件后的快照分别重放。若两次结果不同，可以先核对快照覆盖的最后序号，再查尾部是否重复应用了边界事件。
+
+```python
 def demonstrate() -> None:
     sid = "S23-demo"
     events = [

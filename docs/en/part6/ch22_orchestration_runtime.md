@@ -396,6 +396,8 @@ Consider the resource savings alongside all task outcomes. Serial and unbounded 
 
 The breakdown by tenant adds detail. Under the bounded policy, alpha completed 21/25 and had 0/25 rejections. Beta completed 16/25 and had 9/25 rejections. Beta's fan-out increased step-level queue pressure and it incurred more rejections. Even similar tail latencies for completed tasks would leave a large difference in service received. To test isolation, hold alpha's task distribution and arrival rate fixed, then increase beta's load and measure whether alpha still meets completion and tail latency targets.
 
+To attribute a disadvantage to scheduler starvation would require the set of ready tenants at each dispatch and service time allocated to each. Completion counts cannot distinguish waiting on a dependency from repeatedly losing a dispatch opportunity while ready.
+
 Resource bounds expose overload through explicit states. Appropriate limits still depend on deadlines, rejection costs, and downstream capacity. When a limit changes, compare the full outcome distribution to see which tasks bear the cost.
 
 ### 22.5.3 Interpreting cancellation and recovery within the measured scope

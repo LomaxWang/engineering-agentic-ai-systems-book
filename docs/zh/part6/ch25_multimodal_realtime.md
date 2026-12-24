@@ -155,7 +155,11 @@ class MultimodalCoordinator:
         self.stale_rejects: list[str] = []
         self.committed: dict[str, MMEvent] = {}
         self.visions: list[MMEvent] = []
+```
 
+各段顺序拼接运行，保留类内缩进。设一帧在校准后第 100 毫秒采集，第 140 毫秒到达，第 180 毫秒才用于绑定。到达时帧龄为 40 毫秒，绑定时已达 80 毫秒。入口的新鲜度判断不能替代行动前复核。
+
+```python
     def _apply_revision(self, event: MMEvent) -> bool:
         prev = self.committed.get(event.chunk_id)
         if prev is not None and (int(event.is_final), event.revision) <= (
@@ -182,7 +186,11 @@ class MultimodalCoordinator:
             return False
         self._buffer.append(event)
         return True
+```
 
+扩大重排窗口可能保住迟到帧，也会推迟释放。若时钟有系统偏差或对象已被替换，等待更久无法纠正错误的时间基准或恢复对象身份。
+
+```python
     def flush_ready(self, now_ms: int) -> list[MMEvent]:
         ready = [
             e for e in self._buffer if e.calibrated_et + self.jitter_window_ms <= now_ms
@@ -205,7 +213,11 @@ class MultimodalCoordinator:
             return None
         best = min(candidates, key=lambda v: abs(v.calibrated_et - speech.calibrated_et))
         return best.object_id
+```
 
+同轮优先与时间最近只是候选排序规则。若同轮为空，代码会回退到其他轮次。涉及写入时，跨轮候选仍需当前对象和授权的确认。
+
+```python
 def demonstrate() -> None:
     # 1. 双时钟重排与时钟偏斜校准：相机快 200 ms（skew=-200），frame-v2 晚于语音 70 ms 抵达
     coord = MultimodalCoordinator(jitter_window_ms=150, max_align_ms=200)

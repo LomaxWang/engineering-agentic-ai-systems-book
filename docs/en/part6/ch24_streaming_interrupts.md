@@ -178,7 +178,11 @@ class BoundedInterruptibleStream:
         self.flushed = 0
         self.accepted_results: list[dict] = []
         self.stale_count = 0
+```
 
+Concatenate the blocks in order with class indentation intact. A producer waiting for the low watermark must remain cancellable. If both signals arrive together, the generation check after wakeup determines admission.
+
+```python
     async def push(self, chunk: Chunk) -> bool:
         if chunk.generation_id != self.active_gen:
             return False
@@ -210,7 +214,11 @@ class BoundedInterruptibleStream:
             self.bp_resumes += 1
             self.bp_allow.set()
         return chunk
+```
 
+Advancing the generation invalidates old chunks. Draining retrieves only chunks still queued. The renderer must recheck the generation at display time. Signaling cancellation merely notifies the producer, whose exit requires an actual return.
+
+```python
     def interrupt(self, target_gen: int) -> bool:
         if target_gen != self.active_gen:
             return False
@@ -245,7 +253,11 @@ class BoundedInterruptibleStream:
             return False
         self.accepted_results.append(data)
         return True
+```
 
+The demonstration interrupts a running event loop. If only the consumer could unblock a producer, stopping consumption on interruption could strand the old task.
+
+```python
 async def demonstrate() -> None:
     stream = BoundedInterruptibleStream(cap=16, high=12, low=4)
 

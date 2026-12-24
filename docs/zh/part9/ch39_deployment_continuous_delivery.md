@@ -218,7 +218,11 @@ class ReleaseBundle:
         return canonical_digest({
             "code_ref": self.code_ref, "policy": self.policy, "schema_version": self.schema_version,
         })
+```
 
+各段顺序拼接运行。权限条目即使还在内存中，读取时也要验证发布标识和缓存代次。
+
+```python
 @dataclass(frozen=True)
 class CacheEntry:
     allow_high_risk: bool
@@ -246,7 +250,11 @@ class EpochFencedPermissionCache:
         self._entries.clear()
         self.epoch += 1
         return cleared
+```
 
+420 元请求可以暴露旧授权残留。若服务简单地拒绝一切请求，它也能通过这个探针，因此还需要合法的正向请求。
+
+```python
 class StagingRollbackController:
     def __init__(self, initial: ReleaseBundle) -> None:
         self.bundle = initial
@@ -270,7 +278,11 @@ class StagingRollbackController:
         if op_id not in bucket:
             bucket.append(op_id)
         return "completed"
+```
 
+控制器暂停入口、恢复目标版本并推进缓存代次。重新开放后，220 元请求检验可用性，原工单的操作标识检验切换前记录是否仍在。
+
+```python
     def five_element_rollback(self, target: ReleaseBundle, legit_op: tuple[str, str]) -> bool:
         prev_epoch = self.cache.epoch
         self.intake_enabled = False
@@ -429,6 +441,8 @@ uv run --locked --extra test pytest tests/ch38_39
 ## 本章小结
 
 代码和配置恢复到旧版本后，缓存中的授权仍可能改变下一次写入。回滚验收需要同时回答三个问题。高风险请求能否被正确拒绝，合法请求能否继续执行，切换前已经提交的业务记录能否逐笔核对？本章的沙箱验证了这些问题在固定夹具下的部分条件。多副本缓存传播、真实身份服务和跨系统补偿仍需在目标部署环境中验证。
+
+第1章把行动自主权与反馈能力分开。回滚也体现了这一区分。420 元探针受到拦截，说明新请求的权限边界已经恢复。已有合法工单仍然有效，说明撤回版本没有抹去先前承诺。对切换时尚未收到回执的写入，恢复负责人还须按原操作标识查询结果，在查明之前保留未决状态。版本可以切回，已经交给外部系统的行动仍须有人负责。
 
 ## 参考文献
 
