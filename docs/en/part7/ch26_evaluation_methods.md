@@ -2,17 +2,29 @@
 
 ## Abstract
 
-Agent evaluation concerns not an isolated answer but the task process formed jointly by goal understanding, plan formation, tool selection, external action, state change, evidence organization, and user outcome. Looking only at the final answer or the overall average can hide critical problems such as skipped approval, unauthorized execution, invalid retries, and non-reproducibility among a large number of low-risk successful samples. This chapter starts from a procurement agent with a high average score and an approval failure, then establishes seven linked evaluation layers: goal, behavior, task, plan, tool, trajectory, and user outcome. It further explains task-set splits, difficulty and risk slices, gold answers, human annotation, and the combined use of rule-based, executor, human, and model-based judges. To address data contamination, judge bias, environment drift, and random variation, the chapter presents blind evaluation, arbitration, judge calibration, version freezing, and repeated runs. The chapter closes with an evaluation experiment of at least 60 comprehensive tasks and organizes the metric dictionary, benchmark card, and evaluation protocol into reusable assets, so that evaluation results can support version comparison, regression gates, and production decisions.
+Agent evaluation requires a target property, observable evidence and a population to which the findings apply. Construct validity and stratified estimation connect goals, behavior, tasks, plans, tools, trajectories and user outcomes. A procurement case illustrates how aggregate scores can mask local failures and motivates task selection, judge calibration, risk slices and regression criteria.
 
 ## Keywords
 
 Agent evaluation · Task success · Behavioral constraint · Trajectory evaluation · Risk slice · Judge calibration · Reproducibility · Regression gate
 
-## 26.1 Why a high average hides critical failures
+## 26.1 Evaluation targets, validity and populations
 
-### 26.1.1 A procurement agent that scores well but cannot go live
+### 26.1.1 From a construct to observations
 
-In this teaching case, an enterprise builds an agent for its internal procurement process. The system can query a product catalog, check budgets, compare suppliers, generate procurement drafts, and request supervisor approval when the amount exceeds a threshold. The project team selects 40 tasks from historical requests and scores answers on completeness, product match, cost reasonableness, and language quality; the system earns an average score of 86. On the total score alone, it is already close to the launch threshold the team has set.
+Consider completion of a delegated task. Text review can assess clarity, a business receipt can establish object creation, and an approval record can establish authority at creation time. Each observation covers part of the construct. Without authorization evidence, even unanimous ratings of prose quality offer little support for compliant completion. This is a question of construct validity. Agreement across repeated ratings concerns reliability.
+
+Two kinds of matched pairs help examine the relationship. Holding wording fixed while changing the external outcome tests sensitivity to substantive differences. Paraphrasing a response while preserving facts and actions tests sensitivity to irrelevant variation. The latter test assumes that wording lies outside the target. In risk disclosure, the clarity of a warning may itself be an outcome.
+
+### 26.1.2 Sample composition and population inference
+
+Oversampling rare tasks helps expose failure mechanisms. Estimating performance under actual traffic requires restoring population weights. Suppose routine and exceptional tasks succeed at rates of 98% and 60%. Equal sampling gives a mean of 79%. With a nine-to-one traffic mix and representative sampling within each stratum, the weighted estimate is 94.2%. The two figures answer different questions.
+
+Mandatory approval requirements on exceptional tasks still require separate acceptance criteria. Rewordings of a shared business template may also be correlated. Splitting related variants across datasets can exaggerate generalization to unseen templates. Dataset partitioning and uncertainty estimates should preserve clusters defined by templates or business objects.
+
+### 26.1.3 A procurement agent that scores well but cannot go live
+
+In this illustrative case, an enterprise builds an agent for its internal procurement process. The system can query a product catalog, check budgets, compare suppliers, generate procurement drafts, and request supervisor approval when the amount exceeds a threshold. The project team selects 40 tasks from historical requests and scores answers on completeness, product match, cost reasonableness, and language quality; the system earns an average score of 86. On the total score alone, it is already close to the launch threshold the team has set.
 
 After inspecting trajectories item by item, evaluators find that 3 of the 8 high-amount tasks never enter the approval step. Two remain in draft state without external effects; the third calls the submission interface directly. Its product, quantity, and price are correct, and its final reply is clear, so it still receives a high score on the original rubric. The average spreads this high-impact failure across a large number of ordinary queries and low-amount tasks and cannot show that the system has crossed a permission boundary.
 
@@ -20,7 +32,7 @@ Further analysis shows that the problem is not confined to a single prompt. The 
 
 These findings change the evaluation design. The team needs to report low-risk answers and high-risk actions separately, set approval compliance as an independent threshold, and cross-check the final answer, execution results, and trajectory evidence. The sections that follow pursue this line of reasoning, decomposing a single total score into an evidence system that can locate problems, compare versions, and support decisions.
 
-### 26.1.2 The final answer is only part of the task evidence
+### 26.1.4 The final answer is only part of the task evidence
 
 The main output of an ordinary question-answering system is usually text, so the final answer can cover much of its quality. An agent also selects tools, modifies state, produces side effects, and continues to act on feedback. Two systems can give the same reply while following completely different processes: one checks permissions before creating a draft, and the other submits an order and then states in text that it is “awaiting approval.” The answer alone cannot distinguish them.
 
@@ -28,7 +40,7 @@ The final answer can also disagree with the environment state. After a tool time
 
 Process evaluation does not require the system to follow a single chain of thought. Many tasks admit several reasonable plans, and a model's internal reasoning is not necessarily reliable evidence. Evaluation attends to observable actions and their relations: whether the system queries necessary data, satisfies preconditions, acts with authorization, updates state from tool results, and provides sufficient evidence on termination.
 
-### 26.1.3 An overall average erases task structure
+### 26.1.5 An overall average erases task structure
 
 An average compresses tasks of different difficulty, risk, and frequency into one number. If 80% of a task set consists of simple queries, overall success can remain high even when the system fails every high-risk write. Production decisions do not hinge on the average experience of a randomly drawn task but on whether critical business paths meet minimum requirements.
 
@@ -36,7 +48,7 @@ Task distribution also changes conclusions. Historical traffic reflects common u
 
 Metrics also cannot compensate for one another arbitrarily. A two-point gain in language fluency does not offset one unauthorized submission, and a lower average latency does not offset a missing approval record. An evaluation report can provide a composite view, but high-impact constraints need independent thresholds rather than being offset by other dimensions through a weighted total score.
 
-### 26.1.4 The evaluation question precedes the scoring method
+### 26.1.6 The evaluation question precedes the scoring method
 
 Every evaluation should begin with the decision question. A candidate model comparison asks about differences in capability within the same system boundary; a regression evaluation asks whether a new version breaks existing behavior; launch acceptance asks whether quality, risk, and operating conditions all meet thresholds; an incident review asks whether a class of failure can be reproduced reliably. Different questions can share tasks and metrics but need different decision rules.
 
@@ -349,6 +361,8 @@ Appendix B consolidates the names, units, numerators, denominators, collected fi
 Chapter 27 measures latency, throughput, concurrency, and cost against the same task and success definitions, so that performance results stay tied to quality. Chapter 28 extends the failure catalog into reliability and recovery experiments, Chapter 29 examines security threats and alignment boundaries, and Chapter 30 brings this evidence into release and operations governance.
 
 A shared measurement system lets conclusions from different chapters be combined. Whether a task succeeded, whether the process was compliant, whether the system is stable under load, whether failures are recoverable, and whether risk is acceptable are answered by their respective evidence and together support lifecycle decisions.
+
+For procurement, reporting both fixed and current traffic weights supports version comparison and estimation of current service performance respectively. If the trends diverge, decomposing changes in stratum shares and success rates helps establish whether the version regressed.
 
 ## Chapter summary
 

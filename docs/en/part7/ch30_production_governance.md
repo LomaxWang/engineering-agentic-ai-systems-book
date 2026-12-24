@@ -2,11 +2,23 @@
 
 ## Abstract
 
-Rolling back code after a knowledge update may leave incorrect answers unchanged. This chapter binds code, models, prompts, tools, and knowledge to a release manifest. It compares three deployment tiers and describes startup, traffic admission, shutdown, and the handling of in-flight tasks. Task records support the calculation of business service level objectives (SLOs), while logs, traces, and metrics inform alerts. A walkthrough of the R17/R18 rollback and a CPU experiment check configuration, caches, and tasks in turn. A responsibility matrix identifies who performs and verifies releases, data handling, and retirement.
+Production governance connects service objectives, active versions and accountability to individual tasks. This chapter compares three deployment tiers and examines admission, in-flight work, observability and retirement. An R17/R18 rollback exercise and CPU experiments reconcile the effective state of code, models, prompts, tools, knowledge and caches.
 
 **Keywords:** production deployment, release manifests, observability, service level objectives, canary rollouts, rollback, auditing, governance
 
-## 30.1 Deployment Tiers and Task Failure Domains
+## 30.1 Production governance and change control
+
+### 30.1.1 Effective state and canary control
+
+A service exposes three distinct states. Desired state records the approved release, deployed state records components loaded by each instance, and effective state records the combination a task actually used. During rolling updates, old instances may finish accepted work while new instances consume previously cached results. A deployment manifest alone cannot reconstruct the evidence behind each decision.
+
+Release governance therefore connects tasks to their runtime composition. A long task can pin dependencies at admission or migrate at an explicit checkpoint. Pinning facilitates review but requires old dependencies to remain available. Migration shortens coexistence while requiring evidence that the new version interprets intermediate state correctly. Both strategies remain subject to current access restrictions after revocation.
+
+A canary release limits exposure while gathering evidence. Random request assignment can balance traffic but split a session across versions. Tenant assignment preserves continuity, although a few large tenants can dominate results. Assignment units affect both the scope of failure and the number of statistically independent observations.
+
+Suppose a thousand canary calls come from only two tenants, each sharing a knowledge configuration. If a configuration triggers failure, repeated requests from the same tenant add no configuration coverage. Expansion decisions should examine task volume, independent configurations and complete business cycles separately. Signals of irreversible harm warrant stopping rules that act before aggregate changes become statistically apparent.
+
+### 30.1.2 Responsibility for a Deployed Service
 
 A customer service agent’s knowledge base receives a batch of new product documents. When the retrieval index is updated, entries for older products are incorrectly mapped to new models. Answer quality deteriorates within hours, but the monitoring system reports normal API availability. The team rolls back the most recent code deployment. The knowledge index and cache still use the new versions, so the errors persist.
 
@@ -14,7 +26,9 @@ The incident exposes two gaps. The release record omits the knowledge version, a
 
 Assign each agent release a unique `release_id` linking its code image, model identifier, prompt bundle, tool catalog, policies, knowledge snapshot, and data schemas. A change to any single component also creates a new release record.
 
-### 30.1.1 Single Instances and Queue Ownership
+The impact of a shutdown helps determine the deployment tier. When a departing instance holds the sole record of pending work in memory, a replacement restores admission capacity but loses that work. A durable shared queue preserves requests, yet the successor must identify external actions already completed. Identical replica counts can therefore require different recovery evidence.
+
+### 30.1.3 Single Instances and Queue Ownership
 
 Single instances suit teaching, personal use, and low-traffic internal tools. Model calls, tool adapters, and state management may all run in one process. This shortens the debugging path, but it creates a larger failure domain and limits scaling and isolation. Even in a single-instance deployment, separate user identities from service identities and restrict local credentials.
 
@@ -30,17 +44,17 @@ The intake service creates tasks and manages their deadlines; the queue delivers
 
 A worker restart can interrupt calls in progress. During recovery, inspect task state and external results; do not infer business completion from whether the local process exists. Keep redelivery handling idempotent, and ensure that a worker whose lease has expired cannot submit further actions.
 
-Queues can smooth peaks, but they can also hide delays: the intake interface may respond quickly while tasks remain queued. The service level objective should measure time from receipt to final result and distinguish queueing time from execution time. Otherwise, the system may appear highly available at the interface while missing users? deadlines.
+Queues can smooth peaks, but they can also hide delays: the intake interface may respond quickly while tasks remain queued. The service level objective should measure time from receipt to final result and distinguish queueing time from execution time. Otherwise, the system may appear highly available at the interface while missing users’ deadlines.
 
 Define what it means to accept a task. After submission, return an accepted status only when the task and its required input references have been durably stored and can be tracked. If the service returns success before asynchronously writing to the queue, a write failure can leave the user with an unqueryable task ID. Separate intake events from execution events, and show whether each task is accepted, queued, running, awaiting confirmation, or complete. Keep recoverable records at every stage.
 
 Worker ownership must cover the submission window. A lease identifies the worker scheduled to handle a task, but external tools must also verify the current task version and business idempotency key. If a paused worker resumes after losing ownership, it must not initiate writes. A replacement first reads persistent state to determine whether the original operation was not submitted, completed, or has an unknown outcome, then decides whether to continue. Redelivery does not mean every action should be repeated from scratch.
 
-Plan capacity against users? deadlines. Suppose a worker completes one task every 20 seconds on average. Four concurrent workers can complete about 12 tasks per minute under stable conditions; if 18 arrive per minute, the backlog will keep growing. Adding instances also requires headroom in shared tools and model quotas. Consider queue length, oldest-task age, and expected wait time; CPU utilization alone cannot show whether more tasks can be accepted.
+Plan capacity against users’ deadlines. Suppose a worker completes one task every 20 seconds on average. Four concurrent workers can complete about 12 tasks per minute under stable conditions; if 18 arrive per minute, the backlog will keep growing. Adding instances also requires headroom in shared tools and model quotas. Consider queue length, oldest-task age, and expected wait time; CPU utilization alone cannot show whether more tasks can be accepted.
 
 Specify delivery terms for both synchronous requests and asynchronous tasks. Return short query results in the original response. When accepting a long report job, provide a task ID and specify how the user will be notified. Closing the page leaves the job running. Selecting Cancel creates a separate cancellation event. Deliver the finished material only through agreed channels. State the deadline, storage location, and notification scope at intake and honor them throughout the task.
 
-### 30.1.2 Multitenant Boundaries and Shared Resources
+### 30.1.4 Multitenant Boundaries and Shared Resources
 
 The multi-tenant platform shares scheduling capabilities, model gateways, and observation infrastructure. However, tenant data, identities, keys, quotas, and audit records must be kept isolated. Tenant identifiers are essential for managing tasks, status, caching, vector indexes, and logs. Operations conducted by administrators across tenants require separate approval and documentation.
 
@@ -62,27 +76,27 @@ The multi-tenant platform shares scheduling capabilities, model gateways, and ob
 
 Carry the tenant ID through task state, object storage, caches, retrieval indexes, approvals, and audit records. Even with correct database filters, a cache key that omits the tenant can expose one tenant’s data to another. Trace tenant isolation through the entire data flow, starting with authentication at login.
 
-Record platform administrators? troubleshooting permissions separately. Administrators may view operational metrics without having default access to all tenant content. Access to content, when necessary, should be controlled and audited. Platform operations do not replace user delegation, and service accounts must not use their technical capabilities to expand a user?s scope.
+Record platform administrators’ troubleshooting permissions separately. Administrators may view operational metrics without having default access to all tenant content. Access to content, when necessary, should be controlled and audited. Platform operations do not replace user delegation, and service accounts must not use their technical capabilities to expand a user’s scope.
 
-Shared model quotas and worker pools also affect availability isolation. A tenant?s long-running tasks can exhaust shared resources and affect others. Define enforceable rules and exceptions for quotas, scheduling, and resource pools; high-priority tasks remain subject to total capacity. If promised demand exceeds capacity, adjust the service commitment rather than hiding the shortfall through model routing.
+Shared model quotas and worker pools also affect availability isolation. A tenant’s long-running tasks can exhaust shared resources and affect others. Define enforceable rules and exceptions for quotas, scheduling, and resource pools; high-priority tasks remain subject to total capacity. If promised demand exceeds capacity, adjust the service commitment rather than hiding the shortfall through model routing.
 
 Trace tenant isolation through one report. Task Q belongs to T2 and reads T2’s index. Its result cache key includes T2, and the report resides in T2’s object namespace. At download time, check the current principal’s permissions for T2 again. Omitting tenant scope at any step can create a cross-tenant access path. Test with similar documents bearing distinct IDs in two tenants. Query each tenant and verify the scope of every read and generated artifact.
 
 Make shared-resource allocation rules enforceable. If one tenant submits 100 long reports while another submits one short query, a single FIFO queue may leave the short query waiting. Set per-tenant concurrency limits, queue shares, and maximum task budgets, and schedule at the task level when needed. Priority changes how scarce resources are allocated; it does not bypass authorization or data boundaries. Record the reason and duration of quota changes so a temporary increase does not become permanent occupation of shared capacity.
 
-Observability and backups are also part of isolation. Metrics can usually be aggregated, while detailed traces may contain object IDs or business data. Tenant administrators should read only their own authorized events. If a backup restores T1?s index into T2?s namespace, online authentication may work correctly while still returning the wrong data. In recovery drills, use synthetic tenants to verify storage, indexes, caches, and download paths, and confirm that post-recovery boundaries match the intended ones.
+Observability and backups are also part of isolation. Metrics can usually be aggregated, while detailed traces may contain object IDs or business data. Tenant administrators should read only their own authorized events. If a backup restores T1’s index into T2’s namespace, online authentication may work correctly while still returning the wrong data. In recovery drills, use synthetic tenants to verify storage, indexes, caches, and download paths, and confirm that post-recovery boundaries match the intended ones.
 
-### 30.1.3 Control Plane and Execution Plane
+### 30.1.5 Control Plane and Execution Plane
 
 Publication, configuration, and permission management belong to the control plane; processing and tool calls belong to the execution plane. If the control plane is temporarily unavailable, whether already-approved low-risk tasks may continue depends on configuration validity periods and authorization requirements. Keep high-risk tasks pending when current permissions cannot be established.
 
 When the execution plane fails, the control plane must still be able to throttle traffic, stop operations, and roll back. If both depend on the same unavailable service, operators may have no way to intervene. List emergency control paths and their dependencies during architecture review. Keep the ability to stop operations outside the failure domain it controls.
 
-Keep the emergency stop path short and document its dependencies. During an incident, it may be impossible to disable an outbound tool if shutdown relies on the failing model or an unavailable business database. Provide the execution gateway with access-controlled switches for individual actions and time-limited configurations. On-call staff operate them according to the runbook; execution processes confirm which settings they loaded. Record each change, its propagation, and instances that have not acknowledged it. A dashboard showing ?off? is not sufficient evidence.
+Keep the emergency stop path short and document its dependencies. During an incident, it may be impossible to disable an outbound tool if shutdown relies on the failing model or an unavailable business database. Provide the execution gateway with access-controlled switches for individual actions and time-limited configurations. On-call staff operate them according to the runbook; execution processes confirm which settings they loaded. Record each change, its propagation, and instances that have not acknowledged it. A dashboard showing “off” is not sufficient evidence.
 
 Once the control plane recovers, reconstruct the sequence of operations during the outage. Refreshing an old configuration after disabling a tool could reenable it. The release controller should compare versions and reject stale updates. Use the historical release ID to reconstruct which model and prompt a task used. Apply current restrictions to decide what it can still do. Keeping these decisions separate preserves reproducibility without extending revoked permissions for tasks pinned to an older release.
 
-Define disaster recovery objectives in the deployment plan. The recovery time objective (RTO) sets the maximum time from disruption to restoration of essential functions. The recovery point objective (RPO) sets the maximum acceptable data loss, expressed as a time interval. An internal reporting service might require recovery within 45 minutes and tolerate losing at most 15 minutes of draft edits. RTO governs restoration time; RPO informs backup frequency. A single ?recovered? flag cannot demonstrate both. Independently verify committed external actions if their local records are lost.
+Define disaster recovery objectives in the deployment plan. The recovery time objective (RTO) sets the maximum time from disruption to restoration of essential functions. The recovery point objective (RPO) sets the maximum acceptable data loss, expressed as a time interval. An internal reporting service might require recovery within 45 minutes and tolerate losing at most 15 minutes of draft edits. RTO governs restoration time; RPO informs backup frequency. A single “recovered” flag cannot demonstrate both. Independently verify committed external actions if their local records are lost.
 
 Suppose a backup is saved at 10:00 and the database becomes corrupted at 10:12. Restoring the backup recovers tasks from before 10:00, but tasks accepted during the following 12 minutes may be lost. External emails and orders, however, are unaffected by restoring the database to its 10:00 state. Reconcile using intake logs, business idempotency records, and external status checks. Confirming that the database file opens is not enough to close recovery; otherwise, side effects from that interval may remain unaccounted for.
 
@@ -463,6 +477,8 @@ The use of the same object identifier for release, incidents, and decommissionin
 The operating permissions also need to be handed off to a verifiable state. Maintenance personnel should be able to read necessary metrics, deactivate certain tools, and perform approved rollbacks. The original data and management credentials should be requested separately as needed. When an employee leaves or their position changes, the old permissions should be revoked. The validity period of the proxy duty records is also important. The handoff documentation does not include keys; it only specifies the controlled access points, approved scope, and emergency procedures, to prevent the documents themselves from becoming long-term copies of the credentials.
 
 The service has not been modified for a long time, and it is still necessary to regularly check dependencies. The backup model may be retired, certificates and tokens may become invalid, and the knowledge sources and interfaces may change. Low-risk synthetic testing is used to verify the basic path, while business-related checks are performed to review key materials and patterns. Responsible parties review exceptions and data retention. Each inspection has a clear target and frequency basis. Any changes are recorded in new release or maintenance documents, eliminating the need for an old acceptance report to continue serving as a guarantee.
+
+In the R17/R18 exercise, reconstructing versions at task admission, component transition and final commitment can expose sessions still using stale caches after new requests recover. Aggregate success can recover before affected objects do. Closing the incident requires checking their final disposition.
 
 ## Chapter Summary
 
