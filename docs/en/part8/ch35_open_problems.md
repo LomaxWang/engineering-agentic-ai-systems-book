@@ -4,15 +4,27 @@
 
 ## Abstract
 
-Success on short tasks leaves open whether agents can work across domains, over time, and across organizations. This chapter organizes that research agenda by the maturity of the supporting evidence. It connects generality, controlled continual learning, long-horizon autonomy, persistent identity, social intelligence, embodied transfer, evaluation, and governance. For each question, it identifies existing evidence, a remaining obstacle, a minimal experiment, measurements, and observations that would count against the claim. The book's mechanisms for state, provenance, authorization, action verification, and recovery provide engineering baselines. Research conclusions remain specific to the tasks, environments, budgets, and versions studied.
+Agent research asks how capabilities persist across changes in tasks, time, organizations and environments. This chapter organizes generalization, continual learning, long-horizon autonomy, persistent identity, social intelligence, embodied transfer, evaluation and governance by evidence maturity. It distinguishes observations from proposed experiments and specifies comparisons and potential disconfirming results.
 
 ## Keywords
 
 General-purpose agents · Long-horizon autonomy · Continual learning · Persistent identity · Social intelligence · Embodied transfer · Evaluation validity · Institutional governance
 
-## 35.1 From short-task success to degradation over time
+## 35.1 Open problems and testable research claims
 
-### 35.1.1 One month with the same assistant
+### 35.1.1 From performance gaps to mechanisms
+
+More failures on long tasks establish an association with length. Such tasks often involve more tool calls, deeper dependencies and longer waits. A test of memory decay could hold critical decisions and tool counts constant while varying interference between an early fact and its use. A test of environmental change could instead fix history length and vary business events during the wait.
+
+These explanations predict different errors. Forgetting may omit a valid commitment, whereas failure to update may preserve a revoked one. Final failure counts combine opposing mechanisms. Distinguishing them requires effective and expiry times and a record of updates visible at decision time.
+
+### 35.1.2 Dimensions of generalization and disconfirmation
+
+Generalization across tasks, temporal stability and organizational transfer require distinct holdouts. Randomly withholding instances of familiar templates mainly tests instance variation. Withholding entire templates adds structural variation. Temporal splits can expose policy and interface evolution. Changing organization, language and tools together tests joint transfer while obscuring the source of failure.
+
+A research claim should specify the budget and tolerable costs in advance. Can a memory mechanism reduce stale fact use under a fixed retrieval budget while preserving recall of valid facts? Refusing more tasks alone could improve the first metric. Recording valid recall and refusals alongside stale use makes counterexamples visible.
+
+### 35.1.3 One month with the same assistant
 
 **Case ID** `Case-35-01`
 
@@ -28,7 +40,7 @@ A longer context window gives the model more room to read. The system still has 
 
 **Fig. 35.1** A research journey toward long-horizon autonomy
 
-### 35.1.2 Assessing maturity from the scope of evidence
+### 35.1.4 Assessing maturity from the scope of evidence
 
 The chapter distinguishes four evidence states. E0 is a hypothesis awaiting a test. E1 is a local result obtained under specified conditions. E2 has public materials that allow the result to be rerun. E3 describes a finding repeatedly validated across tasks or in real work settings. Apply these labels to individual claims and their evidence.
 
@@ -42,7 +54,7 @@ Reproducibility itself has several levels. Rerunning published code, independent
 
 “Memory helps” becomes testable when the claim specifies a dataset, a retrieval configuration, and an increase in correctness on temporal questions. A claim about autonomous learning similarly needs a defined feedback source, a denominator for gains on unseen tasks, and a limit on degradation of prior tasks.
 
-### 35.1.3 The systematic map of the open problems
+### 35.1.5 The systematic map of the open problems
 
 The opening scenario is a longitudinal stress case. It does not define the field by one enterprise workflow. This chapter organizes open problems along four independent axes:
 
@@ -190,6 +202,8 @@ Q4 targets this distinction. Recording outstanding conditions and the versions o
 The comparison unit is the business decision and actual ticket count for the same request after the same sequence of changes. The evaluator uses events valid at the observation cutoff. Submitting when the system should wait indicates an authorization failure. Waiting when it should proceed indicates a progress failure. Submitting twice after recovery indicates an idempotency failure. Include budget exhaustion and indeterminate cases in the denominator. Keep variants of a request in the same data split so that closely related traces stay out of opposing tuning and evaluation sets.
 
 Narrow the hypothesis if explicit state reduces omissions only with a larger budget or reduces unauthorized actions through frequent false denials. If all three conditions miss a revocation, first establish whether each could see the event. A change outside the available record cannot be recovered merely by changing the form of that record. This long-horizon comparison remains proposed.
+
+Small differences can reflect limited measurement resolution. A dataset containing one revocation still covers a narrow range of revocation types after many repeat runs. More independent event types broaden the scope of inference, while repeated trials of one event estimate run-to-run variation.
 
 ## 35.6 Scope of the engineering evidence
 

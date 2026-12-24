@@ -2,15 +2,27 @@
 
 ## Abstract
 
-Software and research assistants can generate patches, retrieve materials, and draft reports, but delivery quality depends on requirement boundaries, independent evidence, and human acceptance. This chapter uses two cases, patch regression and fabricated citations, to build acceptance pipelines from requirements to merge and from sources to research reports. It shows how context, tests, evidence cards, claim verification, and review connect. Deterministic exercises with ten original defects and five research questions expose the limits of visible tests, regression checks, and source-existence checks, and show how to include review, rework, and total cost when comparing workflows.
+Patches and research reports require traceability to independently checkable requirements. This chapter distinguishes behavioral specifications, support for claims and accountable acceptance. It follows defects from reproduction to merge and claims from retrieval to citation. Ten miniature defects and five research questions illustrate the scope of fixed checks and the relation between candidate counts and review effort.
 
 ## Keywords
 
 software engineering; knowledge work; patch acceptance; evidence provenance; citation verification; human review; total cost.
 
-## 31.1 Passing the Example While Damaging the System
+## 31.1 Acceptance evidence in software and knowledge work
 
-### 31.1.1 A Boundary Fix That Leaves a Regression
+### 31.1.1 Deliverables and grounds for judgment
+
+Software maintenance changes executable behavior. Knowledge work changes the claims available to a reader. Requirements often describe only the intended change. A repair must also preserve behavior on which existing callers rely. A synthesis must preserve the populations, periods and measurement conditions underlying the original findings. These preservation requirements limit how far local correctness extends.
+
+A patch can be checked against exact input–output pairs, relations across inputs or differences between implementations. Exact examples aid reproduction. Relational checks cover inputs lacking individual reference answers. Differential checks expose unexpected changes. Since the old implementation can contain defects, the specification must still determine whether a difference belongs to the intended repair.
+
+### 31.1.2 From source existence to support for a claim
+
+A research report can be assessed one independently decidable claim at a time. Suppose a source reports a reduction in mean elapsed time on one dataset. Claiming that every user waited less changes both the statistic and the population. Accurate transcription from a genuine source leaves both generalizations unsupported.
+
+Pairing a claim with its source passage permits separate examination of subjects, comparator, metric and qualifications. Several articles reusing one dataset cannot simply be counted as independent replications. Recording dependencies also identifies conclusions affected by later data revisions.
+
+### 31.1.3 A Boundary Fix That Leaves a Regression
 
 Case-31-01 is an original case. An enterprise policy and ticket assistant has a rule that amounts reaching 100 require approval. The old implementation uses `amount > 100`, so a ticket for exactly 100 bypasses approval. The requirement supplies 100 as a failing input. The assistant changes the condition to `amount == 100`, runs that single example successfully, and reports that the issue is fixed.
 
@@ -20,7 +32,7 @@ This case separates three conclusions that are easy to conflate: candidate code 
 
 The original SWE-bench paper defines a repository-level task as an issue and code snapshot, a patch that can be applied, and execution of the associated tests. The original release contains 2,294 tasks from 12 Python repositories. This moves evaluation beyond isolated function completion. The paper also states that executing tests alone does not guarantee the reliability of generated code. This chapter cites the ICLR 2024 original definition, not another subset, later version, or current leaderboard [1](#ref-31-1).
 
-### 31.1.2 A Report That Looks Complete
+### 31.1.4 A Report That Looks Complete
 
 Case-31-02 is also a teaching construction. A research assistant is asked whether coding assistants improve team efficiency. It returns a fluent conclusion, complete reference formatting, and a citation key that does not exist. A harder case uses a real paper to support the claim that all developers can accelerate. The first case is exposed during source registration. The second requires reading the source’s population, task, and results.
 
@@ -332,6 +344,8 @@ A separate distribution of rejection reasons can help diagnose failures. Allow m
 
 Before rerunning the commands, check that tasks, code, tests, and sources retain their original versions. Changed results can reflect improvements. Correcting a flawed criterion may reclassify old candidates. Keep the original conclusion, reasons for revision, and new evidence so readers can trace the change. The integrity of version and failure records determines how reliably this small experiment can inform the next adoption decision.
 
+Comparisons should fix the candidate review budget per task. Generating five patches and retaining one can improve the chance of finding a usable candidate while transferring work to tests and maintainers. First-attempt acceptance, the fraction of tasks with any acceptable result within budget and actual review volume distinguish these effects.
+
 ## 31.6 Summary and Scenario Transfer
 
 ### 31.6.1 Selecting tasks and defining adoption limits
@@ -359,7 +373,7 @@ Both pipelines share a core requirement. Generation may propose a candidate, and
 |Integration of sources|knowledge synthesis|Explains relationships, differences, and conditions for inference across sources|
 |Accountable decision|human acceptance|An explicit decision by the responsible person on an exact version, distinct from passing automated checks|
 
-### Limitations
+### 31.6.3 Limitations
 
 Ten miniature defects and five research questions illustrate the methods. They cannot represent real repositories, all knowledge work, or overall model performance. “Hidden” regression cases refer only to their role as independent criteria. The published cases cannot serve as confidential blind tests. In-memory snapshots cannot replace operating system isolation or remote access controls. A registry of support labels cannot assess arbitrary prose semantically. Local checks cannot substitute for maintainer approval.
 
