@@ -128,7 +128,7 @@ Discovery mainly consults descriptions, capabilities, status, and budget to deci
 
 Input and output examples should clarify the contract without implying defaults. If a card shows `sku="demo"`, the model cannot use demo to fill in a missing product. Likewise, example ticket titles and export destinations must not become default titles or outbound addresses. Catalog authors should distinguish format examples from defaults explicitly set by the host. Defaults affecting permissions or side effects require policy review.
 
-An output card should explain how interface status relates to business status. A submission tool may return “request accepted” and a task handle, with a status tool later reporting completion or rejection. Calling both outcomes success obscures when the selector must keep observing. Here, output indicates only that the handler finished. Ticket status remains separate, leaving explicit roles for the action states in Ch12 and business evidence in Ch13.
+An output card should explain how interface status relates to business status. A submission tool may return “request accepted” and a task handle, with a status tool later reporting completion or rejection. Calling both outcomes success obscures when the selector must keep observing. Here, output indicates only that the handler finished. Ticket status remains separate, leaving explicit roles for the action states in Chapter 12 and business evidence in Chapter 13.
 
 ### 11.2.6 Separating the Catalog Search View from Execution Policy
 
@@ -200,7 +200,7 @@ Gateway checks proceed through resolution → status/version → arguments → a
 
 Least privilege extends beyond reducing scopes. OAuth security best current practice (BCP) calls for restricting tokens to specific resources and operations. Resource servers should verify intended audience and corresponding actions. The illustrative scope set omits token signatures, expiration, resource-level access control lists (ACLs), and credential rotation. It demonstrates that local authorization ignores model rationales but establishes no security guarantee for a real OAuth system. RFC 9700, §§2.3, 4.10.2 [9](#ref-11-9).
 
-A handoff to Ch12 needs more than a forgeable Boolean. The executor might be accessible only inside a trusted process, or a process boundary could require a verifiable, time-limited credential bound to the resource and operation, checked again at execution. The choice depends on the shared runtime. Ch12 handles side effects, idempotency, and retries. Ch13 covers business acceptance and recovery. This chapter proposes pre-dispatch rejection and result recording only.
+A handoff to Chapter 12 needs more than a forgeable Boolean. The executor might be accessible only inside a trusted process, or a process boundary could require a verifiable, time-limited credential bound to the resource and operation, checked again at execution. The choice depends on the shared runtime. Chapter 12 handles side effects, idempotency, and retries. Chapter 13 covers business acceptance and recovery. This chapter proposes pre-dispatch rejection and result recording only.
 
 ### 11.3.4 Making Retrieval, Ranking, and Abstention Inspectable
 
@@ -257,7 +257,7 @@ Normalization also needs limits. Trimming display whitespace may be harmless, bu
 
 Approval should cover a specific operation. Broad permission for an assistant to continue lacks that precision. Changes to the tool, resource, argument range, or destination may invalidate prior approval. If a catalog migration replaces a lookup with a write, permission to check a price cannot authorize an order. The host should retain a digest or structured record of the approved operation and compare the current request with its scope before submission.
 
-Approval and permission expire under different conditions. A principal may have permission to create tickets without the user’s approval for this one. Conversely, the user may consent while the principal lacks access to the resource. Both conditions must hold independently. The example simplifies this to an allowed mode for the current call and implements no approval credential. Binding is therefore a consumer requirement for Ch12 and the shared identity layer. An approved field alone would not implement it.
+Approval and permission expire under different conditions. A principal may have permission to create tickets without the user’s approval for this one. Conversely, the user may consent while the principal lacks access to the resource. Both conditions must hold independently. The example simplifies this to an allowed mode for the current call and implements no approval credential. Binding is therefore a consumer requirement for Chapter 12 and the shared identity layer. An approved field alone would not implement it.
 
 Time matters as well. After approval, the user may switch tasks, permission may be revoked, or a new catalog may appear. After a long queue delay, the gateway must reread valid context or verify a time-limited credential. A Boolean computed before queuing may be stale. Serial tests remove these concurrency windows. Production systems need additional probes for delay, revocation, and cancellation.
 
@@ -273,7 +273,7 @@ Rejection records should guide repair. Inspect the catalog for ambiguous names, 
 
 ### 11.4.1 Identifying What an Error Requires Us to Fix
 
-“Call failed” gives little guidance for recovery. Ambiguity requires tool clarification, missing arguments require completion, insufficient privileges require trusted authorization, and timeouts require checking effect status. Uniform retries can waste budget or duplicate side effects. This chapter classifies errors without retrying automatically. Apply the table’s recommendations together with the idempotency, effect status, and budget controls in Ch12.
+“Call failed” gives little guidance for recovery. Ambiguity requires tool clarification, missing arguments require completion, insufficient privileges require trusted authorization, and timeouts require checking effect status. Uniform retries can waste budget or duplicate side effects. This chapter classifies errors without retrying automatically. Apply the table’s recommendations together with the idempotency, effect status, and budget controls in Chapter 12.
 
 <a id="tab-11-2"></a>
 
@@ -377,11 +377,11 @@ A list-change notification conveys no execution outcome. Rediscover tools on not
 
 Pre-dispatch rejection usually leaves clear local evidence. The handler entry count is zero, and rejection occurred during resolution, catalog lookup, input validation, or authorization. This supports the conclusion that this gateway did not dispatch the request, allowing clarification or repair. Repairs must stay within task scope. Supplying sku can complete a query, but changing read to write changes the operation itself.
 
-Post-execution exceptions are more complex. A server may accept a request and disconnect before replying. A format error can also follow a side effect. Retain call correlation and a queryable handle, then use Ch12 to determine the effect before choosing retry or compensation. Neither `REMOTE_ERROR` nor `INVALID_OUTPUT` guarantees, respectively, that retry is safe or the operation remains incomplete.
+Post-execution exceptions are more complex. A server may accept a request and disconnect before replying. A format error can also follow a side effect. Retain call correlation and a queryable handle, then use Chapter 12 to determine the effect before choosing retry or compensation. Neither `REMOTE_ERROR` nor `INVALID_OUTPUT` guarantees, respectively, that retry is safe or the operation remains incomplete.
 
 A failure can be repairable, retryable, and subject to human review at once. Humans may supply missing approval, but a model cannot elevate its privileges. A read-only network failure may be retried within budget. An export with an unclear destination first needs clarification. The error table gives a starting point. Action policy must also consider scope and budget.
 
-For recovery across chapters, Ch11 provides evidence of the resolved target, stopping stage, and dispatch. Ch12 establishes whether the actual effect is known and whether execution may repeat. Ch13 determines whether task conditions hold. This division locates a tool exception without making every layer reconstruct all business state. Book-wide interface integration defines common event fields. This example retains only fields it can observe.
+For recovery across chapters, Chapter 11 provides evidence of the resolved target, stopping stage, and dispatch. Chapter 12 establishes whether the actual effect is known and whether execution may repeat. Chapter 13 determines whether task conditions hold. This division locates a tool exception without making every layer reconstruct all business state. Book-wide interface integration defines common event fields. This example retains only fields it can observe.
 
 ## 11.5 A Comparative Experiment in Tool Selection
 
@@ -470,7 +470,7 @@ A second improvement concerns independence between candidates and tasks. First l
 
 A third improvement concerns argument generation. Hold tasks and target tools fixed, have a real model generate arguments, and check them through independent structural and business validation. Keeping routing fixed reduces confounding. Record model version, prompt, sampling, and budget. Aggregate repeated generations by task or state their dependence explicitly. Stochastic success rates and deterministic gate coverage represent different evidence and should not be combined into one score.
 
-An end-to-end extension with policy materials and a ticket sandbox should first define completion, status queries, and independent acceptance. Then measure total cost, duplicate writes, and evidence traceability within the boundaries of Ch09–13.
+An end-to-end extension with policy materials and a ticket sandbox should first define completion, status queries, and independent acceptance. Then measure total cost, duplicate writes, and evidence traceability within the boundaries of Chapters 9–13.
 
 Both groups in Table 11.3 scored 11 hits with 12 candidates. In Eq. (11.1), the distinction between reading a quote and writing an order concerns permitted effects. Substituting for a disabled service also raises a question about guarantees. A read-only rule excludes the former error directly. Even when the substitute passes the gateway, its evidence must still meet the original requirement. Neither catalog hits nor gateway admissions alone measure substitution quality.
 
@@ -478,9 +478,9 @@ Both groups in Table 11.3 scored 11 hits with 12 candidates. In Eq. (11.1), the 
 
 A call gateway needs three kinds of evidence. Discovery must preserve catalog provenance, version, and status. Selection must match candidates to task capabilities and permit abstention. At call time, a trusted boundary checks arguments and authorization, recording both rejections and outputs. Model explanations cannot replace evidence, and successful communication cannot replace business acceptance.
 
-To register a tool, specify capabilities, inputs and outputs, mode, resource scope, permissions, side effects, and budget before binding an explicit handler. At minimum, test valid requests, missing arguments, incorrect types, extra fields, each missing privilege, ambiguous names, disabled tools, old versions, exceptions, and malformed output. Remote tools also need actual protocol and service identity tests. Align proposed fields with Ch09, Ch12, Ch13, and the shared runtime. Avoid separate chapter copies of shared schemas.
+To register a tool, specify capabilities, inputs and outputs, mode, resource scope, permissions, side effects, and budget before binding an explicit handler. At minimum, test valid requests, missing arguments, incorrect types, extra fields, each missing privilege, ambiguous names, disabled tools, old versions, exceptions, and malformed output. Remote tools also need actual protocol and service identity tests. Align proposed fields with Chapter 9, Chapter 12, Chapter 13, and the shared runtime. Avoid separate chapter copies of shared schemas.
 
-For prerequisites see [Ch03](../part1/ch03_agent_architecture.md), [Ch06](../part2/ch06_context_structured_outputs.md), and [Ch07](../part2/ch07_model_routing_contracts.md). See [Ch12](ch12_action_execution.md) for idempotency, side effects, and retries, [Ch13](ch13_action_traces_recovery.md) for business evidence and recovery, and [Ch29](../part7/ch29_security_safety_alignment.md) for the full threat model. Links indicate subject coverage and imply no freeze of neighboring chapters or interfaces.
+For prerequisites see [Chapter 3](../part1/ch03_agent_architecture.md), [Chapter 6](../part2/ch06_context_structured_outputs.md), and [Chapter 7](../part2/ch07_model_routing_contracts.md). See [Chapter 12](ch12_action_execution.md) for idempotency, side effects, and retries, [Chapter 13](ch13_action_traces_recovery.md) for business evidence and recovery, and [Chapter 29](../part7/ch29_security_safety_alignment.md) for the full threat model. Links indicate subject coverage and imply no freeze of neighboring chapters or interfaces.
 
 ### 11.6.1 Key Terms
 

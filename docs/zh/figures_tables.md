@@ -82,8 +82,8 @@
 | [表4.11](part1/ch04_system_lifecycle_design.md#tab-4-11) | 设计决策记录模板 |
 | [表4.12](part1/ch04_system_lifecycle_design.md#tab-4-12) | 生命周期门禁条目样例 |
 | [表4.13](part1/ch04_system_lifecycle_design.md#tab-4-13) | 主张与工程证据索引样例 |
-| [表4.14](part1/ch04_system_lifecycle_design.md#tab-4-14) | 向 Ch26—27 的证据交接 |
-| [表4.15](part1/ch04_system_lifecycle_design.md#tab-4-15) | 向 Ch28—30 的风险与治理交接 |
+| [表4.14](part1/ch04_system_lifecycle_design.md#tab-4-14) | 向第26—27章的证据交接 |
+| [表4.15](part1/ch04_system_lifecycle_design.md#tab-4-15) | 向第28—30章的风险与治理交接 |
 | [表4.16](part1/ch04_system_lifecycle_design.md#tab-4-16) | 工程启动包的组成与验证重点 |
 | [表4.17](part1/ch04_system_lifecycle_design.md#tab-4-17) | 工程启动包就绪检查 |
 

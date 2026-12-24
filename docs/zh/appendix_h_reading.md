@@ -92,7 +92,7 @@
 
 ## H.7 资料登记样例与索引入口
 
-完整条目样例：`H-L02`，题名 *Reflexion: Language Agents with Verbal Reinforcement Learning*，Shinn 等，2023，原始标识 `arXiv:2303.11366`，核验日期 2026-11-09；用于 Ch17 的语言反馈与经验机制；不作为本书脚本修复率的来源。登记将书目存在、内容支持与本地实验三个证据层分开。
+完整条目样例：`H-L02`，题名 *Reflexion: Language Agents with Verbal Reinforcement Learning*，Shinn 等，2023，原始标识 `arXiv:2303.11366`，核验日期 2026-11-09；用于第17章的语言反馈与经验机制；不作为本书脚本修复率的来源。登记将书目存在、内容支持与本地实验三个证据层分开。
 
 补充导航：[主题索引](topic_index.md)、[人名与机构索引](name_index.md)、[版本与补充材料](afterword.md)。全书39章的正式书目已按章汇总于[全书参考文献索引](reference_index.md)，下列九篇阅读地图用于选择入口。索引由正文生成，不代表所有外部网址已重新访问或每项引用均已完成内容复核。
 
