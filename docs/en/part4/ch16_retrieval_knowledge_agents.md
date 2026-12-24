@@ -4,7 +4,7 @@
 
 ## Abstract
 
-Knowledge-driven agents need sources that are traceable, accessible to the requester, and applicable to the task. This chapter uses a corporate travel policy to examine how parsing and chunking preserve the meaning of rules, how lexical, dense, and hybrid retrieval form a candidate set, and how version checks, authorization, and claim verification turn candidates into evidence. It also examines evidence budgets, adaptive retrieval, and knowledge publication, including conditions for stopping and constraints on updates. A retrieval comparison on a synthetic corpus of 50 policies and 40 questions separates candidate recall, evidence selection, abstention, and cost. The chapter shows how to diagnose failures from individual results and how to connect knowledge-based answers to controlled business actions.
+Retrieval augmentation connects model generation to external knowledge. Whether a result supports a business decision depends on the source’s scope, the evidence needed for each claim and the selection procedure. This chapter compares lexical, dense, hybrid and relation-based retrieval and examines when to rerank, search again or consult another source. A travel policy scenario and a constructed corpus of 50 policies and 40 questions distinguish missing candidates, selection errors and abstention. Knowledge maintenance determines how long a conclusion remains valid.
 
 ## Keywords
 
@@ -12,9 +12,25 @@ Retrieval-augmented generation · Hybrid retrieval · Evidence organization · A
 
 This chapter builds on [context organization in Chapter 6](../part2/ch06_context_structured_outputs.md), [state management in Chapter 14](ch14_state_working_memory_context.md), and [long-term memory in Chapter 15](ch15_long_term_memory.md). Here knowledge comes chiefly from external documents with identifiable versions and scopes of applicability. Personal preferences and organizational policies retain different authority even if a common interface retrieves both. Section 16.2 covers ingestion and retrieval, Sections 16.3–16.4 cover evidence and control, Section 16.5.5 explains how to interpret the experiment, and Section 16.6 addresses deployment choices.
 
-## 16.1 How knowledge informs task decisions
+## 16.1 Knowledge representation, retrieval and decision making
 
-### 16.1.1 Knowledge and action in a lodging inquiry
+### 16.1.1 How external knowledge enters reasoning
+
+Model parameters encode statistical regularities learned during training. External sources allow an application to specify materials, versions and access scope at invocation. Retrieval-augmented generation (RAG) combines these sources of information [7](#ref-16-7). The original formulation treats retrieved documents as latent variables and weights generation probabilities conditioned on different documents. Many services instead select passages, assemble them into a context and generate once. The former combines documents in the probability calculation. The latter relies on context assembly and the generator to resolve competing material.
+
+The organization of knowledge determines which questions are straightforward to answer. Documents preserve explanations, exceptions and original wording for interpreting rules. Relational tables expose objects and attributes for filtering by identifier, date or numerical range. Graphs represent relations between entities and support tracing dependencies across multiple edges [4](#ref-16-4). An equipment identifier, for example, can lead through assembly relations to a component. Determining whether a recall affects that component also requires the batch number, effective date and exceptions in the notice. Graph reachability identifies potentially relevant objects.
+
+Retrieval methods differ in where matching occurs. Lexical methods align terms and can preserve exact names and identifiers [9](#ref-16-9). Dual encoders represent queries and documents separately, allowing document vectors to be computed in advance [5](#ref-16-5). Late interaction retains token representations and computes local matches at query time [6](#ref-16-6). For a small candidate set, a model can read each passage jointly with the query to compare qualifying conditions. Deferring fine-grained comparison makes it dependent on earlier candidate retention. Reranking cannot recover an annex omitted from the initial pool.
+
+### 16.1.2 Evidence sets and the value of another search
+
+A conclusion that requires joint evidence can be decomposed into necessary claims. Suppose a rule defines eligibility, a schedule specifies the amount and a notice establishes the effective date. A system can quote one of them accurately while lacking the others. Even three relevant passages in the top three may all reproduce the same rule, leaving the schedule and notice absent. Evidence coverage requires support for each claim under a common scope and a check that the sources can hold together.
+
+The value of another search depends on whether new information can change the decision. Following the value-of-information analysis in Chapter 1, suppose the minimum expected loss from deciding now is 6 units. A query has probability 0.7 of yielding sufficient evidence and reducing the subsequent minimum expected loss to 1. With probability 0.3 it yields nothing new and the loss remains 6. Expected loss after retrieval is $0.7\times1+0.3\times6=2.5$, making 3.5 units the break-even query cost. A query costing 2 units yields a net gain of 1.5. This example restricts choices to permitted actions at both stages and assumes no additional cost of delay.
+
+If the missing fact is the applicant’s identity or current approval status, another document may leave the available actions unchanged. The relevant source is an identity or approval service. Evaluating adaptive retrieval requires tracking which necessary claim acquired support and whether that evidence changed the answer, abstention or action decision.
+
+### 16.1.3 Knowledge and action in a lodging inquiry
 
 An employee asks, “I'm traveling to Shanghai next week. Can I book a hotel that costs 480 yuan per night?” The system retrieves a lodging limit of 500 yuan, answers yes, and prepares to create a request. The number settles only part of the question. The system needs to determine whether the limit applies to this employee, whether the dates fall in the policy's effective period, whether the quoted rate includes all required charges, and whether creating the request requires prior approval.
 
@@ -32,9 +48,9 @@ Figure 16.1 shows why time and authorization matter even when all candidate docu
 
 **Fig. 16.1** Policy documents for a lodging query in a hypothetical scenario. The system identifies the old version, current provision, and restricted addendum and checks their applicability after finding relevant text
 
-### 16.1.2 Interfaces among retrieval, evidence, and answering
+### 16.1.4 Interfaces among retrieval, evidence, and answering
 
-Retrieval-augmented generation (RAG) brings external sources into the generation process. Lewis et al. [7](#ref-16-7) combine retrieval and generation for knowledge-intensive tasks. Engineering applications additionally need source locations, versions, and access scopes. A retriever returns candidate text and a generator consumes assembled context. An evidence stage connects the two.
+Tracing an error from the answer back to its origin requires retaining the link between each selection and its source.
 
 **Candidates** are ranked by relevance to guide inspection. **Evidence** ties a specific source to a claim and its conditions of applicability. An **answer** presents supported conclusions and states which conditions remain unresolved. Similarity helps narrow the set to inspect. Checks against source text and conditions determine whether a claim is supported.
 
@@ -42,7 +58,7 @@ Retrieval-augmented generation (RAG) brings external sources into the generation
 
 A fixed pipeline can retrieve once and generate once when the conditions are clear. A controller can make further decisions when the results reveal missing conditions. Retrieval and control can improve independently. A better encoder may improve candidates, while an explicit record of evidence gaps helps the controller choose a useful next action. Section 16.4 traces this relationship through an entire task.
 
-### 16.1.3 Defining evaluation from the task requirements
+### 16.1.5 Defining evaluation from the task requirements
 
 Define correctness before selecting a retriever. A question about today's standard lodging limit requires the current amount, the people it applies to, and the unit. A question about lodging expenses incurred in September requires a historical rule located by business date. If the actual policy applies by submission date or settlement date, derive the labels from that rule.
 
@@ -465,6 +481,15 @@ Both dense retrieval and the hybrid method missed the same question, `Q-paraphra
 
 The abstention results also have a narrow interpretation. The rules recognized known unanswerable questions by the terms “家属” (family members) and “海外商业保险” (overseas commercial insurance). The term “专项例外” (special exception) triggered a requirement for a restricted provision. These rules correspond to known question types in a closed domain. The score of 20/20 verifies the rules and response protocol. It provides no estimate of the system's ability to recognize unknowns in an open domain. A test of semantic abstention would need independently labeled questions without the fixed trigger terms and measurements of both unnecessary and missed abstentions.
 
+Under the single-passage labels of Table 16.7, let $H$ denote a hit in the top three and $S$ denote task support from the selected evidence. Selection is confined to those three candidates, so $S$ implies $H$. For answerable queries with $P(H)>0$, the support rate factors as follows.
+
+$$
+P(S)=P(H)\,P(S\mid H).
+\tag{16.6}
+$$
+
+The fractions supported conditional on a hit are $16/17$, $17/19$ and $18/19$. Dense retrieval obtains two more hits and supports one more question than lexical retrieval, yet its conditional fraction is lower. The sets of questions with hits differ, so this comparison cannot rank selectors. A controlled comparison would give the selectors identical candidate pools and inspect changes question by question. For multi-passage tasks, $H$ must denote the presence of a sufficient evidence set. Mean passage recall cannot replace that event.
+
 ### 16.5.4 Benefits and costs of adaptive retrieval
 
 A separate comparison used the first 12 questions. The adaptive policy began with BM25 and selected dense retrieval for a second round only when the query did not explicitly name the top result's topic. The fixed lexical policy answered 9/12 correctly and the adaptive policy 11/12, with 12 and 15 logical retrieval calls, respectively. The comparison illustrates an interpretable criterion for a second search. It neither reproduces the learning mechanism of Self-RAG nor establishes an optimal routing policy for other applications.
@@ -484,6 +509,14 @@ The three methods produced 40 outputs each, for a total of 120. Rescoring the sa
 ### 16.5.6 Availability of materials and limits to reproduction
 
 The chapter provides the design, aggregate results, and four-passage worked example. The companion repository contains the synthetic policies, evaluation questions, individual outputs, retrieval configuration, and rescoring program needed to trace Table 16.7. Rescoring checks the correspondence among citations, amounts, applicability conditions, and task labels. Reproducing the encoder run also requires verifying the model snapshot, dependencies, and preprocessing configuration. The recorded model name and observed revision alone cannot guarantee identical weights, rankings, or timings across environments.
+
+### 16.5.7 Diagnosing an answer with an accurate citation
+
+Suppose an evaluation contains eight answerable questions with one relevant passage each. The system returns eight amounts, each consistent with its citation and within the applicable access and time constraints. The relevant passage reaches the top three for questions 1–6. The system selects it for questions 1, 2, 3, and 5, and otherwise selects a provision for a different expense.
+
+Recall@3 is 6/8, or 0.75, by Eq. (16.4). Task-level evidence support is 4/8, or 0.50, by Eq. (16.5). For questions 4 and 6, the correct evidence was retrieved but ranked or selected incorrectly. For 7 and 8, the passage missed the top three, so the first place to investigate is candidate formation.
+
+Changing the generator while keeping the candidates, selections, and amounts fixed cannot improve either score. Citation consistency checks whether the answer faithfully reflects the source it cites. Task-level support checks whether that source answers the question. Together these checks reveal when a system accurately restates the wrong provision.
 
 ## 16.6 Combining and deploying knowledge services
 
@@ -524,14 +557,6 @@ Before release, check direct wording, paraphrases, historical rules, and restric
 Knowledge services turn external material into grounds for task decisions. Ingestion, parsing, and chunking preserve source structure. Embedding and indexing determine the searchable representation. Lexical retrieval, dense retrieval, fusion, reranking, and relationship retrieval address different candidate-selection problems. Choose among them by task, error patterns, update frequency, and cost.
 
 Candidates become evidence only after checks for current access, business time, source support, and necessary conditions. The four-passage calculation illustrates these checks. The fixed-corpus experiment separates failures of recall from failures of evidence selection. Verify knowledge claims and action preconditions independently. On updating knowledge, follow source relationships to maintain indexes, summaries, and historical records. The next chapter discusses how feedback becomes experience that can improve behavior.
-
-## Diagnosing an answer with an accurate citation
-
-Suppose an evaluation contains eight answerable questions with one relevant passage each. The system returns eight amounts, each consistent with its citation and within the applicable access and time constraints. The relevant passage reaches the top three for questions 1–6. The system selects it for questions 1, 2, 3, and 5, and otherwise selects a provision for a different expense.
-
-Recall@3 is 6/8, or 0.75, by Eq. (16.4). Task-level evidence support is 4/8, or 0.50, by Eq. (16.5). For questions 4 and 6, the correct evidence was retrieved but ranked or selected incorrectly. For 7 and 8, the passage missed the top three, so the first place to investigate is candidate formation.
-
-Changing the generator while keeping the candidates, selections, and amounts fixed cannot improve either score. Citation consistency checks whether the answer faithfully reflects the source it cites. Task-level support checks whether that source answers the question. Together these checks reveal when a system accurately restates the wrong provision.
 
 ## References
 

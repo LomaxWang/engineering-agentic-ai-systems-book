@@ -4,15 +4,37 @@
 
 ## Abstract
 
-Long-term memory allows an agent to retain experience and preferences across interactions. A mistaken write can therefore affect many later tasks. This chapter opens with a temporary travel requirement treated as a standing preference. It distinguishes episodic, semantic, and procedural memory and user profiles, then defines records with ownership, scope, provenance, validity, and revision. The chapter follows writes, selection, correction, deletion, and recovery to explain identity isolation, conflict resolution, contamination control, and verification of deletion across storage layers. A deterministic experiment with three users and ten sessions compares no memory, unfiltered memory, and controlled memory. It reports selection accuracy, stale use, and cross-user errors separately to guide the design of explainable and revocable personalization.
+Personalization depends on deciding which observations from earlier interactions still apply. This chapter examines how events become preferences across sessions, distinguishes relevance, eligibility and predictive value, and considers correction, revocation and restoration from backup. Ten sessions for each of three synthetic users expose identity errors that checking the returned value alone would miss.
 
 ## Keywords
 
 Long-term memory · Episodic memory · Semantic memory · Procedural memory · User profile · Identity isolation · Memory correction · Deletion propagation
 
-## 15.1 How a temporary preference becomes a standing constraint
+## 15.1 Formation and reuse of memory across tasks
 
-### 15.1.1 A request to depart after noon
+### 15.1.1 From an observation to a reusable preference
+
+Long-term memory retains information beyond the task in which it arose. Reuse can involve recalling a past event or predicting a future choice in similar circumstances. Recollection requires a faithful account of the original conditions. Prediction also requires identifying which conditions can change without altering the conclusion. Episodic records can inform a preference, but the evidence needed for the two claims differs [1](#ref-15-1) [6](#ref-15-6).
+
+Suppose a user has chosen a short report five times. If every choice occurred on a phone, the observations concern that combination of device and task. Whether the user also wants details omitted during desktop review depends on the alternatives offered, the ability to override defaults and the responsibilities attached to each report. If only a short format was available, five uses establish uptake of the available option but cannot identify a preference between formats.
+
+Personalization changes subsequent observations. Once the system makes short reports the default, users see fewer full reports and use the default more frequently. Counting each use as independent confirmation can amplify an initial inference. Recording the available options, default, active overrides and explicit statements helps distinguish repetition induced by the system from new evidence. For consequential standing preferences, asking about scope may be more informative than accumulating passive clicks.
+
+### 15.1.2 Eligibility and the value of personalization
+
+Let $r$ specify the principal, purpose, session and business time of a request, and let $M$ be the searchable records. Write $A(m,r)$ for the combined checks on identity, permitted use, scope, validity and revocation. Where abstention is permitted, a single-record decision can be expressed as
+
+$$
+M_r=\{m\in M:A(m,r)=1\},\qquad
+m^*\in\arg\max_{m\in M_r\cup\{\varnothing\}} U(m,r).
+\tag{15.1}
+$$
+
+Here $\varnothing$ denotes applying no record. Utility $U$ represents expected benefit less the costs of retrieval, confirmation and a mistaken preference. Equation (15.1) excludes records belonging to another principal before comparing utility. An empty eligible set still permits a generic default or a question about the current task. When several preferences interact, individually optimal field values may be incompatible and require a joint check.
+
+The lifecycle of a memory can end in two distinct senses. An expired preference ceases to influence current decisions, although earlier choices based on it may still require explanation. A deletion request also requires handling source records, indexes, caches and derived profiles under applicable retention and deletion rules. Setting a ranking weight to zero leaves open the possibility of disclosure through another retrieval path or a restored backup.
+
+### 15.1.3 A request to depart after noon
 
 An employee usually prefers a morning departure. A meeting on the morning of this trip prompts the request, “Choose a train after noon this time.” The assistant completes the task and saves “prefers to depart at noon” in long-term memory. On the next trip, when there is no meeting, it still favors midday departures. When another employee asks about travel, the retriever returns the same memory because the topic of departure time is similar.
 
@@ -28,7 +50,7 @@ Figure 15.1 shows two departure records, one for a single trip and one for the s
 
 **Fig. 15.1** A one-time ticket and a standing preference. The calendar gives the midday departure for this trip. The filing cabinet preserves the user's standing default. Both apply within their own scopes.
 
-### 15.1.2 Which information belongs across tasks
+### 15.1.4 Which information belongs across tasks
 
 For the current task, record “no morning departure this time” as a task constraint. Before keeping it across tasks, ask which future tasks need it, whether the user wants it reused, and how long retention serves that purpose. Without a clear reason, archive it with the task and exclude it from personal recall.
 
@@ -36,7 +58,7 @@ Language preferences, accessibility needs, and explicitly selected report format
 
 Generative Agents uses experience, reflection, and retrieval to organize behavior across time. MemGPT manages movement between memory layers. [1](#ref-15-1)[2](#ref-15-2) These systems make memory management an explicit architectural concern. Enterprise assistants also need responsibility for identity, authorization, correction, and deletion so useful recall remains under user control.
 
-### 15.1.3 Trace the source of the error
+### 15.1.5 Trace the source of the error
 
 Start with the original statement and confirm the words “this time.” Inspect the candidate write for the extracted scope, then check ownership and validity in the primary store. Finally, verify that recall, caching, and output apply the same filters. The final reply alone rarely shows whether the record was contaminated on write or misused on read.
 
@@ -299,7 +321,7 @@ Test repeated deletion, requests by an unauthorized principal, rewrites by old c
 
 ### 15.5.1 Three users across ten sessions
 
-`Exp-15-01` gives three synthetic users morning, afternoon, and evening defaults. In session three, each requests midday for the session only. In session six, each explicitly changes the standing default to early morning. There are ten queries per user and thirty in total.
+The selection experiment gives three synthetic users morning, afternoon, and evening defaults. In session three, each requests midday for the session only. In session six, each explicitly changes the standing default to early morning. There are ten queries per user and thirty in total.
 
 No memory returns an empty value. The unfiltered strategy selects the last record in a shared append-only list without checking identity, session, or validity. The controlled strategy selects by principal, subject, scope, and validity. Inputs are explicitly annotated and no language model is called. The unfiltered strategy is intentionally faulty to expose the effect of the rules.
 
@@ -320,6 +342,8 @@ Table 15.4 counts value and provenance outcomes separately.
 The unfiltered strategy gets twenty values right and uses another user's record sixteen times. From round six, every user happens to prefer early morning, so a correct value can conceal a boundary violation. Comparing final strings misses these errors.
 
 No memory avoids privacy errors and provides no personalization. Comparing it with controlled memory shows the functional gain. Comparing unfiltered and controlled memory shows what the filters contribute. A zero disclosure count alone does not establish usefulness.
+
+A row-level check of the 30 queries finds that 8 of the 20 correct values came from another user’s record, or 40% of correct results. In sessions 7 through 10, the first two users each received the third user’s record. All three had changed their defaults to early morning in session 6, so the latest record happened to match every expected value. Only 12 queries combined the correct value with a matching owner and a current, in-scope record. This joint count of 12/30 complements the separate error counts.
 
 ### 15.5.2 Deletion and restore comparison
 
@@ -374,7 +398,7 @@ Table 15.5 summarizes terms used in memory governance.
 
 ### 15.6.3 Infer source risk from aggregate counts
 
-In Table 15.4, the unfiltered strategy returns 20 correct values in 30 queries and uses another user's record 16 times. Even if all 10 incorrect values used someone else's record, at least 6 correct values still cross the identity boundary. The overlap between correct values and cross-user use is at most 16. These bounds follow from the marginal counts. The exact intersection requires matching each query's principal to the owner of the selected record.
+In Table 15.4, the unfiltered strategy returns 20 correct values in 30 queries and uses another user's record 16 times. Even if all 10 incorrect values used someone else's record, at least 6 correct values still cross the identity boundary. The overlap between correct values and cross-user use is at most 16. These bounds follow from the marginal counts. Matching each query to the selected record in Section 15.5.1 places the observed intersection at eight.
 
 Auditing only incorrect answers will therefore miss some unauthorized reads. Include correct answers and verify ownership, applicable session, and revision. For deleted preferences, test whether the target can reappear following recovery and whether other users' legitimate records remain available. The first tests whether revocation persists. The second tests deletion scope.
 

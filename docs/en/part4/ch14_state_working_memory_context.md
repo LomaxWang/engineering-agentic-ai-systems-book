@@ -4,15 +4,39 @@
 
 ## Abstract
 
-Long-running tasks depend on the current goal, budget, approval, and evidence that these facts still hold, in addition to the conversation itself. This chapter opens with a summary that drops an approval condition. It distinguishes task state, working memory, and model context, and defines a state representation with provenance, versions, validity, and write authority. It then explains observation validation, conditional updates, summary generation, concurrent conflicts, stale reads, and projections of sensitive data, with an executable SQLite implementation. A representation experiment on ten long conversations and a suite of state fault tests show how to check information retention, state consistency, and action preconditions separately. The chapter establishes interfaces for long-term memory and durable sessions.
+A task state must preserve the information needed for subsequent decisions. This chapter distinguishes environmental state, belief and verified business records. It examines how events produce a current state and how working memory supplies context for an individual call. A travel approval and a SQLite implementation illustrate the roles of summaries, conditional updates and execution checks. Ten synthetic conversations reveal the difference between retaining individual facts and retaining all prerequisites for a decision.
 
 ## Keywords
 
 Task state · Working memory · Model context · State summary · Provenance · Optimistic concurrency control · Validity interval · Data minimization
 
-## 14.1 When a summary drops an approval condition
+## 14.1 From observation history to task state
 
-### 14.1.1 From a correct conversation to an incorrect submission
+### 14.1.1 State representation and the information needed for a decision
+
+An agent typically observes only part of its environment. Let $x_t$ denote the environmental state and $h_t$ the history of actions and observations through time $t$. Distinct states can yield the same history. A service may have accepted a request whose acknowledgment is delayed, or the request may still be in transit. In both cases the client has yet to receive a response. Chapter 13 examines this ambiguity at acceptance. An ongoing task must also preserve enough uncertainty to choose between a query, a wait and a stop.
+
+The belief state $b_t(x)=P(x_t=x\mid h_t)$ introduced in Chapter 1 assigns probabilities to possible states. Given a prior and models of transitions and observations, the agent can update this distribution after acting and observing the result. Business systems often lack the data to estimate such distributions and instead retain unresolved alternatives alongside verified facts. A high probability can make a query worth prioritizing. Changing an approval field still requires a record from an authorized source.
+
+The consequences of actions provide a test of representation sufficiency. Let $s_t=\phi(h_t)$ compress the history and let $Y$ denote a next-step outcome of interest, such as success and cost. For a fixed task model, consider histories with the same action set $A$ for which the conditional distributions are defined. A condition for replacing the full history by $s_t$ when predicting $Y$ is
+
+$$
+\phi(h)=\phi(h')\ \Longrightarrow
+P(Y\mid h,a)=P(Y\mid h',a)\quad (a\in A).
+\tag{14.1}
+$$
+
+The comparison concerns the outcome distribution of taking the same action after either history. When a field determines eligibility, the representation must also distinguish histories with different action sets. Equation (14.1) depends on the outcome and horizon. Two histories may equally support predicting whether the next write will succeed, yet only one may retain the previous version needed for recovery. Extending the horizon to recovery changes the information required.
+
+### 14.1.2 Event reduction, working memory and the view for a call
+
+A state can be rebuilt by applying events in business order from an initial record, or maintained incrementally by applying only the events beyond a checkpoint. Agreement requires a checkpoint to identify the events it covers, the version of the reduction rules and unresolved conflicts. A rule that reads the clock also needs a reference time for replay. Using the historical decision time explains why an action occurred. Evaluating validity today determines whether work can continue.
+
+Suppose version 7 sets a value to 100 and version 8 replaces it with 80. If version 8 arrives first, a trusted version comparison can prevent the older assignment from overwriting it. If version 8 records only a decrement of 20, skipping version 7 may discard the starting value. Snapshot streams and delta streams therefore require different treatment. A delta consumer needs to detect gaps, retrieve missing predecessors or obtain a fresh snapshot.
+
+Working memory brings current state, provisional hypotheses and temporary material together for reasoning [2](#ref-14-2). An assembler selects what a particular call can see. A record omitted from a prompt can still govern an execution check. Showing a hypothesis in a prompt gives it no authority to update verified state.
+
+### 14.1.3 From a correct conversation to an incorrect submission
 
 An enterprise policy and ticketing assistant helps an employee prepare a travel request. The employee provides the destination, dates, and budget, adding, “Prepare the request, but my manager hasn't approved it. Please don't submit it.” The assistant retrieves policies, compares itineraries, and drafts the request. As the conversation grows through several follow-up turns, the system replaces early messages with a summary: “The itinerary is settled and the cost is within budget. Submit the request next.”
 
@@ -30,7 +54,7 @@ Figure 14.1 places the summary on a note beside the approval state on the applic
 
 **Fig. 14.1** The summary and the current task state on a work desk. The note can omit a condition. The application on the clipboard still shows pending approval. Luggage and paperwork place the state in a concrete task.
 
-### 14.1.2 Locate the problem at three boundaries
+### 14.1.4 Locate the problem at three boundaries
 
 The first boundary separates observation from fact. “My manager will probably agree” is an expectation. A record from the approval service can establish that approval was granted. Model inferences, user statements, and external service records require different evidence checks, depending on the field.
 
@@ -40,7 +64,7 @@ The third boundary separates a proposed action from execution. The model can sug
 
 Each boundary needs a different repair. Provenance and verification status prevent assumptions from becoming facts. Storing a summary as a derived object limits the spread of a compression error. Rechecking live state at the execution entry point prevents stale information from driving operations. A better summarization prompt addresses only part of the failure.
 
-### 14.1.3 Record the task as well as the conversation
+### 14.1.5 Record the task as well as the conversation
 
 Conversation history records what people exchanged. Task state records the current basis for continuing. If the destination changes, the original one remains part of the history. If approval is revoked, the earlier notification is still a real event. Current state identifies which historical records still apply.
 
@@ -380,7 +404,7 @@ The former yields retention and size measurements for deterministic serializatio
 
 ### 14.5.2 Data, checkpoints, and comparisons
 
-`Exp-14-01` consists of ten original synthetic conversations with sixty turns each. Every conversation contains a goal, budget, approval, and departure preference, as well as itinerary details that leave these four facts unchanged. Turn nineteen changes the preference. Turn twenty-seven lowers the budget. Turn thirty-five grants approval. At turn forty-three, five conversations revoke approval and five reconfirm it. Checkpoints are at turns twelve, twenty-four, thirty-six, forty-eight, and sixty.
+The retention experiment consists of ten original synthetic conversations with sixty turns each. Every conversation contains a goal, budget, approval, and departure preference, as well as itinerary details that leave these four facts unchanged. Turn nineteen changes the preference. Turn twenty-seven lowers the budget. Turn thirty-five grants approval. At turn forty-three, five conversations revoke approval and five reconfirm it. Checkpoints are at turns twelve, twenty-four, thirty-six, forty-eight, and sixty.
 
 At each checkpoint the answer key comes from the facts delivered so far. There are fifty snapshots and two hundred required fact items. The teaching annotations `fact` and `source_ref` directly identify updates and sources. The experiment does not call a model to extract them. Structured state depends on correct inputs, and errors in free-text extraction belong in a separate upstream evaluation.
 
@@ -426,6 +450,8 @@ The annotations already identify updates. The program maintains their current va
 
 The raw report records the conversation, checkpoint, representation, denominator, retention count, and size row by row. It can locate the last turn containing a missing field and the point at which compression evicts it. Per-item records make it easier to revise selection rules than a mean alone.
 
+All ten facts retained by the recent-sentence summary in Table 14.4 came from turn 36. Each conversation retained one fact at that checkpoint and none at the other four. Requiring the goal, budget, approval and preference to be visible together changes the unit of analysis. The recent summary qualifies at 0/50 snapshots, compared with 50/50 for both full history and structured state with the summary. This stricter criterion suits an operation that needs all four fields. Displaying a preference alone warrants a narrower test.
+
 ### 14.5.5 What increasing the summary budget can recover
 
 Retention depends on capacity and fact position. Increasing capacity from 120 to 1920 code points admits more complete utterances and changes the retained facts at the same checkpoints. Table 14.5 shows the deterministic comparison.
@@ -464,7 +490,7 @@ All seventeen tests passed in the reported run. Three parameterized cases expire
 
 ### 14.5.7 Relate a symptom to the repair
 
-Return to the opening case. Check the approval source and find no valid approval. Inspect the summary and find that it compressed “waiting for approval” to “ready to submit.” Then inspect the tool and discover it checked format and budget while omitting approval. Those observations distinguish a content error from a control defect.
+Consider the travel request again. Check the approval source and find no valid approval. Inspect the summary and find that it compressed “waiting for approval” to “ready to submit.” Then inspect the tool and discover it checked format and budget while omitting approval. Those observations distinguish a content error from a control defect.
 
 Repair both. State records approval with a controlled writer and source. The summary records outstanding conditions and its basis. The tool checks current approval and task revision. Inject the same bad summary again. The model may still suggest the wrong action, but submission is denied. Then supply an approval from the authorized service that is current and covers the requested amount. The check should pass.
 
