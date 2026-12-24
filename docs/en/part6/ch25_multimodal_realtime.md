@@ -2,17 +2,29 @@
 
 ## Abstract
 
-When an agent simultaneously ingests text, speech, camera frames, uploaded files, and external sensor readings, encoding overhead, network jitter, and incremental transcript revisions violate the assumption that what occurs earlier arrives earlier. These timing inversions cause spoken references to bind to stale frames, brief backchannel cues to trigger false interruptions, delayed drafts to overwrite finalized text, and expired sensor readings to drive automated writes. Starting from a temporal-misalignment scenario in multimodal expense inspection, this chapter defines `mm-event-v1`, a unified event contract spanning five modalities, and develops a dual-clock skew and transit-delay decomposition, a bounded jitter reordering window, monotonic version fencing, and freshness guards. It then compares cascaded real-time pipelines with full-duplex end-to-end pipelines and specifies a six-state turn-taking state machine incorporating semantic endpoint detection, adaptive interruption routing, and controlled degradation. Finally, a controlled discrete-event simulation of 20 cases across five common misalignment categories quantifies the trade-offs among temporal alignment, turn accuracy, degradation resilience, and coordination latency, states the evidence boundary separating simulated timestamps from live hardware media pipelines, and outlines architecture selection, verification scenarios, and operational diagnostics for deployed services.
+Multimodal coordination asks whether observations from different sources describe the same interaction. This chapter distinguishes temporal alignment, semantic binding and eligibility to act. Clock skew, network jitter and incremental revisions motivate a common event contract and a six-state turn model for receipt inspection. Twenty discrete-event simulations compare reference resolution, interruption, degradation and latency within the limits of timestamp-based evidence.
 
 ## Keywords
 
 Multimodal interaction · Real-time coordination · Dual-clock alignment · Jitter buffer · Version fencing · Semantic endpoint detection · Adaptive interruption · Coreference resolution · Graceful degradation
 
-Before reading this chapter, familiarity with [perception and environment interaction in Chapter 21](../part5/ch21_perception_environment.md), [session state and event logs in Chapter 23](ch23_sessions_events_state.md), and [streaming buffers and out-of-band cancellation in Chapter 24](ch24_streaming_interrupts.md) is helpful. This chapter first derives multimodal timing and coordination mechanisms, then presents a minimal coordinator implemented with the Python standard library alongside a 20-case synthetic misalignment comparison, and concludes with deployment choices and diagnostic workflows for live real-time services.
+[perception and environment interaction in Chapter 21](../part5/ch21_perception_environment.md), [session state and event logs in Chapter 23](ch23_sessions_events_state.md), and [streaming buffers and out-of-band cancellation in Chapter 24](ch24_streaming_interrupts.md) jointly determine when multimodal evidence can inform a decision.
 
-## 25.1 From multimodal inputs to temporal misalignment
+## 25.1 Temporal and semantic alignment of multimodal evidence
 
-### 25.1.1 How a visual frame arriving 70 ms late triggers a misjudgment
+### 25.1.1 Where fusion takes place
+
+Modalities can interact at the level of features, candidate interpretations or decisions. Joint encoding can exploit fine-grained relations between vocal emphasis and gesture, but requires comparable timing relationships during training and operation. Combining candidate objects after separate recognition preserves provenance and revisions. Exchanging only final decisions reduces communication, at the cost of discarding alternatives that another modality might have disambiguated.
+
+Later fusion also changes data exposure. A device can transmit locally recognized object identifiers and validity intervals without retaining complete recordings or images centrally. Subsequent reviewers then lose the ability to reinterpret the raw signal. Choosing a retention granularity depends on which disputes must be reviewable and how long the underlying data may be held.
+
+### 25.1.2 Timing uncertainty and reference resolution
+
+Calibration leaves residual uncertainty. If two event estimates each carry an uncertainty of plus or minus 15 milliseconds and their centers are 20 milliseconds apart, their intervals overlap. The timestamps alone cannot establish precedence. Under these bounds, separation must exceed 30 milliseconds to guarantee strict order. Waiting for late arrivals can recover missing observations without reducing calibration error.
+
+Temporal proximity generates candidates. An object may have been selected before speech began or replaced after speech ended. Binding a reference to an object identifier and selection interval makes the interpretation testable after a refresh. When two objects remain eligible, an external write warrants preserving the ambiguity and requesting confirmation.
+
+### 25.1.3 How a visual frame arriving 70 ms late triggers a misjudgment
 
 The following constructed scenario illustrates multimodal temporal misalignment and does not correspond to a real corporate incident. An enterprise expense-reimbursement and compliance-inspection assistant receives speech audio, camera video, uploaded policy documents, and field sensor readings from a mobile terminal. An employee holds up a phone to inspect paper receipts, panning the camera while speaking with the agent. The first version of the coordination gateway merges inputs in arrival order: when speech ends, it grabs the most recently received visual frame in memory for model inference; during playback, any microphone energy spike above a fixed threshold immediately interrupts the current utterance.
 
@@ -20,7 +32,7 @@ Inspecting two receipts in succession exposes three concurrent failures under th
 
 As Oviatt noted in multimodal interaction research, parallel input streams can depend on one another, and their relative timing shapes how a system interprets them [6](#ref-25-6). When a user says “this one,” speech and video travel over separate paths, so network arrival order can diverge from physical capture order. Placing all five input streams on a shared timeline of physical capture timestamps and coordinator receive timestamps exposes three structural flaws. First, the gateway treats network arrival order as physical causal order, allowing an earlier-arriving stale frame to mask a slower-moving new frame. Second, incremental speech transcription and asynchronous document parsing lack monotonic version fencing, permitting delayed drafts or outdated file outputs to overwrite finalized state. Third, the system neither separates brief backchannel feedback from genuine barge-in during overlapping speech nor enters an explicit degraded state when packets drop, video stalls, or sensor readings expire.
 
-### 25.1.2 Responsibilities of perception, flow control, and multimodal coordination
+### 25.1.4 Responsibilities of perception, flow control, and multimodal coordination
 
 Within the architectural layers of this book, [Chapter 21](../part5/ch21_perception_environment.md) examines the observation–action loop between an agent and a software interface, simulator, or embodied environment; [Chapter 23](ch23_sessions_events_state.md) establishes durable session event logs, state versions, and checkpoint recovery contracts; and [Chapter 24](ch24_streaming_interrupts.md) defines high/low buffer watermarks, output generation fencing (`generation_id`), and an out-of-band cancellation bus for single and mixed audio–text streams. This chapter sits above streaming transport and below business planning and tool execution, addressing three upstream coordination questions: how heterogeneous inputs align onto a common time base and commit to a single shared state version; how the system determines when a user turn ends or when incoming activity constitutes a genuine interruption; and how the system maintains session continuity and write safety visibly when one modality degrades or fails. Neural network training for speech recognition, speech synthesis, or visual encoders lies outside the scope of this chapter.
 
@@ -73,7 +85,7 @@ $$
 
 For every event admitted on time ($d_{\mathrm{net}}(e) \le W_{\mathrm{jit}}$), inbound transit delay plus buffer hold time equals $d_{\mathrm{net}}(e) + L_{\mathrm{hold}}(e) = W_{\mathrm{jit}}$. Widening $W_{\mathrm{jit}}$ monotonically lowers $P_{\mathrm{late}}$ and reduces missed cross-modal alignments, while linearly delaying the release of every normally arriving frame up to $W_{\mathrm{jit}}$. Narrowing $W_{\mathrm{jit}}$ shortens initial response time at the cost of dropping visual frames caught in tail jitter. Interactive voice–vision systems commonly configure $W_{\mathrm{jit}}$ between `60` and `150 ms`, adjusting it gently from smoothed jitter estimates under a hard upper bound that prevents unbounded buffer growth.
 
-**Example 25.1. How the jitter reordering window and uncalibrated clock skew alter coreference.** Continuing the receipt sequence from Sect. 25.1.1: `frame-v1` is captured at `et=1000 ms` and arrives at `rt=1020 ms` ($d_{\mathrm{net}}=20\text{ ms}$); `frame-v2` is captured at `et=1380 ms` and arrives at `rt=1510 ms` ($d_{\mathrm{net}}=130\text{ ms}$); speech event `a1` occurs at `et=1400 ms` and arrives at `rt=1440 ms` ($d_{\mathrm{net}}=40\text{ ms}$). Assume clocks are calibrated ($\Delta_{\mathrm{skew}}=0$):
+**Example 25.1. How the jitter reordering window and uncalibrated clock skew alter coreference.** Continuing the receipt sequence from Sect. 25.1.3: `frame-v1` is captured at `et=1000 ms` and arrives at `rt=1020 ms` ($d_{\mathrm{net}}=20\text{ ms}$); `frame-v2` is captured at `et=1380 ms` and arrives at `rt=1510 ms` ($d_{\mathrm{net}}=130\text{ ms}$); speech event `a1` occurs at `et=1400 ms` and arrives at `rt=1440 ms` ($d_{\mathrm{net}}=40\text{ ms}$). Assume clocks are calibrated ($\Delta_{\mathrm{skew}}=0$):
 
 - Under a narrow window $W_{\mathrm{jit}} = 80\text{ ms}$, `a1` waits only $L_{\mathrm{hold}}(a_1) = 80 - 40 = 40\text{ ms}$ and is released for fusion at `1480 ms`. Because `frame-v2` has not yet arrived, only the old frame `frame-v1` is visible. When `frame-v2` reaches the coordinator at `1510 ms`, its $d_{\mathrm{net}} = 130\text{ ms} > 80\text{ ms}$ triggers a late drop, resulting in either misbinding to the old receipt or a forced clarification request.
 - Under $W_{\mathrm{jit}} = 150\text{ ms}$, `frame-v2` arrives at `1510 ms` satisfying $130\text{ ms} \le 150\text{ ms}$, is admitted, waits `20 ms`, and commits to state at `1530 ms`. Meanwhile `a1` waits `110 ms` and releases at `1550 ms`. Both frames are now present, and `a1` resolves accurately to `frame-v2` by turn identity and smallest event-time separation $|1380 - 1400| = 20\text{ ms}$.
@@ -107,7 +119,6 @@ Listing 25.1 presents a minimal multimodal coordinator using only the Python 3.1
 ```python
 from dataclasses import dataclass
 
-
 @dataclass(frozen=True)
 class MMEvent:
     event_id: str
@@ -124,7 +135,6 @@ class MMEvent:
     @property
     def calibrated_et(self) -> int:
         return self.event_time_ms + self.clock_skew_ms
-
 
 class MultimodalCoordinator:
     def __init__(
@@ -192,7 +202,6 @@ class MultimodalCoordinator:
         best = min(candidates, key=lambda v: abs(v.calibrated_et - speech.calibrated_et))
         return best.object_id
 
-
 def demonstrate() -> None:
     # 1. Dual-clock reordering and skew calibration: camera runs 200 ms fast (skew=-200);
     #    frame-v2 arrives 70 ms after the speech event.
@@ -227,7 +236,6 @@ def demonstrate() -> None:
     # 4. Sensor freshness guard: physical capture age of 4200 ms (>2000 ms) is rejected at ingress.
     stale_sensor = MMEvent("sn19", "sensor", "t5", "temp-0", 15000, 19200, 1, True, "temp-4.2C")
     assert not coord.ingest(stale_sensor) and coord.stale_rejects == ["sn19"]
-
 
 if __name__ == "__main__":
     demonstrate()
@@ -419,6 +427,8 @@ Production incidents in multimodal services typically present compound symptoms;
 When triaging live faults, verify the time base and state guards before widening the jitter buffer or complicating prompts. If a class of mobile endpoints runs `400 ms` ahead of coordinator time, stretching $W_{\mathrm{jit}}$ to `500 ms` slows interaction for every healthy user without fixing the cross-device timeline inversion. Assigning each operational signal to a concrete clock, buffer, version, or turn layer keeps multimodal real-time behavior predictable under variable networks and hardware.
 
 Multiple members reaching unanimous agreement on the same visual frame can still rely on a single stale observation. For instance, two agents may both read “pending approval” from a screenshot even though the backend service canceled the request moments after capture. Systems must record frame capture time, coordinator receive time, and the final state verification prior to action separately; adding more votes never narrows that gap. [Chapter 20](../part5/ch20_collective_reasoning.md) examines correlation among judgments, and [Chapter 21](../part5/ch21_perception_environment.md) examines re-observation after environment changes.
+
+Holding capture times fixed while varying arrival order tests the reordering window. Holding arrival order fixed while varying calibration bias tests the common time base. If neither change matters but substituting an object identifier changes the outcome, semantic binding or revision checks deserve closer scrutiny.
 
 ## Chapter summary
 
