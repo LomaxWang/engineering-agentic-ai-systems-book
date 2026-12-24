@@ -138,7 +138,7 @@ $$
 
 ### 24.3.3 最小可运行实现：水位背压、带外打断与代次围栏
 
-代码清单24-1使用 Python 3.11+ 标准库构造了一个自包含的有界可打断流管道，集中验证四项核心机制：高低水位滞回背压、背压等待期间的带外取消唤醒、旧代次队列清空与重复取消幂等，以及未闭合工具参数门控与迟到回调的代次围栏拦截。
+代码清单24-1将范围限定在一个会话、一个事件循环和一对生产者与消费者。队列传送文本，另一路接收已经授权的只读政策查询结果。协议适配器负责关联请求、拼接消息并在收到结束事件后设置 `final`。即使某个前缀恰好可以解析成 JSON，接收端也要等待结束事件，再检查字段、取值范围和代次。示例不发起工具调用。
 
 ```python
 import asyncio
@@ -150,12 +150,13 @@ import json
 class Chunk:
     generation_id: int
     seq: int
-    channel: str  # "text" | "tool_delta"
     payload: str
 
 
 class BoundedInterruptibleStream:
     def __init__(self, cap: int = 16, high: int = 12, low: int = 4) -> None:
+        if not 0 < low < high <= cap:
+            raise ValueError("expected 0 < low < high <= cap")
         self.queue: asyncio.Queue[Chunk] = asyncio.Queue(maxsize=cap)
         self.high, self.low = high, low
         self.active_gen = 1
@@ -165,9 +166,8 @@ class BoundedInterruptibleStream:
         self.paused = False
         self.bp_pauses = self.bp_resumes = 0
         self.flushed = 0
-        self.active_context: list[str] = []
-        self.audit_rejected: list[tuple[int, str]] = []
-        self.executed_tools: list[dict] = []
+        self.accepted_results: list[dict] = []
+        self.stale_count = 0
 
     async def push(self, chunk: Chunk) -> bool:
         if chunk.generation_id != self.active_gen:
@@ -180,19 +180,21 @@ class BoundedInterruptibleStream:
         if self.paused:
             wait_bp = asyncio.create_task(self.bp_allow.wait())
             wait_cancel = asyncio.create_task(gen_cancel.wait())
-            _, pending = await asyncio.wait(
-                {wait_bp, wait_cancel}, return_when=asyncio.FIRST_COMPLETED
-            )
-            for task in pending:
-                task.cancel()
-            await asyncio.gather(*pending, return_exceptions=True)
+            tasks = (wait_bp, wait_cancel)
+            try:
+                await asyncio.wait(tasks, return_when=asyncio.FIRST_COMPLETED)
+            finally:
+                for task in tasks:
+                    task.cancel()
+                await asyncio.gather(*tasks, return_exceptions=True)
             if chunk.generation_id != self.active_gen or gen_cancel.is_set():
                 return False
-        await self.queue.put(chunk)
+        self.queue.put_nowait(chunk)
         return True
 
     async def pull(self) -> Chunk:
         chunk = await self.queue.get()
+        self.queue.task_done()  # Queue tracks handoff only.
         if self.paused and self.queue.qsize() <= self.low:
             self.paused = False
             self.bp_resumes += 1
@@ -201,68 +203,80 @@ class BoundedInterruptibleStream:
 
     def interrupt(self, target_gen: int) -> bool:
         if target_gen != self.active_gen:
-            return False  # 针对过期代次的重复取消保持幂等
+            return False
         old_cancel = self.cancel_event
         self.active_gen += 1
         self.cancel_event = asyncio.Event()
         old_cancel.set()
-        while True:
-            try:
-                stale = self.queue.get_nowait()
-            except asyncio.QueueEmpty:
-                break
-            if stale.generation_id != self.active_gen:
-                self.flushed += 1
+        self.accepted_results.clear()
+        while not self.queue.empty():
+            self.queue.get_nowait()
+            self.queue.task_done()
+            self.flushed += 1
         self.paused = False
         self.bp_allow.set()
         return True
 
-    def admit_tool_callback(self, gen_id: int, raw_json: str) -> bool:
-        if gen_id != self.active_gen:
-            self.audit_rejected.append((gen_id, raw_json))
+    def admit_result(self, gen: int, raw: str, *, final: bool) -> bool:
+        if gen != self.active_gen:
+            self.stale_count += 1
+            return False
+        if not final:
             return False
         try:
-            parsed = json.loads(raw_json)
+            data = json.loads(raw)
         except json.JSONDecodeError:
-            return False  # 未闭合工具参数禁止进入执行器
-        self.executed_tools.append(parsed)
-        self.active_context.append(raw_json)
+            return False
+        if not isinstance(data, dict) or set(data) != {"policy", "limit"}:
+            return False
+        if data["policy"] not in ("domestic", "overseas"):
+            return False
+        if type(data["limit"]) is not int or data["limit"] <= 0:
+            return False
+        self.accepted_results.append(data)
         return True
 
 
 async def demonstrate() -> None:
     stream = BoundedInterruptibleStream(cap=16, high=12, low=4)
-    # 1. 验证高水位暂停与低水位恢复的滞回背压
+
     for seq in range(12):
-        assert await stream.push(Chunk(1, seq, "text", f"tok-{seq}"))
-    blocked_1 = asyncio.create_task(stream.push(Chunk(1, 12, "text", "tok-12")))
+        ok = await stream.push(Chunk(1, seq, f"tok-{seq}"))
+        assert ok
+    blocked_1 = asyncio.create_task(stream.push(Chunk(1, 12, "tok-12")))
     await asyncio.sleep(0)
     assert stream.paused and stream.bp_pauses == 1
     for _ in range(8):
         await stream.pull()
-    assert await blocked_1 is True
+    resumed = await blocked_1
+    assert resumed
     assert not stream.paused and stream.bp_resumes == 1 and stream.queue.qsize() == 5
 
-    # 2. 验证未闭合工具 JSON 碎片不得触发执行
-    assert stream.admit_tool_callback(1, '{"op":"create_ticket","amount":') is False
-    assert len(stream.executed_tools) == 0
+    result = '{"policy":"overseas","limit":2200}'
+    assert not stream.admit_result(1, result, final=False)
+    assert not stream.admit_result(1, result[:-1], final=True)
+    assert not stream.admit_result(1, '{"policy":"domestic","limit":true}', final=True)
+    assert stream.admit_result(1, result, final=True)
 
-    # 3. 再次填满至高水位并测试带外打断：唤醒背压等待 + 清队列 + 幂等重复取消
     for seq in range(13, 20):
-        assert await stream.push(Chunk(1, seq, "text", f"tok-{seq}"))
-    blocked_2 = asyncio.create_task(stream.push(Chunk(1, 20, "text", "tok-20")))
+        ok = await stream.push(Chunk(1, seq, f"tok-{seq}"))
+        assert ok
+    blocked_2 = asyncio.create_task(stream.push(Chunk(1, 20, "tok-20")))
     await asyncio.sleep(0)
     assert stream.paused and stream.bp_pauses == 2
-    assert stream.interrupt(target_gen=1) is True
-    assert await blocked_2 is False
+    interrupted = stream.interrupt(target_gen=1)
+    assert interrupted
+    accepted = await blocked_2
+    assert not accepted
     assert stream.active_gen == 2 and stream.flushed == 12 and stream.queue.empty()
     assert stream.interrupt(target_gen=1) is False and stream.active_gen == 2
 
-    # 4. 验证代次围栏拦截旧轮次迟到工具回调，放行新轮次合法回调
-    assert stream.admit_tool_callback(1, '{"policy":"overseas","limit":2200}') is False
-    assert len(stream.audit_rejected) == 1 and len(stream.active_context) == 0
-    assert stream.admit_tool_callback(2, '{"policy":"domestic","limit":600}') is True
-    assert len(stream.executed_tools) == 1 and len(stream.active_context) == 1
+    assert not stream.accepted_results
+    assert not stream.admit_result(1, result, final=True)
+    assert stream.stale_count == 1
+    current = '{"policy":"domestic","limit":600}'
+    assert stream.admit_result(2, current, final=True)
+    assert stream.accepted_results == [json.loads(current)]
 
 
 if __name__ == "__main__":
@@ -271,9 +285,9 @@ if __name__ == "__main__":
 
 *代码清单24-1　高低水位滞回背压、带外取消唤醒、队列清空与代次围栏的最小异步实现（Python 3.11+ 标准库）。*
 
-代码清单24-1有两处容易在工程实现中疏漏的细节。其一，在 `push()` 处于背压暂停态时，协程同时等待 `bp_allow` 与当前代次对应的 `gen_cancel` 事件；若仅等待 `bp_allow`，高水位饱和状态下触发取消会造成生产者长期悬挂或错误入队。其二，`interrupt()` 先保存旧 `cancel_event`、递增 `active_gen` 并替换为新事件，再调用 `old_cancel.set()`，使旧代次等待者被立即唤醒退出，同时不干扰紧随其后启动的新代次 `active_gen = 2`。
+队列达到 12 帧后，下一次写入暂停。取走 8 帧后，深度降至 4，等待中的写入恢复，深度回到 5。第二次达到高水位时，打断使旧写入返回失败，并清除 12 帧和本轮已接收的查询结果。旧协程恢复时可能同时观察到水位放行和取消，因此必须再次检查代次。单生产者在检查与入队之间不让出事件循环，多生产者则需要协调容量预留。
 
-该示例刻意保持单进程内存级最小范围，用来验证缓冲水位与代次状态机不变量，不包含真实网络套接字中断（例如通过 `SHUT_RDWR` 唤醒阻塞读取）、硬件音频直接内存访问（DMA）在途帧，也不替代持久化外部写操作账本。真实网络流式断流与跨进程清理边界将在第24.5节和第24.6节继续分析。
+出队只意味着移交。消费者若在渲染前等待过其他操作，还须在提交点重新核对代次。等待空队列的消费者可跨轮次复用，关闭会话时由调用方取消。这里清除的是临时上下文，外部写操作的持久化回执另行保存。清单中的断言需在未开启 Python 优化的模式下运行，不能据此推断网络断流或设备静默所需的时间。
 
 ### 24.3.4 四类高频竞态与不可撤回边界
 
@@ -296,30 +310,28 @@ if __name__ == "__main__":
 
 ### 24.4.1 从用户物理起点出发的五时间点模型
 
-在流式系统评测中，一个常见口径错误是将内存中 `cancel_token.set()` 的函数返回时间报告为“打断延迟”。这类指标通常低于 1 ms，却完全忽略了输入感知、控制传播、上游停产以及中间缓冲排空耗时，与用户耳朵实际听到的静默时刻相差一到两个数量级。呼应[第22章](ch22_orchestration_runtime.md)对取消阶段的分段计量，本章采用五个可独立记录的时间点分解整条流式打断链路（图24.2）：
+一次 `cancel_token.set()` 调用的耗时只描述进程内的通知成本。要定位停止后的残留输出，必须区分输入检测、控制处理、资源释放和呈现。图24.2给出一种可能的顺序。
 
-- **$t_0$（用户物理起点）**：用户按下停止键或开口有效插话的起点时刻；
-- **$t_1$（入口感知时刻）**：前端事件处理器或语音端点检测（VAD）识别出打断意图的时刻；
-- **$t_2$（控制到位时刻）**：带外取消信号抵达上游生产者与各级缓冲，完成活跃代次递增与队列清空的时刻；
-- **$t_3$（上游停产时刻）**：模型流或工具生产者退出并释放网络连接与执行槽句柄的时刻；
-- **$t_4$（可见停止时刻）**：界面或播放端呈现最后一个旧片段的时刻，即用户主观感知彻底停止的时刻。
+- $t_0$ 为按键或有效插话的起点。若测试直接注入停止事件，应标明这一代理起点，所得延迟不含真实输入检测成本。
+- $t_1$ 为入口识别打断的时刻。
+- $t_2$ 为指定控制处理器收到停止指令的时刻。仅修改界面时只能记录本地处理，未收到指令的上游没有对应时间戳。各级清空完成时间另记。
+- $t_3$ 为所观察的生产任务退出的时刻。客户端读流退出不能证明服务端推理结束。
+- $t_4$ 为观测窗口内旧输出最后一次呈现结束的时刻。若确认打断后没有旧输出，取 $t_4=t_0$。若观测结束时仍在播放，只能给出延迟下界。
 
-在同一时钟域下，控制传播延迟 $T_{\mathrm{ctrl}}$、上游停产延迟 $T_{\mathrm{prod}}$ 与端到端可见停止延迟 $T_{\mathrm{vis}}$ 满足如下分解关系：
+在同一时钟域内，三个区间共享起点。生产任务可能在控制到达前自然结束，播放也可能在生产任务退出前停止。
 
 $$
 \begin{aligned}
-T_{\mathrm{ctrl}} &= t_2 - t_0 = (t_1 - t_0) + (t_2 - t_1), \\
-T_{\mathrm{prod}} &= t_3 - t_0 = T_{\mathrm{ctrl}} + (t_3 - t_2), \\
-T_{\mathrm{vis}}  &= t_4 - t_0 =
-\begin{cases}
-T_{\mathrm{ctrl}} + \tau_{\mathrm{in\text{-}flight}}, & \text{启用带外清空与代次围栏（}\tau_{\mathrm{in\text{-}flight}} \le \tau_c\text{）}, \\
-\max\!\Big((t_1 - t_0) + Q_{\mathrm{rem}}\,\tau_c,\; t_{\mathrm{late}} - t_0\Big), & \text{未清空缓冲且缺代次围栏}.
-\end{cases}
+T_{\mathrm{ctrl}} &= t_2-t_0=(t_1-t_0)+(t_2-t_1), \\
+T_{\mathrm{prod}} &= t_3-t_0, \\
+T_{\mathrm{vis}} &= t_4-t_0.
 \end{aligned}
 \tag{24.4}
 $$
 
-式（24.4）中，$\tau_{\mathrm{in\text{-}flight}}$ 表示 $t_2$ 时刻已经进入播放端或声卡硬件缓冲的最后 1 帧在途剩余耗时；$Q_{\mathrm{rem}}$ 为未清空情形下消费者仍需逐帧排空的残余帧数（若上游未停产，还包含停止后继续新产出的帧）；$t_{\mathrm{late}}$ 表示无代次围栏时迟到工具回调混入呈现端并被渲染的时刻。跨客户端与服务端采集时，两端系统时钟可能存在偏移，因此分布式环境中应分别记录客户端区间与服务端区间，或使用单调时钟换算各段增量后再汇总，避免直接相减两台主机的挂钟时间。
+式（24.4）定义测量区间。预测残留时间还要知道播放端的工作方式。设 $t_1$ 恰逢帧边界，队列中有 $Q$ 帧，此后无新到达，且以固定周期连续播放。自然排空时，$T_{\mathrm{vis}}=(t_1-t_0)+Q\tau_c$（$Q>0$）。若在 $t_f$ 完成清空和围栏切换，设备仍有 $d$ 秒旧音频连续播放，则 $T_{\mathrm{vis}}=(t_f-t_0)+d$。只有清空与控制到达同时发生时才能用 $t_2$ 代替 $t_f$。单帧在途的模拟假设给出 $d\leq\tau_c$，真实设备可能预存多帧。
+
+迟到回调只有产生额外呈现时才会延长可见停止时间，此时取各通道最后呈现结束时刻的最大值。未呈现的错误写入仍计为上下文泄露。跨主机测量应分别报告本地单调时钟区间，估计单向传输时间还需校准时钟并报告误差。各段的 P95 通常不能相加得到端到端 P95。
 
 ![用户打断传播五时间点分解与迟到结果隔离](../../images/ch24/fig-24-02-interrupt-propagation-timeline.svg)
 
@@ -329,14 +341,11 @@ $$
 
 ### 24.4.2 算例：满水位背压与迟到回调下的延迟核算
 
-**例24-2：满水位背压与迟到回调并存时的五时间点分解。** 考虑以下两组典型边界参数，检验式（24.4）中不同策略的耗时差异：
+**例24-2：同一积压下的两种停止路径。** 设入口在打断后 10 ms 识别信号，此时正要开始播放 16 帧积压中的第一帧，每帧 35 ms，后续没有新增帧。仅传播取消时，控制再经 18 ms 到达，生产者再过 8 ms 退出。于是控制延迟为 28 ms，生产者退出延迟为 36 ms，播放却要到 $10+16\times35=570$ ms 才结束。
 
-1. **满水位背压情形**：设用户于 $t_0 = 210$ ms 触发停止，入口感知耗时 $t_1 - t_0 = 10$ ms，此时容量为 16 帧的缓冲处于饱和状态（$Q = 16$），消费者按 $\tau_c = 35$ ms/帧播报，上游单帧间隔为 8 ms。
-   - 采用**仅传播取消（不清队列）**：控制信号受背压排队牵连，$t_2 - t_1 = 18$ ms，故 $T_{\mathrm{ctrl}} = 28$ ms；上游在 8 ms 检查点退出，$T_{\mathrm{prod}} = 36$ ms。然而已积压的 16 帧未经清空，逐帧排空使 $T_{\mathrm{vis}} = 10 + 16 \times 35 = 570$ ms。
-   - 采用**带外取消加代次围栏及清队列**：带外总线绕过饱和数据队列，$t_2 - t_1 = 5$ ms，故 $T_{\mathrm{ctrl}} = 15$ ms，上游提前中断退出使 $T_{\mathrm{prod}} = 19$ ms；缓冲内 15 帧待播旧片被立即清空，仅允许 1 帧已在硬件 DMA 中的在途片段完成残余播放（按在途上限 6 ms 计），最终 $T_{\mathrm{vis}} = 15 + 6 = 21$ ms。
-2. **叠加迟到工具回调情形**：设队列仅积压 4 帧（$\tau_c = 24$ ms），但旧轮次异步查询工具在 $t_0 + 95$ ms 才返回。即使队列中 4 帧被清空，若回调入口未启用式（24.3）的代次围栏，该迟到结果仍会在 $t_0 + 95$ ms 之后越界写入新轮次，造成二次污染；启用代次围栏后，回调携带的旧代次与当前活跃代次不匹配，被常数时间拦截并转入审计日志，新轮次保持零污染。
+若带外控制在识别后 5 ms 到达并同步清空待播的 15 帧，生产者再过 4 ms 退出，则两项延迟分别为 15 ms 和 19 ms。已经播放 5 ms 的首帧仍余 30 ms，因此最后的旧音频在打断后 **45 ms** 结束。若改用残留只有 6 ms 的设备或帧相位，才得到 $15+6=21$ ms。表24.4中的模拟统计不能作为所有 35 ms 帧设备的延迟上限。
 
-该算例表明，上游读流停止速度 $T_{\mathrm{prod}}$ 与用户体验停止速度 $T_{\mathrm{vis}}$ 属于两个不同维度的目标：仅优化前者而忽视中间队列清空和代次过滤，用户仍会在满水位或慢工具场景下承受数百毫秒的残留输出与跨轮次串味。
+假设查询结果在打断后 95 ms 返回。若结果只写入新轮次而未呈现，播放停止时间不变，泄露计数却增加一次。若系统按代次拒绝该结果，则两项指标均不受影响。可见停止与上下文隔离需要独立验收。
 
 ## 24.5 三层递进对照实验与证据边界
 
@@ -380,7 +389,7 @@ $$
 
 **图24.3**　三组对照下的端到端可见打断延迟分布（由第24.5.1节 120 条离散事件模拟日志生成）。虚线标出 60 ms 交互验收门槛；仅传播取消虽停止了上游生产，但未清队列与缺代次过滤导致可见停止 P95 仍达 570.0 ms；完整方案将全部 40 例压低至 21.0 ms 以内且零泄露。图为本书原创数据驱动 SVG。
 
-表24.4验证了第24.4.2节的理论分解。第二组 `cancel_propagation_only` 将上游停产延迟 P95 从 290.0 ms 降至 36.0 ms，并实现 100.0% 资源释放，但在 40 项用例中仅通过 2 例（即队列最浅的 `C24-05` 与 `C24-10`，可见停止分别为 50.0 ms 与 52.0 ms）。其余 38 例失败源于三处缺口：第一，未清空的 299 个积压旧帧继续排空，在满水位背压用例中把可见停止 P95 推高到 570.0 ms；第二，缺少代次围栏使全部 14 次含迟到工具返回的用例（7 例单纯迟到回调、5 例提交后取消与 2 例新轮次抢占）全部发生跨轮次泄露；第三，在 5 例重复取消用例（`C24-26` 至 `C24-30`）中，相隔 12 ms 到达的第二条取消指令因未绑定目标代次而误杀已启动的新代次（`duplicate_cancel_idempotent = false`）。
+表24.4显示，停产与停止呈现的延迟可以相差很大。第二组 `cancel_propagation_only` 将上游停产延迟 P95 从 290.0 ms 降至 36.0 ms，并实现 100.0% 资源释放，但在 40 项用例中仅通过 2 例（即队列最浅的 `C24-05` 与 `C24-10`，可见停止分别为 50.0 ms 与 52.0 ms）。其余 38 例失败源于三处缺口：第一，未清空的 299 个积压旧帧继续排空，在满水位背压用例中把可见停止 P95 推高到 570.0 ms；第二，缺少代次围栏使全部 14 次含迟到工具返回的用例（7 例单纯迟到回调、5 例提交后取消与 2 例新轮次抢占）全部发生跨轮次泄露；第三，在 5 例重复取消用例（`C24-26` 至 `C24-30`）中，相隔 12 ms 到达的第二条取消指令因未绑定目标代次而误杀已启动的新代次（`duplicate_cancel_idempotent = false`）。
 
 完整方案 `cancel_plus_gen_and_flush` 主动清空或拦截了 262 项过期数据，将可见停止 P95 收敛至 21.0 ms（最大值 21.0 ms），40/40 用例全部达标，迟到回调泄露归零。其中保留渲染的 37 帧来自 37 例非取消—完成竞态中各自至多 1 帧已在途的硬件 DMA 帧。与此同时，完整方案如实暴露了一项工程取舍：在 `C24-36` 至 `C24-38` 共 3 例取消—完成竞态中，上游在 $t_0 + 4.0$ ms 自然结束，带外清空仍各自丢弃了缓冲中尚未呈现的尾部 3 帧，形成 3 例有效尾部损失。对交互式语音与流式界面而言，在用户已明确发出停止后优先保证迅速静默并透明记录尾部损失，通常优于违背用户意图继续播完旧回复。此外，全部三组在 5 例提交后取消场景中均保持 5/5 已提交外部副作用记录完整，不因流取消篡改历史事实。
 
@@ -413,9 +422,9 @@ $$
 | 旧片段继续渲染 / 主动清空丢弃（总片数） | 357 / 0 | 33 / 0 | 5 / 34 |
 | 迟到异步回调泄露次数 | 5 / 5 | 5 / 5 | 0 / 5 |
 
-两组墙钟实测与离散事件模拟呈现一致的结构性规律，并补充了真实异步与网络环境中的关键细节。在本地回环 HTTP SSE 中，所有 36 次运行均通过 JSON 闭合检查零误执行半截工具碎片。`ui_only_stop` 因上游未停止而持续向队列推送，累计触发 23 次高水位背压暂停，可见停止 P95 达到 618.69 ms；而两种启用取消的策略在第 120 ms 打断时尚未越过高水位 12（此时已跳过思考与未闭合工具帧），因此未触发背压暂停。即便如此，`cancel_propagation_only` 在 0.63 ms 内关闭上游连接后，仍因排空队列中的 94 帧使可见停止 P95 停留在 187.47 ms，并发生 12/12 迟到回调泄露；完整方案立即清空 84 帧积压、仅留每轮 1 帧在途消费，将可见停止 P95 压低至 8.51 ms（最大值 8.56 ms）且零泄露。
+两组墙钟实测与离散事件模拟呈现一致的结构性规律，并补充了真实异步与网络环境中的关键细节。在本地回环 HTTP SSE 中，所有 36 次运行均通过 JSON 闭合检查零误执行半截工具碎片。`ui_only_stop` 因上游未停止而持续向队列推送，累计触发 23 次高水位背压暂停，可见停止 P95 达到 618.69 ms；而两种启用取消的策略在第 120 ms 打断时尚未越过高水位 12（此时已跳过思考与未闭合工具帧），因此未触发背压暂停。即便如此，`cancel_propagation_only` 的上游停产延迟 P95 为 0.63 ms，仍累计呈现 94 帧旧数据，可见停止 P95 达到 187.47 ms，并发生 12/12 迟到回调泄露；完整方案立即清空 84 帧积压、仅留每轮 1 帧在途消费，将可见停止 P95 压低至 8.51 ms（最大值 8.56 ms）且零泄露。
 
-在真实公网 `gpt-6.2-astra` HTTPS SSE 实测中，速率失配与网络突发进一步放大了策略差距。`ui_only_stop` 在用户停止后又白白接收了 323 个无效模型分片，累计渲染 357 个旧分片，可见停止 P95 达到 2,414.25 ms（最大值 2,426.89 ms）。`cancel_propagation_only` 通过客户端套接字关闭在 P95 = 2.32 ms 内中止了本地读取线程与客户端接收（0 个无效后续分片），但在真实模型突发推送下，单次试验在有界队列与在途消费端共残余 17 个分片，自然排空仍将可见停止 P95 推高至 439.00 ms（单次最大 513.66 ms），且 5/5 试验全部泄露迟到回调。完整方案同步完成本地 TLS 断流、代次递增与清空 34 个积压分片，将可见停止 P95 降至 28.55 ms（P50 = 9.66 ms，最大值 29.44 ms，接近单帧 25 ms 消费下限），迟到回调泄露降至 0/5；仅有 1 个模型分片在并发断流窗口内抵达并随即被代次围栏与队列清空拦截，体现了真实并发网络 I/O 中的微秒级竞态特征。需要强调的是，表24.5中该项延迟测度的是本地读取线程退出与客户端 TLS 套接字关闭耗时，并不单独证明远端推理节点或计费系统在同一毫秒停止计算。
+在真实公网 `gpt-6.2-astra` HTTPS SSE 实测中，速率失配与网络突发进一步放大了策略差距。`ui_only_stop` 在用户停止后又接收了 323 个无效模型分片，累计渲染 357 个旧分片，可见停止 P95 达到 2,414.25 ms（最大值 2,426.89 ms）。`cancel_propagation_only` 通过客户端套接字关闭在 P95 = 2.32 ms 内中止了本地读取线程与客户端接收（0 个无效后续分片），但在真实模型突发推送下，单次试验在有界队列与在途消费端共残余 17 个分片，自然排空仍将可见停止 P95 推高至 439.00 ms（单次最大 513.66 ms），且 5/5 试验全部泄露迟到回调。完整方案同步完成本地 TLS 断流、代次递增与清空 34 个积压分片，将可见停止 P95 降至 28.55 ms（P50 = 9.66 ms，最大值 29.44 ms），迟到回调泄露降至 0/5；仅有 1 个模型分片在并发断流窗口内抵达并随即被代次围栏与队列清空拦截。需要强调的是，表24.5中该项延迟测度的是本地读取线程退出与客户端 TLS 套接字关闭耗时，并不单独证明远端推理节点或计费系统在同一毫秒停止计算。
 
 ### 24.5.4 实验口径、可复现性与证据边界
 
@@ -487,7 +496,7 @@ $$
 
 流式流水线的收益来自阶段之间的重叠。首个片段的延迟、连续输出的吞吐量与用户打断后的残留时间由不同条件决定。水位背压限制有效数据的积压，取消改变旧数据的有效性，提交边界则决定系统仍能撤回哪些结果。设备残留和外部写入需要分别测量与核对。
 
-在本章覆盖的用例中，带外取消通道、单调递增代次围栏、缓冲清理及五时间点测量共同控制了可见停止延迟与旧结果泄露。三类验证在各自限定范围内展示了取消传播、代次检查与缓冲清理的作用。离散事件模拟覆盖预设竞态，本地回环测量观察了该实现中的异步流，在线小样本则记录了特定端点下的客户端行为。它们不能证明所有服务或设备达到相同延迟，也不能证明远端推理在客户端断流时立即停止。已播放内容和已提交的远端写操作仍需单独处理。下一章将把这些流控与打断机制扩展到多模态双时钟同步与实时交互协调中。
+在本章覆盖的用例中，五时间点记录揭示了停产和停止呈现之间的差距。三类验证在各自限定范围内展示了取消传播、代次检查与缓冲清理的作用。离散事件模拟覆盖预设竞态，本地回环测量观察了该实现中的异步流，在线小样本则记录了特定端点下的客户端行为。它们不能证明所有服务或设备达到相同延迟，也不能证明远端推理在客户端断流时立即停止。已播放内容和已提交的远端写操作仍需单独处理。下一章将把这些流控与打断机制扩展到多模态双时钟同步与实时交互协调中。
 
 ## 参考文献
 
