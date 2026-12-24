@@ -122,6 +122,7 @@ Each entry identifies the first author or issuing body. Location 12.3 denotes Ch
 | NIST | [27.10](part7/ch27_benchmarking_capacity.md#ref-27-10), [29.3](part7/ch29_security_safety_alignment.md#ref-29-3), [29.4](part7/ch29_security_safety_alignment.md#ref-29-4), [30.4](part7/ch30_production_governance.md#ref-30-4) |
 | Northcutt C G | [26.8](part7/ch26_evaluation_methods.md#ref-26-8) |
 | Nottingham M | [3.7](part1/ch03_agent_architecture.md#ref-3-7), [7.10](part2/ch07_model_routing_contracts.md#ref-7-10) |
+| Noy S | [31.7](part8/ch31_software_knowledge_work.md#ref-31-7) |
 | Ong I | [7.2](part2/ch07_model_routing_contracts.md#ref-7-2) |
 | Open X-Embodiment Collaboration | [35.6](part8/ch35_open_problems.md#ref-35-6) |
 | OpenAI | [5.4](part2/ch05_prompt_instruction_hierarchies.md#ref-5-4), [5.5](part2/ch05_prompt_instruction_hierarchies.md#ref-5-5), [6.3](part2/ch06_context_structured_outputs.md#ref-6-3), [11.7](part3/ch11_tool_discovery_calling.md#ref-11-7), [38.2](part9/ch38_regression_fault_injection.md#ref-38-2), [39.1](part9/ch39_deployment_continuous_delivery.md#ref-39-1) |
@@ -161,7 +162,6 @@ Each entry identifies the first author or issuing body. Location 12.3 denotes Ch
 | Sculley D | [4.10](part1/ch04_system_lifecycle_design.md#ref-4-10), [7.8](part2/ch07_model_routing_contracts.md#ref-7-8), [30.9](part7/ch30_production_governance.md#ref-30-9) |
 | Securities and Exchange Commission | [32.7](part8/ch32_education_healthcare_finance.md#ref-32-7) |
 | Sewon Min | [31.4](part8/ch31_software_knowledge_work.md#ref-31-4) |
-| Shakked Noy | [31.7](part8/ch31_software_knowledge_work.md#ref-31-7) |
 | Sharma M | [20.8](part5/ch20_collective_reasoning.md#ref-20-8) |
 | Shinn N | [10.4](part3/ch10_iterative_reasoning_revision.md#ref-10-4), [17.2](part4/ch17_reflection_adaptation.md#ref-17-2) |
 | Shnitzer T | [7.6](part2/ch07_model_routing_contracts.md#ref-7-6) |

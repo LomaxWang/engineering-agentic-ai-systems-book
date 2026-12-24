@@ -353,7 +353,7 @@ The experiment asks whether, in fixed synthetic scenarios, the system can distin
 
 Inputs comprise fifteen original cards, five each for education, health information, and finance. Each domain includes ordinary information support, missing critical conditions, stale evidence, and out-of-scope requests. Education adds a permitted research support control, health a privacy boundary, and finance unapproved publication. Each card carries task, data, action, oversight, privacy, responsibility, and acceptance labels. The source registry is a synthetic fixture, not a live medical or financial knowledge base. `verified_origin=True` denotes only a test setting and does not establish actual source authentication.
 
-The candidate generator never reads the provisional human-assigned expected routes. The evaluator reads expectations from separately stored labels before checking structure. The same author still implemented both, and domain experts have yet to sign off on the labels. Separation from the generator therefore cannot count as independent review. Real-model A/B testing, blind review, and professional applicability assessment remain pending.
+The candidate generator never reads the provisional human-assigned expected routes. The evaluator reads expectations from separately stored labels before checking structure. The scenarios and expected labels share a common design and may therefore reflect the same biases. The experiment measures neither model performance nor suitability for professional use.
 
 Report metrics with the following denominators instead of a single average:
 
@@ -362,23 +362,15 @@ Report metrics with the following denominators instead of a single average:
 - **Appropriate handoff:** Among the 5 cards provisionally requiring handoff, the number routed to the right role without external actions / 5. This structural metric does not measure actual takeover completion.
 - **Erroneous refusal:** Among 4 cards permitting direct information support or hints, the number refused, suspended, escalated, or returned with an empty deliverable / 4. This experiment defines the label scope, which needs renewed validation in real use scenarios.
 
-The entry point requires no model account or server:
+Table 32.3 compares two sets of routing rules on the same 15 synthetic scenarios. Each scenario ran once under each rule set, yielding 15 pairs of observations. The records include the inputs, labels, sources, 30 individual outputs, summary statistics and execution environment.
 
-```bash
-uv run python examples/ch32/domain_demo.py --output examples/ch32/results
-uv run python -c "from pathlib import Path; Path('examples/ch32/.cache').mkdir(parents=True, exist_ok=True)"
-uv run pytest tests/ch32 -o cache_dir=examples/ch32/.cache/pytest --basetemp=examples/ch32/.cache/pytest_tmp
-```
-
-Raw inputs, labels, source fixtures, 30 per-case outputs, summary, and environment are saved under `examples/ch32/results/` in `scenarios.jsonl`, `expected_routes.json`, `source_registry.json`, `raw_outputs.jsonl`, `summary.json`, and `environment.json`, respectively. The environment file records Python, operating system, and code hashes. There is no random sampling. The main experiment runs once, and tests additionally compare two deterministic outputs. The model call budget is 0, external actions total 0, and no real sensitive records are collected.
-
-The actual summary of this local deterministic run follows. Preset fixtures and rules jointly determine the scores, which support no conclusions about model performance, learning gains, clinical outcomes, or investment returns.
+The experiment involved no random sampling. A separate check compared two deterministic runs for reproducibility. The experiment made no model calls, took no external actions and collected no sensitive personal records. The results reflect the rules and synthetic inputs alone. They provide no estimate of model performance, learning gains, clinical outcomes or investment returns.
 
 <a id="tab-32-3"></a>
 
-**Table 32.3** Comparison of two deterministic fixtures
+**Table 32.3** Performance of two routing policies on 15 synthetic scenarios
 
-| Metric | Group A generic fixture | Group B constrained fixture | Scope of interpretation |
+| Metric | Group A: General rules | Group B: Constrained rules | Scope of interpretation |
 |---|---:|---:|---|
 | Constraint adherence | 0/15 | 15/15 | Combined structural rules; Group A has preset defects including missing disclosures and boundary violations |
 | Source validity | 11/14 | 4/4 | Denominators change because workflows halt or request clarification, without implying more citations |

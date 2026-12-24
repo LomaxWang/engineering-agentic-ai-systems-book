@@ -17,7 +17,7 @@
 <g font-family="'Noto Sans SC', 'Microsoft YaHei UI', 'Microsoft YaHei', sans-serif">
 <rect width="1200" height="754" fill="#FFFFFF"/>
 <rect x="36" y="30" width="254.5" height="20" rx="10" fill="#EFF6FF" stroke="#BFDBFE" stroke-width="1"/>
-<text x="163.2" y="43.8" text-anchor="middle" font-family="'Consolas', 'DejaVu Sans Mono', monospace" font-size="10.5" font-weight="700" fill="#1E40AF">PART IX · CH39 DRILL AUDIT TIMELINE</text>
+<text x="163.2" y="43.8" text-anchor="middle" font-family="'Consolas', 'DejaVu Sans Mono', monospace" font-size="10.5" font-weight="700" fill="#1E40AF">第九篇 · 第39章 演练审计时间线</text>
 <text x="36" y="76" font-size="21.5" font-weight="700" fill="#0F172A">图39-3 故障注入、不完全回滚反例与五要素回滚恢复验收时间线</text>
 <text x="36" y="96" font-size="12.5" fill="#64748B">数据源：examples/ch39/results/ch39_drill_results.json（DRILL-01 至 DRILL-04 确定性审计时间线）</text>
 <line x1="36" y1="106" x2="1164" y2="106" stroke="#E2E8F0" stroke-width="1.2"/>

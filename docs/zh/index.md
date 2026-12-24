@@ -8,7 +8,7 @@
 
 *从模型交互、规划与行动，到运行时、治理和可运行工程实践的完整路线。*
 
-> 中文书稿已汇集 39 章正文，目前正在进行交叉检视和修订。
+> 中英文书稿均已收录九篇、39 章，正在进行交叉检视和修订。
 
 ## 阅读路径
 
@@ -17,6 +17,37 @@
 - **生产路径：** 第七篇至第九篇，完成评估、安全、治理、测试和部署演练。
 - **项目路径：** [第34章](part8/ch34_capstone_reference_architectures.md)比较三种架构的职责划分，[第九篇](part9/index.md)用独立实现验证运行、测试与回滚。
 
+[序言](preface.md) · [引言](reader_guide.md) · [作者信息](authors.md) · [缩略语与符号表](abbreviations.md)
+
+## 全书目录
+
+| 篇 | 章节 |
+| --- | --- |
+| [第一篇：智能体人工智能系统基础](part1/index.md) | 第1—4章 |
+| [第二篇：模型交互与推理基础](part2/index.md) | 第5—8章 |
+| [第三篇：智能体核心能力](part3/index.md) | 第9—13章 |
+| [第四篇：记忆、知识与智能体学习](part4/index.md) | 第14—17章 |
+| [第五篇：多智能体与环境交互系统](part5/index.md) | 第18—21章 |
+| [第六篇：运行时工程与交互基础设施](part6/index.md) | 第22—25章 |
+| [第七篇：评估、可信性与生产治理](part7/index.md) | 第26—30章 |
+| [第八篇：应用、综合项目与未来方向](part8/index.md) | 第31—35章 |
+| [第九篇：工程实践、可运行代码与测试](part9/index.md) | 第36—39章 |
+
+## 附录
+
+- [附录A：术语与缩略语](appendix_a_terms.md)
+- [附录B：智能体评估指标与测量方法](appendix_b_metrics.md)
+- [附录C：接口、模式与事件轨迹](appendix_c_schemas.md)
+- [附录D：部署档位与验收模板](appendix_d_deployment.md)
+- [附录E：模型、工具、提示与知识配置记录](appendix_e_config.md)
+- [附录F：安全、隐私与治理清单](appendix_f_security.md)
+- [附录G：故障诊断与恢复手册](appendix_g_failures.md)
+- [附录H：参考文献与延伸阅读](appendix_h_reading.md)
+
+## 索引与配套资源
+
+[图表目录](figures_tables.md) · [全书参考文献索引](reference_index.md) · [主题索引](topic_index.md) · [人名与机构索引](name_index.md) · [后记与版本说明](afterword.md) · [配套资源说明](asset_contract.md)
+
 ## 书稿状态
 
 | 项目 | 状态 |
@@ -24,6 +55,6 @@
 | 提案类型 | Handbook |
 | 提案目录 | 第一至第八篇，第1—35章 |
 | 当前中文稿 | 九篇、39 章，交叉检视与修订中 |
-| 英文稿 | 中文审校完成后统一翻译与审校 |
+| 英文稿 | 九篇、39 章，正在与中文稿对照审校 |
 | 提案原定提交目标 | 2026年12月30日，实际安排以主编确认信息为准 |
 | 出版信息 | [题名、作者、许可与版本](publication_metadata.md) |

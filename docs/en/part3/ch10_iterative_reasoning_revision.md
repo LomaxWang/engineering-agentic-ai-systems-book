@@ -189,7 +189,7 @@ Preserving completion facts does not guarantee that completion remains applicabl
 
 The local algorithm first identifies the set `R` of unexecuted nodes whose preconditions a new observation directly contradicts. It follows outgoing dependency edges to all unexecuted successors, forming the affected closure `S`. This conservative rule rebuilds anything that depends on an invalidated result. It can cause extra revision but prevents reuse of successors without proof of output compatibility.
 
-If traversal encounters a completed successor, simply retiring it would hide a conflict between the observation and execution history or a problem with evidence applicability. The example rejects and escalates while retaining the completion record. A more precise system could represent “executed” and “evidence revoked” separately and then plan remediation. That extension would require coordination among A, Chapter 12, and Chapter 13.
+If traversal encounters a completed successor, simply retiring it would hide a conflict between the observation and execution history or a problem with evidence applicability. The example rejects and escalates while retaining the completion record. A more precise system could represent “executed” and “evidence revoked” separately and then plan remediation.
 
 Create a new stable instance ID for each outstanding node in `S` and retire its old ID. Remap dependencies to other replaced nodes using their new IDs and preserve references to retained nodes. Then topologically sort the entire active graph again and recompute in-degrees and the ready set. Merely changing a tool name in an array can leave successors pointing to old IDs or overlook a new unmet precondition.
 
@@ -276,7 +276,7 @@ Affected-closure traversal, topological validation, and edge-set differences can
 
 LLM+P translates natural language problems into the Planning Domain Definition Language (PDDL) for a classical planner. It assumes an expert supplies a correct domain description. Omitting preconditions from the problem file can still cause failure [7](#ref-10-7). Graph validation here establishes structural consistency only. It cannot guarantee complete business semantics. ProgPrompt expresses situational constraints and recovery branches through actions, objects, and assertions. Generated assertions may miss failures, and feedback conditions differ between physical experiments and simulation [8](#ref-10-8). Structural validation must therefore be followed by safeguards before execution and acceptance checks afterward.
 
-Installing a version at runtime requires an additional condition omitted here. The checkpoint’s version must still be current, since another executor may have advanced the state. Production integration requires an expected-version comparison, atomic checkpoints, and dispatch fencing under the Chapter 23/F runtime contracts. Validation followed by assignment in a single-threaded in-memory example provides no atomic commit guarantee under concurrency.
+Installing a version at runtime requires an additional condition omitted here. The checkpoint’s version must still be current, since another executor may have advanced the state. Production integration requires an expected-version comparison, atomic checkpoints, and dispatch fencing as specified by the runtime contract in Chapter 23. Validation followed by assignment in a single-threaded in-memory example provides no atomic commit guarantee under concurrency.
 
 ## 10.4 Stalls, Drift, and Recovery
 
@@ -370,13 +370,13 @@ The primary denominator is all ten runs per strategy. Success requires entering 
 
 Duplicate side effects count additional effects after the first for the same business key. Record duplicate requests blocked by the executor separately from repeated effects. Revision counts include only successful installations, excluding observation reads. Recovery cost measures logical ticks from the last confirmed checkpoint before injection to the terminal state, including actual costs of failures and escalations. It differs from time to successful recovery. Read the remaining budget directly from the terminal ledger instead of inferring it from success rates.
 
-Each cell runs once, giving 30 main comparisons and 10 counterexamples for 40 runs. With no stochastic model or environment, repetitions test reproducibility alone. They provide no additional statistical samples or basis for model confidence intervals. The environment used Windows 10, Python 3.11.11, and PyYAML 6.0.2. The runner records the platform and SHA-256 hashes of source and inputs. Process wall_seconds helps diagnose environmental overhead and is excluded from planning speed comparisons.
+Each cell runs once, giving 30 main comparisons and 10 counterexamples for 40 runs. With no stochastic model or environment, repetitions test reproducibility alone. They provide no additional statistical samples or basis for model confidence intervals. The runner records the platform and SHA-256 hashes of source and inputs. Process wall_seconds helps diagnose environmental overhead and is excluded from planning speed comparisons.
 
 ### 10.5.3 Recorded Outputs and Recovery Ledger
 
 <a id="tab-10-2"></a>
 
-**Table 10.2** Recovery ledger (deterministic mock, local run on 2026-11-02)
+**Table 10.2** Task completion and budget consumption by strategy (time in simulated ticks)
 
 <style>
 @media screen {

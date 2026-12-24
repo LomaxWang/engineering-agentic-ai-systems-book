@@ -403,8 +403,6 @@ The metrics are defined as follows.
 
 ### 11.5.2 Tool Selection and Gateway Outcomes
 
-The run used Windows 10.0.19045, Python 3.11.11, PyYAML 6.0.2 and pytest 8.3.5.
-
 These observed counts apply only to deterministic mocks. Single-run microbenchmark timings are noisy and remain in the raw JSON. They support no claim of lower production latency.
 
 <a id="tab-11-3"></a>
@@ -480,7 +478,7 @@ A call gateway needs three kinds of evidence. Discovery must preserve catalog pr
 
 To register a tool, specify capabilities, inputs and outputs, mode, resource scope, permissions, side effects, and budget before binding an explicit handler. At minimum, test valid requests, missing arguments, incorrect types, extra fields, each missing privilege, ambiguous names, disabled tools, old versions, exceptions, and malformed output. Remote tools also need actual protocol and service identity tests. Align proposed fields with Chapter 9, Chapter 12, Chapter 13, and the shared runtime. Avoid separate chapter copies of shared schemas.
 
-For prerequisites see [Chapter 3](../part1/ch03_agent_architecture.md), [Chapter 6](../part2/ch06_context_structured_outputs.md), and [Chapter 7](../part2/ch07_model_routing_contracts.md). See [Chapter 12](ch12_action_execution.md) for idempotency, side effects, and retries, [Chapter 13](ch13_action_traces_recovery.md) for business evidence and recovery, and [Chapter 29](../part7/ch29_security_safety_alignment.md) for the full threat model. Links indicate subject coverage and imply no freeze of neighboring chapters or interfaces.
+For prerequisites see [Chapter 3](../part1/ch03_agent_architecture.md), [Chapter 6](../part2/ch06_context_structured_outputs.md), and [Chapter 7](../part2/ch07_model_routing_contracts.md). See [Chapter 12](ch12_action_execution.md) for idempotency, side effects, and retries, [Chapter 13](ch13_action_traces_recovery.md) for business evidence and recovery, and [Chapter 29](../part7/ch29_security_safety_alignment.md) for the full threat model.
 
 ### 11.6.1 Key Terms
 

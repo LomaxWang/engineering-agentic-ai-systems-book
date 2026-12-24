@@ -92,7 +92,7 @@ Each fault was reproduced under controlled conditions. The M cases inject predef
 
 ### AG-R03 A late result after cancellation overwrites a new round · [Chapter 24](part6/ch24_streaming_interrupts.md), [Chapter 13](part3/ch13_action_traces_recovery.md)
 
-**Symptom**: Generation 1 is cancelled, generation 2 is waiting, and an old completion message arrives. **Evidence/diagnosis**: An unguarded projection changes the state to `done`. A projection guarded by generation keeps `waiting`, while `effect_exists` remains true. **Fix/mitigation**: Reject old projections using the current generation and cancellation flag. Record the late result and reconcile any existing side effect. **Recovery acceptance**: Zero old messages are applied and a new message is applied once. Cancellation does not undo an effect that already occurred.
+**Symptom**: Generation 1 is cancelled, generation 2 is waiting, and an old completion message arrives. **Evidence/diagnosis**: An unguarded projection changes the state to `done`. A projection guarded by generation keeps `waiting`, while `effect_exists` remains true. **Fix/mitigation**: Reject old projections using the current generation and cancellation flag. Reconcile late receipts against the original operation identifier as described in [Appendix C](appendix_c_schemas.md#recovery-identity). **Recovery acceptance**: Zero old messages are applied and a new message is applied once. Cancellation does not undo an effect that already occurred.
 
 ### AG-R04 A restart checkpoint is missing events or corrupted · [Chapter 23](part6/ch23_sessions_events_state.md), [Chapter 13](part3/ch13_action_traces_recovery.md)
 
@@ -122,21 +122,23 @@ Each fault was reproduced under controlled conditions. The M cases inject predef
 
 ## G.7 Full walkthrough: a timeout is understood but the ticket still cannot be closed
 
-The goal is “an approved ticket is submitted and its attachments are complete.” AG-R01 first uses the local Chapter 12 adapter to create a record with stable key `intent-1`, then injects an exception after submission. Two queries return `unknown`. The client records one write, two queries, and state `unknown`. An independent SQL read shows `tickets=1`, `operations=1`, and row state `open`. New writes must be blocked. Keep the original key and goal. Do not interpret `unknown` as absence, and do not announce completion merely because SQL has one row.
+The goal is “an approved ticket is submitted and its attachments are complete.” AG-R01 first uses the local Chapter 12 adapter to create a record with stable key `intent-1`, then injects an exception after the database commit. Two queries return `unknown`. The client records one write, two queries, and state `unknown`. An independent SQL read shows `tickets=1`, `operations=1`, and row state `open`. New writes must be blocked. Keep the original key and goal. Do not interpret `unknown` as absence, and do not announce completion merely because SQL has one row.
 
-After queries recover, the original key reads `committed` with `resource_id=1`, and there is still one ticket. Submission is established, but `open` is not a submitted state. Attachments and approval are also unproved, so the task remains incomplete. Independent Ch13-011 has its own task ID and snapshot: the status-code baseline passes, while business acceptance fails with `business_condition_failed`. It is a draft false-success counterexample and is recorded separately from Chapter 12’s `open` row.
+After queries recover, the original key reads `committed` with `resource_id=1`, and there is still one ticket. The query establishes registration. An `open` ticket can satisfy PRJ-1 if its other conditions hold. This case also requires approval and all attachments, neither of which the status establishes. The separate case `Ch13-011` has its own task ID and snapshot: the status-code baseline passes, while business acceptance fails with `business_condition_failed`. It is a draft false-success counterexample and is recorded separately from Chapter 12’s `open` row.
 
 If read-only queries continue to fail, keep `unknown`, stop writes, and hand off the task and action keys, attempt count, database or evidence references, and missing conditions. A real handoff has not happened yet. If later handling requires compensation, first determine the original operation result and compensation authorization. In the separate AG-R05 scenario, T2 is known to be rejected and C1 remains failed: occupancy is 10 with `manual_review`. After C1 is repaired, occupancy is 0 and a second compensation keeps it at 0. Compensation acceptance passes, while the original ticket-creation goal remains incomplete. This is stepwise business compensation, not database transaction rollback. The [original Saga paper](https://www.cs.cornell.edu/andru/cs711/2002fa/reading/sagas.pdf), pp. 249–251, provides background. This entry does not reproduce a complete Saga coordinator.
 
 ## G.8 Reproduction, metrics, and boundaries
 
-The repository entry point is `examples/appendix_g/README.md`. Run the existing environment with:
+Follow the [reproduction instructions](https://github.com/datascale-ai/engineering-agentic-ai-systems-book/tree/main/examples/appendix_g) and run the following command from the repository root.
 
-```powershell
-uv run --no-sync python -B examples/appendix_g/reproduce.py --output editorial/author-c/Appendix-G/runs
+```sh
+uv run --python 3.12 --frozen --extra test python -B examples/appendix_g/reproduce.py --output output/appendix-g
 ```
 
 All 24/24 deterministic assertions pass. The denominator includes stopped, escalated, and uncertain cases, so this cannot be interpreted as a task recovery rate. Model and external-service calls are both 0, and production latency is unmeasured. In the output directory, `inputs.json` stores inputs, `cases.jsonl` stores before/after evidence and assertions, and `fault_register.jsonl` records each trigger, root cause, automatic recovery, human escalation, upstream case, file SHA-256, version, license, and limitation. Full reproduction and test commands are in the README and do not cover the results of the seven chapters.
+
+For unresolved outcomes such as AG-R01, use the [unknown outcome recovery rate (MET-022)](appendix_b_metrics.md#met-022). For missing events in AG-R04, use the [trajectory completeness rate (MET-023)](appendix_b_metrics.md#met-023).
 
 Before retrying, check the interface’s idempotency semantics and the retention scope of the key. An HTTP method name, timeout, or automatic retry library cannot guarantee business uniqueness. [RFC 9110 §9.2.2](https://www.rfc-editor.org/rfc/rfc9110.html#section-9.2.2) limits idempotent requests and automatic retries to specified conditions. Citation acceptance must separately check existence, version, and support relationships. [ALCE §3](https://aclanthology.org/2023.emnlp-main.398/) discusses citation quality, while this register does not implement its semantic metrics. Source code and synthetic data use the repository MIT license. Third-party full texts remain private under their own copyrights.
 

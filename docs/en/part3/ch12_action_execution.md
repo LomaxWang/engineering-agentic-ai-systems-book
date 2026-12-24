@@ -345,7 +345,7 @@ If T2 times out instead of definitively rejecting the operation, releasing T1 im
 
 A cancellation signal and business compensation are different. Cancellation may ask the executor to stop deliveries that have not started, stop later plan steps, or stop showing stale results to the user. It does not make a committed transaction disappear. If cancellation arrives while a request is in flight, an authorized read-only check may still be needed to determine what side effects occurred before deciding whether to request revocation or compensation.
 
-The example checks cancellation before dispatching a write. After a lost response following commitment, it permits necessary status queries even if the caller cancels at that point. The test explicitly requires the ticket to survive. In real systems F coordinates cancellation scope, event order, and query authorization. This chapter supplies consumer requirements without introducing public event names. Compensation after cancellation still depends on business authorization. Cancellation grants no blanket permission to reverse operations.
+The example checks cancellation before dispatching a write. After a lost response following commitment, it permits necessary status queries even if the caller cancels at that point. The test explicitly requires the ticket to survive. In a deployed system, the runtime must coordinate the scope of cancellation, event ordering and authorization for status queries. This chapter supplies consumer requirements without introducing public event names. Compensation after cancellation still depends on business authorization. Cancellation grants no blanket permission to reverse operations.
 
 ### 12.4.6 Per-Delivery Budget Is Not the Whole Task Budget
 
@@ -395,7 +395,7 @@ Observe executor returns and business effects separately. After each sample, the
 
 ### 12.5.2 Runs and Results
 
-The local simulation used Windows 10 build 19045, Python 3.11.11 and SQLite 3.45.3.
+The local simulation ran on November 2, 2026, on Windows 10 build 19045 with Python 3.11.11 and SQLite 3.45.3. Each condition used a separate database. The experiment recorded return values and database observations separately.
 
 Each run used a separate directory to keep database state isolated.
 
@@ -488,7 +488,7 @@ The execution layer turns authorized intent into an observable external action t
 
 For each new tool, inspect the side-effect register. Are the resource and tenant explicit? Is the preview bound to the actual arguments? Does the idempotency key identify the original intent? Is the status query authoritative? Do retries share a budget? Is there a durable record of residual effects after failed compensation? Response text alone, without an object that can be read back, gives insufficient evidence of business completion. If cancellation follows commitment, hand off the actual effects before considering reversal.
 
-Give [Chapter 13](ch13_action_traces_recovery.md) the original action, tool version, business key, events, resources, and verification outcomes for cross-step acceptance and recovery decisions. Convey durable event and recovery deduplication requirements to [Chapter 23](../part6/ch23_sessions_events_state.md) and align cancellation with [Chapter 24](../part6/ch24_streaming_interrupts.md). [Chapter 28](../part7/ch28_reliability_failure.md) extends fault coverage. [Chapter 29](../part7/ch29_security_safety_alignment.md) covers permissions and isolation of untrusted code. These responsibilities imply neither finalized interfaces nor completed integration acceptance.
+Give [Chapter 13](ch13_action_traces_recovery.md) the original action, tool version, business key, events, resources, and verification outcomes for cross-step acceptance and recovery decisions. Convey durable event and recovery deduplication requirements to [Chapter 23](../part6/ch23_sessions_events_state.md) and align cancellation with [Chapter 24](../part6/ch24_streaming_interrupts.md). [Chapter 28](../part7/ch28_reliability_failure.md) extends fault coverage. [Chapter 29](../part7/ch29_security_safety_alignment.md) covers permissions and isolation of untrusted code.
 
 ### 12.6.1 Key Terms
 
@@ -562,4 +562,4 @@ Within one database, a unique constraint can limit concurrent inserts for a busi
 
 [11] Python Software Foundation. **sqlite3 — DB-API 2.0 interface for SQLite databases**. Official Python 3.11 documentation. See Connection.backup, the connection context manager, and transaction control.
 
-All original sources were opened and checked on 2026-11-02. The chapter’s `reference_library.md/.bib` and private reference directory retain local research copies, versions, download URLs, MIME types, SHA-256 hashes, and rights restrictions. The public documentation excludes third-party full texts. Online documentation changes, so check the applicable version again when integrating a real service.
+Online documentation was accessed on November 2, 2026. Check the applicable version when integrating a live service.

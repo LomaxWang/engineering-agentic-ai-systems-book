@@ -17,7 +17,7 @@
 <g font-family="Arial, Helvetica, sans-serif">
 <rect width="1200" height="580" fill="#FFFFFF"/>
 <rect x="36" y="30" width="241.4" height="20" rx="10" fill="#EFF6FF" stroke="#BFDBFE" stroke-width="1"/>
-<text x="156.7" y="43.5" text-anchor="middle" font-family="'Consolas', 'DejaVu Sans Mono', monospace" font-size="9.5" font-weight="700" fill="#1E40AF">PART VI · CH24 STREAMING PIPELINE</text>
+<text x="156.7" y="43.5" text-anchor="middle" font-family="'Consolas', 'DejaVu Sans Mono', monospace" font-size="9.5" font-weight="700" fill="#1E40AF">PART VI · Chapter 24 STREAMING</text>
 <text x="36" y="76" font-size="19.0" font-weight="700" fill="#0F172A">Fig. 24.1   Streaming pipeline, watermark buffers, and out-of-band interrupt bus</text>
 <text x="36" y="96" font-size="11.2" fill="#64748B">Data plane uses bounded HWM/LWM backpressure to cap memory; control plane broadcasts out-of-band interrupts bypassing FIFO queues.</text>
 <line x1="36" y1="106" x2="1164" y2="106" stroke="#E2E8F0" stroke-width="1.2"/>

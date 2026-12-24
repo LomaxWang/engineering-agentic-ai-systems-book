@@ -17,7 +17,7 @@
 <g font-family="'Noto Sans SC', 'Microsoft YaHei UI', 'Microsoft YaHei', sans-serif">
 <rect width="1200" height="680" fill="#FFFFFF"/>
 <rect x="36" y="30" width="208.9" height="20" rx="10" fill="#EFF6FF" stroke="#BFDBFE" stroke-width="1"/>
-<text x="140.4" y="43.8" text-anchor="middle" font-family="'Consolas', 'DejaVu Sans Mono', monospace" font-size="10.5" font-weight="700" fill="#1E40AF">PART VI · CH23 STATE MACHINE</text>
+<text x="140.4" y="43.8" text-anchor="middle" font-family="'Consolas', 'DejaVu Sans Mono', monospace" font-size="10.5" font-weight="700" fill="#1E40AF">第六篇 · 第23章 状态机</text>
 <text x="36" y="76" font-size="21.5" font-weight="700" fill="#0F172A">图23-1 显式会话状态机与禁止转换规则</text>
 <text x="36" y="96" font-size="12.5" fill="#64748B">显式区分初始态、活跃执行态与不可逆终态域；所有非法跃迁在状态机入口直接拒绝并记入审计事件</text>
 <line x1="36" y1="106" x2="1164" y2="106" stroke="#E2E8F0" stroke-width="1.2"/>

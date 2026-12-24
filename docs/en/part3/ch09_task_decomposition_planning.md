@@ -91,7 +91,7 @@ A planner needs a task definition that specifies the business goal and the meani
 
 A precondition is a condition that must hold before an action is allowed or can execute. A postcondition is a condition that the action model promises should hold after successful execution. Both are testable assertions. “Input is correct” or “the result is good” is insufficient. Preconditions for submission might include verified eligibility, a fixed material version, and approval covering the current object. A postcondition might be the creation of a queryable ticket identifier.
 
-Acceptance evidence is a record that an independent observer uses to determine whether an acceptance condition holds. It should link the goal, task, object, and condition, and state the source, time, and version. Writing `postconditions: [submitted]` in a plan expresses an expectation. It is not evidence that submission succeeded. The conclusion requires reading external state, validating a receipt, or observing the result through an independent test. Chapter 13 and D maintain the shared definition of the evidence structure. This chapter stores only a minimal mock record.
+Acceptance evidence is a record that an independent observer uses to determine whether an acceptance condition holds. It should link the goal, task, object, and condition, and state the source, time, and version. Writing `postconditions: [submitted]` in a plan expresses an expectation. It is not evidence that submission succeeded. The conclusion requires reading external state, validating a receipt, or observing the result through an independent test. Chapter 13 examines how to verify the source and freshness of this evidence.
 
 “Independent” also needs a concrete meaning. The mock observer in this chapter does not trust a completion flag inserted into the candidate. It generates evidence from the state actually updated by the trusted action model, separate from the plan-generation path. The same authors designed the generator, simulator and tests, so the separation applies only to the logical paths. It cannot replace independent human review and reproduction in a clean environment.
 
@@ -128,7 +128,7 @@ A structured plan puts dependencies, preconditions, and acceptance criteria into
 |`resources`|`credit=2, duration_ms=10` | Must match the catalog, and totals must not exceed plan and environment budgets | Concurrent capacity and real billing are not simulated |
 |`acceptance`|Non-empty predicate array | Conditions declared by the candidate must be producible by the action, with separate evidence collected at execution | Complete evidence cards are covered in Chapter 13 |
 
-The plan envelope also contains a goal reference, plan version, previous-version reference, tool and state snapshot IDs, goal predicates, mutex constraints, budget, and task array. Goal predicates and constraints must match trusted inputs. These fields let consumers reject stale or altered candidates. Their presence does not mean that A, F, or Chapter 10 has accepted the names used in this chapter.
+The plan envelope also contains a goal reference, plan version, previous-version reference, tool and state snapshot IDs, goal predicates, mutex constraints, budget, and task array. Goal predicates and constraints must match trusted inputs. These fields let consumers reject stale or altered candidates. Appendix C maps these fields across representations.
 
 For `submit`, the trusted catalog says that it consumes 2 credits, requires `eligible`, `drafted`, and `approved`, and adds `submitted`. If a candidate removes `approved`, static checking reports a mismatch with the action model. If it keeps the precondition but removes the approval predecessor, the validator reports a missing approval dependency or an unsupported causal condition. The executor must also recheck approval at execution time. A model-filled field cannot authorize the action.
 
@@ -296,7 +296,7 @@ Incomplete plans, infeasible goals, and currently undecidable cases require diff
 | Unordered causal threat | A topological order violates a precondition | Full serialization or dedicated threat analysis | Add the required constraint and retain the counterexample order |
 | Validation budget exhausted | Not all allowed orders were covered | Validator budget | Return `UNKNOWN`, not pass or unsatisfiable |
 | Runtime drift | Old snapshot passed, but the tool is unavailable at execution | Recheck before execution | Stop new actions and revise after observation in Chapter 10 |
-| Missing independent business evidence | HTTP success without a state fact | Chapter 13-style acceptance boundary / mock observer | Keep failure or unknown and do not fill in a completion flag |
+| Missing independent business evidence | HTTP success without a state fact | Acceptance criteria from Chapter 13, checked by a simulated observer | Keep failure or unknown and do not fill in a completion flag |
 
 ### 9.4.2 Make Infeasibility Explanations Checkable
 
@@ -386,7 +386,7 @@ Execution succeeds when the independent mock observer’s evidence satisfies the
 
 Planning cost comprises UTF-8 payload bytes, local adaptation, validation and search time, and the number of states expanded. Timing excludes execution and includes offline scoring for every group, so it does not measure generation latency alone. With no model calls, tokens are unmeasured (null) and billed cost is 0. Byte counts cannot stand in for unmeasured tokens. Mock execution credits are listed separately and have no monetary value.
 
-The deterministic run used Windows and Python 3.11.11. Each of the 20 fixed inputs ran once in each of three configurations, yielding 60 records.
+In the deterministic simulation, each of the 20 fixed inputs ran once in each of three configurations, yielding 60 records.
 
 ### 9.5.4 How to Interpret the Results
 

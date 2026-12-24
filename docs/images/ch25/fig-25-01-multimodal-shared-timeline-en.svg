@@ -13,7 +13,7 @@
 <g font-family="Arial, Helvetica, sans-serif">
 <rect width="1200" height="730" fill="#FFFFFF"/>
 <rect x="36" y="30" width="212" height="20" rx="10" fill="#F0FDFA" stroke="#99F6E4" stroke-width="1"/>
-<text x="142" y="43.5" text-anchor="middle" font-family="'Consolas', 'DejaVu Sans Mono', monospace" font-size="9.5" font-weight="700" fill="#0F766E">PART VI · CH25 MULTIMODAL</text>
+<text x="142" y="43.5" text-anchor="middle" font-family="'Consolas', 'DejaVu Sans Mono', monospace" font-size="9.5" font-weight="700" fill="#0F766E">PART VI · Chapter 25 MULTIMODAL</text>
 <text x="36" y="76" font-size="19.5" font-weight="700" fill="#0F172A">Fig. 25.1   Shared dual-clock timeline for speech, vision, files, and sensors</text>
 <text x="36" y="96" font-size="11.4" fill="#64748B">Cross-modal alignment must use physical event_time_ms (et) and explicit version refs, not network arrival receive_time_ms (rt).</text>
 <line x1="36" y1="106" x2="1164" y2="106" stroke="#E2E8F0" stroke-width="1.2"/>

@@ -1049,7 +1049,7 @@ Q 25.7536 33.628453 31.0336 33.628453
 z
 " style="fill: #f0fdfa; stroke: #99f6e4; stroke-width: 0.9; stroke-linejoin: miter"/>
    </g>
-   <text style="font-weight: 700; font-size: 8.8px; font-family: 'Consolas', 'DejaVu Sans Mono', monospace; text-anchor: start; fill: #0f766e" x="28.5696" y="28.548" transform="rotate(-0 28.5696 28.548)">PART VI · CH24 DISCRETE-EVENT SIM (Exp-24-01)</text>
+   <text style="font-weight: 700; font-size: 8.8px; font-family: 'Consolas', 'DejaVu Sans Mono', monospace; text-anchor: start; fill: #0f766e" x="28.5696" y="28.548" transform="rotate(-0 28.5696 28.548)">PART VI · Chapter 24 SIMULATION (Exp-24-01)</text>
   </g>
   <g id="text_34">
    <text style="font-weight: 700; font-size: 14.0px; font-family: Arial, Helvetica, sans-serif; text-anchor: start; fill: #0f172a" x="28.5696" y="55.7784">Fig. 24.3   End-to-end visible interrupt latency across three strategies (simulation)</text>

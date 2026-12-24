@@ -17,7 +17,7 @@
 <g font-family="Arial, Helvetica, sans-serif">
 <rect width="1200" height="754" fill="#FFFFFF"/>
 <rect x="36" y="30" width="254.5" height="20" rx="10" fill="#EFF6FF" stroke="#BFDBFE" stroke-width="1"/>
-<text x="163.2" y="43.8" text-anchor="middle" font-family="'Consolas', 'DejaVu Sans Mono', monospace" font-size="9.6" font-weight="700" fill="#1E40AF">PART IX · CH39 DRILL AUDIT TIMELINE</text>
+<text x="163.2" y="43.8" text-anchor="middle" font-family="'Consolas', 'DejaVu Sans Mono', monospace" font-size="9.6" font-weight="700" fill="#1E40AF">PART IX · Chapter 39 DRILL TIMELINE</text>
 <text x="36" y="76" font-size="18.8" font-weight="700" fill="#0F172A">Fig. 39.3   Fault injection, incomplete-rollback counterexample, and 5-element recovery timeline</text>
 <text x="36" y="96" font-size="11.2" fill="#64748B">Source: examples/ch39/results/ch39_drill_results.json (deterministic audit timeline for DRILL-01 through DRILL-04; logical 10 ms ticks).</text>
 <line x1="36" y1="106" x2="1164" y2="106" stroke="#E2E8F0" stroke-width="1.2"/>

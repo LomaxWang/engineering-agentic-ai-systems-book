@@ -147,7 +147,7 @@
 | [Fig. 10.1](part3/ch10_iterative_reasoning_revision.md#fig-10-1) | Four decisions at a checkpoint |
 | [Table 10.1](part3/ch10_iterative_reasoning_revision.md#tab-10-1) | Revision triggers, evidence, actions, and limits |
 | [Fig. 10.2](part3/ch10_iterative_reasoning_revision.md#fig-10-2) | Preserving history across a plan revision |
-| [Table 10.2](part3/ch10_iterative_reasoning_revision.md#tab-10-2) | Recovery ledger (deterministic mock, local run on 2026-11-02) |
+| [Table 10.2](part3/ch10_iterative_reasoning_revision.md#tab-10-2) | Task completion and budget consumption by strategy (time in simulated ticks) |
 | [Table 10.3](part3/ch10_iterative_reasoning_revision.md#tab-10-3) | Terms used in plan revision |
 
 ## [Chapter 11: Tool Discovery, Selection, and Calling](part3/ch11_tool_discovery_calling.md)
@@ -427,7 +427,7 @@
 | [Fig. 32.1](part8/ch32_education_healthcare_finance.md#fig-32-1) | Oversight and handoff across domains |
 | [Fig. 32.2](part8/ch32_education_healthcare_finance.md#fig-32-2) | From inputs to domain-specific acceptance |
 | [Table 32.2](part8/ch32_education_healthcare_finance.md#tab-32-2) | Case Risks: Incorrect Answers, Privacy, Bias, Responsibility, and Mitigation |
-| [Table 32.3](part8/ch32_education_healthcare_finance.md#tab-32-3) | Comparison of two deterministic fixtures |
+| [Table 32.3](part8/ch32_education_healthcare_finance.md#tab-32-3) | Performance of two routing policies on 15 synthetic scenarios |
 | [Table 32.4](part8/ch32_education_healthcare_finance.md#tab-32-4) | Terms used in domain review |
 
 ## [Chapter 33: Enterprise Agent Systems and Practice Adoption](part8/ch33_enterprise_adoption.md)
