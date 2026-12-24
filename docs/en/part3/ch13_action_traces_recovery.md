@@ -430,6 +430,8 @@ Return verdicts, unmet conditions, and safely reusable executed steps to [Ch10 I
 
 One author constructed all 20 deterministic samples and labels. The chapter excludes real network partitions, pagination, tenant isolation, event signatures, clock synchronization, concurrent read snapshots, full authorization services, and domain expert review. The 60-second window, mock source allowlist, and local fields are illustrative. Initial evidence gaps conservatively yield unknown for the whole package. Finer per-condition evidence logic is absent. Recovery experiments test only read-only evidence collection. Actual retry, revision, and compensation execution require separate validation. Of the four specified figures and tables, both figures use vector graphics with PDF and editable AI sources, and the tables retain CSV sources.
 
+An unresolved task can advance when new evidence changes the decision. A committed ticket returned for the original operation moves the task to postcondition checks. Authoritative confirmation that the request terminated without committing permits a retry under the retry contract while approval remains valid. Absence on a lagging replica supports neither path. The state carried into Chapter 14 therefore includes the object queried, evidence source and next permissible action.
+
 ## References
 
 <a id="ref-13-1"></a>

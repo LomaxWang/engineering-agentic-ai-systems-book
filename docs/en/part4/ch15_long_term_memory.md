@@ -375,9 +375,9 @@ A slower strategy that avoids asking two repetitive questions can provide more v
 
 Episodes retain experiences, semantic records retain sourced generalizations, procedures retain conditional methods, and profiles organize attributes for a purpose. Each type needs a principal, provenance, a revision, and an exit condition. Writes identify candidates, recall filters before ranking, corrections reach dependencies, and deletion is verified layer by layer.
 
-A governance card for `u1:departure` records travel defaults for that user, based on explicit confirmation in session six. Its scope is the user within the current tenant, and temporary sessions may override it. Online deletion stops recall immediately. Backups follow their retention schedule, and restores apply tombstones. The governance record retains the request, results by layer, and evidence from verification after recovery.
+A temporary departure change affects this trip alone. If the user later deletes the persistent preference, clearing the session still leaves a record that an old backup can restore. Applying deletion markers before reopening reads prevents routine disaster recovery from reviving the withdrawn preference.
 
-The schema connects to Appendix C. Chapter 14 provides current task facts, Chapter 16 maintains organizational knowledge, and Chapter 17 verifies whether experience should change behavior. Provenance links these systems while preserving explicit content, permissions, and lifecycles.
+**Example governance record.** `u1:departure` supplies a travel default for the same user in the current tenant, confirmed explicitly in turn six. A session may override it temporarily. Deletion stops online recall immediately. Backups follow the retention schedule. Verification links the deletion request to outcomes at each layer and queries after restoration.
 
 ### 15.6.2 Key terms
 

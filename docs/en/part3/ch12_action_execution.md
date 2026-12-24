@@ -514,6 +514,8 @@ The fault-injecting transport is a deterministic mock. Persistent business write
 
 The example uses the Chapter 11 identifier `ticket.create@1.0 / ch11-v1`. Consumers have not validated the business outcome schema or key-based lookup capability.
 
+Within one database, a unique constraint can limit concurrent inserts for a business key to one row. If a service commits and the reply is lost, local uniqueness says nothing about the remote effect. Acceptance must preserve the operation identity, unresolved outcome and owner of the next inquiry. A finding of commitment or explicit refusal needs authoritative evidence tied to this operation. A missing receipt alone cannot authorize a second write.
+
 ## References
 
 <a id="ref-12-1"></a>

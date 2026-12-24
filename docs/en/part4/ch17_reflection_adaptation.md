@@ -290,6 +290,8 @@ Self-assessment reduced regression-input errors from 70 to 55. It also introduce
 
 External verification checked 55 candidates, including 30 first candidates and 25 second candidates after initial rejection. The script names the four regression inputs `holdout` and uses them to accept patches. Zero errors on those inputs records satisfaction of selection criteria. An estimate on unseen inputs needs a separate set. The second candidate is deliberately correct, so 30/30 describes the selection mechanism under supplied candidates and coverage.
 
+To separate feedback quality from persistence, one comparison could fix candidate order and check counts, vary only the feedback source and measure false acceptance and rejection on identical candidates. A second could fix the selected patch and vary whether it persists beyond the current task. New errors would be measured on subsequent requests excluded from selection. The first comparison tests recognition of a repair. The second tests the longer-term value of retaining it.
+
 Applying Eq. (17.1) to Table 17.4 gives a net gain of $(70-55)/120=0.125$ for self-rating. Five previously correct inputs became incorrect, so $70-55+5=20$ errors were corrected. Another 50 inputs remained incorrect and 45 remained correct. These 20 corrected regression inputs have a different unit from the 10 original failing tasks repaired in the table. The new-error rate uses the 50 previously correct inputs as its denominator and equals 10%.
 
 ### 17.5.3 Tracing a repair with negative effects
