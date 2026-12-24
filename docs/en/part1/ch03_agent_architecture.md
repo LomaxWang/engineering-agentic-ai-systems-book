@@ -227,6 +227,8 @@ Architectures cannot be compared only on whether they complete the smooth exampl
 
 In this chapter, architecture means control structure, not a specific framework. The same framework can implement several structures, and the same structure can be implemented in different languages and runtimes. The choice should rest on the determinism of the task path, environmental change, action risk, verifiability, and the team's operational capability rather than on the popularity of a library.
 
+The four structures in Table 3.3 are ideal types for comparison, not mutually exclusive product categories. A system can constrain its main path with a fixed workflow, use reactive selection within one node, or organize several controllers with a layered structure. Comparison should examine separately who decides the next step, who owns state, which transitions are permitted, how feedback changes later actions, and who determines termination. This makes the control mechanisms explicit and avoids inferring system behavior from labels such as “agent” or “workflow.”
+
 Classical agent research established a foundational vocabulary around perception, action, autonomy, and rational behavior [10](#ref-3-10)[9](#ref-3-9). This chapter builds on that foundation with a focus on software architecture, translating those capabilities into component responsibilities, object contracts, and observable control flow, without defining any single implementation pattern as the only form of agent.
 
 ### 3.3.2 Reactive architectures choose the next step directly from the current state
