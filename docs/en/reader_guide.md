@@ -1,12 +1,12 @@
 # Introduction
 
-Consider a request to reimburse a hotel stay. An assistant may find a policy, quote the nightly limit and prepare a claim. Each step changes the question that the system must answer. Was the policy in force on the date of travel? Does it cover this employee? May the assistant submit a claim on the employee’s behalf? Can it verify that the finance service recorded exactly one submission? A strong retrieval score bears on only part of the first question.
+Designing an agentic system begins with a choice. Which steps can be specified in advance, and which decisions must wait for new information? A lookup service can follow a fixed sequence to retrieve documents, check versions and return results. When the documents disagree, the choice of what to look up next, whether to seek clarification and when to stop depends on the facts already established. Two systems can use the same language model and require very different control mechanisms.
 
-## Scope and background
+This book examines how agents use feedback from their environment to complete tasks and when the benefits justify the cost. The discussion moves from decisions by a single agent to coordination among agents and operation over time. Model capabilities, software architecture and the division of responsibility within an organization all shape performance. Comparing designs requires attention to the information and authority available to each system, the outcomes it achieves and the time and resources it consumes.
 
-This handbook approaches these questions from the perspective of system design. It is intended for researchers, graduate students, software and AI engineers, architects and technical leads. The discussion assumes familiarity with programming, data structures, APIs and the basic concepts of machine learning. Capacity analysis draws on elementary probability and statistics. The chapters on coordination and recovery use concepts from concurrency, persistence and distributed systems.
+## Readers and technical background
 
-A model proposes an action. The host checks its arguments, principal and scope. The service may then accept the operation for processing. In the reimbursement example, drafting, submission, approval and payment are four separate operations. A submission receipt establishes only one of them. [Table 1.10](part1/ch01_agentic_ai_overview.md#tab-1-10) maps these decisions to the capabilities they require.
+The book is intended for AI and software engineers, systems architects, researchers and graduate students. It assumes familiarity with programming, data structures, APIs and basic machine learning. Capacity analysis draws on elementary probability and statistics. Coordination and recovery draw on concurrency, persistence and distributed systems. The chapters introduce these concepts in context. No particular agent framework is assumed.
 
 ## Guide to the nine parts
 
@@ -24,19 +24,13 @@ A model proposes an action. The host checks its arguments, principal and scope. 
 
 ## Reading by engineering problem
 
-| Problem | Starting point | Evidence to examine |
-| --- | --- | --- |
-| Designing a first system | Parts I–III, then Chapters 14, 16, 22 and 26 | The smallest feedback loop that can verify the goal and stop safely |
-| Revising a knowledge assistant | Chapters 14–17, 6, 13 and 29 | Source versions, access decisions and the support for each claim |
-| Building an execution platform | Chapters 3, 12–13, 22–25 and 27–30 | Durable state, cancellation boundaries, queue behavior and recovery records |
-| Comparing architectures | Chapters 18–21 and 31–35 | Information available to each role, coordination costs and responsibility for the outcome |
-| Assessing a release | Chapters 26–30 and 36–39 | A fixed evaluation set, comparable versions, failure traces and rollback evidence |
+**Choosing an architecture.** Chapters 1–4 examine goals, authority and system boundaries. For an existing workflow, Chapters 2 and 9 help identify where dynamic planning might pay off. For a team of agents, read Chapters 18–20 alongside [Chapter 34](part8/ch34_capstone_reference_architectures.md) to weigh the value of independent judgment against coordination costs.
 
-The [contents](index.md) link to the nine parts. The chapter sequence follows design dependencies. In operation these dependencies run in both directions. A service that lacks a reliable lookup by business key, for instance, changes which retries a planner can safely authorize.
+**Improving a knowledge assistant.** When an answer quotes a document accurately but reaches the wrong conclusion, Chapter 16 distinguishes a missed passage from a selection error or an inapplicable rule. If errors emerge only across turns or after a change of identity, Chapters 6, 14 and 15 trace what information persists and when it reenters the model input.
 
-## Comparing the projects
+**Designing for recovery.** After a tool call times out, the caller may have no way to tell whether the operation took effect. Chapters 12 and 13 examine how to establish the outcome. Chapters 22–25 consider concurrency, reconnection and user interruption. [Chapter 36](part9/ch36_reference_implementation.md) provides a runnable implementation. Chapters 37–39 show how to test recovery, inject faults and rehearse rollback.
 
-Chapter 34 compares architectures on a common set of expense requests. Chapter 36 introduces a separate implementation for examining behavior during execution and recovery. Both use the labels PRJ-1 through PRJ-3 to denote design goals. Their implementations and task sets differ. A comparison of results requires a common task definition, environment and outcome measure.
+**Evaluating systems and research claims.** Chapters 26 and 27 examine how task selection, metrics and load shape comparisons. Chapters 28–30 address reliability, security and release risk. Chapters 31–33 examine how industry and organizational conditions alter these judgments. Chapter 35 discusses questions that remain open.
 
 ## Interpreting results
 
