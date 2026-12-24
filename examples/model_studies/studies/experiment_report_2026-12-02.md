@@ -1,4 +1,4 @@
-# 学生B七章实验执行报告
+# 第5—8章与第28—30章实验报告
 
 执行日期：2026-12-02。全部使用合成任务与虚构业务数据，本地未使用GPU。
 
@@ -59,9 +59,9 @@ Ch08输出上限之和每题384个token；三候选重复输入，因此不等�
 
 ## 复核入口
 
-- `python examples/student_b/analyze_model_studies.py`：复核300次响应、冻结哈希、逐条判分与费用估算，不再调用API。
-- `python examples/student_b/run_cpu_studies.py`：重新执行CPU模拟；虚拟成本和事件状态可重复，脚本真实耗时随电脑变化。
-- `python -m pytest tests/test_student_b_studies.py tests/test_book_structure.py -q`：运行判分器边界、原始记录一致性及书稿结构检查。
+- `python examples/model_studies/analyze_model_studies.py`：复核300次响应、冻结哈希、逐条判分与费用估算，不再调用API。
+- `python examples/model_studies/run_cpu_studies.py`：重新执行CPU模拟；虚拟成本和事件状态可重复，脚本真实耗时随电脑变化。
+- `python -m pytest tests/test_model_studies.py tests/test_book_structure.py -q`：运行判分器边界、原始记录一致性及书稿结构检查。
 - `studies/deepseek_2026-12-02/`：任务、请求、原始响应、逐条分数与哈希。
 - `studies/cpu_2026-12-02/`：逐事件模拟记录、汇总与哈希。
 

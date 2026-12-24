@@ -1,4 +1,4 @@
-"""Behavioral contracts for D's shared reference implementation."""
+"""Behavioral contracts for the shared policy assistant."""
 
 from concurrent.futures import ThreadPoolExecutor
 from dataclasses import replace
@@ -11,8 +11,8 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "examples"))
 from ch15.memory import Memory, MemoryStore
 from ch17.run_adaptation import accepted, decide, fixtures, validate
 from ch33.run_adoption import Directory, business_case
-from d_shared.projects import Project, ProjectError, load_assets
-from d_shared.retrieval import bm25, permitted, evidence_answer
+from policy_assistant.projects import Project, ProjectError, load_assets
+from policy_assistant.retrieval import bm25, permitted, evidence_answer
 
 
 def memory(**kwargs):

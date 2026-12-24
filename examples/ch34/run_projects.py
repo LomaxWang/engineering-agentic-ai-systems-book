@@ -9,7 +9,7 @@ import tempfile
 import time
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
-from d_shared.projects import Project, ProjectError, load_assets
+from policy_assistant.projects import Project, ProjectError, load_assets
 
 HERE = Path(__file__).resolve().parent
 

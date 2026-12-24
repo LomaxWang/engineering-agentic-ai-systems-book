@@ -470,7 +470,7 @@ f.arrow(
 f.text(560, 565, "经验更新不能自行扩大权限或移转责任", 20, MUTED)
 manifest.append(f.save())
 
-(ROOT / "examples/figures/d_figure_manifest.json").write_text(
+(ROOT / "scripts/figures/d_figure_manifest.json").write_text(
     json.dumps(manifest, ensure_ascii=False, indent=2) + "\n"
 )
 print(f"Wrote {len(manifest)} original SVG figures")

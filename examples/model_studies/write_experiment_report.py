@@ -10,7 +10,7 @@ def main():
     cpu=json.loads((ROOT/'studies/cpu_2026-12-02/summary.json').read_text(encoding='utf-8'))
     names={'concatenated':'拼接提示','layered':'分层提示','sliding':'滑动窗口','state_summary':'结构化状态＋固定摘要',
            'filtered_retrieval':'主体过滤检索','direct':'直接作答','public_decomposition':'公开约束摘要','sample_verify':'三候选＋精确验证'}
-    lines=['# 学生B七章实验执行报告','', '执行日期：2026-12-02。全部使用合成任务与虚构业务数据，本地未使用GPU。', '',
+    lines=['# 第5—8章与第28—30章实验报告','', '执行日期：2026-12-02。全部使用合成任务与虚构业务数据，本地未使用GPU。', '',
            '## 已执行范围','',
            '- Ch05、Ch06、Ch08：真实调用DeepSeek官方API，冻结300次请求，全部返回HTTP 200；正确性另由独立判分器检查。',
            '- Ch07：60条路由任务×3组策略，180条CPU模拟记录。',
@@ -41,9 +41,9 @@ def main():
               f'按2026-12-02查询的DeepSeek公开峰/谷单价估算为{model["estimated_usd_offpeak"]:.6f}—{model["estimated_usd_peak"]:.6f}美元。此为用量估算，不是账户账单，不含9-token连通探测。', '',
               '价格来源：https://api-docs.deepseek.com/quick_start/pricing/ 。', '',
               '## 复核入口','',
-              '- `python examples/student_b/analyze_model_studies.py`：复核300次响应、冻结哈希、逐条判分与费用估算，不再调用API。',
-              '- `python examples/student_b/run_cpu_studies.py`：重新执行CPU模拟；虚拟成本和事件状态可重复，脚本真实耗时随电脑变化。',
-              '- `python -m pytest tests/test_student_b_studies.py tests/test_book_structure.py -q`：运行判分器边界、原始记录一致性及书稿结构检查。',
+              '- `python examples/model_studies/analyze_model_studies.py`：复核300次响应、冻结哈希、逐条判分与费用估算，不再调用API。',
+              '- `python examples/model_studies/run_cpu_studies.py`：重新执行CPU模拟；虚拟成本和事件状态可重复，脚本真实耗时随电脑变化。',
+              '- `python -m pytest tests/test_model_studies.py tests/test_book_structure.py -q`：运行判分器边界、原始记录一致性及书稿结构检查。',
               '- `studies/deepseek_2026-12-02/`：任务、请求、原始响应、逐条分数与哈希。',
               '- `studies/cpu_2026-12-02/`：逐事件模拟记录、汇总与哈希。', '',
               'API重跑只能复现协议，不能保证随机输出完全一致。所有脚本均不包含密钥；恢复调用时从运行环境读取凭证，已有响应键跳过。', '']

@@ -1,13 +1,15 @@
-# Ch24 样章运行说明与验收索引 (`sample_ch24_zh.md`)
+# 第24章 流式控制与打断延迟实验
 
-本文件为 Springer 提案指定样章 [Ch24 流式流水线、流量控制与用户打断](../../docs/zh/part6/ch24_streaming_interrupts.md) 的配套运行入口说明。
+[中文正文](../../docs/zh/part6/ch24_streaming_interrupts.md) · [English chapter](../../docs/en/part6/ch24_streaming_interrupts.md)
+
+先从离散事件模拟中检查取消顺序，再用本机回环服务测量实际经过的时间。在线测量可选，会调用外部服务并可能产生费用。
 
 ## 1. 可复现命令
 
 从仓库根目录运行：
 
 ```powershell
-# 1. 离线必跑：40 项确定性离散事件模拟（Exp-24-01）与本地回环 HTTP SSE 墙钟实测（Exp-24-02）
+# 1. 离线实验：40 项确定性离散事件模拟（Exp-24-01）与本地回环 HTTP SSE 墙钟实测（Exp-24-02）
 python examples/ch24/stream_interrupt_demo.py
 python examples/ch24/realtime_sse_benchmark.py
 python -m pytest tests/ch22_25/test_part6_runtime.py -q
@@ -25,7 +27,7 @@ python -m pytest tests/ch22_25/test_part6_runtime.py -q
 - `examples/ch24/live_api_sse_benchmark.py` & `results/live_llm_sse_wallclock.json`：`Exp-24-03`，真实在线大模型（`gpt-6.2-astra`）HTTPS/TLS SSE 墙钟实测脚本与脱敏汇总（不含任何密钥或私有主机地址；CI 默认跳过）。
 - `docs/images/ch24/fig-24-03-interrupt-tail-latency.svg`：由 `interrupt_timeline.jsonl` 离散事件模拟日志直接生成的打断尾延迟分布图。
 
-## 3. 样章独立验收边界
+## 3. 测量范围
 
 1. **可见停止（Visible Stop）**：以用户动作 `t0_user_stop_ms` 为起点、最后一条旧片段渲染 `t4_last_stale_rendered_ms` 为终点测量，不以取消函数返回时间替代。
 2. **生产停止（Producer Stop）**：独立统计上游生产者退出时刻 `t3_producer_stopped_ms` 与句柄释放状态。

@@ -11,10 +11,10 @@ import sys
 import time
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
-from d_shared.retrieval import bm25, permitted, evidence_answer
+from policy_assistant.retrieval import bm25, permitted, evidence_answer
 
 HERE = Path(__file__).resolve().parent
-DATA = HERE.parent / "d_shared/data"
+DATA = HERE.parent / "policy_assistant/data"
 
 
 def evaluate(use_dense=False, cache_dir=None):

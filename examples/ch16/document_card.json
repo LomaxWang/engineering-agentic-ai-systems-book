@@ -14,7 +14,7 @@
     "B"
   ],
   "classification": "internal",
-  "source_ref": "examples/d_shared/data/policies/P01@2.md",
+  "source_ref": "examples/policy_assistant/data/policies/P01@2.md",
   "parser_version": "original-plaintext-1",
   "data_version": "original-policies-0.1"
 }

@@ -9,6 +9,6 @@ uv run --frozen python projects/PRJ-2/run.py --database /tmp/book-prj2-example.s
 故障示例：另用新库并加 `--fault missing_evidence`，应拒绝且退出码2。
 综合：`uv run --frozen python examples/ch34/run_projects.py`；测试：`uv run --frozen pytest`。
 
-共享数据/许可见 `examples/d_shared/data_card.json`；配置为 config.json，代码不会读取密钥。
+共享数据/许可见 `examples/policy_assistant/data_card.json`；配置为 config.json，代码不会读取密钥。
 角色是确定性逻辑，端点是本地SQLite；不声明已评测真实模型或生产分布式系统。
-基础与进阶作业、验收和限制见中文 Ch34 对应项目小节。
+验收证据、架构边界与适用限制见[第34章综合项目](../../docs/zh/part8/ch34_capstone_reference_architectures.md)。

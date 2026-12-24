@@ -4,8 +4,8 @@ import json
 from pathlib import Path
 
 ROOT=Path(__file__).resolve().parents[1]
-STUDY=ROOT/'examples/student_b/studies/deepseek_2026-12-02'
-spec=importlib.util.spec_from_file_location('score_student_b',ROOT/'examples/student_b/analyze_model_studies.py')
+STUDY=ROOT/'examples/model_studies/studies/deepseek_2026-12-02'
+spec=importlib.util.spec_from_file_location('score_model_studies',ROOT/'examples/model_studies/analyze_model_studies.py')
 score=importlib.util.module_from_spec(spec)
 spec.loader.exec_module(score)
 
@@ -16,10 +16,10 @@ def test_frozen_study_bytes_survive_repository_checkout():
         assert hashlib.sha256((STUDY/name).read_bytes()).hexdigest() == digest, name
     assert hashlib.sha256((STUDY/'responses.jsonl').read_bytes()).hexdigest() == (STUDY/'responses.sha256').read_text().strip()
     for name, digest in json.loads((STUDY/'runner_hashes.json').read_text()).items():
-        assert hashlib.sha256((ROOT/'examples/student_b'/name).read_bytes()).hexdigest() == digest, name
-    cpu = ROOT/'examples/student_b/studies/cpu_2026-12-02'
+        assert hashlib.sha256((ROOT/'examples/model_studies'/name).read_bytes()).hexdigest() == digest, name
+    cpu = ROOT/'examples/model_studies/studies/cpu_2026-12-02'
     for name, digest in json.loads((cpu/'source_hashes.json').read_text()).items():
-        path = cpu/name if name.endswith('.jsonl') else ROOT/'examples/student_b'/name
+        path = cpu/name if name.endswith('.jsonl') else ROOT/'examples/model_studies'/name
         assert hashlib.sha256(path.read_bytes()).hexdigest() == digest, name
 
 
@@ -59,7 +59,7 @@ def test_usage_totals_equal_raw_provider_usage():
 
 
 def test_cpu_results_keep_simulation_scope_and_business_recovery():
-    result=json.loads((ROOT/'examples/student_b/studies/cpu_2026-12-02/summary.json').read_text(encoding='utf-8'))
+    result=json.loads((ROOT/'examples/model_studies/studies/cpu_2026-12-02/summary.json').read_text(encoding='utf-8'))
     assert result['kind']=='CPU deterministic simulation'
     assert result['raw_records']==368
     assert [r['business_recovered'] for r in result['deployment']]==[False,False,False,True]
@@ -68,7 +68,7 @@ def test_cpu_results_keep_simulation_scope_and_business_recovery():
 
 
 def test_part7_cpu_study_manifests_match_frozen_execution_records():
-    root = ROOT / 'examples/student_b'
+    root = ROOT / 'examples/model_studies'
     cpu = root / 'studies/cpu_2026-12-02'
     raw = [json.loads(line) for line in (cpu / 'raw_events.jsonl').read_text().splitlines() if line]
 

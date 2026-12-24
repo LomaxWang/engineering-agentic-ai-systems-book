@@ -8,7 +8,7 @@ import re
 from jsonschema import Draft202012Validator
 
 ROOT = Path(__file__).resolve().parents[1]
-ASSETS = ROOT / 'examples/student_b'
+ASSETS = ROOT / 'examples/model_studies'
 spec = importlib.util.spec_from_file_location('account_semantics', ASSETS / 'ch06/semantic_validator.py')
 account = importlib.util.module_from_spec(spec)
 spec.loader.exec_module(account)

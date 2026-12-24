@@ -1,4 +1,4 @@
-# 学生 E 实验与附录演练入口
+# 多智能体实验与部署演练
 
 版本 `local-2026-11-20`。本目录是第八/九篇共享工程资产，不建立 Ch18—21 的独立 examples 包。
 
@@ -8,7 +8,7 @@
 
 ```powershell
 uv sync --project examples/ch36 --python 3.12 --locked
-uv run --project examples/ch36 --python 3.12 --locked python examples/ch36/run_study.py all --output outputs/student-e-first
+uv run --project examples/ch36 --python 3.12 --locked python examples/ch36/run_study.py all --output outputs/study-first
 uv run --python 3.12 pytest
 uv run mkdocs build --clean --strict
 ```
@@ -43,4 +43,4 @@ Ch21 评分分别读取实际后置状态和动作前置快照。未确认的提
 
 先看根报告失败的是哪个子项，再查该子报告的任务/试次、事件、原始请求和接收理由。不要只重跑失败汇总；保留旧输出，新建目录验证修复。修改代码或输入后先审查，再测试并显式更新inventory；未经审查更新摘要会掩盖漂移。
 
-项目的 `session.sqlite` 与 `service.sqlite` 有独立提交边界，协调队列也不跨库提交。配置演练没有数据库模式降级。新目录作者自检、同机干净副本与其他学生独立复现三者分别标注；本轮不替代团队接口确认或F签认。
+项目的 `session.sqlite` 与 `service.sqlite` 有独立提交边界，协调队列也不跨库提交。配置演练没有数据库模式降级。同机的干净副本检查和第三方独立复现应分别记录。

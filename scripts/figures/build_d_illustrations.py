@@ -714,6 +714,6 @@ a.text(859, 594, "长期 · 迁移 · 责任", 25, INK, "middle", 600)
 a.text(859, 631, "每一段路都需要新的证据", 22, INK, "middle")
 manifest.append(a.save())
 
-path = ROOT / "examples/figures/d_illustration_manifest.json"
+path = ROOT / "scripts/figures/d_illustration_manifest.json"
 path.write_text(json.dumps(manifest, ensure_ascii=False, indent=2) + "\n")
 print(f"Created {len(manifest)} original editable SVG illustrations")

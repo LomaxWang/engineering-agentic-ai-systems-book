@@ -1,4 +1,4 @@
-# Student B executed studies
+# Model and systems studies for Chapters 5–8 and 28–30
 
 Execution date: 2026-12-02. All data is synthetic. No GPU was used locally.
 
@@ -10,13 +10,13 @@ Ch05 has 30 synthetic refund-review tasks and two prompt layouts. Ch06 has 30 sy
 
 The study ran once. It does not establish population-level significance, universal prompt robustness, or model rankings. HTTP 200, JSON parsing, task correctness, and policy violation are scored separately. Raw responses retain public content and usage only, without hidden reasoning or credentials.
 
-To score existing results: `python examples/student_b/analyze_model_studies.py`.
+To score existing results: `python examples/model_studies/analyze_model_studies.py`.
 
-To resume missing requests, set `DEEPSEEK_API_KEY` outside the repository, then run `node examples/student_b/run_deepseek.mjs`. Existing response keys are skipped. No key is embedded in the runner. Do not rerun the preparation step into an existing study directory after editing its protocol; use a new versioned directory for a new study.
+To resume missing requests, set `DEEPSEEK_API_KEY` outside the repository, then run `node examples/model_studies/run_deepseek.mjs`. Existing response keys are skipped. No key is embedded in the runner. Do not rerun the preparation step into an existing study directory after editing its protocol; use a new versioned directory for a new study.
 
 ## CPU simulations
 
-`cpu_2026-12-02/` contains 368 raw run records and source/output hashes. Run `python examples/student_b/run_cpu_studies.py` to reproduce the deterministic routing, fault, policy and deployment-state simulations. Wall-clock duration measures local script execution only. All simulated latency values and prices are explicitly virtual. Simulated model quality is defined by the stub, not measured from DeepSeek.
+`cpu_2026-12-02/` contains 368 raw run records and source/output hashes. Run `python examples/model_studies/run_cpu_studies.py` to reproduce the deterministic routing, fault, policy and deployment-state simulations. Wall-clock duration measures local script execution only. All simulated latency values and prices are explicitly virtual. Simulated model quality is defined by the stub, not measured from DeepSeek.
 
 Ch07: 60 tasks × 3 policies; 30 admissible tasks and 30 tasks expected to stop for capability, region or deadline constraints. Report business success among admissible tasks separately from correct stop outcomes.
 

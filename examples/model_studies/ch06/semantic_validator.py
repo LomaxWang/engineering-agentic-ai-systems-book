@@ -1,6 +1,6 @@
 """Validate the chapter's freeze contract, then check trusted account state.
 
-Install examples/student_b/requirements.txt; run this file for synthetic examples.
+Install examples/model_studies/requirements.txt; run this file for synthetic examples.
 """
 import json
 from pathlib import Path
