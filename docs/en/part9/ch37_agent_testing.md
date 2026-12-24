@@ -2,7 +2,7 @@
 
 ## Abstract
 
-An agent can return correct text while making a permission error, applying the wrong tool effect, or recording incorrect session state. Starting with a duplicate ticket after a lost reply, this chapter assigns responsibilities to unit, integration, and end-to-end tests and defines independent assertions on business postconditions. Thirty fixed fixtures exercise writes, rejections, timeout and retry, session recovery, and cancellation in the shared Chapter 36 implementation, with controlled models, clocks, and failures. A test that detects an intentional defect, finite state sequences, and machine-readable results illustrate regression and continuous integration. The results describe a deterministic local implementation. Real-model quality, remote contracts, and production concurrency need separate tests.
+Agent testing maps business requirements to independently observable states and events. This chapter compares control across unit, integration and end-to-end tests, examining doubles, timing perturbations and business postconditions. Thirty fixed fixtures and a duplicate-ticket comparison exercise writes, rejection, retries, recovery and cancellation within the local reference implementation.
 
 ## Keywords
 
@@ -10,9 +10,19 @@ Unit testing · Integration testing · End-to-end testing · Test fixture · Tes
 
 Tests and fixed fixtures are in `examples/ch37/` and the shared implementation under test is in `examples/ch36/`. Original code, fixtures, and figures use the repository's MIT license.
 
-## 37.1 Passing the normal path with two ticket writes
+## 37.1 Test levels and business oracles
 
-### 37.1.1 Two green checks and conflicting evidence
+### 37.1.1 Controllability, observability and test oracles
+
+A test must establish an initial state, apply a stimulus and judge what changes. Controllability determines whether the target branch can be reached consistently. Observability determines whether its consequences can be distinguished. A test oracle derives an expected judgment from specifications or independent facts. If the oracle and implementation call the same erroneous policy function, the test may pass consistently while remaining blind to that error.
+
+Unit tests can construct boundary values directly and isolate local transitions. Integration tests retain interactions that expose serialization, transaction and retry errors. End-to-end tests start at a user-accessible entry point and evaluate the promise of the complete path. Precise fault timing becomes harder as the environment grows. A property often needs checks at multiple levels, one to trigger a defect reliably and another to establish that the assembled system enforces the constraint.
+
+Let $N(k,t)$ count all creations attributable to operation $k$ through time $t$. An operation permitting one creation requires $N(k,t)\leq1$ at every instant. If a legitimate request must also complete by deadline $T$ under available dependencies, it requires $N(k,T)=1$. An implementation that never writes satisfies the first condition while violating the second. Querying surviving records alone can miss two creations followed by one deletion. A cumulative count needs independent history.
+
+Retries make this distinction consequential. Several transmissions may represent one operation whose stable identity lets a recipient reuse a result [1](#ref-37-1). Assertions over call counts alone conflate ordinary retries with duplicate business effects.
+
+### 37.1.2 Two green checks and conflicting evidence
 
 The policy assistant checks an application and calls the ticket service. The service writes a ticket, but the response is lost before it reaches the client. Seeing no success, the client retries with a new operation ID. The service treats it as a new request and creates an identical ticket. The assistant says “completed” and a test for those words passes. The database holds two tickets.
 
@@ -20,7 +30,7 @@ The client represented two attempts on one intent as separate operations. The se
 
 This chapter includes a runnable controlled comparison. The intentionally faulty client changes IDs and creates two rows. The repaired path persists its ID, interrupts after commit, and recovers one row. Both paths report `completed`, but independent business acceptance fails on the first and passes on the second. This directly tests whether the test can detect the fault.
 
-### 37.1.2 Final text reveals one part of the result
+### 37.1.3 Final text reveals one part of the result
 
 An agent run crosses proposal, authorization, tool request, external effect, session status, and user feedback. Text reveals only the user-facing output. An agent can describe the right policy and update the wrong object. A 200 response can merely acknowledge processing. The client may mark completion with no ticket persisted. Locate the actual business outcome and check it independently.
 
@@ -30,7 +40,7 @@ Success here requires exactly one durable target ticket with the manually specif
 
 The baseline tests use the sequential chain in Chapter 36. Queue tests cover the local persistent Board, role handoffs, and project closure. Test `ReplyGate` instance-local deduplication and durable Board receipts separately.
 
-### 37.1.3 Deriving assertions from duplicate tickets
+### 37.1.4 Deriving assertions from duplicate tickets
 
 Two tickets for one business operation require a distinction among intent, attempts and effects. One intent may generate several network attempts, and the recipient may return the same receipt repeatedly. Requiring a single invocation rejects legitimate recovery. Checking only for a success response admits duplicates. The invariant concerns the correspondence between operations and durable objects.
 

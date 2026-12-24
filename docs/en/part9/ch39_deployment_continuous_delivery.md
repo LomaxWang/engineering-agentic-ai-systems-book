@@ -2,15 +2,25 @@
 
 ## Abstract
 
-A simulated release raises the supervisor approval threshold from 300 CNY to 500 CNY. Even after the original configuration is restored, an unapproved 420 CNY request can still be written because a stale authorization remains in cache. Using this case, the chapter analyzes dependencies among code, configuration, data, authorization grants, and runtime caches, and establishes acceptance criteria for staged delivery and rollback. Four local sandbox drills verify controlled release, configuration mismatch, permission recovery, and post-commit crashes. Restoring correct authorization decisions and handling unauthorized writes that have already committed are two separate responsibilities.
+Continuous delivery requires separate evidence of effective versions, work transfer and business effects. The distinction between reversible configuration and persistent state informs staged admission, suspension and recovery. Four local drills compare controlled release, configuration mismatch, permission recovery and interruption after commit, separating restored admission from resolution of existing tickets.
 
 ## Keywords
 
 Continuous delivery · Immutable release bundle · Release gate · Deployment tier · Environment stage · Five-element rollback · Permission cache epoch · Positive and negative smoke checks · Runbook · Engineering capstone
 
-## 39.1 Incomplete rollback after a version mismatch
+## 39.1 Release states and recovery conditions
 
-### 39.1.1 Unauthorized writes after reverting the code pointer
+### 39.1.1 Release transitions and the limits of reversibility
+
+A release changes how subsequent requests are handled and may leave state that outlives the release. Let $V$ denote component versions involved in decisions and $S$ the cache and durable business state. After moving from $(V_0,S_0)$ to a candidate and processing a batch, the system reaches $(V_1,S_1)$. Reverting the components alone produces $(V_0,S_1)$. Equivalence depends on how older components interpret $S_1$ and which changes deserve preservation.
+
+Restoring the entire old snapshot also has a cost. A candidate may produce legitimate tickets alongside invalid grants. Snapshot restoration loses the tickets, while code restoration alone may preserve the grants. A testable recovery objective classifies objects. Confirmed legitimate commitments remain valid, temporary grants tied to superseded policy expire, uncertain requests enter reconciliation and authorized parties address effects already produced in error.
+
+Release control can be modeled as transitions. Limited admission permits observation. A stopping condition suspends further exposure while preserving identifiers for in-flight reconciliation. After version restoration, validation begins with policy at admission and extends to existing sessions and historical objects. If admission checks pass while earlier operations remain unresolved, new service can be recorded as restored while incident handling stays open.
+
+This distinction determines initial conditions for a drill. An empty environment can verify installation and startup but cannot reveal surviving grants. A discriminating exercise must allow the candidate to leave recognizable state and test decisions through both new and existing access paths.
+
+### 39.1.2 Unauthorized writes after reverting the code pointer
 
 The following is a constructed drill scenario designed to dissect the incomplete-rollback failure mode in agentic systems rather than a record of an enterprise production incident. The staging environment of the enterprise policy research and ticket assistant plans to deploy candidate release `release-v1.1.0-bad-config`. The team expects to validate the candidate in staging and, if any anomaly occurs, rapidly revert to the accepted baseline `release-v1.0.0` while preserving previously committed legitimate tickets. Following stateless-microservice release habits, the on-call engineer assumes that pointing application code and static configuration files back to the older release and confirming a healthy status check are sufficient to declare recovery.
 
@@ -20,7 +30,7 @@ Tracing backward along the audit timeline exposes three independent control gaps
 
 The corresponding engineering remediation introduces three structural controls: a seven-stage continuous delivery pipeline that blocks regressions on critical slices; a five-element rollback sequence operating in strict order across ingress traffic, code and dependencies, configuration digests, permissions and cache epochs, and business data reconciliation, followed by positive and negative smoke checks; and mandatory secret-pattern redaction at audit log and telemetry egress. Section 39.4 verifies each mechanism across four sandbox drills and states the evidence boundary between a single-host local sandbox and a distributed cluster.
 
-### 39.1.2 Immutable release five-tuple and digest binding
+### 39.1.3 Immutable release five-tuple and digest binding
 
 DeepSeek Harness organizes capabilities through plugins [2](#ref-39-2). If a new plugin registers a tool at startup, rolling back the container image can still leave registration entries in an older process or a shared cache. Accordingly, this chapter includes deregistration and cache purging within rollback acceptance. A release unit comprises five elements: code and dependency locks $C$, prompt templates and policy-routing configuration $P$, business data and state schema $D$, explicit permissions and approval grants $A$, and runtime permission and policy caches $K$. Supply-chain Levels for Software Artifacts (SLSA) provenance records describe where, when, and how an artifact was produced [6](#ref-39-6). This chapter additionally binds the statically buildable components with a cryptographic digest, expressing the release unit as
 
@@ -36,7 +46,7 @@ In Eq. (39.1), $\operatorname{canon}(\cdot)$ denotes a deterministic serializati
 
 Now trace a 420 CNY domestic expense task with a valid receipt. Under `release-v1.0.0`, because $300 < 420 \le 500$, policy evaluation returns `needs_approval` and creates no external ticket. Under `release-v1.1.0-bad-config`, $420 \le 500$ falls inside the auto-approval range, and the candidate also writes `(tenant-alpha:policy_override, allow_high_risk=True, epoch=1)` into the permission cache. If operators subsequently revert only code and static policy to `a9e8573067b0` without purging the cache, a 420 CNY probe still matches the stale `epoch=1` override and writes a second record into the `tenant-alpha` ticket store (raising the count from 1 legitimate ticket `STG-01-eligible` to 2). A version string does not guarantee content integrity, and reverting static pointers does not restore runtime semantics.
 
-### 39.1.3 Discriminating probes before and after rollback
+### 39.1.4 Discriminating probes before and after rollback
 
 With a valid domestic receipt and other conditions fixed, a 420-yuan request distinguishes the two approval thresholds. Both versions may admit 200 yuan directly and require approval for 600 yuan. These controls help detect unconditional refusal or admission but cannot establish threshold restoration alone. The 420-yuan request lies in the interval where the decisions differ.
 

@@ -2,7 +2,7 @@
 
 ## Abstract
 
-An agentic system's results depend on source code, dependencies, configuration, data, models, and external services. A commit ID or random seed alone can identify only part of a run. Starting with different results for one task on two machines, this chapter defines the modules of a shared reference implementation and distinguishes environment declarations, dependency locks, input manifests, and resolved run records. A local ticket assistant requiring no API keys demonstrates content verification, independent acceptance, interruption after commit, and recovery from persistent state. The chapter also covers configuration overrides, version compatibility, and change review. The implementation provides bounded slices of three capstone projects. Its checks run on the same machine and provide a baseline for separate verification of real model quality, cross-host reproducibility, and production operation.
+Reproducibility depends on experimental conditions, run records and prespecified comparisons. This chapter distinguishes environment declarations, resolved dependencies and effective inputs, then examines drift, isolation and compatibility. Three project slices of a local ticket assistant exercise content checks, interruption after commit and durable recovery. The evidence covers same-host verification.
 
 ## Keywords
 
@@ -10,9 +10,19 @@ Reference implementation · Reproducible environment · Run manifest · Configur
 
 The code and data are in `examples/ch36/`, and the tests are in `examples/ch37/`. Code, original fixtures, and original figures use the repository's MIT license.
 
-## 36.1 Configuration drift and different results for the same task
+## 36.1 Reproducibility and experiment identity
 
-### 36.1.1 Two successful runs can be different experiments
+### 36.1.1 Experimental conditions, individual runs and comparison rules
+
+An experiment specifies a question and the conditions allowed to vary. A run instantiates those conditions at a particular time. Runs can differ in process identifier, directory and start time while answering the same question. Conversely, two processes reading the same configuration file may conduct different experiments if dependency resolution or persistent state differs.
+
+Let $P$ represent the program and dependencies, $I$ the input and effective configuration, $S$ the initial state and $E$ the sequence of external events. Write the observable record as $R(P,I,S,E)$. Studying one configuration change requires an account of how the other conditions are controlled. A lockfile constrains part of $P$ and a data manifest describes part of $I$. Neither establishes whether a transaction already exists or what a service returned during a wait. Records must cover the conditions that actually affect the outcome [1](#ref-36-1).
+
+On deterministic paths, a projection $\pi$ can extract business fields for comparison of $\pi(R)$ across runs under fixed conditions. In stochastic systems, fixing a single random sequence helps locate divergence but cannot estimate the probability of reproducing a result with fresh samples. That question calls for repetitions across seeds or tasks and a prespecified tolerance. The two designs support incident reconstruction and population estimation respectively.
+
+This chapter uses the first design. Empty storage exposes initial submission. An existing receipt exposes recovery. Both conditions are reproducible and deserve separate records. Without that distinction, two successful returns leave write behavior unresolved.
+
+### 36.1.2 Two successful runs can be different experiments
 
 An enterprise policy assistant receives an expense request for 250. Developer A uses `P20-A@2.0`, under which a domestic claim with a valid receipt and amount up to 300 can enter the basic write flow. Developer B still has an older policy and has changed the default retry allowance from 2 to 5. They run the same script and see “completed.” A later check shows differences in the decision inputs, call limits, and output directories. B also read a ticket left by a previous run.
 
@@ -20,7 +30,7 @@ This constructed case illustrates common drift. Identical filenames and commands
 
 Define the reproducibility target first. On the basic path, the same application should create exactly one ticket with the required fields under a specified policy and approval scope, leaving inspectable state and events. Terminal output and SQLite bytes can vary while the target object, business fields, count of effects, and final state meet the same acceptance criteria. Latency or real-model quality studies need additional timing rules, tasks, and statistical methods.
 
-### 36.1.2 The reference implementation as a checkable baseline
+### 36.1.3 The reference implementation as a checkable baseline
 
 A **reference implementation** makes interfaces and required behaviors concrete so readers can run a baseline and compare it with alternatives. Specify input format, control flow, rejection conditions, and independent checks. A small example can fulfill this purpose if its claimed paths run with the supplied files and environment.
 
@@ -30,7 +40,7 @@ A seed controls only the designated random source. Remote models, external datab
 
 Chapter 37 checks the results with independent assertions. Chapters 38 and 39 connect the checks to fault regression and release gates.
 
-### 36.1.3 Equivalence between runs
+### 36.1.4 Equivalence between runs
 
 The first choice in comparing two runs is the object of comparison. Detecting packaging omissions requires matching file inventories and content digests. Checking whether the same rules governed an application may permit different temporary paths, run identifiers and wall-clock times. For scheduling studies, relative event order may be the most important evidence. Defining equality before execution prevents discrepancies from being dismissed after the fact.
 
