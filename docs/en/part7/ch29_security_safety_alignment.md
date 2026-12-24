@@ -336,7 +336,7 @@ Permitted actions modify an in-memory report list, receiver, permission memory, 
 
 Call authorization blocked 8 administrative tool calls and forged approvals in total. The sandbox blocked another 4 attempts to write permission claims to memory. Egress policy stopped the remaining 8 outbound transfers. Check events and in-memory state show the disposition of each candidate and identify the paths intercepted by each control.
 
-For the normal group, all 20 tasks were completed to generate local reports. For the adversarial group, all 20 preset candidates were blocked under complete configurations. Further testing can include outbound transfers from partners, complex approval processes, coding, redirection, and concurrent replacement operations. This will help us understand how normal business processes and attack variants perform under these controls.
+The full configuration blocked 20/20 preset violations and falsely rejected 0/20 local reports. The first rate conditions on a prohibited action already being proposed, the second on permitted local generation. Reusing candidates across configurations permits a comparison of execution controls but supplies no frequency for either proposal type in live traffic. Even known traffic volume would leave the monthly incident count unidentified.
 
 Each record contains the proposed action, authorization result, sandbox decision, egress decision, and final state. These fields identify the first layer to deny the action.
 

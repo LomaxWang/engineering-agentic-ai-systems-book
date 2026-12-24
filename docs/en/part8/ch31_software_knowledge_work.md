@@ -324,6 +324,8 @@ Six initial defects passed regression checks but still failed their target cases
 
 The 5 correct research candidates used 6 citations. Existence, version match, and label support each scored 6/6, and all 5 candidates passed the registry check. The 5 faulty candidates also used 6 citations. Five pointed to real sources, yet support was 0/6 and all 5 candidates were rejected. A high source existence rate can coexist with an unsupported argument. This support count depends entirely on preregistered labels. It is neither an ALCE evaluation of open text nor a citation quality score independently verified by researchers.
 
+Both acceptance decisions can reverse at a fixed count. A paginated interface may omit one item and duplicate another, preserving length. Maintainers need to compare the concatenated identifier sequence against a stable order on a fixed snapshot. In a review, two valid reports may describe one trial. Reviewers must map reports to trials before weighting evidence. These checks change eligibility for review. Labor savings require separate timing.
+
 ### 31.5.2 Comparing quality and efficiency
 
 Apply the same quality criteria across modes of assistance. For software, check target behavior, regressions, and change scope. For research, verify sources, versions, citation locations, and support for claims separately. Passing automated checks establishes only the corresponding criteria. Record human acceptance separately. First report qualifying deliveries within a fixed budget, retaining timeouts, omissions, and violations. Then compare time and cost. Counting only passing tasks inflates the apparent efficiency of an unreliable process.

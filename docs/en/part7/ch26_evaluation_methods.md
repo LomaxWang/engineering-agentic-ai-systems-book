@@ -358,13 +358,9 @@ Routine changes can run a smaller fast set, pre-merge checks run the core risk s
 
 New failures in production enter the failure catalog and become regression tasks after reproduction. Offline evaluation and operating evidence thus form a feedback loop in which the task set evolves with real problems while metric semantics remain versioned.
 
-### 26.6.3 Links to Appendix B and later chapters
+### 26.6.3 Preserving comparability under changing load
 
-Appendix B consolidates the names, units, numerators, denominators, collected fields, and applicability conditions of this chapter's core metrics for citation by other chapters. The main text explains design rationale and usage, the appendix provides quick reference, and both use the same stable identifiers.
-
-Chapter 27 measures latency, throughput, concurrency, and cost against the same task and success definitions, so that performance results stay tied to quality. Chapter 28 extends the failure catalog into reliability and recovery experiments, Chapter 29 examines security threats and alignment boundaries, and Chapter 30 brings this evidence into release and operations governance.
-
-A shared measurement system lets conclusions from different chapters be combined. Whether a task succeeded, whether the process was compliant, whether the system is stable under load, whether failures are recoverable, and whether risk is acceptable are answered by their respective evidence and together support lifecycle decisions.
+A procurement task may pass at low load and time out before approval at high load. Reporting latency only for completed tasks drops the slowest requests. Measured latency can even fall as timeouts increase. Preserving the task identifiers, starting population and terminal outcomes defined in Appendix B connects changes in latency to rejection, timeout and completion counts.
 
 For procurement, reporting both fixed and current traffic weights supports version comparison and estimation of current service performance respectively. If the trends diverge, decomposing changes in stratum shares and success rates helps establish whether the version regressed.
 

@@ -339,6 +339,8 @@ All three architectures create 20 tickets in Table 34.2. Across 60 requests, PRJ
 
 When one department processes requests under a stable policy and one service can verify evidence and commit, PRJ-1 has a shorter transaction boundary. An independent verifier lets the organization trace who supplied evidence and who authorized action. It also introduces handoff timeouts and evidence expiry. Separation can reduce shared errors when the verifier has an independent source or effective veto power. Three roles relying on the same wrong policy can still reach the wrong decision with a complete handoff record.
 
+When a dispute concerns who supplied evidence and who could veto action, PRJ-2’s handoffs provide direct evidence. When the question is what remained outstanding at interruption, PRJ-3’s checkpoints matter. Combining both requirements makes each handoff part of recoverable state, including the outstanding owner, revision relied upon and confirmed actions. Reassigning roles from scratch can dispatch a completed write again.
+
 ### 34.6.2 Recovery responsibilities depend on the interruption point
 
 A request that waits a long time for approval needs durable progress. PRJ-3 can recover the original candidate from a checkpoint. Revocation or a version change during the wait can invalidate that candidate. Restoring progress and re-establishing permission to proceed require separate checks.

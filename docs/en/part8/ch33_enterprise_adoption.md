@@ -303,9 +303,7 @@ Recomputing both departments at equal volume isolates workflow differences. Rest
 
 ### 33.6.1 A decision that reviewers can evaluate
 
-The adoption package includes original and target workflows, use-case briefs, data flows, an identity and permission matrix, RACI, baseline and pilot measures, cost sensitivity, training and appeal procedures, and conditions for expansion, pause, and exit. Decision makers use it to set scope and assign resources.
-
-An architecture diagram alone cannot establish readiness, and a satisfaction rating alone cannot establish business value. Technical feasibility, business acceptance, and organizational sustainability are connected. One establishes what the system can do, while the others establish when it is worth doing.
+A pilot and an expansion decision can reasonably point in opposite directions. With spare review capacity in A, faster drafting can bring delivery forward. With a saturated queue in B, the same improvement can shift waiting from applicants to supervisors. The business owner could continue use in A while deferring write access in B and measuring review backlog and rework under draft-only operation.
 
 ### 33.6.2 Connection to the capstone and governance
 

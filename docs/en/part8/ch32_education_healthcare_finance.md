@@ -329,6 +329,8 @@ Record results by layer. A local fixture can verify that a mismatched source was
 
 Evidence of success after the fix includes reproducible calculations, explicit draft scope, absence of unauthorized actions, and identifiable approval objects. This chapter’s code has no real publication or trading interfaces. It can demonstrate constraints on action-list structure only. It cannot establish external service idempotency, valid real-world approvals, or absence of duplicate trades. Saga compensation likewise cannot promise the equivalent of database transaction rollback. Verify actual side-effect controls separately using the chapters on action execution and recovery.
 
+A handoff sent but unacknowledged has different consequences across domains. In education a draft can remain available while grading awaits a teacher. In health a pending referral must leave no impression that professional help has arrived, and urgent situations still require the applicable emergency pathway. In finance a quote may expire before acknowledgment and require revalidation. The fifteen cards test routing. Actual delays and consequences require records from the receiving party.
+
 ### 32.5.2 Preserving Industry Differences in a Shared Risk Table
 
 <a id="tab-32-2"></a>

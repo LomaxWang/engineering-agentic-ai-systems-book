@@ -364,7 +364,7 @@ To examine configuration dependencies during rollback, the experiment represents
 | Full version rollback | Yes | Yes | 0/60 | No | No |
 | Versions, caches, and in-flight tasks addressed | Yes | Yes | 60/60 | Yes | Yes |
 
-The third group is a key counterexample in this case: the release manifest has been recovered, and the old answers are still returned from the cache. The in-flight tasks also remain at K12. If the acceptance only compares version numbers, the event will be terminated prematurely. After clearing the relevant caches and updating the in-flight dependencies in the fourth group, the query is read again according to K11, which satisfies the business assertion of this experiment.
+Three instants explain the last two rows of the comparison. A task admitted before rollback may already have resolved K12 and still use it when replying after R17 takes effect. A later arrival may resolve K11 yet hit an answer cached under K12. Either path can reproduce the error under R17. The third group still scored 0/60. Treating both cached results and in-flight dependencies yielded 60/60 in the fourth group. Separate contrasts would be needed to isolate their contributions.
 
 The experiment stores the publishing and caching status in a dictionary on the local level. Based on the preset knowledge version, 60 queries are performed. Values like “0/60” and “60/60” indicate whether the incorrect versions in the cache should be retained or removed. The purpose of this check is to ensure the consistency between configurations and data states.
 
