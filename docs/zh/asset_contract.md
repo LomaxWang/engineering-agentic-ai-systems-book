@@ -16,11 +16,11 @@
 
 | 对应章节 | 可选材料 |
 | --- | --- |
-| Ch01 | [退款需求卡与 12 个分类样例](https://github.com/datascale-ai/engineering-agentic-ai-systems-book/tree/main/examples/ch01) |
-| Ch02 | [20 项任务、失效目录和三路离线回放](https://github.com/datascale-ai/engineering-agentic-ai-systems-book/tree/main/examples/ch02) |
-| Ch03 | [局部对象模式、最小循环和十项契约回放](https://github.com/datascale-ai/engineering-agentic-ai-systems-book/tree/main/examples/ch03) |
-| Ch04 | [采购草稿的设计决策与生命周期门禁](https://github.com/datascale-ai/engineering-agentic-ai-systems-book/tree/main/examples/ch04) |
-| Ch26 | [评估协议](https://github.com/datascale-ai/engineering-agentic-ai-systems-book/blob/main/examples/ch26/evaluation_protocol.md)、[指标字典](https://github.com/datascale-ai/engineering-agentic-ai-systems-book/blob/main/examples/ch26/metric_dictionary.yaml)、[基准卡](https://github.com/datascale-ai/engineering-agentic-ai-systems-book/blob/main/examples/ch26/benchmark_card.md) |
-| Ch27 | [容量模型](https://github.com/datascale-ai/engineering-agentic-ai-systems-book/blob/main/examples/ch27/capacity_model.md)、[负载配置](https://github.com/datascale-ai/engineering-agentic-ai-systems-book/blob/main/examples/ch27/load_profile.yaml)、[剖析报告](https://github.com/datascale-ai/engineering-agentic-ai-systems-book/blob/main/examples/ch27/profiling_report.md) |
+| 第1章 | [退款需求卡与 12 个分类样例](https://github.com/datascale-ai/engineering-agentic-ai-systems-book/tree/main/examples/ch01) |
+| 第2章 | [20 项任务、失效目录和三路离线回放](https://github.com/datascale-ai/engineering-agentic-ai-systems-book/tree/main/examples/ch02) |
+| 第3章 | [局部对象模式、最小循环和十项契约回放](https://github.com/datascale-ai/engineering-agentic-ai-systems-book/tree/main/examples/ch03) |
+| 第4章 | [采购草稿的设计决策与生命周期门禁](https://github.com/datascale-ai/engineering-agentic-ai-systems-book/tree/main/examples/ch04) |
+| 第26章 | [评估协议](https://github.com/datascale-ai/engineering-agentic-ai-systems-book/blob/main/examples/ch26/evaluation_protocol.md)、[指标字典](https://github.com/datascale-ai/engineering-agentic-ai-systems-book/blob/main/examples/ch26/metric_dictionary.yaml)、[基准卡](https://github.com/datascale-ai/engineering-agentic-ai-systems-book/blob/main/examples/ch26/benchmark_card.md) |
+| 第27章 | [容量模型](https://github.com/datascale-ai/engineering-agentic-ai-systems-book/blob/main/examples/ch27/capacity_model.md)、[负载配置](https://github.com/datascale-ai/engineering-agentic-ai-systems-book/blob/main/examples/ch27/load_profile.yaml)、[剖析报告](https://github.com/datascale-ai/engineering-agentic-ai-systems-book/blob/main/examples/ch27/profiling_report.md) |
 
 软件、原创材料与外部资料分别按各自声明使用。引用第三方资料不表示相关机构认可本书结论，也不自动取得再版其图表或数据的权利。

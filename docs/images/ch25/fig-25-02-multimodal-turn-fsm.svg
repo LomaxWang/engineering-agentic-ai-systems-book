@@ -17,7 +17,7 @@
 <g font-family="'Noto Sans SC', 'Microsoft YaHei UI', 'Microsoft YaHei', sans-serif">
 <rect width="1200" height="650" fill="#FFFFFF"/>
 <rect x="36" y="30" width="202.4" height="20" rx="10" fill="#F0FDFA" stroke="#99F6E4" stroke-width="1"/>
-<text x="137.2" y="43.8" text-anchor="middle" font-family="'Consolas', 'DejaVu Sans Mono', monospace" font-size="10.5" font-weight="700" fill="#0F766E">PART VI · CH25 TURN CONTROL</text>
+<text x="137.2" y="43.8" text-anchor="middle" font-family="'Consolas', 'DejaVu Sans Mono', monospace" font-size="10.5" font-weight="700" fill="#0F766E">第六篇 · 第25章 轮次控制</text>
 <text x="36" y="76" font-size="21.5" font-weight="700" fill="#0F172A">图25-2 多模态轮次状态机（含重叠判定与优雅降级）</text>
 <text x="36" y="96" font-size="12.5" fill="#64748B">结合语义端点判定（EOT）、LiveKit 式适应性打断分流与四类模态故障降级策略，在全双工交互中守住秩序</text>
 <line x1="36" y1="106" x2="1164" y2="106" stroke="#E2E8F0" stroke-width="1.2"/>
@@ -71,7 +71,7 @@
 <text data-in="spk" x="611.0" y="366.2" font-family="'Consolas', 'DejaVu Sans Mono', monospace" font-size="13.8" font-weight="700" fill="#0F172A">speaking</text>
 <rect x="734.8" y="352.8" width="35.2" height="18" rx="9" fill="#FFFFFF" stroke="#99F6E4" stroke-width="1"/><text data-in="spk" x="752.4" y="365.4" text-anchor="middle" font-family="'Consolas', 'DejaVu Sans Mono', monospace" font-size="10.0" font-weight="700" fill="#0F766E">播报</text>
 <circle cx="592.0" cy="397.7" r="2.2" fill="#0F766E" fill-opacity="0.75"/><text data-in="spk" x="601.0" y="401.7" font-size="12.2" fill="#334155">流式文本 / 语音输出</text>
-<circle cx="592.0" cy="417.7" r="2.2" fill="#0F766E" fill-opacity="0.75"/><text data-in="spk" x="601.0" y="421.7" font-size="12.2" fill="#334155">受 Ch24 gen_id 保护</text>
+<circle cx="592.0" cy="417.7" r="2.2" fill="#0F766E" fill-opacity="0.75"/><text data-in="spk" x="601.0" y="421.7" font-size="12.2" fill="#334155">受第24章 gen_id 保护</text>
 </g>
 <g data-card-group="ovl">
 <clipPath id="clip-ovl"><rect x="908.0" y="232.0" width="256.0" height="128.0" rx="9"/></clipPath>
@@ -84,7 +84,7 @@
 <text data-in="ovl" x="943.0" y="254.2" font-family="'Consolas', 'DejaVu Sans Mono', monospace" font-size="13.8" font-weight="700" fill="#0F172A">overlapping</text>
 <rect x="1097.6" y="240.8" width="56.4" height="18" rx="9" fill="#FFFFFF" stroke="#FECDD3" stroke-width="1"/><text data-in="ovl" x="1125.8" y="253.4" text-anchor="middle" font-family="'Consolas', 'DejaVu Sans Mono', monospace" font-size="10.0" font-weight="700" fill="#BE123C">重叠判定</text>
 <circle cx="924.0" cy="289.3" r="2.2" fill="#BE123C" fill-opacity="0.75"/><text data-in="ovl" x="933.0" y="293.3" font-size="11.8" fill="#334155">附和 (嗯嗯) → 继续播报</text>
-<circle cx="924.0" cy="311.3" r="2.2" fill="#BE123C" fill-opacity="0.75"/><text data-in="ovl" x="933.0" y="315.3" font-size="11.8" fill="#334155">真打断 → 触发 Ch24 取消</text>
+<circle cx="924.0" cy="311.3" r="2.2" fill="#BE123C" fill-opacity="0.75"/><text data-in="ovl" x="933.0" y="315.3" font-size="11.8" fill="#334155">真打断 → 触发第24章取消</text>
 <circle cx="924.0" cy="333.3" r="2.2" fill="#BE123C" fill-opacity="0.75"/><text data-in="ovl" x="933.0" y="337.3" font-size="11.8" fill="#334155">显式文本输入 → 立即抢占</text>
 </g>
 <g data-card-group="deg"><clipPath id="clip-deg-25"><rect x="36" y="508" width="1128" height="112" rx="10"/></clipPath><rect data-card="deg" x="36" y="508" width="1128" height="112" rx="10" fill="#FFFFFF" stroke="#FDE68A" stroke-width="1.4" filter="url(#card-shadow)"/><g clip-path="url(#clip-deg-25)"><rect x="36" y="508" width="1128" height="36" fill="#FFFBEB"/><rect x="36" y="508" width="1128" height="3.5" fill="#B45309"/><line x1="36" y1="544" x2="1164" y2="544" stroke="#FDE68A" stroke-width="1"/></g><g transform="translate(51.0,519.0)"><path d="M8 2.2 L14 13 H2 Z" stroke="#B45309" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" fill="none"/><path d="M8 6.4 V9.5 M8 11.4 V11.6" stroke="#B45309" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" fill="none"/></g><text data-in="deg" x="74" y="531.8" font-family="'Consolas', 'DejaVu Sans Mono', monospace" font-size="13.5" font-weight="700" fill="#0F172A">degraded</text><text data-in="deg" x="152" y="531.8" font-size="13.0" font-weight="700" fill="#92400E">优雅降级受控态（四类模态异常确定性降级矩阵）</text></g>

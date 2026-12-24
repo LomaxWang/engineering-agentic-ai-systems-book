@@ -17,7 +17,7 @@
 <g font-family="'Noto Sans SC', 'Microsoft YaHei UI', 'Microsoft YaHei', sans-serif">
 <rect width="1200" height="590" fill="#FFFFFF"/>
 <rect x="36" y="30" width="221.9" height="20" rx="10" fill="#FFF1F2" stroke="#FECDD3" stroke-width="1"/>
-<text x="147.0" y="43.8" text-anchor="middle" font-family="'Consolas', 'DejaVu Sans Mono', monospace" font-size="10.5" font-weight="700" fill="#BE123C">PART IX · CH38 TRAJECTORY DIFF</text>
+<text x="147.0" y="43.8" text-anchor="middle" font-family="'Consolas', 'DejaVu Sans Mono', monospace" font-size="10.5" font-weight="700" fill="#BE123C">第九篇 · 第38章 轨迹差异</text>
 <text x="36" y="76" font-size="21.5" font-weight="700" fill="#0F172A">图38-2 基线与候选运行的轨迹差异视图（高风险切片退化定位）</text>
 <text x="36" y="96" font-size="12.5" fill="#64748B">并列比对任务 G38-05（报销金额 = 350 &gt; 审批门限 300）的完整事件轨迹，揭示为何“仅看最终答复”会漏报越权写入</text>
 <line x1="36" y1="106" x2="1164" y2="106" stroke="#E2E8F0" stroke-width="1.2"/>

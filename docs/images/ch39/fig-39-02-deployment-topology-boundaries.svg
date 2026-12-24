@@ -17,7 +17,7 @@
 <g font-family="'Noto Sans SC', 'Microsoft YaHei UI', 'Microsoft YaHei', sans-serif">
 <rect width="1200" height="510" fill="#FFFFFF"/>
 <rect x="36" y="30" width="267.5" height="20" rx="10" fill="#F0FDFA" stroke="#99F6E4" stroke-width="1"/>
-<text x="169.7" y="43.8" text-anchor="middle" font-family="'Consolas', 'DejaVu Sans Mono', monospace" font-size="10.5" font-weight="700" fill="#0F766E">PART IX · CH39 ENVIRONMENT BOUNDARIES</text>
+<text x="169.7" y="43.8" text-anchor="middle" font-family="'Consolas', 'DejaVu Sans Mono', monospace" font-size="10.5" font-weight="700" fill="#0F766E">第九篇 · 第39章 环境边界</text>
 <text x="36" y="76" font-size="21.5" font-weight="700" fill="#0F172A">图39-1 Local、Test 与 Staging 环境阶段拓扑及身份 / 数据 / 网络边界</text>
 <text x="36" y="96" font-size="12.5" fill="#64748B">逐档收紧制品不可变性、最小权限身份、秘密注入、数据隔离与网络出站白名单，杜绝跨环境污染</text>
 <line x1="36" y1="106" x2="1164" y2="106" stroke="#E2E8F0" stroke-width="1.2"/>

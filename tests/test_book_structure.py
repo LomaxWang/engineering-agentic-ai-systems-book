@@ -103,3 +103,40 @@ def test_private_materials_are_ignored():
     ignore = (ROOT / ".gitignore").read_text(encoding="utf-8")
     for pattern in ("private_materials/", "editorial/", "*.pdf", "学生任务单/"):
         assert pattern in ignore
+
+
+def test_reader_facing_chapter_references():
+    """Leave file names, code examples and case identifiers such as Ch13-011 intact."""
+    from xml.etree import ElementTree
+
+    short = re.compile(
+        r"(?<![a-z0-9_./])(?:chs?\.?[ \t]*\d{1,2}(?![a-z0-9_/-])|chapters? 0\d|第 *0\d *章)",
+        re.IGNORECASE,
+    )
+    nonprose = re.compile(
+        r"^ *(```|~~~).*?^ *\1 *$|`[^`\n]+`|\]\([^\n)]*\)|<[^>\n]*>|https?://\S+",
+        re.MULTILINE | re.DOTALL,
+    )
+    for locale in ("zh", "en"):
+        for path in (DOCS / locale).rglob("*.md"):
+            prose = nonprose.sub(" ", path.read_text(encoding="utf-8"))
+            assert "## Writing placeholder" not in prose, path
+            assert "scaffold page awaiting final material" not in prose, path
+            assert not short.search(prose), path
+    for path in (DOCS / "images").rglob("*.svg"):
+        for node in ElementTree.parse(path).iter():
+            if node.tag.split("}")[-1] in {"text", "title", "desc"}:
+                assert not short.search("".join(node.itertext())), path
+
+
+def test_chapter_anchors_and_section_numbers_match_across_languages():
+    patterns = (
+        r'^#{2,4} +(\d+(?:\.\d+)+)\b',
+        r'id="((?:fig|tab|ref)-[^"]+)"',
+    )
+    for zh in chapter_files("zh"):
+        en = DOCS / "en" / zh.relative_to(DOCS / "zh")
+        for pattern in patterns:
+            assert re.findall(pattern, zh.read_text(encoding="utf-8"), re.M) == re.findall(
+                pattern, en.read_text(encoding="utf-8"), re.M
+            ), zh

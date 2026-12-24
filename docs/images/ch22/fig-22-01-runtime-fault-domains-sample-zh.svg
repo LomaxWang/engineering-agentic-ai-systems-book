@@ -14,7 +14,7 @@
 <g font-family="'Noto Sans SC', 'Microsoft YaHei UI', 'Microsoft YaHei', sans-serif">
 <rect width="1200" height="744" fill="#FFFFFF"/>
 <rect x="36" y="30" width="176" height="20" rx="10" fill="#EFF6FF" stroke="#BFDBFE" stroke-width="1"/>
-<text x="124" y="43.8" text-anchor="middle" font-family="'Consolas', 'DejaVu Sans Mono', monospace" font-size="10.5" font-weight="700" fill="#1E40AF">PART VI · CH22 RUNTIME</text>
+<text x="124" y="43.8" text-anchor="middle" font-family="'Consolas', 'DejaVu Sans Mono', monospace" font-size="10.5" font-weight="700" fill="#1E40AF">第六篇 · 第22章 运行时</text>
 <text x="36" y="76" font-size="21.5" font-weight="700" fill="#0F172A">图22-1 智能体编排运行时组件与故障域划分</text>
 <text x="36" y="96" font-size="12.5" fill="#64748B">目标架构示意：各层职责需由实际隔离、状态存储与取消路径实现；当前实验仅覆盖部分机制</text>
 <line x1="36" y1="106" x2="1164" y2="106" stroke="#E2E8F0" stroke-width="1.2"/>
@@ -105,7 +105,7 @@
 </g>
 <g transform="translate(247.0,318.0)"><circle cx="3.5" cy="8" r="1.8" stroke="#1E40AF" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" fill="none"/><circle cx="12.5" cy="4" r="1.8" stroke="#1E40AF" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" fill="none"/><circle cx="12.5" cy="12" r="1.8" stroke="#1E40AF" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" fill="none"/><path d="M5.2 7.2 L10.8 4.8 M5.2 8.8 L10.8 11.2" stroke="#1E40AF" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" fill="none"/></g>
 <text data-in="c21" x="270.0" y="331.5" font-size="14" font-weight="700" fill="#0F172A">DAG 任务调度器</text>
-<rect x="446.4" y="317.5" width="57.6" height="18.5" rx="9" fill="#FFFFFF" stroke="#BFDBFE" stroke-width="1"/><text data-in="c21" x="475.2" y="330.3" text-anchor="middle" font-family="'Consolas', 'DejaVu Sans Mono', monospace" font-size="10.2" font-weight="600" fill="#1E40AF">Ch09 图</text>
+<rect x="446.4" y="317.5" width="57.6" height="18.5" rx="9" fill="#FFFFFF" stroke="#BFDBFE" stroke-width="1"/><text data-in="c21" x="475.2" y="330.3" text-anchor="middle" font-family="'Consolas', 'DejaVu Sans Mono', monospace" font-size="10.2" font-weight="600" fill="#1E40AF">第9章 图</text>
 <circle cx="251.0" cy="365.2" r="2.3" fill="#1E40AF" fill-opacity="0.75"/><text data-in="c21" x="260.0" y="369.2" font-size="12.2" fill="#334155">消费静态校验后的任务有向图</text>
 <circle cx="251.0" cy="386.8" r="2.3" fill="#1E40AF" fill-opacity="0.75"/><text data-in="c21" x="260.0" y="390.8" font-size="12.2" fill="#334155">动态计算节点依赖就绪集合</text>
 <circle cx="251.0" cy="408.2" r="2.3" fill="#1E40AF" fill-opacity="0.75"/><text data-in="c21" x="260.0" y="412.2" font-size="12.2" fill="#334155">就绪节点仍需申请资源</text>
@@ -178,7 +178,7 @@
 </g>
 <g transform="translate(877.0,530.0)"><ellipse cx="8" cy="4" rx="5.5" ry="2" stroke="#1E40AF" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" fill="none"/><path d="M2.5 4 V12 C2.5 13.1 5 14 8 14 C11 14 13.5 13.1 13.5 12 V4" stroke="#1E40AF" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" fill="none"/><path d="M2.5 8 C2.5 9.1 5 10 8 10 C11 10 13.5 9.1 13.5 8" stroke="#1E40AF" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" fill="none"/></g>
 <text data-in="c33" x="900.0" y="543.5" font-size="14" font-weight="700" fill="#0F172A">持久状态与事件库</text>
-<rect x="1067.9" y="529.5" width="66.1" height="18.5" rx="9" fill="#FFFFFF" stroke="#BFDBFE" stroke-width="1"/><text data-in="c33" x="1101.0" y="542.3" text-anchor="middle" font-family="'Consolas', 'DejaVu Sans Mono', monospace" font-size="10.2" font-weight="600" fill="#1E40AF">Ch23 WAL</text>
+<rect x="1067.9" y="529.5" width="66.1" height="18.5" rx="9" fill="#FFFFFF" stroke="#BFDBFE" stroke-width="1"/><text data-in="c33" x="1101.0" y="542.3" text-anchor="middle" font-family="'Consolas', 'DejaVu Sans Mono', monospace" font-size="10.2" font-weight="600" fill="#1E40AF" textLength="55" lengthAdjust="spacingAndGlyphs">第23章 WAL</text>
 <circle cx="881.0" cy="582.0" r="2.3" fill="#1E40AF" fill-opacity="0.75"/><text data-in="c33" x="890.0" y="586.0" font-size="12.2" fill="#334155">追加式 WAL 事件日志 + 快照</text>
 <circle cx="881.0" cy="603.5" r="2.3" fill="#1E40AF" fill-opacity="0.75"/><text data-in="c33" x="890.0" y="607.5" font-size="12.2" fill="#334155">落盘意图与操作 ID 供恢复</text>
 </g>

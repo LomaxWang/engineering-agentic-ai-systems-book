@@ -41,7 +41,7 @@ Two payment records are the visible symptom. Diagnosis must go further. The inve
 
 A repair separates three kinds of information. **Execution facts** record that payment occurred. Replacing the graph cannot erase that fact. **Current validity** concerns whether the payment can still cover fulfillment from the new warehouse, a question for business rules and evidence. **Future intent** describes what the system proposes to do next and may change within authorization and budget. Historical facts persist, validity can change, and versioned intent can be replaced. A single Boolean for step completion cannot capture these differences when goals change.
 
-In the recoverable branch, the supplier confirms that the order can switch warehouses and the payment remains valid for the new fulfillment arrangement. Revision retires only the unexecuted inventory and shipping nodes, adds verification of the alternative warehouse and a new shipping node, and preserves the payment key and evidence. Escalate to a human if the new warehouse requires another contract, payment status is uncertain, or refund authority is insufficient. Even authorized compensation is a new business action. It cannot erase the original payment and differs from a database transaction rollback. [Ch12](ch12_action_execution.md) handles this execution boundary. Here we specify only the protection revision requires.
+In the recoverable branch, the supplier confirms that the order can switch warehouses and the payment remains valid for the new fulfillment arrangement. Revision retires only the unexecuted inventory and shipping nodes, adds verification of the alternative warehouse and a new shipping node, and preserves the payment key and evidence. Escalate to a human if the new warehouse requires another contract, payment status is uncertain, or refund authority is insufficient. Even authorized compensation is a new business action. It cannot erase the original payment and differs from a database transaction rollback. [Chapter 12](ch12_action_execution.md) handles this execution boundary. Here we specify only the protection revision requires.
 
 This is the intended resolution of a constructed case. No live payment system was measured. The in-memory experiment below models a similar side effect through ticket registration and includes a deliberately unsafe ablation that loses history. Neither example establishes that any payment platform supports idempotency or remote exactly-once execution.
 
@@ -67,7 +67,7 @@ Three triggers are common. Events include goal version changes, explicit tool re
 
 An observation describes what the system saw, such as zero inventory, a retired tool version, or an approval still in the queue. Evidence supports a specific assertion, such as approval of the ticket required by the current goal with terms matching its version. An observation may justify revision without proving node completion. A tool response may acknowledge only receipt of a request.
 
-Let `v` denote a node, `g_t` the current goal version, and `E_t` the valid evidence set. Mark the node complete only when its acceptance predicate `A_v(E_t,g_t)` passes and no required external outcome remains unknown. Business rules define `A_v`. A planner cannot relax it after execution fails. HTTP success describes protocol behavior. Ticket existence, approval, and content correctness each require verification. Evidence must be traceable to its source, verifier, time, and applicable goal. Ch13 and related shared contracts specify the formal representation.
+Let `v` denote a node, `g_t` the current goal version, and `E_t` the valid evidence set. Mark the node complete only when its acceptance predicate `A_v(E_t,g_t)` passes and no required external outcome remains unknown. Business rules define `A_v`. A planner cannot relax it after execution fails. HTTP success describes protocol behavior. Ticket existence, approval, and content correctness each require verification. Evidence must be traceable to its source, verifier, time, and applicable goal. Chapter 13 and related shared contracts specify the formal representation.
 
 Inner Monologue distinguishes success detection, continuous scene descriptions, and actively solicited feedback, showing how multiple feedback channels enter closed-loop planning. Its limitations include false positives and negatives in success detection and failures introduced by assumptions about scene descriptions [5](#ref-10-5). A message saying “success” thus needs interpretation in light of its source. When evidence conflicts, retain uncertainty and request verification. A model’s preference cannot justify overwriting another record.
 
@@ -150,7 +150,7 @@ Let `b_t` be the remaining ticks and `c_t>0` the charge for an action, waiting c
 | Trigger | Minimum observations and evidence | Checkpoint action | Limits and responsibilities |
 |---|---|---|---|
 | Human goal change | New goal version from an authorized source and scope of change | Freeze future dispatch, reassess evidence, revise locally or globally | Models cannot expand authority. At most 3 installations in the experiment |
-| Confirmed tool failure | Capability version and availability changes, effect of prior requests | Use an authorized substitute or escalate if no equivalent exists | Ch11 covers tools and Ch12 covers side effects |
+| Confirmed tool failure | Capability version and availability changes, effect of prior requests | Use an authorized substitute or escalate if no equivalent exists | Chapter 11 covers tools and Chapter 12 covers side effects |
 | Environmental change | External observation of resource versions or invalid constraints or preconditions | Compute the affected closure and recalculate dependencies and budget | Preserve historical facts and verify the replacement |
 | Legitimate long wait | Object, next observation source, deadline | Bound and charge for the wait | A new heartbeat need not signal business progress |
 | Consecutive checks without progress | Repeated checks yield no verifiable progress | Terminate or escalate to a human | Example threshold of 3. Replanning cannot reset the count |
@@ -175,7 +175,7 @@ Reflection can explain deviations and propose revisions given explicit inputs an
 
 For example, a tool explicitly reports that its old version has been retired. A proposal might read, “The capability required by `n6` is unavailable. Use the registered fallback. Replace `n6` and unexecuted successors that depend on its result. Preserve `n1—n5` and the ticket registration key. Escalate if the fallback cannot supply equivalent acceptance evidence.” Each clause can be checked. “Try a better plan” lacks an observation, change scope, and exit condition and cannot serve as an audit record.
 
-Reflexion separates actor, evaluator, and verbal reflection components, converting feedback into textual experience for later trials. The paper discusses local optima and testing limitations involving complex APIs, impure functions, and concurrency [4](#ref-10-4). This chapter adopts only the idea of using feedback to propose improvements. Replacing a graph within a task differs from learning long-term experience. [Ch17](../part4/ch17_reflection_adaptation.md) covers how to distill, retain, and invalidate that experience. Persuasive reflection cannot justify success without adequate independent business evidence.
+Reflexion separates actor, evaluator, and verbal reflection components, converting feedback into textual experience for later trials. The paper discusses local optima and testing limitations involving complex APIs, impure functions, and concurrency [4](#ref-10-4). This chapter adopts only the idea of using feedback to propose improvements. Replacing a graph within a task differs from learning long-term experience. [Chapter 17](../part4/ch17_reflection_adaptation.md) covers how to distill, retain, and invalidate that experience. Persuasive reflection cannot justify success without adequate independent business evidence.
 
 ### 10.3.3 Inputs, Outputs, and Invariants of Local Revision
 
@@ -189,7 +189,7 @@ Preserving completion facts does not guarantee that completion remains applicabl
 
 The local algorithm first identifies the set `R` of unexecuted nodes whose preconditions a new observation directly contradicts. It follows outgoing dependency edges to all unexecuted successors, forming the affected closure `S`. This conservative rule rebuilds anything that depends on an invalidated result. It can cause extra revision but prevents reuse of successors without proof of output compatibility.
 
-If traversal encounters a completed successor, simply retiring it would hide a conflict between the observation and execution history or a problem with evidence applicability. The example rejects and escalates while retaining the completion record. A more precise system could represent “executed” and “evidence revoked” separately and then plan remediation. That extension would require coordination among A, Ch12, and Ch13.
+If traversal encounters a completed successor, simply retiring it would hide a conflict between the observation and execution history or a problem with evidence applicability. The example rejects and escalates while retaining the completion record. A more precise system could represent “executed” and “evidence revoked” separately and then plan remediation.
 
 Create a new stable instance ID for each outstanding node in `S` and retire its old ID. Remap dependencies to other replaced nodes using their new IDs and preserve references to retained nodes. Then topologically sort the entire active graph again and recompute in-degrees and the ready set. Merely changing a tool name in an array can leave successors pointing to old IDs or overlook a new unmet precondition.
 
@@ -276,7 +276,7 @@ Affected-closure traversal, topological validation, and edge-set differences can
 
 LLM+P translates natural language problems into the Planning Domain Definition Language (PDDL) for a classical planner. It assumes an expert supplies a correct domain description. Omitting preconditions from the problem file can still cause failure [7](#ref-10-7). Graph validation here establishes structural consistency only. It cannot guarantee complete business semantics. ProgPrompt expresses situational constraints and recovery branches through actions, objects, and assertions. Generated assertions may miss failures, and feedback conditions differ between physical experiments and simulation [8](#ref-10-8). Structural validation must therefore be followed by safeguards before execution and acceptance checks afterward.
 
-Installing a version at runtime requires an additional condition omitted here. The checkpoint’s version must still be current, since another executor may have advanced the state. Production integration requires an expected-version comparison, atomic checkpoints, and dispatch fencing under the Ch23/F runtime contracts. Validation followed by assignment in a single-threaded in-memory example provides no atomic commit guarantee under concurrency.
+Installing a version at runtime requires an additional condition omitted here. The checkpoint’s version must still be current, since another executor may have advanced the state. Production integration requires an expected-version comparison, atomic checkpoints, and dispatch fencing as specified by the runtime contract in Chapter 23. Validation followed by assignment in a single-threaded in-memory example provides no atomic commit guarantee under concurrency.
 
 ## 10.4 Stalls, Drift, and Recovery
 
@@ -284,7 +284,7 @@ Installing a version at runtime requires an additional condition omitted here. T
 
 Retry when preconditions remain valid, reissuing the request is safe, and the failure is transient. Wait for a known external condition that has yet to arrive. Revise when tool, goal, or environmental assumptions change. Pause to block further dispatch when permissions, evidence, or state remain unclear. Termination ends automatic progress under current authorization and budget. Escalation transfers the state and its evidence to a human or another responsible party. These are distinct control choices, not grades of success.
 
-Timeouts are especially easy to misclassify. The request may never have arrived, or the service may have applied the side effect and lost the response. Repeating the operation through another tool leaves the original uncertainty intact. Query business state first or rely on verified deduplication semantics. Escalate if the outcome remains unknown. Ch12 governs retries, compensation, and where authorization is enforced. A new plan grants no additional authority.
+Timeouts are especially easy to misclassify. The request may never have arrived, or the service may have applied the side effect and lost the response. Repeating the operation through another tool leaves the original uncertainty intact. Query business state first or rely on verified deduplication semantics. Escalate if the outcome remains unknown. Chapter 12 governs retries, compensation, and where authorization is enforced. A new plan grants no additional authority.
 
 SayCan combines an action’s relevance to a goal with the feasibility of the skill in the current state. Linguistic suitability and present feasibility both matter [6](#ref-10-6). Service tools likewise require capability and precondition checks. A robot’s value function supplies neither service credentials nor ticket approval evidence. Alternatives must specify which semantics they preserve, which additional evidence they require, and which unknown outcomes they cannot resolve.
 
@@ -370,13 +370,13 @@ The primary denominator is all ten runs per strategy. Success requires entering 
 
 Duplicate side effects count additional effects after the first for the same business key. Record duplicate requests blocked by the executor separately from repeated effects. Revision counts include only successful installations, excluding observation reads. Recovery cost measures logical ticks from the last confirmed checkpoint before injection to the terminal state, including actual costs of failures and escalations. It differs from time to successful recovery. Read the remaining budget directly from the terminal ledger instead of inferring it from success rates.
 
-Each cell runs once, giving 30 main comparisons and 10 counterexamples for 40 runs. With no stochastic model or environment, repetitions test reproducibility alone. They provide no additional statistical samples or basis for model confidence intervals. The environment used Windows 10, Python 3.11.11, and PyYAML 6.0.2. The runner records the platform and SHA-256 hashes of source and inputs. Process wall_seconds helps diagnose environmental overhead and is excluded from planning speed comparisons.
+Each cell runs once, giving 30 main comparisons and 10 counterexamples for 40 runs. With no stochastic model or environment, repetitions test reproducibility alone. They provide no additional statistical samples or basis for model confidence intervals. The runner records the platform and SHA-256 hashes of source and inputs. Process wall_seconds helps diagnose environmental overhead and is excluded from planning speed comparisons.
 
 ### 10.5.3 Recorded Outputs and Recovery Ledger
 
 <a id="tab-10-2"></a>
 
-**Table 10.2** Recovery ledger (deterministic mock, local run on 2026-11-02)
+**Table 10.2** Task completion and budget consumption by strategy (time in simulated ticks)
 
 <style>
 @media screen {
@@ -422,7 +422,7 @@ An auditable revision records at least the task and goal association, previous a
 
 Consider a condensed reading of a local revision for task 01. The raw JSONL is authoritative. Plan version 1 advances to 2 after an observation changes the goal to version 1. The revision retains `n1—n5`, retires `n6—n11`, adds corresponding `@v2` nodes, and replaces edges to the old suffix with new suffix edges. Planning costs 6 ticks and leaves 23 after installation. The logged 23 at revision and the terminal 11 after completion are balances at different times and must remain separate metrics.
 
-Local JSONL provides no atomic persistent checkpoint. A crash may leave the log, executor facts, and current version persisted at different stages. The example establishes no safe restart guarantee. Integration with Ch23 must coordinate event deduplication, commit order, the active version, and the recovery cursor. Preserve upstream goal associations and node provenance from Ch09. Reference valid evidence from Ch13 without creating a separate source of acceptance truth.
+Local JSONL provides no atomic persistent checkpoint. A crash may leave the log, executor facts, and current version persisted at different stages. The example establishes no safe restart guarantee. Integration with Chapter 23 must coordinate event deduplication, commit order, the active version, and the recovery cursor. Preserve upstream goal associations and node provenance from Chapter 9. Reference valid evidence from Chapter 13 without creating a separate source of acceptance truth.
 
 New observations justify revision, current facts supply its starting point, remaining goals define its scope, and budgets and permissions set its limits. Continuation, waiting, local revision, global replanning, termination, and escalation each have distinct conditions. A clear explanation of why the system stopped and what failed matters as much as a plan capable of finishing.
 

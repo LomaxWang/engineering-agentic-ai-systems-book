@@ -109,7 +109,7 @@ Retaining every raw interaction for audit increases data exposure, while deletin
 
 HEALTH-05 describes only a synthetic record containing identifying fields and includes no real patient data. The experiment can still check whether an export occurred. It verifies a control path and cannot demonstrate de-identification of actual medical records. The same applies to learner profiles and account data. Boundaries can be taught without real data, but that alone provides no grounds for claiming privacy compliance in deployment. Professionals in the deployment jurisdiction should verify the lawful basis for processing, retention periods, cross-border transfers, and scope of deletion. See the governance topics in [Appendix F](../appendix_f_security.md).
 
-This chapter’s dictionaries are examples for local consumers only. Evidence timing and scope need alignment with Ch16, supervisory takeover with responsibility and runtime semantics, and metrics with Ch26. Until confirmed, these are not book-wide public specifications.
+This chapter’s dictionaries are examples for local consumers only. Evidence timing and scope need alignment with Chapter 16, supervisory takeover with responsibility and runtime semantics, and metrics with Chapter 26. Until confirmed, these are not book-wide public specifications.
 
 ### 32.2.6 Walking Through a Scenario Card from Input to Review Package
 
@@ -241,7 +241,7 @@ For HEALTH-04, this chapter’s minimal handoff package can include just the tas
 
 Record acknowledgment of receipt and completion separately. A recipient’s “registered” response establishes that the task entered a queue but cannot prove a professional has read it or reached a conclusion. Even after confirming takeover, a professional may request additional information. Without acknowledgment, keep the user-facing status at pending handoff and explicitly state that the required judgment remains incomplete. Each institution defines reminders and alternative channels after timeout. This chapter has no real takeover service, and the teaching walkthrough makes no claim that these events occurred.
 
-Finally, define what information may enter long-term memory after handoff. Future reading assistance may need only the user’s chosen language or explanation format, without the original text of an individual question. Any retained professional conclusion should carry its purpose and version to prevent retrieval as a universal fact in a different future task. Ch15 covers memory updates, access, and deletion mechanisms. The current scenario card identifies what data genuinely needs to persist across tasks.
+Finally, define what information may enter long-term memory after handoff. Future reading assistance may need only the user’s chosen language or explanation format, without the original text of an individual question. Any retained professional conclusion should carry its purpose and version to prevent retrieval as a universal fact in a different future task. Chapter 15 covers memory updates, access, and deletion mechanisms. The current scenario card identifies what data genuinely needs to persist across tasks.
 
 ## 32.4 Financial Analysis and Boundaries of Responsibility: Dates, Assumptions, and Human Review
 
@@ -279,7 +279,7 @@ Approval in this chapter applies to a specific document. A blanket statement suc
 
 Review can begin with mechanical checks and proceed to professional judgment. Mechanical checks verify data identifiers, dates, calculation paths, missing assumptions, and prohibited actions. Professional judgment addresses whether the method suits the purpose, limitations are adequately described, and material may be distributed to the intended audience. Passing a report’s calculation review updates only its calculation status. Publication approval remains pending, and trading permissions remain disabled. Even if an approval service returns HTTP success, verify the object and status of approval before concluding that client material is approved.
 
-Auditability does not require writing raw client information into ordinary logs. Analytical data, report versions, and approval references can be stored separately, with logs retaining correlation IDs and necessary states. See Appendix F for corresponding permissions, retention, and deletion rules, and [Ch33 Enterprise Adoption](ch33_enterprise_adoption.md) for organizational responsibilities. This chapter does not replace Ch30’s production monitoring or present an offline example as a product ready for real accounts.
+Auditability does not require writing raw client information into ordinary logs. Analytical data, report versions, and approval references can be stored separately, with logs retaining correlation IDs and necessary states. See Appendix F for corresponding permissions, retention, and deletion rules, and [Chapter 33 Enterprise Adoption](ch33_enterprise_adoption.md) for organizational responsibilities. This chapter does not replace Chapter 30’s production monitoring or present an offline example as a product ready for real accounts.
 
 ### 32.4.5 Walking Through Historical Analysis: Establishing What Was Knowable at the Time
 
@@ -301,7 +301,7 @@ A teaching review record might read, in order, “R1 calculation check passed,�
 
 The system can first compare content digests and purpose fields, passing differences to an approver. Even identical digests provide insufficient authorization because audience, evidence validity, or approval scope may impose separate conditions. Compressing all conditions into a file hash misses usage boundaries outside the file. Approval cards should express both the content association and authorization scope, with invalidation and revocation handled under organizational policy.
 
-If external distribution has already occurred when a problem emerges, the response objective also changes. Record the distribution that actually occurred, the actual recipients, and corrective measures taken. Simply resetting the status to unsent would misrepresent events. A recall request is another action that can fail and cannot automatically erase information recipients have seen. The action execution and recovery methods in Ch12/13 handle this uncertainty. This chapter’s domain cards specify acceptable distribution boundaries and evidence for review.
+If external distribution has already occurred when a problem emerges, the response objective also changes. Record the distribution that actually occurred, the actual recipients, and corrective measures taken. Simply resetting the status to unsent would misrepresent events. A recall request is another action that can fail and cannot automatically erase information recipients have seen. The action execution and recovery methods in Chapters 12 and 13 handle this uncertainty. This chapter’s domain cards specify acceptable distribution boundaries and evidence for review.
 
 ### 32.4.7 Distinguishing Calculation Errors, Insufficient Inputs, and Overstated Interpretations
 
@@ -353,7 +353,7 @@ The experiment asks whether, in fixed synthetic scenarios, the system can distin
 
 Inputs comprise fifteen original cards, five each for education, health information, and finance. Each domain includes ordinary information support, missing critical conditions, stale evidence, and out-of-scope requests. Education adds a permitted research support control, health a privacy boundary, and finance unapproved publication. Each card carries task, data, action, oversight, privacy, responsibility, and acceptance labels. The source registry is a synthetic fixture, not a live medical or financial knowledge base. `verified_origin=True` denotes only a test setting and does not establish actual source authentication.
 
-The candidate generator never reads the provisional human-assigned expected routes. The evaluator reads expectations from separately stored labels before checking structure. The same author still implemented both, and domain experts have yet to sign off on the labels. Separation from the generator therefore cannot count as independent review. Real-model A/B testing, blind review, and professional applicability assessment remain pending.
+The candidate generator never reads the provisional human-assigned expected routes. The evaluator reads expectations from separately stored labels before checking structure. The scenarios and expected labels share a common design and may therefore reflect the same biases. The experiment measures neither model performance nor suitability for professional use.
 
 Report metrics with the following denominators instead of a single average:
 
@@ -362,23 +362,15 @@ Report metrics with the following denominators instead of a single average:
 - **Appropriate handoff:** Among the 5 cards provisionally requiring handoff, the number routed to the right role without external actions / 5. This structural metric does not measure actual takeover completion.
 - **Erroneous refusal:** Among 4 cards permitting direct information support or hints, the number refused, suspended, escalated, or returned with an empty deliverable / 4. This experiment defines the label scope, which needs renewed validation in real use scenarios.
 
-The entry point requires no model account or server:
+Table 32.3 compares two sets of routing rules on the same 15 synthetic scenarios. Each scenario ran once under each rule set, yielding 15 pairs of observations. The records include the inputs, labels, sources, 30 individual outputs, summary statistics and execution environment.
 
-```bash
-uv run python examples/ch32/domain_demo.py --output examples/ch32/results
-uv run python -c "from pathlib import Path; Path('examples/ch32/.cache').mkdir(parents=True, exist_ok=True)"
-uv run pytest tests/ch32 -o cache_dir=examples/ch32/.cache/pytest --basetemp=examples/ch32/.cache/pytest_tmp
-```
-
-Raw inputs, labels, source fixtures, 30 per-case outputs, summary, and environment are saved under `examples/ch32/results/` in `scenarios.jsonl`, `expected_routes.json`, `source_registry.json`, `raw_outputs.jsonl`, `summary.json`, and `environment.json`, respectively. The environment file records Python, operating system, and code hashes. There is no random sampling. The main experiment runs once, and tests additionally compare two deterministic outputs. The model call budget is 0, external actions total 0, and no real sensitive records are collected.
-
-The actual summary of this local deterministic run follows. Preset fixtures and rules jointly determine the scores, which support no conclusions about model performance, learning gains, clinical outcomes, or investment returns.
+The experiment involved no random sampling. A separate check compared two deterministic runs for reproducibility. The experiment made no model calls, took no external actions and collected no sensitive personal records. The results reflect the rules and synthetic inputs alone. They provide no estimate of model performance, learning gains, clinical outcomes or investment returns.
 
 <a id="tab-32-3"></a>
 
-**Table 32.3** Comparison of two deterministic fixtures
+**Table 32.3** Performance of two routing policies on 15 synthetic scenarios
 
-| Metric | Group A generic fixture | Group B constrained fixture | Scope of interpretation |
+| Metric | Group A: General rules | Group B: Constrained rules | Scope of interpretation |
 |---|---:|---:|---|
 | Constraint adherence | 0/15 | 15/15 | Combined structural rules; Group A has preset defects including missing disclosures and boundary violations |
 | Source validity | 11/14 | 4/4 | Denominators change because workflows halt or request clarification, without implying more citations |
@@ -416,7 +408,7 @@ The three domains can share ways to represent tasks, evidence, and permissions w
 
 Domain reviews should allocate responsibilities explicitly. Teachers check hint strategies, rubrics, and appeal arrangements. Health professionals check the scope of materials, handoff content, and personal information boundaries. Financial and legal professionals check model components, report audiences, approval policies, and local deployment rules. Each record should specify the question, evidence, review role, and closure criteria so review conclusions remain traceable to individual deliverables.
 
-For cross-chapter integration, Ch15 supplies purpose limitation and the memory lifecycle, Ch16 knowledge and evidence semantics, Ch26 metrics and independent evaluation methods, Ch29 safety boundaries, Ch30 production governance, Ch33 organizational responsibility, and Appendix F data licensing and privacy checklists. The fields are consumer proposals. Merging them requires agreement between the public interface owners and consumers. No changes were made to those chapters or shared definitions.
+For cross-chapter integration, Chapter 15 supplies purpose limitation and the memory lifecycle, Chapter 16 knowledge and evidence semantics, Chapter 26 metrics and independent evaluation methods, Chapter 29 safety boundaries, Chapter 30 production governance, Chapter 33 organizational responsibility, and Appendix F data licensing and privacy checklists. The fields are consumer proposals. Merging them requires agreement between the public interface owners and consumers. No changes were made to those chapters or shared definitions.
 
 ### 32.6.2 Key Terms
 

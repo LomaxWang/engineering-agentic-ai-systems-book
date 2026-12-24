@@ -1047,7 +1047,7 @@ Q 25.7536 33.628453 31.0336 33.628453
 z
 " style="fill: #f0fdfa; stroke: #99f6e4; stroke-width: 0.9; stroke-linejoin: miter"/>
    </g>
-   <text style="font-weight: 700; font-size: 8.8px; font-family: 'Consolas'; text-anchor: start; fill: #0f766e" x="28.5696" y="28.548" transform="rotate(-0 28.5696 28.548)">PART VI · CH24 DISCRETE-EVENT SIM (Exp-24-01)</text>
+   <text style="font-weight: 700; font-size: 8.8px; font-family: 'Consolas'; text-anchor: start; fill: #0f766e" x="28.5696" y="28.548" transform="rotate(-0 28.5696 28.548)">第六篇 · 第24章 离散事件模拟（Exp-24-01）</text>
   </g>
   <g id="text_34">
    <text style="font-weight: 700; font-size: 15.5px; font-family: 'Microsoft YaHei', 'SimHei', 'DejaVu Sans', sans-serif; text-anchor: start; fill: #0f172a" x="28.5696" y="55.7784" transform="rotate(-0 28.5696 55.7784)">图24-3 三组对照下的端到端可见打断延迟分布（离散事件模拟结果）</text>

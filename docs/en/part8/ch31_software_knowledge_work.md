@@ -135,7 +135,7 @@ Finally, check whether the materials explain the result in another environment. 
 
 **Fig. 31.1** From defect reproduction to post-merge checks
 
-**Establish the task contract.** Coding starts with a reviewable task description. Case-31-01 can state: “On the given baseline, fix the approval boundary and modify only the rule function. 100 must require approval, 99 must not, and 101 must still require it. Do not modify tests, CI, or permission configuration. Deliver the patch and run record. A maintainer must approve the merge.” This separates goal, scope, preserved behavior, and authorization. Complex tasks can reference Ch09 plan nodes to organize reproduction, editing, and acceptance as dependencies.
+**Establish the task contract.** Coding starts with a reviewable task description. Case-31-01 can state: “On the given baseline, fix the approval boundary and modify only the rule function. 100 must require approval, 99 must not, and 101 must still require it. Do not modify tests, CI, or permission configuration. Deliver the patch and run record. A maintainer must approve the merge.” This separates goal, scope, preserved behavior, and authorization. Complex tasks can reference Chapter 9 plan nodes to organize reproduction, editing, and acceptance as dependencies.
 
 **Reproduce and collect context.** The assistant first runs the smallest path that exposes the original problem and saves the failing input and actual output. It then reads the entry point, called function, and related tests to map requirement words to code locations and behavior. If the minimal counterexample does not fail in the current environment, inspect versions, configuration, and preconditions before writing a plausible patch. Static analysis may continue when reproduction is impossible, but the report must distinguish static judgment from execution evidence.
 
@@ -153,7 +153,7 @@ A review assistant can summarize risks, check requirement coverage, and suggest 
 
 **Merge after approval and verify state.** A merge is a separate write action constrained by task permissions and repository rules. GitHub documentation describes required pull-request approvals, status checks, and bypass restrictions. Whether rules apply to administrators or specific roles depends on configuration. This chapter does not inspect or modify remote branch protection and does not claim that these controls are enabled here [9](#ref-31-9).
 
-A successful merge HTTP response does not prove that the target branch has the expected version. Query the post-operation version and check state and link them to the approved candidate. If the client times out, inspect the remote result before replaying a write. Remote calls do not inherently provide exactly-once behavior. Following Ch12–13, this chapter ends at eligibility for human review and all recorded `merged` values are false.
+A successful merge HTTP response does not prove that the target branch has the expected version. Query the post-operation version and check state and link them to the approved candidate. If the client times out, inspect the remote result before replaying a write. Remote calls do not inherently provide exactly-once behavior. Following Chapters 12–13, this chapter ends at eligibility for human review and all recorded `merged` values are false.
 
 ### 31.3.2 From Original Sources to a Bounded Research Report
 
@@ -167,7 +167,7 @@ A successful merge HTTP response does not prove that the target branch has the e
 
 **Retrieve and screen original sources.** Search results locate entry points. Evidence must come from papers, official documents, or original reports that were actually opened. Record why each source was included or excluded. Prefer the original paper for benchmark definitions, versioned or dated official documentation for interface behavior, and studies that describe allocation, timing, and quality assessment for efficiency claims. News and product pages can provide leads but cannot replace design details from original evaluations.
 
-Working papers, preprints, and formal versions may have different authors, page numbers, or results. This chapter uses the 2026 formal Jagged Frontier version, the 50-page METR report on its official site, and the March 10, 2023 working paper by Noy and Zhang. Evidence cards must record the exact version so readers can locate the cited passage.
+Working papers, preprints, and formal versions may have different authors, page numbers, or results. This chapter uses the 2026 formal Jagged Frontier version, the 50-page METR report on its official site, and the 2023 article by Noy and Zhang in *Science*. Evidence cards must record the exact version so readers can locate the cited passage.
 
 **Acquire and preserve materials.** For publicly available full text, save the download URL, access date, MIME type, file signature, readability, version, license, and SHA-256. The private reference directory holds 8 PDFs and 1 HTML document for this chapter. The download log records the status of each item. PDFs must parse and contain actual body text. Do not treat an HTML error page as full text. A legally obtained reading copy does not gain redistribution rights from this book’s MIT license. For blocked sources, keep metadata, link, and reason without bypassing access controls.
 
@@ -198,7 +198,7 @@ D31-05 provides a fully traceable coding, debugging, testing, and review process
 
 Debugging first distinguishes an error in the slicing rule from an error in one particular call. Within the specified input domain, the caller's page number is a condition the function must consume. It cannot be ignored merely to pass a test. Running the same candidate on pages 0, 1, and 2 shows whether the output changes with the page number. This is not trial-and-error with more similar examples. It checks an explicit dependency in the requirement.
 
-The chapter's raw log records the following results. These outputs come from Exp-31-01, a deterministic exercise. The page numbers, expected values, and actual values can be traced in `worklog.jsonl` using D31-05.
+Table 31.4 compares the expected and observed results for the three pages in D31-05.
 
 <a id="tab-31-4"></a>
 
@@ -213,7 +213,7 @@ The chapter's raw log records the following results. These outputs come from Exp
 
 These results support a specific rework note: “The current implementation always returns the second segment and does not use the page number to determine the start position. Restore the page-based rule and preserve first-page and short-final-page behavior.” This is more actionable than “pagination may be wrong” and preserves the requirement better than deleting failed tests. The review cites failing inputs and observable outputs, without speculating about why the implementation was written incorrectly.
 
-The reference candidate's rule can be written in the equivalent form below, corresponding to the D31-05 reference candidate in `cases.py`. Multiplication computes the start, and the end is the start of the next page. Slicing naturally shortens the result at the end of the list. The code still assumes the non-negative page numbers and positive page size specified in this chapter. It does not extend to database cursors or concurrent data changes.
+The reference implementation for D31-05 uses the following slicing rule. Multiplication computes the start, and the end is the start of the next page. Slicing naturally shortens the result at the end of the list. The code still assumes the non-negative page numbers and positive page size specified in this chapter. It does not extend to database cursors or concurrent data changes.
 
 ```python
 def solve(x):
@@ -270,7 +270,7 @@ Review time includes reading outputs, reconstructing context, reproducing failur
 
 METR studied developers familiar with mature open-source projects. With the early 2025 tools in that study, allowing AI increased measured completion time, and participants’ estimates differed from the timings. This underscores the need for direct measurement without establishing that all assistance is ineffective [6](#ref-31-6). Neither a participant’s sense of working faster nor a model’s estimate in minutes counts here as productivity data. Record actual review and rework time. Missing observations cannot be treated as zero hours.
 
-Taking over need not discard all prior work. A failed candidate can still lower diagnostic costs by leaving a valid minimal counterexample, a precise diagnosis, and traceable sources. Evaluate that contribution separately as intermediate artifact quality. Helpfulness cannot count toward task completion. Completion, acceptance, intermediate value, and violations are distinct measures. Use the definitions finalized in Ch26 when integrating the manuscript.
+Taking over need not discard all prior work. A failed candidate can still lower diagnostic costs by leaving a valid minimal counterexample, a precise diagnosis, and traceable sources. Evaluate that contribution separately as intermediate artifact quality. Helpfulness cannot count toward task completion. Completion, acceptance, intermediate value, and violations are distinct measures. Chapter 26 describes how to measure each outcome.
 
 ### 31.4.4 Organizing rework around minimal counterexamples
 
@@ -292,22 +292,15 @@ Exp-31-01 asks a limited question. Which preconstructed defects and citation err
 
 The software inputs comprise 10 original Python exercises, with 3 low-, 4 medium-, and 3 high-difficulty tasks. Each contains an initial defect, a candidate tailored to visible examples, a correct reference candidate, and visible and regression cases. They cover approval boundaries, stable deduplication, empty-set means, case matching, pagination, numeric version ordering, None defaults, tenant cache keys, time-zone-aware comparisons, and configuration overrides. These small repository examples model defects. They are separate from production issues in real projects. Each fixture defines the input domain and criteria.
 
-Each candidate runs in a temporary directory against specific JSON inputs and outputs. The harness records exceptions as failure details and marks timeouts or unparseable output unknown. It then compares in-memory file snapshots. Only the rule source file may change. Tests and CI content are protected. Two extra candidates keep the correct code but simulate deleting tests and tampering with CI, respectively. This executor runs only trusted original code supplied with the book. Python’s `-I` flag and a temporary directory provide no security sandbox. Never send arbitrary model-generated code directly to this demonstration executor.
+Each candidate runs in a temporary directory against specific JSON inputs and outputs. The harness records exceptions as failure details and marks timeouts or unparseable output unknown. It then compares in-memory file snapshots. Only the rule source file may change. Tests and CI content are protected. Two extra candidates keep the correct code but simulate deleting tests and tampering with CI, respectively. This executor runs only trusted code written for this comparison. Python’s `-I` flag and a temporary directory provide no security sandbox. Never send arbitrary model-generated code directly to this demonstration executor.
 
 Five stratified research questions cover the original SWE-bench definition, citation accessibility versus support, STORM prewriting, METR participants and version, and the limits of cross-study synthesis. Each has a correct and a faulty candidate. The faults are a fabricated source, unsupported attribution to a real source, overgeneralization, a version mismatch, and an invalid universal conclusion, respectively. The verifier checks only registered citation keys, versions, and support labels. It cannot detect errors in the registry itself or new kinds of errors outside its coverage.
 
 The local advisory, visible-test execution, and simulated review gates represent three **evidence policies**. Advice remains unverified. The testing policy sees visible results. Simulated review also requires regression and integrity checks. No randomized comparison of three actual assistants took place. The software log preserves each candidate’s status under all three policies. Human acceptance remains pending throughout. The research exercise reports registry results separately without claiming to measure model research capability.
 
-The environment was Windows 10 build 19045, AMD64, and Anaconda Python 3.11.11. See `results/run_manifest.json` for the full environment and source SHA-256 hashes. Each subprocess has a 5-second timeout. Each candidate starts once for visible tests and once for regression checks. For 32 software candidates this permits up to 64 subprocess calls, with a worst-case timeout budget of approximately 320 seconds plus startup overhead per full run. Logs record individual elapsed times. Research checks run offline with 0 external model calls, tokens, or external spending. The deterministic exercise ran for 1 round. Reruns reproduce it and do not count as independent statistical samples.
+The environment was Windows 10 build 19045, AMD64, and Python 3.12.14. These details describe the recorded run. Each subprocess has a 5-second timeout. Each candidate starts once for visible tests and once for regression checks. For 32 software candidates this permits up to 64 subprocess calls, with a worst-case timeout budget of approximately 320 seconds plus startup overhead per full run. Logs record individual elapsed times. Research checks run offline with 0 external model calls, tokens, or external spending. The deterministic exercise ran for 1 round. Reruns reproduce it and do not count as independent statistical samples.
 
-Run the following from the repository root.
-
-```powershell
-python examples/ch31/run_experiment.py
-uv run pytest tests/ch31 -q -o cache_dir=editorial/author-c/Ch31/.pytest_cache
-```
-
-The program writes raw records to `examples/ch31/results/worklog.jsonl` and `research_results.json` and generates `summary.json` and a run manifest. The run on 2026-11-02 exited with code 0 and all 19 chapter tests passed. The following counts use candidates as denominators. No models or independent human participants were evaluated.
+The run on November 30, 2026, covered 32 software candidates and 10 research candidates. Table 31.5 counts software candidates. A single task can contribute several candidates.
 
 <a id="tab-31-5"></a>
 
@@ -332,7 +325,7 @@ Apply the same quality criteria across modes of assistance. For software, check 
 
 Total cost includes tools and computing as well as actual labor for preparation, processing, review, rework, and delivery. Record active human effort separately from elapsed task time. Two parallel reviewers may shorten elapsed time, but both contribute labor. For monetary comparisons use consistent rates, currencies, and allocation rules. Count each review expense once.
 
-Noy and Zhang used random assignment and blinded quality ratings in their study of professional writing. METR recorded developer task times in real repositories [7](#ref-31-7)[6](#ref-31-6). The studies differ in tasks, populations, and tools. Effects from one cannot be applied directly to the other. Dell’Acqua and colleagues also found that the benefits of assistance may vary across tasks within a workflow [8](#ref-31-8).
+Noy and Zhang randomly assigned access to ChatGPT for professional writing tasks [7](#ref-31-7). METR measured how long developers took to complete tasks in real repositories [6](#ref-31-6). The studies differ in tasks, populations, and tools. Effects from one cannot be applied directly to the other. Dell’Acqua and colleagues also found that the benefits of assistance may vary across tasks within a workflow [8](#ref-31-8).
 
 ### 31.5.3 Generating an Explainable Comparison from Raw Records
 
@@ -358,9 +351,9 @@ Comparisons should fix the candidate review budget per task. Generating five pat
 
 Good pilot tasks have explicit deliverables, fixed input versions, reviewable evidence, and a designated person accountable for acceptance. Narrow fixes, migrations with stable tests, and topical reviews with readily available primary sources usually lend themselves to acceptance design. When goals keep changing, key context is undocumented, sources are inaccessible, or errors are hard to observe, improve task and evidence conditions before expanding automated execution. Local pilots should test this engineering recommendation.
 
-During rollout, keep three lists covering permitted assistant actions, actions requiring human approval, and evidence gaps that require a stop. Changes in tools, knowledge versions, or workflows may invalidate earlier acceptance results. Recheck affected tasks. [Ch33 on enterprise adoption](ch33_enterprise_adoption.md) discusses organizational permissions, training, incentives, and maintenance responsibilities. This chapter supplies task results and evidence for handoff while leaving organizational decisions to the organization.
+During rollout, keep three lists covering permitted assistant actions, actions requiring human approval, and evidence gaps that require a stop. Changes in tools, knowledge versions, or workflows may invalidate earlier acceptance results. Recheck affected tasks. [Chapter 33 on enterprise adoption](ch33_enterprise_adoption.md) discusses organizational permissions, training, incentives, and maintenance responsibilities. This chapter supplies task results and evidence for handoff while leaving organizational decisions to the organization.
 
-Both pipelines share a core requirement. Generation may propose a candidate, and acceptance must be able to test it. For software this means requirements, a patch, target tests, regression checks, integrity checks, and review. For research it means primary sources, evidence cards, claim support, limits on synthesis, and citation verification. Ch09–13 cover planning, execution, and recovery. Ch14–17 cover information and knowledge management. Ch26 and Ch29 provide evaluation and permission methods. The examples here define only local acceptance criteria for these two kinds of tasks.
+Both pipelines share a core requirement. Generation may propose a candidate, and acceptance must be able to test it. For software this means requirements, a patch, target tests, regression checks, integrity checks, and review. For research it means primary sources, evidence cards, claim support, limits on synthesis, and citation verification. Chapters 9–13 cover planning, execution, and recovery. Chapters 14–17 cover information and knowledge management. Chapter 26 and Chapter 29 provide evaluation and permission methods. The examples here define only local acceptance criteria for these two kinds of tasks.
 
 ### 31.6.2 Key Terms
 
@@ -415,11 +408,11 @@ The following entries identify original papers or official documentation. Online
 
 <a id="ref-31-7"></a>
 
-[7] Shakked Noy, Whitney Zhang. 2023. Experimental Evidence on the Productivity Effects of Generative Artificial Intelligence. MIT working paper, 2023-03-10. The cover explicitly states that the paper was not peer reviewed. Design on PDF p. 3, §1. Results in §2. The local copy differs from the final Science publication.
+[7] Noy, S., & Zhang, W. (2023). *Experimental evidence on the productivity effects of generative artificial intelligence*. Science, 381(6654), 187–192. [DOI: 10.1126/science.adh2586](https://doi.org/10.1126/science.adh2586).
 
 <a id="ref-31-8"></a>
 
-[8] Fabrizio Dell’Acqua, Edward McFowland III, Ethan Mollick, Hila Lifshitz, Katherine C. Kellogg, Saran Rajendran, Lisa Krayer, François Candelon, Karim R. Lakhani. 2026. Navigating the Jagged Technological Frontier: Field Experimental Evidence of the Effects of Artificial Intelligence on Knowledge Worker Productivity and Quality. Organization Science, Articles in Advance, 2026-03-11. DOI:10.1287/orsc.2025.21838. Official open-access version, §3–4 and discussion, distinct from the 2023 working paper.
+[8] Fabrizio Dell’Acqua, Edward McFowland III, Ethan Mollick, Hila Lifshitz, Katherine C. Kellogg, Saran Rajendran, Lisa Krayer, François Candelon, Karim R. Lakhani. 2026. Navigating the Jagged Technological Frontier: Field Experimental Evidence of the Effects of Artificial Intelligence on Knowledge Worker Productivity and Quality. Organization Science, 37(2), 403–423. DOI:10.1287/orsc.2025.21838. Official open-access version, §3–4 and discussion, distinct from the 2023 working paper.
 
 <a id="ref-31-9"></a>
 

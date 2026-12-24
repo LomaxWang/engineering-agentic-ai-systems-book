@@ -4,6 +4,10 @@ An agent can propose an action, receive a successful response and still leave th
 
 [Preface](preface.md) · [Introduction and reading paths](reader_guide.md) · [Authors](authors.md) · [Abbreviations and symbols](abbreviations.md)
 
+## Reading paths
+
+Parts I–III trace the progression from model interaction to planning and action. Parts IV–VI examine state, memory, coordination and runtime behavior. Parts VII–IX cover evaluation, safety, governance and deployment. For a project-based reading, [Chapter 34](part8/ch34_capstone_reference_architectures.md) compares three architectures and [Part IX](part9/index.md) examines execution, tests and rollback in an independent implementation.
+
 ## Contents
 
 | Part | Chapters |
@@ -31,8 +35,8 @@ An agent can propose an action, receive a successful response and still leave th
 
 ## Indexes
 
-[Figures and tables](figures_tables.md) · [References](reference_index.md) · [Subjects](topic_index.md) · [Names and organizations](name_index.md) · [Afterword and version notes](afterword.md)
+[Figures and tables](figures_tables.md) · [References](reference_index.md) · [Subjects](topic_index.md) · [Names and organizations](name_index.md) · [Afterword and version notes](afterword.md) · [Companion resources](asset_contract.md) · [Publication details](publication_metadata.md)
 
 ## Edition note
 
-The original proposal covered Chapters 1–35 and listed December 30, 2026 as the manuscript target. The current edition includes Part IX (Chapters 36–39) on implementation, testing and deployment. The indexes cover chapters with English text and numbered references. Outline pages remain in the contents for navigation.
+The original proposal covered Chapters 1–35 and listed December 30, 2026 as the manuscript target. The current edition includes Part IX (Chapters 36–39) on implementation, testing and deployment. All 39 chapters are available in Chinese and English and are undergoing editorial review.

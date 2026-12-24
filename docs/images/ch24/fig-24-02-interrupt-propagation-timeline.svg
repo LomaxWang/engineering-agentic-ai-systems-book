@@ -17,7 +17,7 @@
 <g font-family="'Noto Sans SC', 'Microsoft YaHei UI', 'Microsoft YaHei', sans-serif">
 <rect width="1200" height="576" fill="#FFFFFF"/>
 <rect x="36" y="30" width="261.0" height="20" rx="10" fill="#FFF1F2" stroke="#FECDD3" stroke-width="1"/>
-<text x="166.5" y="43.8" text-anchor="middle" font-family="'Consolas', 'DejaVu Sans Mono', monospace" font-size="10.5" font-weight="700" fill="#BE123C">PART VI · CH24 LATENCY DECOMPOSITION</text>
+<text x="166.5" y="43.8" text-anchor="middle" font-family="'Consolas', 'DejaVu Sans Mono', monospace" font-size="10.5" font-weight="700" fill="#BE123C">第六篇 · 第24章 时延分解</text>
 <text x="36" y="76" font-size="21.5" font-weight="700" fill="#0F172A">图24-2 用户打断传播五时间点分解与迟到结果隔离</text>
 <text x="36" y="96" font-size="12.5" fill="#64748B">将用户停止到画面/语音彻底安静拆解为 5 个可观测锚点，并用 generation_id 围栏阻断 t4 之后的迟到回调</text>
 <line x1="36" y1="106" x2="1164" y2="106" stroke="#E2E8F0" stroke-width="1.2"/>
@@ -138,6 +138,6 @@
 <rect x="1075.4" y="407.8" width="78.6" height="18" rx="9" fill="#FFFFFF" stroke="#FECDD3" stroke-width="1"/><text data-in="late" x="1114.7" y="420.4" text-anchor="middle" font-family="'Consolas', 'DejaVu Sans Mono', monospace" font-size="10.0" font-weight="700" fill="#BE123C">gen_id 拦截</text>
 <circle cx="520.0" cy="463.3" r="2.2" fill="#BE123C" fill-opacity="0.75"/><text data-in="late" x="529.0" y="467.3" font-size="11.8" fill="#334155">旧轮次异步工具响应携带 generation_id = 2 晚到（当前会话已推进至 generation_id = 3）</text>
 <circle cx="520.0" cy="487.3" r="2.2" fill="#BE123C" fill-opacity="0.75"/><text data-in="late" x="529.0" y="491.3" font-size="11.8" fill="#334155">代次围栏（epoch fencing）在入口直接拦截：绝不混入新轮次上下文，仅写入审计日志</text>
-<circle cx="520.0" cy="511.3" r="2.2" fill="#BE123C" fill-opacity="0.75"/><text data-in="late" x="529.0" y="515.3" font-size="11.8" fill="#334155">若外部工单系统已真实提交，则将副作用标记为 committed 交由 Ch12 / Ch13 独立核对</text>
+<circle cx="520.0" cy="511.3" r="2.2" fill="#BE123C" fill-opacity="0.75"/><text data-in="late" x="529.0" y="515.3" font-size="11.8" fill="#334155">若外部工单系统已真实提交，则将副作用标记为 committed 交由第12章 / 第13章独立核对</text>
 </g>
 </g></svg>
