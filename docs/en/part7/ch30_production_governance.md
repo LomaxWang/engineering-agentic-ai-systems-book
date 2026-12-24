@@ -20,6 +20,10 @@ A canary release limits exposure while gathering evidence. Random request assign
 
 Suppose a thousand canary calls come from only two tenants, each sharing a knowledge configuration. If a configuration triggers failure, repeated requests from the same tenant add no configuration coverage. Expansion decisions should examine task volume, independent configurations and complete business cycles separately. Signals of irreversible harm warrant stopping rules that act before aggregate changes become statistically apparent.
 
+Canary control must account for delayed outcomes. Suppose one hundred tasks arrive each minute, a tenth enter the candidate and business outcomes become observable ten minutes later. Even if the first task fails, about a hundred candidate tasks can enter before an outcome-based alarm becomes possible. Two more minutes to roll back add roughly twenty exposures under continued admission. Faster polling saves time only after outcomes appear.
+
+A limit of twenty unverified exposures can instead be implemented as an in-flight cap. Each admission holds a slot until independent confirmation. Long delays stall expansion and slow evidence collection. For rare severe errors, early checks of policy versions and approval paths can pause expansion before outcomes arrive. Subsequent business results remain necessary to validate these leading indicators.
+
 ### 30.1.2 Responsibility for a Deployed Service
 
 A customer service agent’s knowledge base receives a batch of new product documents. When the retrieval index is updated, entries for older products are incorrectly mapped to new models. Answer quality deteriorates within hours, but the monitoring system reports normal API availability. The team rolls back the most recent code deployment. The knowledge index and cache still use the new versions, so the errors persist.

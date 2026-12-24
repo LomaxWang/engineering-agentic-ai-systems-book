@@ -24,6 +24,10 @@ Suppose monthly maintenance adds 6,000 currency units. Each eligible case saves 
 
 Expansion often incurs step costs. A new data domain may require separate integration and audit. A saturated approval queue may require additional staff. The second department’s decision depends on incremental cost, excluding sunk common investment while accounting for the real cost of reusing platform capabilities.
 
+Pilot savings depend on the comparator. Suppose mean handling time in department A falls from 30 to 22 minutes. In department B, without the agent, it falls from 28 to 23. A alone suggests an eight-minute saving. Under parallel trends without adoption, B’s five-minute reduction estimates the common change, leaving three minutes. Using this estimate increases the volume needed to recover fixed costs.
+
+This difference-in-differences argument depends on identification assumptions. A simultaneous approval simplification in A or reuse of A’s generated templates by B compromises attribution. Multiple pre-pilot periods can reveal divergent trends but cannot prove parallel trends after adoption. Without a credible comparator, the observed change remains descriptive and cost estimates should show sensitivity to the assumed common trend.
+
 ### 33.1.3 A popular pilot meets a second department
 
 **Case ID** `Case-33-01`

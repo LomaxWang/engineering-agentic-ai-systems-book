@@ -24,6 +24,10 @@ Overwriting a value suits queries concerned only with the latest state. Conditio
 
 A snapshot reuses computation over a particular prefix. Suppose it covers event 80, the server has confirmed events through 83, and only 81 and 83 have reached the client since the snapshot. The highest observed position is 83, but contiguous reduction reaches only 81. Resuming from the highest observed position would skip event 82 on reconnection.
 
+A composition law tests whether a snapshot can replace a prefix. Write $F(s,h)$ for the state obtained by applying history $h$ to state $s$. For prefix $u$ and suffix $v$, sequential reduction gives $F(s,uv)=F(F(s,u),v)$. If $C$ denotes saving and loading a snapshot, $F(C(F(s,u)),v)$ must also be business-equivalent to the left side. Storage formats may change provided subsequent legal commands encounter equivalent decision conditions.
+
+A snapshot might preserve the ticket number and completion status but omit processed command identifiers. With an empty suffix both displays agree. With a redelivered command, full history recognizes the duplicate while snapshot recovery may write again. Cutting snapshots immediately before and after acknowledgment and resubmitting the command directly tests whether this information survives persistence.
+
 ### 23.1.3 Duplicate ticket creation from disconnect resends and stale snapshots
 
 Consider a constructed scenario. An enterprise policy research and ticketing assistant lets employees initiate a domestic travel reimbursement session for CNY 250. The business requires that when a user switches mobile networks, refreshes the browser, or reopens the session hours later while waiting for supervisor approval, the interface displays accurate current progress and the external ticketing system never creates duplicate tickets. The first version writes conversation messages to a chat-history table and periodically overwrites a JSON snapshot of the current session object; its designers assume that resending a request when the client misses a receipt, or reading the latest snapshot on reconnect, suffices to restore consistent state.

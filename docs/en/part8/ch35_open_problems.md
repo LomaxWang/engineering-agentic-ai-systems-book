@@ -24,6 +24,10 @@ Generalization across tasks, temporal stability and organizational transfer requ
 
 A research claim should specify the budget and tolerable costs in advance. Can a memory mechanism reduce stale fact use under a fixed retrieval budget while preserving recall of valid facts? Refusing more tasks alone could improve the first metric. Recording valid recall and refusals alongside stale use makes counterexamples visible.
 
+Longitudinal operation introduces selection effects. Suppose eighty of one hundred sessions succeed in week one. In week four only sixty remain active and fifty-four succeed. Success among active sessions rises from 80% to 90%. The fraction of the original cohort still providing successful service in week four is only 54%. Both observations can hold simultaneously.
+
+Natural completion, voluntary withdrawal and unrecoverable failure have different meanings. If outcomes after exit are unobservable, reporting retention, success among observed cases and loss to follow-up separately limits overinterpretation. Periodically replaying a fixed cohort against archived versions can help distinguish system change from changes in the retained population, although offline replay cannot reproduce how users adapt during interaction.
+
 ### 35.1.3 One month with the same assistant
 
 **Case ID** `Case-35-01`

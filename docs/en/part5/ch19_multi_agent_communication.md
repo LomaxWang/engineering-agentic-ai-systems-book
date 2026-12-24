@@ -24,6 +24,12 @@ Let $e$ be the current assignment epoch and $e'$ the epoch received by a submitt
 
 Preventing duplicate commitment is a safety property. Progress after a worker fails depends on regaining access to the authority, obtaining a new epoch and retrieving the required inputs. During a prolonged partition, refusing unconfirmed submissions may preserve safety while leaving recovery or human intervention necessary.
 
+Causal order [1](#ref-19-1) helps identify operations that can proceed during disconnection. Suppose two members add distinct, individually identified sources. If shared state is a set and merge is union, reordering, duplicate delivery and grouping do not change the result. These properties follow from commutativity, idempotence and associativity respectively. Replicas converge given eventual delivery. If sources can be withdrawn, union alone lets an old replica restore a withdrawn entry. Revocations and version relationships need explicit representation.
+
+Exclusive claims behave differently. Starting from an unclaimed task, two replicas may each approve a different claimant. A deterministic tie-break after reconnection can reconcile the records even though the losing claimant has already sent a reply. Eventual agreement and exclusive authority throughout execution are separately testable properties.
+
+A protocol can therefore permit offline evidence collection while reserving delivery for a boundary that verifies the current epoch. Disconnection then affects delivery time. Replicating authority to deliver offline can change the number of commitments made to the outside world.
+
 ### 19.1.3 Two members both report completion
 
 Return to the enterprise policy-research and ticketing assistant. The coordinator asks worker A to check the policies for a claim and prepare a draft. A starts reading the policies, but its claim acknowledgment is lost. The coordinator assumes work never started and assigns the same task to B. B returns a result quickly, and the verifier accepts it. A then submits a draft that still cites older intermediate material. The system overwrites the task record with the last message to arrive, and the user receives A's version. This fictional case illustrates a protocol failure.

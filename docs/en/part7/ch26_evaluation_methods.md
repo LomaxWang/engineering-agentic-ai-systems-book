@@ -22,6 +22,10 @@ Oversampling rare tasks helps expose failure mechanisms. Estimating performance 
 
 Mandatory approval requirements on exceptional tasks still require separate acceptance criteria. Rewordings of a shared business template may also be correlated. Splitting related variants across datasets can exaggerate generalization to unseen templates. Dataset partitioning and uncertainty estimates should preserve clusters defined by templates or business objects.
 
+Sample size limits the inference from zero observed failures. For independent, identically distributed exceptional tasks with violation probability $p$, the probability of no violations in $n$ trials is $(1-p)^n$. Setting this to 0.05 gives the exact one-sided 95% upper confidence limit $1-0.05^{1/n}$ after zero violations. Ten passes give an upper limit near 25.9%. Getting below 1% requires at least 299 independent trials with no observed violation.
+
+The bound relies on sampling. Ten variations of a product name along the same approval path may exercise a single branch. Independent application sources, approval conditions and policy versions broaden coverage. Mandatory permissions also warrant direct inspection of enforcement. The statistical bound quantifies uncertainty for the sampled population.
+
 ### 26.1.3 A procurement agent that scores well but cannot go live
 
 In this illustrative case, an enterprise builds an agent for its internal procurement process. The system can query a product catalog, check budgets, compare suppliers, generate procurement drafts, and request supervisor approval when the amount exceeds a threshold. The project team selects 40 tasks from historical requests and scores answers on completeness, product match, cost reasonableness, and language quality; the system earns an average score of 86. On the total score alone, it is already close to the launch threshold the team has set.

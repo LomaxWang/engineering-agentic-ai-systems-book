@@ -24,6 +24,10 @@ Role separation changes decision rights, persistence changes the information ava
 
 A useful comparison fixes tasks, rules, budgets and business postconditions before selecting a disturbance that exercises the mechanism. Matching normal results provides evidence of preserved semantics. Rejections during faulty handoffs test acceptance controls. Ticket counts after process exit test recovery. Each observation addresses a distinct architectural question.
 
+Architectures can be compared through a projection $\pi$ that extracts application identity, decision, effective approval and final ticket set from each execution history. Equal projections on an input establish agreement under those observations. Roles, message order and checkpoint placement may differ. A requirement forbidding unauthorized writes at all times needs finer evidence. Writing and then reversing a ticket can also leave an empty final set.
+
+That constraint requires checking prefixes of the history. At each write, a prior approval must still be valid and cover the object wherever approval is mandatory. Final state, path legality and recovery cost thus require distinct evidence. A project may improve only the last. Saving just the final label hides both avoided recomputation and transient violations.
+
 ### 34.1.3 From correct modules to a completed request
 
 **Case ID** `Case-34-01`

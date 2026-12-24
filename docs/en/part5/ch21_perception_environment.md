@@ -22,6 +22,12 @@ Suppose position error is bounded by $\epsilon$, target speed by $v$ and the int
 
 The bound depends on the motion assumptions. Page reflow can instantly relocate a control or put another object under the same coordinates. Digital environments often require object identity and interface revision checks. Physical systems also require consideration of actuator error, stopping distance and safety interlocks. Satisfying a position bound in simulation establishes behavior only under the specified dynamics and observation model.
 
+In a discrete environment, a position margin generalizes to a test over possible states. Let $B$ contain the states compatible with observation history, and let $A(x)$ contain actions permitted in state $x$. An action satisfying constraints in every possible state belongs to $\bigcap_{x\in B}A(x)$. Eliminating states through reliable observation can only preserve or enlarge this intersection. If the environment moves during sensing, possible transitions must first update the set.
+
+A visible Submit button may correspond to a draft or to an accepted submission awaiting refresh. If repetition creates a second record, appearance alone cannot justify action. Querying the business object distinguishes the states. Capturing the same cached view again does not. Idempotent submission under a stable operation identifier changes the action set itself and may permit safe retry despite ambiguity.
+
+This conservative criterion uses possibility alone. Probabilistic models can also represent relative plausibility and the value of future observations [1](#ref-21-1). A strict prohibition on duplicates still requires retaining unlikely states. For a reversible preview, the cost of another observation can be weighed against the cost of undoing a mistaken choice.
+
 ### 21.1.3 The Save button has moved
 
 A policy assistant has finished assembling its evidence and is about to save a draft ticket in a local interface. At time t₀, a screenshot shows “Save draft” at (500,350). A banner appears at t₁ after planning and rearranges the buttons. At t₂ the agent clicks the old coordinate. The new occupant is “Delete draft.” The correct intent has become an incorrect action request.

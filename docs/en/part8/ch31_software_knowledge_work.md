@@ -22,6 +22,10 @@ A research report can be assessed one independently decidable claim at a time. S
 
 Pairing a claim with its source passage permits separate examination of subjects, comparator, metric and qualifications. Several articles reusing one dataset cannot simply be counted as independent replications. Recording dependencies also identifies conclusions affected by later data revisions.
 
+Input transformations provide partial checks when a full reference answer is unavailable. With a fixed snapshot and stable unique sort key, concatenating two consecutive ten-item pages should give the same identifier sequence as fetching the first twenty items at once. Sequence comparison also detects reordering and duplication. Ties without a secondary key can yield different legal orders. The specification must then define a tie-break or the check must permit ties.
+
+A synthesis has a related invariant. Adding a preprint alongside the published account of the same trial should preserve the independent trial count. Follow-up duration may change if the publication adds observations. In both settings, what the transformation preserves determines which differences count as defects. Two outputs can still omit the same fact, leaving a need for independent examples.
+
 ### 31.1.3 A Boundary Fix That Leaves a Regression
 
 Case-31-01 is an original case. An enterprise policy and ticket assistant has a rule that amounts reaching 100 require approval. The old implementation uses `amount > 100`, so a ticket for exactly 100 bypasses approval. The requirement supplies 100 as a failing input. The assistant changes the condition to `amount == 100`, runs that single example successfully, and reports that the issue is fixed.

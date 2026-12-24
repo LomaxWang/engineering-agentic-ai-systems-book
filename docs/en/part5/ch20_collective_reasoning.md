@@ -22,6 +22,12 @@ Suppose three members answer a binary question independently, each with probabil
 
 Consider a mixture in which all three use a common source of accuracy $p$ with probability $c$ and otherwise answer independently. With $c=0.75$, majority accuracy is $0.75\times0.8+0.25\times0.896=0.824$. The number of members and individual accuracy are unchanged. The difference comes from error dependence. Agreement frequency alone cannot identify this illustrative mixing probability without additional assumptions, since independent judgments can also agree.
 
+Independence determines how much information votes pool. Error costs determine whether the information warrants action. Let $q$ denote the estimated probability of eligibility given all available evidence. Suppose erroneous approval costs 9, erroneous refusal costs 1 and correct decisions cost zero. Approval has expected loss $9(1-q)$ and refusal costs $q$. They tie at $q=0.9$. Eight favorable votes out of ten do not supply a value of $q$ without calibration against outcomes under comparable evidence sharing.
+
+Suppose an independent review costs 0.5 and, for this illustration, always resolves the question correctly. Review strictly dominates both direct decisions only when $q>0.5$ and $q<1-0.5/9$. Fallible or slow review adds residual error and delay costs. The width of this interval depends on how much risk review removes.
+
+Debate can change the decision when members bring new evidence. Additional endorsements of the same obsolete document may say little about its validity. Preserving the evidence available before and after each contribution distinguishes information gains from convergence of opinions [1](#ref-20-1).
+
 ### 20.1.3 How three members reach the wrong consensus
 
 An enterprise policy-research assistant receives an application for 350 units. The receipt is valid, domestic rules apply, and supervisor approval is still pending. Two of three members say the application can proceed, and the third says it still needs approval. The coordinator opens discussion. The first member posts a clause saying only amounts above 400 require approval. The second agrees. The third accepts the quotation without checking the version. All three finally agree and deliver a flawed answer.
