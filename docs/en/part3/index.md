@@ -1,10 +1,8 @@
 # Part III: Core Agent Capabilities
 
-A ticket service commits a request just before the connection fails. The caller observes a timeout. Repeating the request under a new key may create two tickets, while abandoning it may leave a valid ticket unattended. Both errors follow from treating the caller’s observation as a complete account of the external state.
+An agent makes five related judgments between proposing an action and confirming the goal. A planner evaluates reachability within a model. New observations determine which dependencies require revalidation. Tool selection binds an abstract action to an implementation. The executor manages external effects, and a verifier assesses the goal against business evidence.
 
-Chapters 9 and 10 examine what a plan can establish before execution and what survives a revision. A completed payment remains part of the history even when the remaining plan changes. Chapter 11 follows a proposed tool call through discovery, argument checks and authorization. Chapter 12 examines the interval between committing a change and receiving its acknowledgment. Chapter 13 returns to the user’s goal and asks which independent observations can establish completion.
-
-The ticket example connects all five chapters. A stable business key allows a subsequent lookup to identify the original request. A successful lookup can establish creation while leaving approval unresolved. A recovery policy must preserve that distinction when deciding whether to wait, revise the plan or transfer responsibility.
+The information supporting these decisions changes over time. An approval may expire before dispatch. A committed write can leave a timeout in the client log. A successful call may fulfill only part of a goal. Policy queries and ticket submissions connect the five chapters through plan versions, invocation identities and acceptance evidence.
 
 ## Chapters
 

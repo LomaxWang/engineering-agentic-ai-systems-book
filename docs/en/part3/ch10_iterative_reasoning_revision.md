@@ -2,15 +2,36 @@
 
 ## Abstract
 
-Long-horizon agent tasks often encounter changing goals, unavailable tools, or environmental shifts during execution. Revision must respond to new observations while protecting actions already taken. A procurement example in which an inventory change leads to duplicate payment motivates checkpoints that bind progress evidence, waiting states, consecutive checks without progress, and resource budgets. The chapter explains when to revise locally, replan globally, terminate, or escalate to a human. Version differences and dependency recomputation preserve established facts. A comparison of three strategies on ten deterministic eleven-node task chains tests the control mechanisms. It measures neither model capability nor production performance. The resulting design supports bounded, traceable revision without automatically replaying side effects.
+Online planning revises pending decisions as observations arrive. Its scope depends on invalidated assumptions, committed effects and the resources available for alternatives. This chapter derives the role of checkpoints from receding horizons and dependency propagation. A simulated purchase, a branch join and ten serial chains illustrate when work can be retained and when verification must precede further action.
 
 ## Keywords
 
 Iterative planning, checkpoint, plan revision, progress evidence, plan stability, long-horizon execution, side-effect protection.
 
-## 10.1 Duplicate Payment After an Inventory Change
+## 10.1 Online Planning and the Scope of Revision
 
-### Case-10-01 A New Plan Loses Track of a Prior Action
+### 10.1.1 How Observations Change the Remaining Problem
+
+An offline planner can fix an action sequence before execution. When outcomes vary, it can instead prepare branches for different observations, or the system can defer planning until observations arrive. A contingent plan moves computation ahead of execution and suits a small number of known branches. Online planning avoids exploring some unrealized contingencies but requires time for decisions during execution. A controller can keep validated branches for common disturbances and revise online when observations fall outside them.
+
+Receding-horizon planning commits only to the near-term portion of a candidate plan and advances the horizon after observation. This resembles the repeated optimization and near-term control of model predictive control [2](#ref-10-2). Agents may face discrete approvals, asynchronous receipts and irreversible writes. Without corresponding dynamics and feasibility assumptions, the analogy establishes neither closed-loop stability nor feasibility at the next decision point.
+
+A checkpoint distinguishes three parts of the history. Confirmed effects become initial conditions for the next decision. Undispatched steps remain replaceable. Dispatched operations with unknown outcomes impose verification obligations. If an operation may already have consumed capacity, the new plan must reserve for that possibility or resolve the uncertainty first. Counting it as complete inflates progress. Treating it as unexecuted risks duplicate delivery.
+
+### 10.1.2 Dependency Propagation and Revision Cost
+
+Let $V$ be the nodes of the pending graph and $R$ the nodes whose premises have failed. Write $\operatorname{succ}(U)$ for the immediate successors depending on any node in $U$. A conservative revalidation set grows by the recurrence
+
+$$
+D_0=R,\qquad D_{k+1}=D_k\cup\operatorname{succ}(D_k).
+\tag{10.1}
+$$
+
+On a finite graph each strict increase adds at least one node, so the set eventually stabilizes. For chains $A\to C\to E$ and $B\to D\to E$, failure of $C$ alone calls for rechecking $C,E$. The join at $E$ must establish that both inputs remain compatible. The other branch can retain $D$. If $C$ and $D$ also compete for a common allocation, the graph omits a resource dependency. The controller must include that constraint in propagation or broaden the review.
+
+Propagation identifies work to recheck. If a replacement preserves the promised data semantics, validity period and resource bounds, downstream steps may require only a binding check. A change to the objective or a global budget may require reconsidering every pending action even when few successors are explicit. Comparing revision policies requires counting planning and validation costs alongside lost reservations, repeated preparation and delayed delivery [1](#ref-10-1).
+
+### 10.1.3 A New Plan Loses Track of a Prior Action
 
 A procurement assistant receives a request to complete an office supply purchase. The initial plan reads the procurement policy, checks the approval limit, registers the order, pays, confirms inventory, arranges shipping, and finally verifies receipt. This deliberately fragile workflow rechecks stock only after payment to expose a revision problem. It is a constructed example, neither an actual corporate incident nor a recommended procurement process.
 
@@ -24,7 +45,7 @@ In the recoverable branch, the supplier confirms that the order can switch wareh
 
 This is the intended resolution of a constructed case. No live payment system was measured. The in-memory experiment below models a similar side effect through ticket registration and includes a deliberately unsafe ablation that loses history. Neither example establishes that any payment platform supports idempotency or remote exactly-once execution.
 
-### From Generating a Plan to Maintaining It
+### 10.1.4 From Generating a Plan to Maintaining It
 
 One-shot planning asks how to accomplish a task given what is known now. Revision during execution asks which commitments remain valid in light of a new observation and what must change next. Plan-and-Solve studies prompts that decompose problems before solving them, primarily in mathematics, commonsense reasoning, and symbolic reasoning. It helps distinguish plan representation from stepwise solution but offers no direct basis for conclusions about recovering external side effects [9](#ref-10-9). This chapter begins once external state has changed and focuses on maintaining an executable, verifiable plan for the remaining work.
 
@@ -32,7 +53,7 @@ More frequent revision is not necessarily better. Rephrasing a plan without new 
 
 ## 10.2 Checkpoints and Progress Assessment
 
-### A Checkpoint as a Decision Boundary
+### 10.2.1 A Checkpoint as a Decision Boundary
 
 At a checkpoint, the system pauses advancement of future intent to reconcile the current plan with observations and budget. At minimum, it reads the active plan version, goal version, execution facts, progress and completion evidence, external waiting state, and resource ledger. It chooses to continue, wait, revise, terminate, escalate, or declare completion. A checkpoint need not invoke a model every time, and a prompt to reflect cannot implement it alone.
 
@@ -42,7 +63,7 @@ ReAct interleaves reasoning, action, and environmental observations, illustratin
 
 Three triggers are common. Events include goal version changes, explicit tool retirement, resource changes, and uncertain action outcomes. Milestones follow completion of a group of dependent business steps. Timers support long waits and observation refreshes. Cap the cost of scheduled checks to avoid rapid polling when a service has no new state. Coalesce simultaneous triggers into one check against the same state version instead of generating a plan for each event.
 
-### Observations and Evidence
+### 10.2.2 Observations and Evidence
 
 An observation describes what the system saw, such as zero inventory, a retired tool version, or an approval still in the queue. Evidence supports a specific assertion, such as approval of the ticket required by the current goal with terms matching its version. An observation may justify revision without proving node completion. A tool response may acknowledge only receipt of a request.
 
@@ -52,17 +73,24 @@ Inner Monologue distinguishes success detection, continuous scene descriptions, 
 
 Evidence also has scope. Yesterday’s inventory check at warehouse A cannot automatically justify switching to warehouse B today. Approval to buy 10 devices under an old goal may not authorize 20 under a new one. A payment record, however, still establishes that payment occurred. When goals change, reassess which current conditions each item of evidence supports instead of discarding everything. This distinction lets local revision preserve completed work.
 
-### Waiting, Long Operations, and Stalls
+### 10.2.3 Waiting, Long Operations, and Stalls
 
 Long intervals without a newly completed node need not indicate a lack of progress. Legitimate approval may take hours, and an import may increase the completion count only when batches commit. Use business-relevant signals such as verified document counts, acknowledged chunks, approval stages, or a reliable service progress cursor. Generated tokens and additional log lines alone say little.
 
 Waiting here means that a known external condition is outstanding and the next check time or event source is clear. Record the object of the wait, start time, maximum duration, next checkpoint, and escalation owner. An “in progress” message without a new cursor, business stage, or trusted heartbeat cannot reset the no-progress counter indefinitely. Conversely, reliable new business progress warrants keeping the plan even when the node has yet to finish.
 
-A consecutive counter expresses the policy. Let `p_t` indicate whether check `t` yields verified new business progress. Then `z_t=0` when `p_t` is true and otherwise `z_t=z_(t-1)+1`. Only fresh progress relevant to the current execution can reset the counter. Rereading the same event, the same “processing” message, or stale evidence does not qualify. Terminate or escalate at the limit instead of clearing the counter and replanning. This threshold is a chapter policy, with no claim of universal optimality in the literature.
+Let $p_t$ indicate whether check $t$ yields fresh, verifiable business progress. Starting with $z_0=0$, the number of consecutive checks without progress evolves as
+
+$$
+z_t=\begin{cases}0,&p_t=\mathrm{true}\\z_{t-1}+1,&p_t=\mathrm{false}\end{cases}
+\tag{10.2}
+$$
+
+Only fresh progress relevant to the current execution can reset the counter. Rereading the same event, the same “processing” message, or stale evidence does not qualify. Terminate or escalate at the limit instead of clearing the counter and replanning. This threshold is a chapter policy, with no claim of universal optimality in the literature.
 
 A practical stall window must also account for elapsed time. Three checks a second apart have very different implications from three checks an hour apart. Configure the counter and deadline separately. The former limits idle iterations and the latter bounds total waiting time. The example uses logical ticks and demonstrates a cutoff at three consecutive checks without progress. It omits production leases, clock drift, and delayed-event coalescing.
 
-### Matching Observations to the Correct Execution Snapshot
+### 10.2.4 Matching Observations to the Correct Execution Snapshot
 
 Message timestamps alone cannot establish freshness. The checkpoint must identify the goal, object, and action an observation describes. An approval result timestamped now may concern an earlier application and provide no support for completing the current one. A new inventory reply about the old warehouse likewise leaves the replacement plan uncertain. Temporal freshness and semantic applicability require separate checks.
 
@@ -89,7 +117,7 @@ For cancellation, deadlines, and permission changes, identify who may change fut
 
 The snapshot also limits a candidate’s lifetime. Suppose observations were read at plan version 3, but that version performed a write during candidate generation. The candidate’s view of unexecuted work may already be stale. Recheck protected actions and the active version before installation. Discard or recompute on mismatch. Although the single-threaded example avoids this race, the interface should accommodate an expected version and a place to check it from the outset. Adding a prompt after a duplicate operation is too late.
 
-### Measuring Progress After Revision
+### 10.2.5 Measuring Progress After Revision
 
 Progress displays can obscure changes. An old plan has ten required nodes, five complete. Two new checks raise the denominator to twelve. Keeping the display at 50% hides the added work, while displaying about 42% may suggest that completed work has gone backward. Show completed items, required items, and newly added items for the current plan together, and retain historical statistics for earlier versions.
 
@@ -99,7 +127,7 @@ The chapter therefore separates consecutive checks without progress from the dis
 
 Guard against double-counting partial progress across versions. If a replacement node instance only references existing evidence and produces nothing new, counting both instances inflates the numerator. Use stable associations to business outcomes such as a particular application registration, verified document, or approval result. Node instances track execution arrangements. Outcomes establish what was actually accomplished. Their counts need not match.
 
-### Budget as Part of State
+### 10.2.6 Budget as Part of State
 
 The remaining budget must be more than a number suggested in a prompt. Charge the ledger for actions, state reads, checks after waits, candidate generation, and plan validation. A real system may track a vector of calls, tokens, time, fees, and revisions and stop or escalate at any hard limit. Unlike units cannot be added directly. For weighted costs, specify the business meaning of the weights and when they were updated.
 
@@ -107,7 +135,7 @@ The experiment uses a single synthetic cost unit. Each action costs 1 tick, each
 
 Let `b_t` be the remaining ticks and `c_t>0` the charge for an action, waiting check, or planning. Then `b_(t+1)=b_t-c_t`, with `c_t<=b_t` required before charging. If every continued iteration incurs positive cost and the budget is never replenished at exhaustion, the example has a finite step bound. This proves bounded termination without guaranteeing that the business task finishes first. A human budget increase requires a new authorization event with its own rationale and version.
 
-### State Machine and Triggers
+### 10.2.7 State Machine and Triggers
 
 <a id="fig-10-1"></a>
 
@@ -133,15 +161,15 @@ A goal change and tool failure can coincide. Avoid automatically revising twice.
 
 ## 10.3 Local and Global Plan Revision
 
-### Constructing the Remaining Problem from Current Facts
+### 10.3.1 Constructing the Remaining Problem from Current Facts
 
 Let the active plan be a directed acyclic graph `P_v=(V,E)`, where `v` denotes its version. Nodes specify dependencies, preconditions, postconditions, required capabilities, budgets, and acceptance criteria. The execution ledger records actions taken. The evidence ledger records which business assertions those actions support. Revision reads the current goal, new observations, and both ledgers. Future intentions from an earlier plan are not environmental facts, and model memory cannot substitute for an execution ledger.
 
 Fox and colleagues characterize dynamic planning in terms of the original state and goals, the original plan, and the changed state and goals. They examine plan stability when planning from scratch versus adapting an existing plan. Their formulation explicitly begins with the current state and remaining unexecuted plan because prior execution cannot be withdrawn [1](#ref-10-1). Global replanning can discard the old future structure while retaining execution history. Local revision additionally seeks to preserve future structure that remains valid.
 
-The original study measures stability through differences between actions in plans and acknowledges the simplification. Engineering systems must also account for dependency changes, approval commitments, and business side effects. Changing the same number of nodes carries different risks for read-only retrieval and irreversible payments. The logs therefore capture nodes added or retired and edges added or removed, beyond counting changes in wording. These logs are a chapter proposal. No book-wide trace format has been finalized here.
+The original study measures stability through differences between actions in plans and acknowledges the simplification. Engineering systems must also account for dependency changes, approval commitments, and business side effects. Changing the same number of nodes carries different risks for read-only retrieval and irreversible payments. The logs therefore capture nodes added or retired and edges added or removed, beyond counting changes in wording.
 
-### Reflection as a Verifiable Proposal
+### 10.3.2 Reflection as a Verifiable Proposal
 
 Reflection can explain deviations and propose revisions given explicit inputs and outputs. Inputs comprise the current goal version, failure observations, relevant evidence, active graph, protected history, and budget. Outputs should specify an error category, invalidated assumption, smallest affected scope, alternatives, evidence requirements, and stopping conditions. A natural language rationale can summarize the proposal but cannot authorize execution. There is no need to retain lengthy hidden reasoning.
 
@@ -149,7 +177,7 @@ For example, a tool explicitly reports that its old version has been retired. A 
 
 Reflexion separates actor, evaluator, and verbal reflection components, converting feedback into textual experience for later trials. The paper discusses local optima and testing limitations involving complex APIs, impure functions, and concurrency [4](#ref-10-4). This chapter adopts only the idea of using feedback to propose improvements. Replacing a graph within a task differs from learning long-term experience. [Ch17](../part4/ch17_reflection_adaptation.md) covers how to distill, retain, and invalidate that experience. Persuasive reflection cannot justify success without adequate independent business evidence.
 
-### Inputs, Outputs, and Invariants of Local Revision
+### 10.3.3 Inputs, Outputs, and Invariants of Local Revision
 
 The minimal algorithm takes a valid DAG, completed nodes, a fresh unconsumed observation, invalidated roots, protected side effects, and a budget. It returns a new version and a change ledger or explicitly rejects revision. The completed set must be closed under dependencies. Each required predecessor of a completed node must have an explainable completion record. The example rejects inconsistencies outright because it does not support bypassing dependencies and reconciling them later.
 
@@ -157,7 +185,7 @@ Four invariants hold. Completed nodes retain their IDs, definitions, and existin
 
 Preserving completion facts does not guarantee that completion remains applicable to a new goal. If the user changes “register an equipment repair ticket” to “withdraw the repair request,” registration remains a fact but ceases to be the endpoint. Plan newly authorized actions from the current facts and record whether withdrawal is allowed. If the graph can appear feasible only by modifying a completed node, the state semantics exceed this conservative reviser’s capabilities. Escalate for verification.
 
-### From Invalidated Roots to the Affected Closure
+### 10.3.4 From Invalidated Roots to the Affected Closure
 
 The local algorithm first identifies the set `R` of unexecuted nodes whose preconditions a new observation directly contradicts. It follows outgoing dependency edges to all unexecuted successors, forming the affected closure `S`. This conservative rule rebuilds anything that depends on an invalidated result. It can cause extra revision but prevents reuse of successors without proof of output compatibility.
 
@@ -167,7 +195,7 @@ Create a new stable instance ID for each outstanding node in `S` and retire its 
 
 A substitute tool with fully equivalent results could in principle preserve more successors. Equivalence requires evidence of compatible input and output semantics, versions, permissions, business scope, and acceptance criteria. Similar tool names cannot justify skipping impact analysis. This algorithm deliberately computes a conservative closure without attempting an automatic proof of equivalence.
 
-### Graph Differences and Dependency Recomputation
+### 10.3.5 Graph Differences and Dependency Recomputation
 
 <a id="fig-10-2"></a>
 
@@ -175,15 +203,15 @@ A substitute tool with fully equivalent results could in principle preserve more
 
 **Fig. 10.2** Preserving history across a plan revision
 
-The new version still contains more than two nodes. A and B remain in the active graph as evidence-backed historical prerequisites. C and D remain in the retirement record and never reenter the ready queue. Removing A/B from the active graph would leave C2’s reference to B dangling. Marking B unexecuted to resolve that reference would recreate the duplicate side effect from the opening example.
+The new version still contains more than two nodes. A and B remain in the active graph as evidence-backed historical prerequisites. C and D remain in the retirement record and never reenter the ready queue. Removing A/B from the active graph would leave C2’s reference to B dangling. Marking B unexecuted to resolve that reference would recreate the duplicate side effect from the procurement example.
 
 More complex graphs require attention to fan-out and joins. Suppose B branches into resource checks C→D and an independent read-only summary I. When only C’s resource changes, the conservative local closure includes C/D and preserves I. Global replanning rebuilds C/D/I. Any eventual join is also a successor of C and requires rechecking. A branching test fixture verifies that I survives. It contributes no additional performance sample to the ten-chain experiment.
 
-### Case-10-05 Two Revisions at a Branch Join
+### 10.3.6 Two Revisions at a Branch Join
 
 The four-node graph illustrates version changes but cannot show preservation of unrelated branches. This case starts with eleven nodes. The confirmed prefix `r→p→w` reads, checks conditions, and registers an application. The branch `w→a→b` handles resources and evidence, while `w→i→j` independently summarizes policy through read-only operations. The branches join at `m`, followed by `q→v→z` for approval, verification, and archiving. Both future branches depend on the established registration at `w`, which carries a stable business key.
 
-The confirmed prefix is already in place and 40 ticks remain at the checkpoint. Costs here start at that checkpoint and cannot be compared directly with the 40 ticks available at task initiation in Exp-10-01. The case stipulates that the resource change invalidates only the precondition of `a`, leaving registration and the policy summary valid. The reviser computes scope from these business conditions without guessing whether the policy branch is unrelated.
+The confirmed prefix is already in place and 40 ticks remain at the checkpoint. Costs here start at that checkpoint and cannot be compared directly with the 40 ticks available at task initiation in Section 10.5. The case stipulates that the resource change invalidates only the precondition of `a`, leaving registration and the policy summary valid. The reviser computes scope from these business conditions without guessing whether the policy branch is unrelated.
 
 Successor traversal gives six unexecuted nodes in the local scope, `a, b, m, q, v, z`. Nodes `i, j` have no dependency on the resource branch and can remain. Global revision covers all eight unfinished nodes. Each strategy spends 1 tick checking the first observation. Replacing six nodes locally leaves 33 ticks, while replacing eight globally leaves 31. Both protect completed `r, p, w`. They differ in the future structure they retain, with neither permitting replay.
 
@@ -193,11 +221,11 @@ Deterministic read-only results then complete `a@v2, b@v2, i, j` in order. Each 
 
 The second check costs 1 tick, leaving 24. Replacing the join and its three successors costs another 4, leaving 20 and advancing the plan to version 3. The new join ID in code is `m@v2@v3`, still with predecessors `b@v2` and `j`. Nested suffixes are an instructional convention. What matters is traceability from new instances to old ones and resolution of every active dependency. A production system could use compact instance IDs and separate provenance fields.
 
-Run `examples/ch10/branch_revision.py` for output in `branch_results/`. It executes two graph revisions and four read-only mock actions, checking preservation of the completed prefix and independent branch objects, rewiring of join edges, the balance, and observation deduplication. Resubmitting the second observation is rejected without changing the budget or installation count. The no-progress counter remains at 1 after the second revision. Changing graphs did not reset it.
+The branch simulation executes two graph revisions and four read-only mock actions, checking preservation of the completed prefix and independent branch objects, rewiring of join edges, the balance, and observation deduplication. Resubmitting the second observation is rejected without changing the budget or installation count. The no-progress counter remains at 1 after the second revision. Changing graphs did not reset it.
 
-The case leaves the future suffix of version 3 unexecuted, explicitly retaining `business_task_accepted=false`. It shows that local scope can be smaller than the remaining scope and that successive revisions can preserve completed facts. It establishes no completed ticket and contributes nothing to the denominator of ten tasks in Exp-10-01. Replacing two fewer nodes in the first round saves precisely two synthetic ticks. It cannot establish any percentage reduction in model calls or actual business costs.
+The case leaves the future suffix of version 3 unexecuted, explicitly retaining `business_task_accepted=false`. It shows that local scope can be smaller than the remaining scope and that successive revisions can preserve completed facts. It establishes no completed ticket and contributes nothing to the denominator of ten tasks in Section 10.5. Replacing two fewer nodes in the first round saves precisely two synthetic ticks. It cannot establish any percentage reduction in model calls or actual business costs.
 
-### Comparing Candidates
+### 10.3.7 Comparing Candidates
 
 Node counts miss several key dimensions. First check goal coverage, including all current required acceptance criteria and any unauthorized objectives. Then examine historical consistency, identifying actions reused, facts still unknown, and remedies requiring new permissions. Only then compare structural stability and cost, including retained future work and resource sufficiency under the new constraints. Reversing this order can favor a cheap candidate that quietly drops acceptance steps.
 
@@ -209,7 +237,7 @@ Distinguish reasons for failure. Rephrasing within the same permission scope can
 
 The example charges no model fees for rejected in-memory candidates because it invokes no model. With a real generator, the ledger must retain token and query costs incurred before rejection. Track installed revisions, candidate attempts, and generation costs separately. Otherwise a system can generate invalid candidates indefinitely while claiming the revision limit has yet to be reached.
 
-### When Global Replanning Is Necessary
+### 10.3.8 When Global Replanning Is Necessary
 
 Global replanning solves for all unfinished goals from the current verifiable state without using the old future structure as the default solution. It can be clearer than continued patching when goal structure changes substantially, core constraints shift, local candidates repeatedly fail, or no valid fragment remains. The execution ledger and protected side effects remain binding even when replanning globally.
 
@@ -217,7 +245,7 @@ Plan stability is not an absolute objective. Fundamental environmental changes c
 
 The global and local groups share the acceptance mechanism and side-effect protection. They differ only in how much unexecuted structure they preserve. The separate `unsafe_full` ablation deliberately clears the completed set and disables simulated deduplication to demonstrate the risk of losing history. It is an instructional counterexample. Its failure establishes neither a standard implementation of global replanning nor a general safety verdict on global methods.
 
-### Output Compatibility and Conservative Closure
+### 10.3.9 Output Compatibility and Conservative Closure
 
 A conservative closure rebuilds all future work that depends on invalidated results. The rule is easy to explain but may cause unnecessary revision. A more selective approach could check whether a replacement preserves the original output contract. For example, a backup read-only query might return an inventory snapshot with equivalent semantics, while successors consume only available quantity and no supplier-specific fields. Verified compatibility might permit rechecking some successors without creating new instances.
 
@@ -227,9 +255,9 @@ A change of source may also affect acceptance. A report may allow an internal ca
 
 The implementation chooses conservative closure to keep this trade-off visible. It does not implement the compatibility optimization. An extension should add compatibility inputs, fallback rules restoring conservative scope on failure, and counterexample tests. Report graph processing cost separately from the query cost of proving compatibility. Replacing fewer nodes may still cost more overall if verification costs more than rebuilding the suffix.
 
-### Minimal Implementation and Cost
+### 10.3.10 Minimal Implementation and Cost
 
-The excerpt corresponds to `revise` in `examples/ch10/revision.py`, omitting preliminary validation and difference serialization. The version label `ch10-proposal-v0` identifies a local proposal rather than a shared Plan definition.
+The excerpt omits input validation and serialization of the plan differences.
 
 ```python
 local_scope = affected_nodes(plan, roots, completed)
@@ -252,7 +280,7 @@ Installing a version at runtime requires an additional condition omitted here. T
 
 ## 10.4 Stalls, Drift, and Recovery
 
-### Classifying Failures Before Selecting a Recovery Action
+### 10.4.1 Classifying Failures Before Selecting a Recovery Action
 
 Retry when preconditions remain valid, reissuing the request is safe, and the failure is transient. Wait for a known external condition that has yet to arrive. Revise when tool, goal, or environmental assumptions change. Pause to block further dispatch when permissions, evidence, or state remain unclear. Termination ends automatic progress under current authorization and budget. Escalation transfers the state and its evidence to a human or another responsible party. These are distinct control choices, not grades of success.
 
@@ -260,17 +288,17 @@ Timeouts are especially easy to misclassify. The request may never have arrived,
 
 SayCan combines an action’s relevance to a goal with the feasibility of the skill in the current state. Linguistic suitability and present feasibility both matter [6](#ref-10-6). Service tools likewise require capability and precondition checks. A robot’s value function supplies neither service credentials nor ticket approval evidence. Alternatives must specify which semantics they preserve, which additional evidence they require, and which unknown outcomes they cannot resolve.
 
-### Case-10-02 A Human Changes the Goal
+### 10.4.2 A Human Changes the Goal
 
 The task is to complete a policy ticket. Under initial goal version 0, the system has read the policy, checked conditions, and registered one application at step 5. An authorized instruction changes only the subsequent verification goal and explicitly retains registration. The example stipulates this recoverable condition. Other goal changes may preclude reuse. The experimental task is `ch10-local-01`, with 02 and 03 in the same category.
 
 Before step 6, the authoritative goal version advances from 0 to 1. Diagnosis confirms that the facts and authorization for steps 1–5 remain intact. Only the goal associations of later steps have become invalid. A fixed plan attempting step 6 under the old version encounters rejection from the simulation. The safe repair binds observation `ch10-local-01:obs-1` at the checkpoint, preserves `n1—n5`, retires unexecuted `n6—n11`, and creates a suffix under the new goal version.
 
-The local trace begins with 40 ticks. Five actions and their checkpoints consume 10, leaving 30. Reading the change costs 1, leaving 29. Installing six replacements costs 6, leaving 23. The remaining six actions and checkpoints cost 12, leaving 11. The environment then verifies the required outcomes for goal version 1 and exactly one registration effect, entering `ACCEPT`. Graph version 2 has parent version 1. See `results/traces.jsonl` for all events and `plan_revision_log.jsonl` for graph differences.
+The local trace begins with 40 ticks. Five actions and their checkpoints consume 10, leaving 30. Reading the change costs 1, leaving 29. Installing six replacements costs 6, leaving 23. The remaining six actions and checkpoints cost 12, leaving 11. The environment then verifies the required outcomes for goal version 1 and exactly one registration effect, entering `ACCEPT`. Graph version 2 has parent version 1.
 
 This is a deterministic mock result. If a different business goal makes the step 5 application inappropriate, the example cannot support direct reuse. Record the application as an established fact and handle withdrawal or a new application according to authorization. Marking the old application unexecuted cannot resolve the semantic conflict.
 
-### Case-10-03 Tool Failure
+### 10.4.3 Tool Failure
 
 In task `ch10-local-04`, the goal remains unchanged. The primary tool was initially available and the first five steps are complete. Before step 6, an explicit retirement observation requires a preauthorized fallback. The original tool can no longer provide valid results for later steps. There is no outstanding write of uncertain effect here. Diagnosis checks the registered application’s business key, then the scope of retirement and the fallback’s preconditions and postconditions.
 
@@ -278,15 +306,15 @@ Version 2 uses the `backup` capability for steps 6–11, keeping goal version 0 
 
 This case measures no fallback selection accuracy. The input supplies the fallback directly. The code checks only whether revision follows the observation and protects history. A tool requiring new permissions or producing different output semantics cannot follow this success path. Stop before invocation until authorization and acceptance conditions are established.
 
-### Case-10-04 Environmental Change
+### 10.4.4 Environmental Change
 
 Task `ch10-local-07` simulates changed resources. The goal and tool remain unchanged, but after five steps the resource version switches from `original` to `substitute`. Subsequent resource checks must use the replacement. The tool is callable while the original resource precondition no longer holds. Diagnose the resource observation and business constraints instead of blaming model reasoning or blindly retrying the old resource.
 
-The repair retains ticket registration, binds the unexecuted suffix to the substitute, recomputes dependencies, and records version differences. The budget again follows 40→30→29→23→11. Acceptance confirms that steps 6–11 used the current resource, with 0 duplicate side effects. Task 08 is a separate input of the same kind. Procurement Case-10-01 illustrates a similar change. A simulated ticket trace cannot establish that a warehouse switch after payment is authorized in an actual enterprise.
+The repair retains ticket registration, binds the unexecuted suffix to the substitute, recomputes dependencies, and records version differences. The budget again follows 40→30→29→23→11. Acceptance confirms that steps 6–11 used the current resource, with 0 duplicate side effects. Task 08 is a separate input of the same kind. The procurement scenario illustrates a similar change. A simulated ticket trace cannot establish that a warehouse switch after payment is authorized in an actual enterprise.
 
 If no substitute meets the original constraints, return infeasibility or escalate. Silently relaxing acceptance requirements to keep execution moving would assume that a change of environment also changed the user’s goal and authorization.
 
-### Terminating Stalls and Escalating to a Human
+### 10.4.5 Terminating Stalls and Escalating to a Human
 
 Task 09 uses a service that never progresses. Five steps consume 10 ticks. The change check sets the no-progress counter to 1. Two failed actions with follow-up checks raise it to 2 and 3. At tick 15 the system enters `STOP_NO_PROGRESS` with 25 ticks left, avoiding further idle work or installation of an identical plan. The independent no-progress limit can stop execution before the budget runs out.
 
@@ -296,7 +324,7 @@ Plan drift can appear as repeated reinterpretation of the goal, introduction of 
 
 The code includes rejection tests for reused observations, stale evidence, exhausted revision and no-progress limits, potentially effective actions without acceptance, cycles, and dangling dependencies. They exercise boundary branches in this implementation. Correct observation ordering, restart recovery, and permission distribution over real networks require renewed validation after runtime and executor integration.
 
-### Selecting Recovery Actions from Evidence
+### 10.4.6 Selecting Recovery Actions from Evidence
 
 Three questions guide diagnosis. Is the goal still valid? Is the failed action’s external outcome known? Can the original preconditions still hold? Establishing outcome certainty first avoids treating an effective write as unexecuted. Checking the goal avoids repairing an obsolete task, and checking preconditions determines whether retrying makes sense. One set of observations may answer all three questions, but records should preserve separate conclusions.
 
@@ -310,7 +338,7 @@ Conflicting sources must not trigger concurrent external recovery actions. Suppo
 
 This diagnostic process need not recover every failure. Permanent stalls leave automatic action without grounds for progress. Budget exhaustion ends the current resource authorization. Insufficient permissions limit execution scope. Each can justify stopping. Assess whether recoverable tasks finished, whether unrecoverable tasks stopped correctly, and whether duplicate or unauthorized effects occurred before stopping. The final success label alone cannot answer those questions.
 
-### Preserving a Resumable State After Stopping
+### 10.4.7 Preserving a Resumable State After Stopping
 
 A reliable terminal record tells the next operator what was last confirmed. “Task failed” alone is insufficient. At minimum, reconstruct the current goal, active plan, last completed prefix, unknown actions and their associations, evidence triggering the stop, and spent and remaining budget. For an expired wait, retain the object and last actual progress. For insufficient permissions, record the missing business scope without logging credentials or sensitive data.
 
@@ -324,7 +352,7 @@ In retrospective analysis, record the reason for stopping, new evidence obtained
 
 ## 10.5 Fault Injection in Long-Horizon Tasks
 
-### Exp-10-01 Strategies and Inputs
+### 10.5.1 Strategies and Inputs
 
 The experiment tests whether the revision controller can manage the remaining plan after a change, avoid duplicate side effects, enforce stopping conditions, and track recovery costs. The deterministic in-memory environment calls no model, network, or live business service. The ten original eleven-node chains have IDs `ch10-local-01—10`. Their data are independent of other experiments in the book.
 
@@ -334,7 +362,7 @@ The three main strategies share inputs, action costs, checkpoint rules, acceptan
 
 A separate `unsafe_full` counterexample deliberately clears the completed set, regenerates all eleven nodes from scratch, and disables deduplication in the simulated executor. This in-memory ablation illustrates the consequences of losing the ledger. It is excluded from recommendations and comparisons of the three regular strategies.
 
-### Acceptance Checks and Metrics
+### 10.5.2 Acceptance Checks and Metrics
 
 The planner maintains completed nodes. The environment’s acceptance checker reads its own results and side-effect ledger directly. Acceptance requires all eleven outcomes, steps 6–11 bound to the current goal, capability, and resource, and exactly one effect for the registration key. Marking a node complete in the planner cannot change the checker’s ground truth. Independence here means that the software components use different data sources. It provides neither independent personnel review nor an external audit of real business outcomes.
 
@@ -344,7 +372,7 @@ Duplicate side effects count additional effects after the first for the same bus
 
 Each cell runs once, giving 30 main comparisons and 10 counterexamples for 40 runs. With no stochastic model or environment, repetitions test reproducibility alone. They provide no additional statistical samples or basis for model confidence intervals. The environment used Windows 10, Python 3.11.11, and PyYAML 6.0.2. The runner records the platform and SHA-256 hashes of source and inputs. Process wall_seconds helps diagnose environmental overhead and is excluded from planning speed comparisons.
 
-### Recorded Outputs and Recovery Ledger
+### 10.5.3 Recorded Outputs and Recovery Ledger
 
 <a id="tab-10-2"></a>
 
@@ -368,7 +396,7 @@ Each cell runs once, giving 30 main comparisons and 10 counterexamples for 40 ru
 
 </div>
 
-Raw results appear in `examples/ch10/results/runs.jsonl` and `summary.json`, complete traces in `traces.jsonl`, and table data in `Tab-10-02.tsv`. Safe global and local revision each yield 8 completions, 1 stall termination, and 1 escalation for an unknown outcome. The fixed group has 9 stall terminations and 1 escalation. The unsafe counterexample has 8 budget terminations, 1 stall termination, and 1 escalation. All failures remain in the denominator of ten.
+Safe global and local revision each yield 8 completions, 1 stall termination, and 1 escalation for an unknown outcome. The fixed group has 9 stall terminations and 1 escalation. The unsafe counterexample has 8 budget terminations, 1 stall termination, and 1 escalation. All failures remain in the denominator of ten.
 
 The input structure explains the identical global and local results. On a serial chain the conservative affected closure at step 6 is the entire remaining suffix, steps 6–11. No unrelated future nodes remain for local revision to preserve. Discounting its cost to improve the table would be unjustified. The branching test establishes that local revision can retain an unaffected future branch, a behavioral assertion that cannot quantify average savings in the long-horizon experiment.
 
@@ -376,25 +404,19 @@ The fixed group reaches terminal states earlier and retains more budget on avera
 
 In eight unsafe runs the registration took effect one extra time before restarting from scratch exhausted the budget. The duplicate remains part of the side-effect count even when the task ultimately fails. This supports the claim that losing the ledger and replaying without deduplication can produce duplicate effects. It establishes neither inevitable duplication under global planning nor semantic guarantees for any real remote system.
 
-### Reproduction and Failure Diagnosis
+### 10.5.4 Comparison Criteria and Failure Diagnosis
 
-Run the following from the repository root.
-
-```powershell
-uv sync --extra test
-uv run python examples/ch10/run_experiment.py --out examples/ch10/results
-uv run pytest tests/ch10 -q -o cache_dir=editorial/author-c/Ch10/pytest-cache
-```
-
-The experiment should exit with code 0 and print four summaries. The 40 records comprise 30 main runs and 10 unsafe counterexamples. The file `plan_revision_log.jsonl` records 16 installations by the two regular revision strategies. Unsafe restarts appear only in the trace as `unsafe_restart` and never masquerade as safe revisions. Tests cover closure and dependency recomputation, rejection without partial state changes, budget and count limits, bounded waiting, evidence freshness, and environmental acceptance.
+The 40 records comprise 30 main runs and 10 unsafe counterexamples. The revision log records 16 installations by the two regular revision strategies. Unsafe restarts appear only in the trace as `unsafe_restart` and never masquerade as safe revisions. Tests cover closure and dependency recomputation, rejection without partial state changes, budget and count limits, bounded waiting, evidence freshness, and environmental acceptance.
 
 If results change, verify input and source hashes first, then check the strategy, injection point, synthetic costs, and versions. Any change to reported numbers must explain changes in the inputs or algorithm. If the expected stall termination is absent, check whether each checkpoint incorrectly counts the same message as progress. For duplicated effects, inspect the business key, completion history, and executor protections before rerunning the task.
 
-To verify determinism, write a second run to a separate directory and compare `runs.jsonl`, `traces.jsonl`, `summary.json`, and the revision log file by file. Exclude process duration in the environment record from byte-for-byte comparisons.
+A determinism check compares outcomes, event sequences and revision records across runs, excluding elapsed process time.
+
+The serial chains in Table 10.2 illustrate a limiting case of Eq. (10.1). Failure at step 6 brings steps 6 through 11 into the revalidation set, leaving no independent future branch to preserve. An experiment on structural savings could hold node costs and the disturbance location fixed while varying independent branch length, recording nodes rechecked separately from nodes replaced. The branch example establishes only the structural possibility of reuse.
 
 ## 10.6 Summary and Revision Logs
 
-### What Each Revision Must Record
+### 10.6.1 What Each Revision Must Record
 
 An auditable revision records at least the task and goal association, previous and new plan versions, triggering observation, retained completed nodes, retired unexecuted nodes, new nodes, edge differences, planning cost, and remaining budget. A full trace should also record node execution, business side effects, and reasons for stopping. This chapter retains state changes and concise rationales without requiring hidden reasoning or unnecessary sensitive source text.
 
@@ -404,7 +426,7 @@ Local JSONL provides no atomic persistent checkpoint. A crash may leave the log,
 
 New observations justify revision, current facts supply its starting point, remaining goals define its scope, and budgets and permissions set its limits. Continuation, waiting, local revision, global replanning, termination, and escalation each have distinct conditions. A clear explanation of why the system stopped and what failed matters as much as a plan capable of finishing.
 
-### Key Terms
+### 10.6.2 Key Terms
 
 <a id="tab-10-3"></a>
 
@@ -423,7 +445,7 @@ New observations justify revision, current facts supply its starting point, rema
 | Superseded instance | retired node | An old instance removed from future execution but still traceable |
 | Side-effect identity | business effect key | Stable identifier for one business operation. Changing node IDs does not change the operation |
 
-### Limitations
+### 10.6.3 Limitations
 
 All ten experimental chains reuse an eleven-node skeleton with a disturbance at one fixed point. The study measures no real models, tool selection, network latency, sustained repeated disturbances, or production scale. The author supplied fallback capabilities and recoverability conditions, so the results cannot estimate real-world success probabilities. Conservative closure can replace excessive amounts of future work and does not solve for an optimal plan under arbitrary business semantics.
 
