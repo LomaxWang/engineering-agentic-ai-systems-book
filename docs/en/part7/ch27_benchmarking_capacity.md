@@ -2,17 +2,29 @@
 
 ## Abstract
 
-The performance of an agentic system is not the duration of a single model call but an end-to-end result produced jointly by models, retrieval, tools, scheduling, transport, rendering, and queueing. Even when average latency appears stable, long tasks, tool rate limits, and queue contention can rapidly degrade P95 latency, the timeout rate, and cost per successful task. This chapter begins with a service whose average response time looks normal yet fails during business peaks. It distinguishes time to first meaningful response, end-to-end task latency, service time, waiting time, concurrency, and throughput, and builds a time decomposition that supports measurement and diagnosis. It then designs experiments with five or more load levels, three task durations, and four patterns—step, burst, mixed, and cold start—and explains how to identify bottlenecks in models, tools, queues, connection pools, and external rate limits. The closing section places quality thresholds, performance budgets, cost, bounded concurrency, and queue capacity in a single capacity model, separates measured scope from extrapolation assumptions, and uses a load profile, a capacity model, and a profiling report to support deployment and operational governance.
+Capacity is the sustained load a service can handle for a given task mix, arrival process and service objective. This chapter compares open and closed workloads and derives throughput bounds from resource demand. A peak-load case connects queueing, tail latency, timeouts and cost per successful task to benchmark design, profiling and scaling decisions.
 
 ## Keywords
 
 Benchmarking · End-to-end task latency · Throughput · Concurrency · Queueing · Load testing · Profiling · Capacity planning · Cost per successful task
 
-## 27.1 Why a service can still fail with normal average latency
+## 27.1 Workload models and capacity limits
 
-### 27.1.1 Long-tail failures during peak periods
+### 27.1.1 Arrival processes and feedback
 
-Continuing the teaching case from Chapter 26, suppose an enterprise opens its procurement agent to several departments. In the pilot run, the average end-to-end task latency is 18 s, below the 25 s target set by the team. During low-traffic weekday mornings, users can complete catalog lookups, budget checks, and procurement draft generation in succession, and the model latency shown on the dashboard has no obvious anomaly.
+An open workload schedules arrivals by an external clock. A new request may arrive while its predecessor is still running. A closed workload maintains a fixed population whose members wait for a response and a think interval before issuing another request. Independent background jobs often fit the first model and population-limited interactions the second. Both can share a service.
+
+Suppose ten users each keep one request outstanding with negligible think time. In steady operation, increasing mean response time from half a second to two seconds reduces the aggregate issue rate from about twenty to five requests per second. Slower responses automatically relieve pressure. If external jobs continue arriving at twenty per second, the closed test misses the waiting that would have accumulated. Scheduled arrivals, actual starts and completions all belong in the benchmark record.
+
+### 27.1.2 Resource demand and shifting bottlenecks
+
+Demand on an exclusive resource pool sums occupancy across visits. Suppose each task occupies one of two identical slots for a total of 100 milliseconds on average. The slots impose an ideal ceiling of twenty tasks per second. Two calls per task to a shared interface limited to thirty calls per second reduce the sustained ceiling to fifteen. Adding slots alone cannot lift that limit.
+
+These bounds omit bursts and waiting. A batch can push its last task past a deadline even when average demand fits. Variation in service times further widens waiting times near saturation. Deliverable capacity must also satisfy tail latency, failure rate and queue stability requirements under representative arrivals.
+
+### 27.1.3 Long-tail failures during peak periods
+
+Continuing the illustrative case from Chapter 26, suppose an enterprise opens its procurement agent to several departments. In the pilot run, the average end-to-end task latency is 18 s, below the 25 s target set by the team. During low-traffic weekday mornings, users can complete catalog lookups, budget checks, and procurement draft generation in succession, and the model latency shown on the dashboard has no obvious anomaly.
 
 After month-end purchase requests are submitted in a burst, users begin reporting that the page stays on “Checking quote” for a long time. Monitoring shows that average latency has risen only to 23 s, which still looks close to the target, but P95 has reached 92 s and about 8% of tasks time out. Further inspection finds little change in model call time; most of the waiting occurs before the quote tool: the tool connection pool is exhausted and subsequent calls wait in a local queue, while a few long tasks fan out repeated queries and keep holding connections.
 
@@ -20,7 +32,7 @@ The mean neither shows the tail that users actually experience nor explains wher
 
 This scenario shows that performance judgment requires observing the time distribution, task structure, queue position, failures, and resource constraints together. The chapter builds the end-to-end time model, then uses controlled load to find capacity boundaries, and incorporates quality and cost into scale-out decisions.
 
-### 27.1.2 Why the mean cannot describe tails and timeouts
+### 27.1.4 Why the mean cannot describe tails and timeouts
 
 Average latency is easily pulled down by a large number of short tasks. Among one hundred tasks, if ninety complete within 10 s and ten take 100 s, and if the first ninety each take exactly 10 s, the mean is 19 s even though one in ten users waits far beyond the normal experience. P50 describes the typical task, P90, P95, and P99 describe the tail, and the maximum and timeout rate expose extreme cases [2](#ref-27-2).
 
@@ -28,7 +40,7 @@ Percentiles must state the sample count, time window, and estimation method toge
 
 Timed-out tasks must not disappear from latency statistics. If the system terminates at 60 s, the report can record their latency as a censored value and report the timeout rate separately, giving both the latency of successful tasks and the time-bounded distribution over all started tasks. Reporting only successful tasks makes a version that times out more often look faster.
 
-### 27.1.3 Model speed is not task speed
+### 27.1.5 Model speed is not task speed
 
 An agentic task may contain multiple model calls, retrieval, tool execution, approval waits, and state persistence. A fast first token from the model does not mean that tools complete quickly, and a fast single tool call does not mean that ten serial steps are fast. End-to-end task latency is determined jointly by the number of calls, the dependency structure, and waits.
 
@@ -36,7 +48,7 @@ Parallelism does not automatically shorten total time either. Two independent qu
 
 An end-to-end task may also span human approval. Business time spent waiting for approval and system processing time should be recorded separately. The former affects business turnaround, and the latter reflects platform capacity; a single merged number supports neither system optimization nor process evaluation.
 
-### 27.1.4 Benchmarking starts with a clear question
+### 27.1.6 Benchmarking starts with a clear question
 
 Performance experiments can answer different questions: how many tasks a single instance can handle, whether adding replicas increases throughput, which resource saturates first, how large a queue a burst requires, or what one successful task costs. Different questions call for different load models and metrics.
 
@@ -340,7 +352,7 @@ The teaching example sets weekday peak arrivals at an estimated 120 tasks per mi
 
 With a global limit of 8 concurrent connections for the quote tool, ignoring tails and other overhead, the theoretical processing capacity is about 5.9 tasks per second, or about 356 tasks per minute. This number exceeds the expected peak, but it does not by itself show sufficient capacity, because the tool may also have a requests-per-minute limit and the four calls of a long task create stage-specific fan-out.
 
-To show how to leave margin, suppose further that mixed load passes all thresholds at 160 tasks per minute and that at 180 tasks per minute tool P95 exceeds the budget and 429 responses appear. Choose 160 tasks per minute as the planned arrival limit for this teaching scenario; the expected peak differs from the limit by 40 tasks/min, and the margin calculated against the limit is 25%. Successful throughput should also be recorded separately for each load level.
+To show how to leave margin, suppose further that mixed load passes all thresholds at 160 tasks per minute and that at 180 tasks per minute tool P95 exceeds the budget and 429 responses appear. Choose 160 tasks per minute as the planned arrival limit for this hypothetical scenario; the expected peak differs from the limit by 40 tasks/min, and the margin calculated against the limit is 25%. Successful throughput should also be recorded separately for each load level.
 
 If the business forecasts a peak of 170 tasks per minute in six months, planning can compare requesting a higher tool quota, extending caching to cover read-only queries, staggering background tasks, and introducing a second provider. Each option requires retesting result consistency, cost, and failure semantics.
 
@@ -398,6 +410,8 @@ The capacity model supplies the recommended operating limit, scale-out triggers,
 Timeouts, retry storms, ineffective cancellation, and partial execution found in performance experiments feed into the reliability analysis of Chapter 28. Performance and reliability affect each other: failures add retry load, and overload creates more failures, so evidence from both must be reviewed together.
 
 Changing models, prompts, tools, concurrency, or task mix can invalidate earlier capacity conclusions. Teams can build an impact matrix that states which changes require a microbenchmark, a local stress test, or a full capacity retest.
+
+Replaying peak traffic with its original interarrival intervals and comparing it with evenly spaced arrivals isolates burst effects. If only the original trace develops a long tail at the same minute volume, queue depth and quota replenishment during the peak warrant inspection. Minute averages cannot reconstruct that timing.
 
 ## Chapter summary
 

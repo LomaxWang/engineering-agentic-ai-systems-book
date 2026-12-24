@@ -2,11 +2,23 @@
 
 ## Abstract
 
-A slow tool triggers timeouts, and retries at several layers amplify the failure. Following an incident timeline, this chapter explains deadline propagation, task-level attempt budgets, idempotency checks, circuit breakers, and resource isolation. It derives the condition for starting another attempt before the deadline. CPU experiments covering eight fault classes record parsing, writes, and recovery states. A lost order response illustrates how to verify external outcomes. A recovery checklist organized by business object ties backlog processing to acceptance checks and postmortem actions.
+Agent reliability depends on timely business outcomes, propagation paths and the state retained after recovery. Failure dependencies motivate deadline propagation, retry budgets, idempotency checks, circuit breakers and isolation. A slow tool, CPU experiments covering eight fault classes and a lost order response illustrate cascades, recovery and external reconciliation.
 
 **Keywords:** fault classification, cascading failures, retry storms, circuit breakers, fault injection, graceful degradation, reliability budgets
 
-## 28.1 A Slow Tool and a Cross-Layer Diagnosis
+## 28.1 Reliability, failure dependencies and recovery
+
+### 28.1.1 Service failure and fault trees
+
+An internal fault can produce an erroneous state that propagates across dependencies and becomes visible at the service boundary. A version check can reject a stale cache entry before delivery, yet fetching a replacement may exhaust the deadline. Correctness and timeliness can therefore yield different verdicts on one fault.
+
+Reliability concerns fulfillment of a function under stated conditions over a specified interval. Availability concerns readiness when service is required. A brief interruption followed by rapid recovery may barely affect monthly uptime while losing the only deadline-sensitive task in progress. Recovery analysis needs separate timelines for resumption of traffic and resolution of affected objects.
+
+Starting from failure to obtain a valid result by the deadline, loss of any mandatory step can trigger the top event. Where either a primary or a fallback path suffices, both must fail to trigger that branch. Logical conjunction does not imply statistical independence. The paths may share an account quota, configuration or data source.
+
+Suppose a common dependency fails with probability 1%, disabling both paths. Otherwise the paths fail independently with probability 2% each. Joint failure has probability 0.01 plus 0.99 times the square of 0.02, or 1.0396%. Even eliminating both local faults leaves a 1% floor. The value of isolation depends on which shared dependency it removes.
+
+### 28.1.2 How a Slow Tool Propagates Failure
 
 In this illustrative incident, the P95 latency of an order lookup tool rises from 300 ms to 8 seconds. The model runtime retries after waiting 5 seconds. The workflow controller reruns the failed step, and the API gateway is configured to retry network calls as well. Each layer permits up to three attempts, so the counts multiply. As the queue grows, new requests also time out and generate more retries. Rolling back the day’s prompt change fails to reduce load. The original trigger was tool latency, and retries and queued work have since become sources of failure themselves.
 
@@ -37,7 +49,7 @@ Separate root causes from coincident changes. A prompt release an hour before th
 
 **Fig. 28.1** Cross-layer fault tree and diagnostic evidence
 
-### 28.1.1 Output Protocol and Planning Failures
+### 28.1.3 Output Protocol and Planning Failures
 
 A model may return a required field even when the endpoint does not support the schema. These are different failures. An invalid instance under a supported protocol may allow a bounded repair. An unsupported schema requires a compatible endpoint, a schema migration, or stopping the operation. Retrying both cases on an incompatible endpoint only wastes resources.
 
@@ -53,23 +65,23 @@ To distinguish these failures, examine both the plan version and the state of th
 
 Trace the earliest business object that diverged. The user reports that no order appeared; the trace shows model parameters, gateway approval, and a successful submission response, yet an independent query returns nothing. This narrows the issue to submission and confirmation; changing the model will not create the missing order. If the tool uses an asynchronous queue, query the operation status. Retry under the original business intent only after the server confirms that it received no data.
 
-Failures can look different as they propagate across layers. A tool returns no result, the controller passes nothing to the model, the model offers an explanation, and the interface displays ?Insufficient data.? The user may think the model lacks knowledge, but the actual failure is timeout handling. Keep stable error codes and causal links so later natural-language messages do not overwrite the original timeout. User-facing instructions can be concise while diagnostics retain the initial failed calls.
+Failures can look different as they propagate across layers. A tool returns no result, the controller passes nothing to the model, the model offers an explanation, and the interface displays “Insufficient data.” The user may think the model lacks knowledge, but the actual failure is timeout handling. Keep stable error codes and causal links so later natural-language messages do not overwrite the original timeout. User-facing instructions can be concise while diagnostics retain the initial failed calls.
 
 One failure can affect multiple tasks. A slow inventory tool may serve both order processing and customer inquiries. Orders need writes and approval; inquiries are read-only. Incident response first maps dependencies to find the affected scope, then applies controls by action: inquiries may use timestamped cached information, while orders wait for trusted inventory and approval. Shutting down the whole platform may increase impact; continuing without restrictions may expose write risks. Linking the failure domain to business processes makes the response more precise.
 
 Do not reconstruct cross-process timelines from displayed timestamps alone. Clock skew can make logs appear to show submission before approval. Request references and state versions establish causal order. Record `task_id`, parent calls, approval references, and event numbers. Use timestamps to estimate intervals, not to override dependencies. If order is still unclear, preserve both possible branches and query reliable external state rather than deciding from millisecond differences in the interface.
 
-Missing observations also need diagnosis. No tool result could mean the tool was never called, the request failed, the response was lost, or log delivery failed. Check local submission intent, gateway request IDs, external operation records, and telemetry pipelines. Combining evidence from these sources determines whether to retest or repair logging. Treating ?no logs? as ?no action? can cause duplicate submissions during recovery.
+Missing observations also need diagnosis. No tool result could mean the tool was never called, the request failed, the response was lost, or log delivery failed. Check local submission intent, gateway request IDs, external operation records, and telemetry pipelines. Combining evidence from these sources determines whether to retest or repair logging. Treating “no logs” as “no action” can cause duplicate submissions during recovery.
 
 A fault tree can retain several simultaneous contributors. Slow tool service may trigger the incident, shared connection pools may propagate it, and retries at several layers may amplify it. Missing task-level verification makes impact harder to assess. These issues need different fixes and do not compete for the single title of root cause. Use evidence to show how each contributed, then add acceptance checks to prevent the same amplification after repair.
 
-### 28.1.2 Concurrent State Updates and Duplicate Delivery
+### 28.1.4 Concurrent State Updates and Duplicate Delivery
 
 A lease grants temporary ownership of work. Gray and Cheriton proposed this time-limited control mechanism in their research on distributed file-cache consistency [6](#ref-28-6). Workers assigned tasks through leases must handle a holder that pauses and resumes after its lease expires.
 
 Kleppmann analyzed stale holders continuing to write after lease expiry and proposed fencing tokens that increase at the storage layer so requests from old holders are rejected [7](#ref-28-7). The service that commits the business object should enforce the token and reject expired holders.
 
-Tasks A and B both read account state at v4. A updates it to v5, while B tries to submit changes based on v4. If storage permits unconditional writes, B may overwrite A?s update. Conditional writes compare the expected version and reject the stale update.
+Tasks A and B both read account state at v4. A updates it to v5, while B tries to submit changes based on v4. If storage permits unconditional writes, B may overwrite A’s update. Conditional writes compare the expected version and reject the stale update.
 
 Before asking the model to regenerate parameters, check whether the new state changes the task objective. A closed account, revoked approval, or completed order can invalidate the original action. Retrying a conflicting write requires fresh, trusted input. If conflicts become more frequent, examine how tasks are split and whether many writes target the same objects. The remedy may lie in scheduling or data design.
 
@@ -77,17 +89,17 @@ Out-of-order delivery can also cause stale reads. A consumer may see a completio
 
 If a worker processes a task and crashes before acknowledging the message, the queue may deliver it again. Redelivery does not necessarily create a duplicate business outcome; the execution side must recognize the same intent. Task IDs, idempotency keys, and external operation records work together to prevent duplicates.
 
-Acknowledge messages in coordination with data persistence. Acknowledging too early can lose work; acknowledging too late can cause duplicate processing. The implementation depends on queue and transaction mechanisms. Define when a message is received, committed, and acknowledged. Do not claim ?exactly once? without mechanisms that support it.
+Acknowledge messages in coordination with data persistence. Acknowledging too early can lose work; acknowledging too late can cause duplicate processing. The implementation depends on queue and transaction mechanisms. Define when a message is received, committed, and acknowledged. Do not claim “exactly once” without mechanisms that support it.
 
 After recovery, reconcile the total received with the final business-state count. Put discrepancies into a verification queue. Deleting queue entries may reset backlog metrics, but it does not complete the business tasks. Cleanup requires explicit approval and recoverable records.
 
 Consider a conditional write. Tasks A and B both read v4. A submits a new state with v4 as the expected version. The store accepts it and returns v5. B submits a write still expecting v4, which the store rejects. After reading v5, B must check whether its original action is still necessary before generating a new proposal. Simply changing the expected version to v5 and writing the old content could overwrite A’s valid update. The version check detects the conflict. Recomputing the business decision resolves it.
 
-A queue lease ensures that a task is assigned during a time window; it does not stop an old worker from writing after expiry. If W1?s lease expires and W2 takes over and completes the task, W1 might resume after a long pause and submit a duplicate. Assign each lease a monotonically increasing fencing token. The submitter accepts only the current token, alongside the business idempotency key. The lease controls scheduling ownership; fencing rejects stale holders; idempotency limits duplicate side effects for the same intent. Each protects against a different failure.
+A queue lease ensures that a task is assigned during a time window; it does not stop an old worker from writing after expiry. If W1’s lease expires and W2 takes over and completes the task, W1 might resume after a long pause and submit a duplicate. Assign each lease a monotonically increasing fencing token. The submitter accepts only the current token, alongside the business idempotency key. The lease controls scheduling ownership; fencing rejects stale holders; idempotency limits duplicate side effects for the same intent. Each protects against a different failure.
 
-Consider delayed event delivery. A consumer may receive a completion event followed by a delayed ?in progress? event; it must not move the state backward. Check allowed state transitions and event sequence numbers. If a user cancels after submission and confirmation, handle it as a post-submission cancellation. Retain events that cannot be applied for diagnosis. Updating state solely by receipt time can confuse network order with business order.
+Consider delayed event delivery. A consumer may receive a completion event followed by a delayed “in progress” event; it must not move the state backward. Check allowed state transitions and event sequence numbers. If a user cancels after submission and confirmation, handle it as a post-submission cancellation. Retain events that cannot be applied for diagnosis. Updating state solely by receipt time can confuse network order with business order.
 
-### 28.1.3 Cancellation Propagation and Configuration Drift
+### 28.1.5 Cancellation Propagation and Configuration Drift
 
 A user cancels before payment submission. The interface reports cancellation complete, but the backend continues payment. Diagnose where cancellation was requested, how it propagated, which execution steps ran, and whether execution failed. A mismatch between interface status and external action indicates a workflow failure.
 
@@ -101,7 +113,7 @@ Cancellation has two stages: request and execution. When the user clicks cancel,
 
 Recheck state after long-running stages. Model generation may take seconds, during which approval can expire. Queueing may take minutes, allowing the user to withdraw before execution. An entry-point check alone misses these changes. Before a new external action, the controller rechecks deadlines, cancellation, and object versions. These checks are usually cheaper than rerunning the model.
 
-Assess success at the task level. If a task requires 20 independent steps and each succeeds with probability 99%, the probability that all succeed is 0.99??, about 81.8%. Real steps may be dependent; measure the actual task outcomes. Strong component metrics do not guarantee task reliability. Removing unnecessary steps, preserving checkpoints, and enabling local recovery can change end-to-end failure paths.
+Assess success at the task level. If a task requires 20 independent steps and each succeeds with probability 99%, the probability that all succeed is $0.99^{20}$, about 81.8%. Real steps may be dependent; measure the actual task outcomes. Strong component metrics do not guarantee task reliability. Removing unnecessary steps, preserving checkpoints, and enabling local recovery can change end-to-end failure paths.
 
 Longer tasks face more opportunities for change. A two-second step rarely spans a release or a revocation of access. During a task that runs for hours, credentials can expire, knowledge can change, and a user can cancel. Pin dependencies that must be reproducible and add checkpoints for state that must stay current. On recovery, establish which facts still hold before reusing any inputs from the failed step.
 
@@ -113,7 +125,7 @@ RFC 9110 distinguishes between secure methods and idempotent methods: Idempotenc
 
 Each remote call requires a timeout, and the duration of sub-calls cannot be longer than that of the parent task. When the task has two seconds left, a call expected to take five seconds is initiated, resulting in only expired work. During runtime, the `deadline` is passed down, and components check the remaining time before starting.
 
-Reserve retries for transient faults that are safe to retry. Incompatible schemas, permission denials, and missing capabilities require fixing the underlying condition first. A one-off generation-format error may be repairable within limits. Set one end-to-end attempt budget and assign retry ownership to one layer. Exponential backoff with jitter spreads retries over time. The AWS Builders? Library also emphasizes idempotency for APIs with side effects [3](#ref-28-3).
+Reserve retries for transient faults that are safe to retry. Incompatible schemas, permission denials, and missing capabilities require fixing the underlying condition first. A one-off generation-format error may be repairable within limits. Set one end-to-end attempt budget and assign retry ownership to one layer. Exponential backoff with jitter spreads retries over time. The AWS Builders’ Library also emphasizes idempotency for APIs with side effects [3](#ref-28-3).
 
 The idempotency key should cover the business intent once, rather than just a single network attempt. When the tool returns an unknown result, the controller first checks the status and then decides whether to compensate or retry. Direct repeated submissions may result in two orders being generated.
 
@@ -147,9 +159,9 @@ A task-level counter b can represent the retry budget. Its initial value limits 
 
 Suppose 10 seconds remain, each downstream call takes at most 2 seconds, and 1 second is reserved for verification and saving. The first call takes 2 seconds, followed by 0.5 seconds of backoff. The second takes 2 seconds, followed by 1 second of backoff. After 5.5 seconds, 4.5 remain. A third call plus completion needs at most 3 seconds, so it may start. If it fails, record three attempts and a final outcome of unknown or failed; do not let an upstream layer begin another round.
 
-If the task already spent 4 seconds in the queue, only 6 seconds remain. After the first two calls and backoff consume 5.5 seconds, only 0.5 remains, so the deadline check blocks the third attempt. The attempt-count budget allows three calls, but the time budget allows only two. Stop when either budget is exhausted. Deadline propagation includes queue time because it contributes to the user?s wait.
+If the task already spent 4 seconds in the queue, only 6 seconds remain. After the first two calls and backoff consume 5.5 seconds, only 0.5 remains, so the deadline check blocks the third attempt. The attempt-count budget allows three calls, but the time budget allows only two. Stop when either budget is exhausted. Deadline propagation includes queue time because it contributes to the user’s wait.
 
-Choose backoff based on the error. A rate-limited request may wait for the suggested retry interval if the deadline allows. An account-ownership conflict requires business verification. If a timed-out request may already have committed, query the same business intent?s status. A single retry loop would conflate service recovery, business-data correction, and side-effect verification.
+Choose backoff based on the error. A rate-limited request may wait for the suggested retry interval if the deadline allows. An account-ownership conflict requires business verification. If a timed-out request may already have committed, query the same business intent’s status. A single retry loop would conflate service recovery, business-data correction, and side-effect verification.
 
 Slot occupancy provides a rough load estimate. At a steady arrival rate of 1 query per second and 0.3 seconds per query, the system occupies about 0.3 slots on average. If service time rises to 8 seconds, the same arrival rate requires about 8 slots. A ten-slot pool is already near capacity, and retries can quickly create a backlog. This steady-state example holds arrival rate constant and compares two mean service times to show how slow calls can exhaust concurrency without an increase in incoming requests.
 
@@ -436,6 +448,8 @@ Recovery of backups also brings back the old state. Suppose an external order ha
 The final acceptance of reliability can be entrusted to another maintainer, who will complete it using fixed materials. Starting from the user symptom localization task, they will trace back to the first failed call, calculate the actual end attempt, identify the query entry for the unknown object, and then confirm the recovery result. Any step in this process requires the author to supplement with memory-based explanations or to indicate that there are still gaps in the interface. Filling these gaps is more useful than adding another paragraph of general reliability instructions.
 
 Recovery statistics also depend on the observation window. Suppose three runs entered an unknown-outcome state. Two outcomes were established before the cutoff, and one is still pending. If the first two runs recovered correctly without duplicate effects, the recovery rate for the window is 2/3 under [MET-022 in Appendix B](../appendix_b_metrics.md#met-022). A confirmed business rejection counts as a resolved outcome. Whether it satisfies the original task depends on the objective. Subsequent reconciliation should retain the original window record and the time of the new finding.
+
+Recovery records for the slow tool can distinguish new tasks from unresolved work during the incident. Normal behavior on new requests establishes a usable path. Earlier operations, compensations and final business states require individual reconciliation to determine whether recovery introduced duplicate effects.
 
 ## Chapter Summary
 
