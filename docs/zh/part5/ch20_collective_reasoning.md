@@ -1,14 +1,12 @@
 # 第20章 集体推理、辩论与协商
 
-**Collective Reasoning, Debate, and Negotiation**
-
 ## 摘要
 
 集体决策可以汇集分散信息，也可能重复放大同一个错误。本章从判断相关性和决策损失出发，区分投票、辩论与协商，分析证据交换、少数意见和停止条件，并在固定脚本下比较标签正确与证据合格。
 
 ## 关键词
 
-集体推理（collective reasoning）；辩论（debate）；协商（negotiation）；证据裁决（evidence-based adjudication）；分歧（disagreement）；错误相关性（error correlation）；弃权（abstention）；决策聚合（decision aggregation）。
+集体推理；辩论；协商；证据裁决；分歧；错误相关性；弃权；决策聚合
 
 ## 20.1 集体判断的依据与聚合机制
 

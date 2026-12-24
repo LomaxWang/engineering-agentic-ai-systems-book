@@ -1,14 +1,12 @@
 # 第19章 多智能体通信与协调
 
-**Multi-Agent Communication and Coordination**
-
 ## 摘要
 
 协作协议需要在消息迟到、重复或丢失时维持唯一的有效分配。本章区分通信拓扑、因果顺序与状态提交，比较消息传递、共享任务板和黑板机制，并通过领取、续租与接管分析安全性和进展条件。
 
 ## 关键词
 
-通信协议（communication protocol）；协调（coordination）；租约（lease）；消息确认（acknowledgement）；分配代次（assignment epoch）；幂等（idempotency）；一致性（consistency）；故障恢复（failure recovery）。
+通信协议；协调；租约；消息确认；分配代次；幂等；一致性；故障恢复
 
 ## 19.1 消息传递与协调语义
 

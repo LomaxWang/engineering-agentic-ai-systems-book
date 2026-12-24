@@ -6,7 +6,7 @@ An action trace records what a system did. Acceptance assesses the evidence for 
 
 ## Keywords
 
-Action traces, data provenance, outcome verification, acceptance evidence, compensation, human escalation, audit.
+Action traces · Data provenance · Outcome verification · Acceptance evidence · Compensation · Human escalation · Audit
 
 ## 13.1 From Action Records to Goal Acceptance
 

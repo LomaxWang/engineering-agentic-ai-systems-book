@@ -1,14 +1,12 @@
 # 第36章 参考实现架构、配置与可复现环境
 
-**Reference Implementation Architecture, Configuration, and Reproducible Environments**
-
 ## 摘要
 
 智能体系统的运行结果同时受源码、依赖、配置、数据、模型与外部服务影响，仅记录提交号或随机种子不足以说明一次运行。本章从同一任务在两台机器上得到不同结果的案例出发，建立共享参考实现的模块边界，区分环境声明、依赖锁、输入清单与实际运行记录。随后以无密钥的本地工单助手演示内容核验、独立验收、提交后中断与持久恢复，讨论配置覆盖、版本兼容和变更审查。示例提供三个综合项目的有界示例切片；本章记录同机自检，不将其解释为真实模型质量、跨主机复现或生产平台验收。
 
 ## 关键词
 
-参考实现（reference implementation）；可复现环境（reproducible environment）；运行清单（run manifest）；配置漂移（configuration drift）；内容摘要（content digest）；依赖锁定（dependency locking）；来源追溯（provenance）；独立验收（independent acceptance）。
+参考实现；可复现环境；运行清单；配置漂移；内容摘要；依赖锁定；来源追溯；独立验收
 
 完整代码与数据入口为仓库 `examples/ch36/`，测试入口为 `examples/ch37/`；代码、原创夹具与原创图形沿用仓库 MIT 许可。
 

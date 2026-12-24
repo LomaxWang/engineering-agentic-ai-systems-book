@@ -1,7 +1,5 @@
 # 第33章 企业智能体系统与实践采用
 
-**Enterprise Agent Systems and Organizational Integration**
-
 **作者：王柯**
 
 ## 摘要
@@ -10,7 +8,7 @@
 
 ## 关键词
 
-企业集成（enterprise integration）；委托授权（delegated authorization）；人机协作（human-agent collaboration）；变更管理（change management）；责任矩阵（RACI）；总拥有成本（total cost of ownership）；试点验收（pilot acceptance）。
+企业集成；委托授权；人机协作；变更管理；责任矩阵；总拥有成本；试点验收
 
 ## 33.1 组织采用与规模经济
 

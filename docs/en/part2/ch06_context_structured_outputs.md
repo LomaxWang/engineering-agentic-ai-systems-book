@@ -4,7 +4,9 @@
 
 Context engineering concerns the information a model needs to distinguish states that call for different decisions within a finite window. Structured output constrains what the model can pass downstream. This chapter compares sliding windows, summarization and retrieval under a 6,000-token input budget. An account freeze illustrates how to check generated structures, business relationships and authorization separately.
 
-**Keywords:** context engineering, information budgets, structured output, JSON Schema, function calling, semantic validation, protocol compatibility
+## Keywords
+
+Context engineering · Information budgets · Structured output · JSON Schema · Function calling · Semantic validation · Protocol compatibility
 
 ## 6.1 Context Representation and Evidence Provenance
 

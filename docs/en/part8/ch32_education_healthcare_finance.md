@@ -6,7 +6,10 @@ Quality in education, health information and financial analysis depends on domai
 
 ## Keywords
 
-domain constraints; intelligent tutoring; learning assessment; health information; model risk; human oversight; independent acceptance.
+Domain constraints · Intelligent tutoring · Learning assessment · Health information · Model risk · Human oversight · Independent acceptance
+
+!!! warning "Scope"
+    The examples cover instruction, health information retrieval and historical data analysis. They provide no individual medical or investment advice. Signs of immediate danger or crisis require prompt referral to local emergency services without waiting for routine retrieval or further information.
 
 ## 32.1 Domain objectives, risk and decision authority
 

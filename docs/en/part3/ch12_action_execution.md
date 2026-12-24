@@ -6,7 +6,7 @@ A business operation can span multiple deliveries, and client responses may omit
 
 ## Keywords
 
-action execution; side effect; idempotency; status verification; transaction boundary; compensation; retry budget.
+Action execution · Side effect · Idempotency · Status verification · Transaction boundary · Compensation · Retry budget
 
 ## 12.1 Effects and Observability of External Operations
 

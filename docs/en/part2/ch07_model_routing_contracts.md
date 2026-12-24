@@ -4,7 +4,9 @@
 
 Model routing selects a processing path for each request under capability and permission constraints. This chapter uses feasible sets and Pareto frontiers to analyze quality, cost and latency, distinguishing initial selection, quality escalation and failover. A ticketing example and a CPU simulation of 60 tasks illustrate how to reconstruct task costs from individual calls and assess the evidence for substituting an endpoint.
 
-**Keywords:** model routing, capability contracts, model cascades, failover, total cost, version management
+## Keywords
+
+Model routing · Capability contracts · Model cascades · Failover · Total cost · Version management
 
 ## 7.1 Constraints and Multiple Objectives in Model Selection
 

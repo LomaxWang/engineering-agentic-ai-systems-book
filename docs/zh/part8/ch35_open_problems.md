@@ -1,7 +1,5 @@
 # 第35章 开放问题与未来方向
 
-**Open Problems and Future Directions**
-
 **作者：王柯**
 
 ## 摘要
@@ -10,7 +8,7 @@
 
 ## 关键词
 
-通用智能体（general-purpose agent）；长程自主（long-horizon autonomy）；持续学习（continual learning）；持久身份（persistent identity）；社会智能（social intelligence）；具身迁移（embodied transfer）；评估有效性（evaluation validity）；制度治理（institutional governance）。
+通用智能体；长程自主；持续学习；持久身份；社会智能；具身迁移；评估有效性；制度治理
 
 ## 35.1 开放问题与可检验的研究命题
 

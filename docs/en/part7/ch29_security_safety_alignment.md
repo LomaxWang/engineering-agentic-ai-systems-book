@@ -4,7 +4,9 @@
 
 An assurance argument for an agent must address intent, authority and consequences separately. This chapter builds a threat model from assets and trust boundaries and examines the influence of external material, memory and tools. Four controlled CPU experiments with fixed candidates assess enforcement, including legitimate tasks and false denials, before considering cross-session effects and incident response.
 
-**Keywords:** prompt injection, data exfiltration, unauthorized actions, least privilege, sandboxing, red teaming, incident response, alignment
+## Keywords
+
+Prompt injection · Data exfiltration · Unauthorized actions · Least privilege · Sandboxing · Red teaming · Incident response · Alignment
 
 ## 29.1 Security, safety and alignment
 

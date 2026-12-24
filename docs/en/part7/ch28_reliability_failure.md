@@ -4,7 +4,9 @@
 
 Agent reliability depends on timely business outcomes, propagation paths and the state retained after recovery. Failure dependencies motivate deadline propagation, retry budgets, idempotency checks, circuit breakers and isolation. A slow tool, CPU experiments covering eight fault classes and a lost order response illustrate cascades, recovery and external reconciliation.
 
-**Keywords:** fault classification, cascading failures, retry storms, circuit breakers, fault injection, graceful degradation, reliability budgets
+## Keywords
+
+Fault classification · Cascading failures · Retry storms · Circuit breakers · Fault injection · Graceful degradation · Reliability budgets
 
 ## 28.1 Reliability, failure dependencies and recovery
 

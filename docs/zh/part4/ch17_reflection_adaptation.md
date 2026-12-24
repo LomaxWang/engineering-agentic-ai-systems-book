@@ -8,7 +8,7 @@
 
 ## 关键词
 
-自我批评（self-critique）；外部验证（external verification）；经验学习（learning from experience）；运行时适应（runtime adaptation）；回归测试（regression testing）；持续学习（continual learning）；回滚（rollback）。
+自我批评；外部验证；经验学习；运行时适应；回归测试；持续学习；回滚
 
 ## 17.1 反馈、纠错与策略更新
 

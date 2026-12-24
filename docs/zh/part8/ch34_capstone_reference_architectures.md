@@ -1,7 +1,5 @@
 # 第34章 综合项目与参考架构
 
-**Agent System Reference Architectures and Integrated Practice**
-
 **作者：王柯**
 
 ## 摘要
@@ -10,7 +8,7 @@
 
 ## 关键词
 
-参考架构（reference architecture）；端到端验收（end-to-end acceptance）；角色交接（role handoff）；持久检查点（durable checkpoint）；取消世代（cancellation generation）；幂等（idempotency）；发布回滚（release rollback）。
+参考架构；端到端验收；角色交接；持久检查点；取消世代；幂等；发布回滚
 
 ## 34.1 从质量属性推导参考架构
 

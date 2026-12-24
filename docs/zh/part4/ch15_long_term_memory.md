@@ -8,7 +8,7 @@
 
 ## 关键词
 
-长期记忆（long-term memory）；情景记忆（episodic memory）；语义记忆（semantic memory）；程序记忆（procedural memory）；用户画像（user profile）；身份隔离（identity isolation）；记忆纠正（memory correction）；删除传播（deletion propagation）。
+长期记忆；情景记忆；语义记忆；程序记忆；用户画像；身份隔离；记忆纠正；删除传播
 
 ## 15.1 跨任务记忆的形成与复用
 

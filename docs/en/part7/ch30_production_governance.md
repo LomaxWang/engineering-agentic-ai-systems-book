@@ -4,7 +4,9 @@
 
 Production governance connects service objectives, active versions and accountability to individual tasks. This chapter compares three deployment tiers and examines admission, in-flight work, observability and retirement. An R17/R18 rollback exercise and CPU experiments reconcile the effective state of code, models, prompts, tools, knowledge and caches.
 
-**Keywords:** production deployment, release manifests, observability, service level objectives, canary rollouts, rollback, auditing, governance
+## Keywords
+
+Production deployment · Release manifests · Observability · Service level objectives · Canary rollouts · Rollback · Auditing · Governance
 
 ## 30.1 Production governance and change control
 

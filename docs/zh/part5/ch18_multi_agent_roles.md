@@ -1,14 +1,12 @@
 # 第18章 多智能体角色与组织结构
 
-**Multi-Agent Roles and Organizational Structures**
-
 ## 摘要
 
 多智能体组织需要同时分配工作、决定权与验收责任。本章从任务依赖和资源约束推导分工可能节省的时间，比较主管式、点对点和市场式分配，并用十二项政策任务考察协调费用、交付时间与异常接管。
 
 ## 关键词
 
-角色（role）；组织结构（organizational structure）；委派（delegation）；最终负责角色（accountable role）；角色契约（role contract）；任务分配（task allocation）；协调成本（coordination cost）。
+角色；组织结构；委派；最终负责角色；角色契约；任务分配；协调成本
 
 ## 18.1 组织结构与协作收益
 

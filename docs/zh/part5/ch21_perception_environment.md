@@ -1,14 +1,12 @@
 # 第21章 智能体感知与环境交互
 
-**Agent Perception and Environment Interaction**
-
 ## 摘要
 
 智能体通过有限且有延迟的观测估计环境状态。本章分析观测误差、时间偏差和行动反馈，比较数字接口、浏览器、仿真与物理环境的控制条件，并用表单和网格实验区分目标达成、保护停止与错误作用。
 
 ## 关键词
 
-观测（observation）；状态估计（state estimation）；部分可观测（partial observability）；环境适配器（environment adapter）；观测时效（observation freshness）；后置条件（postcondition）；安全停止（safe stop）；分布偏移（distribution shift）。
+观测；状态估计；部分可观测；环境适配器；观测时效；后置条件；安全停止；分布偏移
 
 ## 21.1 部分观测与环境闭环
 

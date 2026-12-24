@@ -6,7 +6,7 @@ Patches and research reports require traceability to independently checkable req
 
 ## Keywords
 
-software engineering; knowledge work; patch acceptance; evidence provenance; citation verification; human review; total cost.
+Software engineering · Knowledge work · Patch acceptance · Evidence provenance · Citation verification · Human review · Total cost
 
 ## 31.1 Acceptance evidence in software and knowledge work
 
