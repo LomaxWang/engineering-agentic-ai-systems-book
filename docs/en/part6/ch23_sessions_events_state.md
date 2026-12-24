@@ -2,17 +2,29 @@
 
 ## Abstract
 
-Long-running interactive agents routinely span network reconnections, human-approval pauses, process restarts, and schema changes. Storing only unstructured chat transcripts or overwriting a mutable snapshot of current state makes it difficult to reconstruct authoritative business facts after failure. Starting from a constructed scenario in which a disconnect-induced resend creates a duplicate ticket and a stale snapshot triggers an additional submission, this chapter models long sessions as an explicit state machine backed by an append-only event log, strictly separating command intent, durable events, materialized state, and checkpoint snapshots. It presents a six-state lifecycle with forbidden-transition guards, a common event protocol anchored by authoritative sequence numbers, a side-effect-free deterministic reducer, same-key, different-payload conflict detection, and read-time schema upcasting, followed by client gap-buffering rules and quantitative trade-offs between snapshot interval and recovery latency. A controlled experiment across 3 business sessions and 20 reconnection and delivery-anomaly variants examines state-convergence rates, duplicate-write control, and the evidential boundaries of single-log simulation. The chapter concludes with persistence selection, verification scenarios, and operational diagnostics for deployed services.
+Durable sessions preserve business facts across disconnects, approval delays and restarts. This chapter compares current state, event history and snapshots, then examines a six-state lifecycle, command deduplication, deterministic reduction and schema evolution. Three sessions and twenty failure variants test replay, gap handling and duplicate writes and delimit what a single log can establish about external consistency.
 
 ## Keywords
 
 Session lifecycle · Event sourcing · Explicit state machine · Deterministic reducer · Snapshots and incremental replay · Reconnection reconciliation · Command idempotency · Schema evolution
 
-Before reading this chapter, readers should be familiar with [external action and idempotency semantics in Chapter 12](../part3/ch12_action_execution.md), [business state and working memory in Chapter 14](../part4/ch14_state_working_memory_context.md), and [the execution runtime in Chapter 22](ch22_orchestration_runtime.md). This chapter focuses on cross-turn, cross-interruption durable session contracts and deterministic recovery; [Chapter 24](ch24_streaming_interrupts.md) then examines streaming chunks, output generation invalidation, and real-time interruption within a single turn.
+[external action and idempotency semantics in Chapter 12](../part3/ch12_action_execution.md), [business state and working memory in Chapter 14](../part4/ch14_state_working_memory_context.md), and [the execution runtime in Chapter 22](ch22_orchestration_runtime.md) jointly constrain session recovery. [Chapter 24](ch24_streaming_interrupts.md) examines streaming and interruption within a turn.
 
-## 23.1 From disconnect-induced resends to authoritative state
+## 23.1 Session histories and state representations
 
-### 23.1.1 Duplicate ticket creation from disconnect resends and stale snapshots
+### 23.1.1 Information sufficient for the next decision
+
+Session state compresses interaction history. Consider two histories mapped to the same state. If the same subsequent command permits different actions or requires different business outcomes, the representation has discarded a distinction the decision needs. Sufficiency depends on the questions the service must answer. A display, an authorization decision and an audit often require different levels of historical detail.
+
+Two applications may both display “approved” even though the payee on one changed after approval. Approval status alone cannot determine whether payment may proceed. Binding approval to the application revision and comparing it with the current revision at execution restores that distinction. Explaining who made the change and why still requires a change record.
+
+### 23.1.2 Current values, event sourcing and snapshots
+
+Overwriting a value suits queries concerned only with the latest state. Conditional updates can reject writes based on obsolete revisions. Event sourcing makes accepted changes authoritative and derives current values from ordered history. The same history can supply a work queue and an audit view whose projections advance at different rates. A read that includes its processed position allows the caller to determine whether a recently acknowledged change is visible.
+
+A snapshot reuses computation over a particular prefix. Suppose it covers event 80, the server has confirmed events through 83, and only 81 and 83 have reached the client since the snapshot. The highest observed position is 83, but contiguous reduction reaches only 81. Resuming from the highest observed position would skip event 82 on reconnection.
+
+### 23.1.3 Duplicate ticket creation from disconnect resends and stale snapshots
 
 Consider a constructed scenario. An enterprise policy research and ticketing assistant lets employees initiate a domestic travel reimbursement session for CNY 250. The business requires that when a user switches mobile networks, refreshes the browser, or reopens the session hours later while waiting for supervisor approval, the interface displays accurate current progress and the external ticketing system never creates duplicate tickets. The first version writes conversation messages to a chat-history table and periodically overwrites a JSON snapshot of the current session object; its designers assume that resending a request when the client misses a receipt, or reading the latest snapshot on reconnect, suffices to restore consistent state.
 
@@ -22,7 +34,7 @@ Placing the client request timeline beside server-confirmed business facts expos
 
 **Reliable recovery requires separating a replayable log of facts from discardable query views.** The corresponding architectural fix spans four boundaries: maintaining an ingress command idempotency ledger indexed by `command_id` that verifies payload digests; treating an append-only event log with server-assigned monotonically increasing sequence numbers as the single source of truth; tagging every snapshot with an exact `last_sequence` so reconnection rejects regression to older watermarks and fetches trailing incremental events; and reconstructing state through a pure-function reducer free of external I/O. The controlled experiment in Sect. 23.5 tests the convergence behavior of these boundaries under 20 interruption, gap, reordering, duplication, and cross-version faults.
 
-### 23.1.2 Division of responsibilities and object boundaries across chapters
+### 23.1.4 Division of responsibilities and object boundaries across chapters
 
 This book divides state-related responsibilities across three layers: [Chapter 14](../part4/ch14_state_working_memory_context.md) defines the semantics, provenance, and summary boundaries of business state fields; this chapter establishes how that state is persisted and consistently recovered through commands, events, explicit state machines, and snapshots; and [Chapter 24](ch24_streaming_interrupts.md) handles millisecond-scale streaming output and interruption cleanup within a single interaction turn. For external tool writes, unknown-timeout outcomes, and compensation semantics, this chapter connects directly to the action contract in [Chapter 12](../part3/ch12_action_execution.md) and the execution lifecycle in [Chapter 22](ch22_orchestration_runtime.md).
 
@@ -461,6 +473,8 @@ When production exhibits a stalled interface, duplicate tickets, or recovery err
 Every explanation in Table 23.8 must be confirmed against specific event traces rather than scaling capacity blindly or resetting sessions on a single metric. Grounding diagnosis in four explicit layers—command ingress, event ordering, reduction logic, and external reconciliation—ensures remediation preserves existing audit evidence.
 
 A replay can reconstruct the session state “creation requested, confirmation not yet received.” Even when the event sequence is contiguous, that state does not prove the ticket does not exist. Recovery logic should query the business service separately after replay finishes and record the verification outcome as a new fact. Invoking write tools again while applying historical events risks mutating the very business state being observed every time a view is rebuilt.
+
+Replay checks should vary both snapshot cuts and delivery batches. Recovery from an empty state and from snapshots on either side of a change should yield the same business projection for a fixed committed history. Failures confined to cuts spanning a schema change suggest comparing the field semantics used by snapshot decoding and event migration.
 
 ## Chapter summary
 

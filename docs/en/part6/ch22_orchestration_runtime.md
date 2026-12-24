@@ -2,7 +2,7 @@
 
 ## Abstract
 
-An agent loop that works in a single demonstration can encounter fan-out, slow tools, competing quotas, cancellation, and uncertain outcomes in a multi-user service. This chapter uses an overload scenario for a two-tenant policy assistant to explain how a task graph becomes a resource-constrained execution process. It distinguishes orchestration, scheduling policy, and runtime responsibilities, then relates service demand and queueing to concurrency controls, queue limits, and deadlines. Structured concurrency, tenant isolation, cancellation propagation, and failover require separate checks for resource release, task termination, and reversal of business effects. A local asynchronous simulation of 50 tasks across two tenants illustrates trade-offs among resource bounds, completion rate, and tail latency. The chapter concludes with operational measurements and fault scenarios for verifying a runtime design.
+Orchestration specifies dependencies, scheduling allocates scarce resources, and the runtime governs execution and cancellation. Readiness and service demand constrain concurrency and queueing. A local asynchronous simulation of 50 tasks for two tenants illustrates the trade-offs among completion, occupancy and tail latency under isolation, deadlines and recovery. Task termination, resource release and reversal of external effects require separate evidence.
 
 ## Keywords
 
@@ -10,9 +10,21 @@ Asynchronous runtime · Backpressure · Structured concurrency · Tenant isolati
 
 The [task graph in Chapter 9](../part3/ch09_task_decomposition_planning.md) defines execution dependencies, and the [external action semantics in Chapter 12](../part3/ch12_action_execution.md) define business effects. The runtime implements both within resource and lifecycle constraints. This chapter develops the design, then uses a Python standard-library simulation to examine resource limits and outcomes when local scheduling interacts with tool waits.
 
-## 22.1 From task requests to execution load
+## 22.1 Task dependencies and resource scheduling
 
-### 22.1.1 Congestion under fan-out
+### 22.1.1 From dependencies to feasible schedules
+
+A task graph admits a family of execution orders. A node requiring all predecessor results becomes ready when the last input arrives. A node accepting any qualifying result may proceed as soon as one input passes validation. Identical edges can therefore imply different degrees of parallelism and different waiting times. The second rule leaves the system responsible for outstanding branches, particularly those that have already issued external requests.
+
+The ready set describes work that could logically begin. The scheduler selects a feasible subset under resource constraints. A request may require a connection, tenant quota and a tool permit simultaneously. If workers acquire connections before queuing for permits, the wait contributes to connection occupancy. The position of the admission point changes the demand observed by downstream components.
+
+### 22.1.2 Equal opportunities and equal resource shares
+
+Alternating between two tenants can give each the same number of starts. Suppose requests hold an exclusive device for 10 and 90 milliseconds respectively. After ten rounds the tenants have occupied it for 100 and 900 milliseconds. A service priced by device time must account for this difference in its measure of fairness. A strict waiting limit for short requests also requires examining arrivals immediately after a long request starts.
+
+Charging estimated cost against a quota can regulate long-run shares, but estimation errors accumulate. A scheduler can reconcile balances against actual usage on completion and limit the length of a single nonpreemptible operation. Reconciliation changes subsequent allocations. The second control bounds the time until the current holder yields the device. Long-run shares alone say little about individual deadlines.
+
+### 22.1.3 Congestion under fan-out
 
 Consider a hypothetical enterprise policy assistant serving two tenants. Alpha mostly submits individual travel queries. Beta compares multiple policies in batches at month end. The engineering team replaces the synchronous loop with asynchronous calls so a slow tool will no longer block other requests. In a demonstration, a single task can consult five sources in parallel, substantially reducing its wait.
 
@@ -22,7 +34,7 @@ Concurrent arrivals change the result. Beta submits eight audits in succession. 
 
 An asynchronous coroutine can yield its thread while waiting for input or output. The connection, quota, downstream service capacity, and task state can remain occupied. Switching a blocking call to `async` reduces one local cost of waiting and leaves external capacity unchanged. If cancellation shares the congested data path, the system may also lose a timely means of reducing load.
 
-### 22.1.2 Responsibilities of orchestration, scheduling, and the runtime
+### 22.1.4 Responsibilities of orchestration, scheduling, and the runtime
 
 Orchestration specifies relationships among steps, such as consulting five policies before synthesizing a conclusion. Scheduling assigns resources to ready steps, such as admitting alpha's short queries first. The runtime manages the execution lifecycle, including connections, deadlines, cancellation, exceptions, state handoff, and cleanup. Each function depends on the other two and handles a different decision.
 
@@ -469,6 +481,8 @@ Table 22.8 summarizes common combinations of signals and where to investigate.
 | Global metrics are healthy while one tenant fails frequently | Aggregation hides differences in demand, rejection, or scheduling | Demand, completions, rejections, resource shares, and latency by tenant |
 
 These signals support hypotheses to verify. Idle slots can indicate a scheduling fault or simply that every task is still waiting for a legitimate predecessor. Check correlated records before tuning. Diagnose at the layer where the failure occurs to avoid hiding slow tools with a larger queue or amplifying downstream overload with more workers.
+
+When one tenant completes fewer tasks in the simulation, its ready set at each scheduling decision matters. Having no eligible work and having eligible work denied a permit can give identical completion counts. Matching each grant to the candidates available at that instant separates dependency delays from admission limits and scheduling choices.
 
 ## Chapter summary
 

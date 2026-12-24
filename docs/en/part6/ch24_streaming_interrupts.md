@@ -47,6 +47,14 @@ The DeepSeek-R1 paper discusses how reasoning traces and final answers are gener
 
 Table 24.1 defines the cross-chapter interface floor. Consistent with structured output validation in [Chapter 6](../part2/ch06_context_structured_outputs.md) and external side-effect semantics in [Chapter 12](../part3/ch12_action_execution.md), an unclosed tool-argument stream must never trigger an external write. If streaming fragments have arrived only up to `{"op":"create_ticket","amount":350` without a closing brace when the user interrupts, the parser must invalidate the incomplete invocation in full rather than guessing missing fields or submitting a partial ticket.
 
+### 24.1.4 Revocable output across multiple buffers
+
+A streaming path buffers data in several places. Servers may count tokens, network stacks count bytes and devices count sample frames. For speech interruption, synthesized segments can first be expressed in playback time and then classified by whether they can be withdrawn. Speaking rate and pauses affect the mapping from text tokens to duration, so token counts cannot simply be added to audio frame counts.
+
+Suppose successive segments of one turn occupy 120 milliseconds on the server, 60 in the client application and 40 on the device. If the first two layers can flush immediately, the device still plays its committed 40 milliseconds. If the application can only stop accepting new data and continues forwarding its queue, residual playback can reach 100 milliseconds. Identical backlogs produce different audible results.
+
+This calculation assumes disjoint segments, continuous playback and immediate control. In practice the same frame can appear in both send and receive buffers, and playback advances while cancellation propagates. Taking the union of media time intervals within a generation avoids counting replicas twice. Trimming the intervals at the playback position when cancellation takes effect identifies stale content still awaiting presentation.
+
 ## 24.2 Rate mismatch, bounded buffering, and hysteresis backpressure
 
 ### 24.2.1 Backlog model under producer–consumer rate mismatch
@@ -145,13 +153,11 @@ import asyncio
 from dataclasses import dataclass
 import json
 
-
 @dataclass(frozen=True)
 class Chunk:
     generation_id: int
     seq: int
     payload: str
-
 
 class BoundedInterruptibleStream:
     def __init__(self, cap: int = 16, high: int = 12, low: int = 4) -> None:
@@ -236,7 +242,6 @@ class BoundedInterruptibleStream:
         self.accepted_results.append(data)
         return True
 
-
 async def demonstrate() -> None:
     stream = BoundedInterruptibleStream(cap=16, high=12, low=4)
 
@@ -277,7 +282,6 @@ async def demonstrate() -> None:
     current = '{"policy":"domestic","limit":600}'
     assert stream.admit_result(2, current, final=True)
     assert stream.accepted_results == [json.loads(current)]
-
 
 if __name__ == "__main__":
     asyncio.run(demonstrate())
@@ -492,6 +496,8 @@ Production logs should correlate the five timestamp anchors, instantaneous queue
 Every entry in Table 24.8 represents a hypothesis to verify rather than a foregone conclusion. Elevated $T_{\mathrm{vis}}$, for example, can stem either from unflushed server queues or from coarse audio-driver buffering on the user's device. Checking hop-by-hop timestamps isolates the layer where backlog actually forms, avoiding blunt timeout reductions or accidental drops of valid output.
 
 Suppose a receipt for a ticket created during the prior turn arrives after the user interrupts speech playback. The playback queue should drop the stale turn's audio, while the business layer still reconciles the receipt under the original operation identifier. Sharing a single “discard all old messages” rule across both paths keeps stale audio silent at the cost of permanently losing evidence of an already-committed write. [Appendix C](../appendix_c_schemas.md#recovery-identity) separates the distinct scopes of output generation, execution authorization, and task revision.
+
+In the three-buffer example, shortening the server queue reduces outstanding work while potentially leaving the device’s 40 milliseconds intact. To isolate audible residue, a comparison can hold the server rate fixed, vary the client’s flush boundary and device submission granularity separately, and record when the last stale frame actually plays.
 
 ## Chapter summary
 

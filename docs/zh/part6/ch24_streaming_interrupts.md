@@ -47,6 +47,14 @@ DeepSeek-R1 论文讨论推理过程与最终答案的生成[1](#ref-24-1)。应
 
 表24.1明确了跨章接口底线：呼应[第6章](../part2/ch06_context_structured_outputs.md)的结构化输出验证与[第12章](../part3/ch12_action_execution.md)的副作用执行语义，未闭合的工具参数流绝对不能触发外部写动作。例如，当流式片段仅抵达 `{"op":"create_ticket","amount":350` 而缺少闭合右花括号时，一旦用户中途打断，解析器必须将该不完整调用整体作废，绝不能补全猜测字段或提交半截工单。
 
+### 24.1.4 多级缓冲中的可撤回余量
+
+流式链路在多个位置暂存数据。服务端按令牌计数，网络栈按字节计数，终端按采样帧计数。评估语音打断时，应先把已经合成的各段音频折算为播放时长，再按能否撤回划分。文本令牌到语音时长的映射还受语速与停顿影响，不能直接与音频帧数相加。
+
+假设同一轮的三段连续音频分别位于服务端、终端应用和设备，时长为 120、60 和 40 毫秒。若此刻前两层可以立即清空，设备中已提交的 40 毫秒仍将播放。若应用只能停止接收，已入应用队列的内容仍会送入设备，则残留可达 100 毫秒。两种实现的总积压相同，用户听到的结果却不同。
+
+这项计算假定各段互不重叠，播放连续，控制即时生效。实际链路中，同一帧可能同时存在于发送缓存和接收缓存，控制消息传播期间播放位置也在前移。对同一代次按媒体时间戳求区间并集，可以避免重复计算副本。再以取消真正生效时的播放位置截断区间，才能估计尚未呈现的旧内容。
+
 ## 24.2 速率失配、有界缓冲与滞回背压
 
 ### 24.2.1 生产与消费速率失配的积压模型
@@ -145,13 +153,11 @@ import asyncio
 from dataclasses import dataclass
 import json
 
-
 @dataclass(frozen=True)
 class Chunk:
     generation_id: int
     seq: int
     payload: str
-
 
 class BoundedInterruptibleStream:
     def __init__(self, cap: int = 16, high: int = 12, low: int = 4) -> None:
@@ -236,7 +242,6 @@ class BoundedInterruptibleStream:
         self.accepted_results.append(data)
         return True
 
-
 async def demonstrate() -> None:
     stream = BoundedInterruptibleStream(cap=16, high=12, low=4)
 
@@ -277,7 +282,6 @@ async def demonstrate() -> None:
     current = '{"policy":"domestic","limit":600}'
     assert stream.admit_result(2, current, final=True)
     assert stream.accepted_results == [json.loads(current)]
-
 
 if __name__ == "__main__":
     asyncio.run(demonstrate())
@@ -491,6 +495,8 @@ $$
 表24.8中的解释均为待核验假设。例如，$T_{\mathrm{vis}}$ 偏高既可能来自服务端未清队列，也可能源于终端操作系统音频驱动本身的缓冲粒度偏大；沿分段时间戳逐跳排查，才能在真正发生积压的层级施加修正，避免盲目缩短超时或粗暴丢弃合法输出。
 
 假设用户打断播报后，上一轮创建工单的回执才到达。播放队列应丢弃旧轮次的语音，但业务侧仍须按原操作标识核对回执。若两个通道共用一条“丢弃所有旧消息”的规则，用户听不到过时内容，系统却可能永远丢失已写入的证据。[附录C](../appendix_c_schemas.md#recovery-identity)区分了输出代次、执行授权和任务修订各自的作用范围。
+
+在上述三级缓冲中，缩小服务端队列能降低在途工作量，却可能完全不改变设备已经接收的 40 毫秒。若优化目标是减少可听残留，一组有区分力的对照应固定服务端速率，分别改变终端可清空范围和设备提交粒度，并记录最后一个旧帧的实际呈现时间。
 
 ## 本章小结
 
