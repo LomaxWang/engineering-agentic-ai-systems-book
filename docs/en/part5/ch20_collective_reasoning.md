@@ -425,7 +425,7 @@ If C instead has an unauthenticated screenshot of the purported new policy, the 
 
 The local study `Exp-20-01-script` ran Q01–Q20 using `ScriptModel-v1`. Five fixed seeds drove single-agent, three-candidate voting, and three-candidate plus two checks, producing 300 trial records. The stand-in injects individual and shared errors under public hash-based rules. Review enumerates policies deterministically. The script does not read the manually authored answer file. The reviewer is correct by construction, so real-model accuracy under debate requires a separate experiment.
 
-The three arms use the same root limit of 24,000 actual serialized UTF-8 bytes per question, a 4,000-byte initial generation reservation, and at most six calls. The arms use 1, 3, and 5 calls respectively. This run measures bytes in place of the token budget proposed for the capability evaluation. Provider billing, real tokens, and prices are null. A frozen independent answer key scores labels. Evidence checks cover policy version, clauses, and task summary.
+Each group has 24,000 serialized UTF-8 bytes per question, including 4,000 reserved for initial generation. The groups used one, three and five calls respectively against a limit of six. Tokenizers can produce different counts for equally long byte strings, so token usage, model prices and provider bills remain null. Frozen answers determine label correctness. Evidence is checked separately against the applicable version, clause and task summary.
 
 Table 20.5 reports initial agreement and final correctness separately.
 
@@ -446,7 +446,9 @@ The multi-member arms share initial candidates and each has 17 cases of incorrec
 
 Across 100 shared candidate sets, voting answers 78 correctly, and rule review brings the count to 100. It corrects 22 and preserves 78 correct outcomes. On joint label and evidence acceptance, 26 become qualified. For Q14, unknown date, a source from only the later version cannot explain why the two possible versions make the result unresolved. A correct label can still fail the evidence check. The first two voting members' binary error correlation is approximately 0.429 under scripted error injection.
 
-Reviewing only disagreement would miss many errors. Of 69 unanimous cases, 17 are wrong. Correcting every one of the 5 errors among the other 31 would raise accuracy from 78 to 83. The error rate among unanimous cases is 17/69, about 24.6%. The fraction of all voting errors that unanimous decisions would hide from such review is 17/22, about 77.3%. Both rates depend on the scripted shared errors.
+Reviewing only split votes could raise the correct count from 78 to at most 83 by fixing all five errors in that group. The other 17 errors lie among 69 unanimous votes. For a decision maker accepting unanimous answers, the conditional error rate is 17/69, about 24.6%. Across all requests the joint frequency of unanimity and error is 17/100. For an audit of review coverage, the missed fraction of all errors is 17/22, about 77.3%.
+
+None of these denominators records source sharing. In the binary mixture of Section 20.1, even independent voters agree with probability $p^3+(1-p)^3$, already 0.52 at $p=0.8$. None of the three error fractions estimates the shared-source probability $c$ directly. A test could hold questions and members fixed, randomly assign shared or separately acquired materials and compare the frequencies of unanimous errors.
 
 A version check can run regardless of the vote. For Q01, compare date and effective period even if all three cite the old version. With an unknown date, an unapproved application for 350 can pass under the old rule and requires approval under the new one. The application date resolves that difference.
 

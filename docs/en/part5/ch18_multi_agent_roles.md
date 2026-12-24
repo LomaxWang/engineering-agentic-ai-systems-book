@@ -364,9 +364,11 @@ Table 18.4 summarizes the twelve fixed cases from Table 18.5. Work sums all stag
 | Supervisor plus two members | 12/12 | 0 | 96 | 510 | 34.83 | 418 |
 | Three-member peer-to-peer | 12/12 | 0 | 120 | 534 | 33.17 | 398 |
 
-All three designs passed fixed acceptance, so normal execution preserved the required judgments, references, and closure conditions. The same evaluator supplied decisions across the designs. The comparison measures differences in work, messages, and execution paths.
+All three schedules preserved the judgments, citations and closure conditions for all 12 tasks. With the evaluator and answers fixed before scheduling, organization can change when evidence arrives, how often it travels and whether it survives a handoff. A test of correction through deliberation would need members who can produce different candidates and independent scoring before and after discussion.
 
-Both teams spent more work units and had higher average latency than the single agent. The supervisor-led design spent 120 more units, and the peer team spent 144 more. The peer team can use a third reader on three-policy tasks and then spends more on sharing evidence with both peers. Across this task mix, expanding the team yielded no overall time or work savings.
+The ranking of the teams reverses with the objective. Peer coordination cuts sequential batch time from 418 to 398 ticks while raising work from 510 to 534 units. A third reader can shorten the critical path, but distributing evidence to both peers consumes resources. Of the teams, only the peers meet a hypothetical 400-tick deadline. Only the supervisory team fits a hypothetical 520-unit work budget.
+
+The choice set matters. If a single agent may lawfully perform all roles, it meets both constraints at 390 units and 390 ticks. The tradeoff between teams becomes decisive when a separation-of-duties rule excludes that option or a different workload changes the gains from parallelism.
 
 <a id="tab-18-5"></a>
 
