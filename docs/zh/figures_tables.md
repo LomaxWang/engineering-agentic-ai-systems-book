@@ -9,16 +9,16 @@
 | [图1.1](part1/ch01_agentic_ai_overview.md#fig-1-1) | 本章使用的最小控制闭环。等待和结束同样是合法的控制结果；候选动作必须经过执行前检查。示意图不规定某个框架的类或函数 |
 | [图1.2](part1/ch01_agentic_ai_overview.md#fig-1-2) | 五类概念对应的人机关系、过程结构、执行方式、反馈控制与行动裁量。同一系统可以同时具有这些属性 |
 | [图1.3](part1/ch01_agentic_ai_overview.md#fig-1-3) | 全书九篇的论述关系。工程实践的测试与运行结果为架构选择提供反馈 |
-| [表1.1](part1/ch01_agentic_ai_overview.md#tab-1-1) | 构造的文献研究任务轨迹 |
-| [表1.2](part1/ch01_agentic_ai_overview.md#tab-1-2) | 智能体系统的七个分析要素 |
-| [表1.3](part1/ch01_agentic_ai_overview.md#tab-1-3) | 相邻概念的关注点与工程判断 |
-| [表1.4](part1/ch01_agentic_ai_overview.md#tab-1-4) | 退款场景的三种实现方案 |
-| [表1.5](part1/ch01_agentic_ai_overview.md#tab-1-5) | 不同任务中的结果与继续条件 |
-| [表1.6](part1/ch01_agentic_ai_overview.md#tab-1-6) | 从使用需求形成任务约定 |
-| [表1.7](part1/ch01_agentic_ai_overview.md#tab-1-7) | 从失败现象定位修复对象 |
-| [表1.8](part1/ch01_agentic_ai_overview.md#tab-1-8) | 任务环境与主要系统要求 |
-| [表1.9](part1/ch01_agentic_ai_overview.md#tab-1-9) | 九篇内容与工程能力之间的衔接 |
-| [表1.10](part1/ch01_agentic_ai_overview.md#tab-1-10) | 决策变量与工程对象 |
+| [表1.1](part1/ch01_agentic_ai_overview.md#tab-1-1) | 智能体系统的七个分析要素 |
+| [表1.2](part1/ch01_agentic_ai_overview.md#tab-1-2) | 相邻概念的关注点与工程判断 |
+| [表1.3](part1/ch01_agentic_ai_overview.md#tab-1-3) | 决策变量与工程对象 |
+| [表1.4](part1/ch01_agentic_ai_overview.md#tab-1-4) | 构造的文献研究任务轨迹 |
+| [表1.5](part1/ch01_agentic_ai_overview.md#tab-1-5) | 退款场景的三种实现方案 |
+| [表1.6](part1/ch01_agentic_ai_overview.md#tab-1-6) | 不同任务中的结果与继续条件 |
+| [表1.7](part1/ch01_agentic_ai_overview.md#tab-1-7) | 从使用需求形成任务约定 |
+| [表1.8](part1/ch01_agentic_ai_overview.md#tab-1-8) | 从失败现象定位修复对象 |
+| [表1.9](part1/ch01_agentic_ai_overview.md#tab-1-9) | 任务环境与主要系统要求 |
+| [表1.10](part1/ch01_agentic_ai_overview.md#tab-1-10) | 九篇内容与工程能力之间的衔接 |
 
 ## 第2章 从大语言模型到 AI 智能体
 

@@ -6,19 +6,19 @@
 
 | Item | Caption |
 | --- | --- |
-| [Table 1.1](part1/ch01_agentic_ai_overview.md#tab-1-1) | A hypothetical literature search and the decisions it prompts |
 | [Fig. 1.1](part1/ch01_agentic_ai_overview.md#fig-1-1) | A minimal feedback loop. Waiting and stopping are valid outcomes. Each proposed action must pass a pre-execution check. The components are independent of any particular framework's classes or functions |
-| [Table 1.2](part1/ch01_agentic_ai_overview.md#tab-1-2) | Seven aspects of an agentic system |
-| [Table 1.3](part1/ch01_agentic_ai_overview.md#tab-1-3) | What each description tells us and what remains to be established |
+| [Table 1.1](part1/ch01_agentic_ai_overview.md#tab-1-1) | Seven aspects of an agentic system |
+| [Table 1.2](part1/ch01_agentic_ai_overview.md#tab-1-2) | What each description tells us and what remains to be established |
 | [Fig. 1.2](part1/ch01_agentic_ai_overview.md#fig-1-2) | Five dimensions of a single system. Human interaction, process structure, automation, feedback control, and discretion over actions can coexist |
-| [Table 1.4](part1/ch01_agentic_ai_overview.md#tab-1-4) | Three implementations for the refund scenario |
-| [Table 1.5](part1/ch01_agentic_ai_overview.md#tab-1-5) | Outcomes and conditions for proceeding |
-| [Table 1.6](part1/ch01_agentic_ai_overview.md#tab-1-6) | Deriving a task contract from user and operational needs |
-| [Table 1.7](part1/ch01_agentic_ai_overview.md#tab-1-7) | Tracing symptoms to components that may require repair |
-| [Table 1.8](part1/ch01_agentic_ai_overview.md#tab-1-8) | Task environments and their main system requirements |
-| [Table 1.9](part1/ch01_agentic_ai_overview.md#tab-1-9) | How the nine parts support the design of agentic AI systems |
+| [Table 1.3](part1/ch01_agentic_ai_overview.md#tab-1-3) | Decision variables and engineering objects |
+| [Table 1.4](part1/ch01_agentic_ai_overview.md#tab-1-4) | A hypothetical literature search and the decisions it prompts |
+| [Table 1.5](part1/ch01_agentic_ai_overview.md#tab-1-5) | Three implementations for the refund scenario |
+| [Table 1.6](part1/ch01_agentic_ai_overview.md#tab-1-6) | Outcomes and conditions for proceeding |
+| [Table 1.7](part1/ch01_agentic_ai_overview.md#tab-1-7) | Deriving a task contract from user and operational needs |
+| [Table 1.8](part1/ch01_agentic_ai_overview.md#tab-1-8) | Tracing symptoms to components that may require repair |
+| [Table 1.9](part1/ch01_agentic_ai_overview.md#tab-1-9) | Task environments and their main system requirements |
+| [Table 1.10](part1/ch01_agentic_ai_overview.md#tab-1-10) | How the nine parts support the design of agentic AI systems |
 | [Fig. 1.3](part1/ch01_agentic_ai_overview.md#fig-1-3) | Relationship among the nine parts. Tests and observations from engineering practice inform architectural choices |
-| [Table 1.10](part1/ch01_agentic_ai_overview.md#tab-1-10) | Decision variables and engineering objects |
 
 ## [Chapter 2: From Large Language Models to AI Agents](part1/ch02_from_llms_to_agents.md)
 
