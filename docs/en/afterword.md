@@ -1,6 +1,6 @@
 # Afterword and Version Notes
 
-A system may retain its public interface across several releases while the policy it retrieves, the model it calls and the permissions of its tools all change. An earlier result remains useful when the record shows which of these conditions held. A later release needs its own evidence.
+A design principle may apply across many systems, but an experimental result depends on the models, tools and data used at the time. To help readers revisit these results, the following notes explain how to identify the corresponding versions of the manuscript and supporting materials and what records to keep when reproducing an experiment.
 
 ## Manuscript and supporting materials
 

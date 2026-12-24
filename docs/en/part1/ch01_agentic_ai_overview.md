@@ -396,7 +396,7 @@ Figure 1.3 shows how these parts depend on one another. Results from engineering
 
 **Fig. 1.3** Relationship among the nine parts. Tests and observations from engineering practice inform architectural choices
 
-For the refund assistant, Part II addresses how to convert open-ended language into an explicit request. Part III addresses lookups, execution, and verification. Part IV manages policies, state, and memory, and Part VI handles concurrency, cancellation, and recovery. Part VII determines whether these mechanisms meet acceptance criteria. The multi-agent designs of Part V become relevant when a task benefits from independent roles.
+Suppose a refund assistant queries the order after a timeout, discovers a posted refund and stops retrying. Feedback has changed its next decision. If the assistant can only pass the finding to a human approver, the feedback loop remains while delegated authority narrows. Table 1.10 locates the first question in observation and recovery, the second in authorization and responsibility.
 
 The dependencies run both ways. Task contracts constrain models, tools, and state. Runtime capacity and recovery in turn limit what behavior the system can promise. Evaluation and governance establish whether the evidence supports these promises. Each part examines a different aspect of the same system. Architectural choices need to account for functional benefits, resource costs, and added risks together.
 

@@ -791,21 +791,25 @@ Return again to account recovery: a user requests restoration of access, and the
 | Runtime engineering | Manages sessions, events, timeouts, cancellation, retries, and checkpoints | Keeps the system operating under asynchrony, concurrency, and partial failure | Organizational risk acceptance, permission policy, and audit responsibility | Chapters 22–25 |
 | Production governance | Monitors failures and cost, approves permission changes, rolls back model or tool versions | Establishes accountability, change gates, incident response, and continuous evaluation | Evaluation evidence, event records, and change write-back from every layer | Chapters 26–30 |
 
-The six layers are compositional. If prompts are clear but context is stale, the model may still choose the wrong tool; if context is complete but the executor does not check permissions, the system may still exceed its authority; if the loop is bounded but the runtime cannot reliably cancel it, the task may still continue executing after a service timeout; if the runtime is stable but governance is absent, the organization may still not know who accepted a risk, when to roll back, or how to conduct a post-incident review.
+Consider how the six responsibilities in Table 2.14 apply to one request. “I changed phones and can no longer sign in.” The difficulty could lie with the credentials, the verification device or the account itself. A recovery service must distinguish these possibilities while avoiding premature changes to the account.
 
-### 2.7.2 From model input to an operable system, step by step
+**Prompt engineering** sets the scope of the immediate decision. Narrowing “help restore access” to “identify the request type and seek clarification when information is missing” makes it possible to assess intent recognition separately from subsequent handling. Examples can distinguish the questions prompted by a change of phone from those prompted by a forgotten password. Even perfect question selection leaves ownership of the account unverified.
 
-**Prompt engineering** organizes goals, task rules, examples, and output requirements into versioned configuration. Prompt changes should have a version, rationale, regression samples, and a rollback method. Chapter 5 further addresses instruction hierarchy and prompt testing.
+**Context engineering** determines what evidence the decision can draw on. The host uses the verified identity to select the account state, verification channels and policy versions it may disclose. A historical message saying “verified” could describe a previous session or repeat a user’s assertion. Source and time distinguish the two. Retrieving additional account details before the requester’s identity is established can increase unnecessary exposure.
 
-**Context engineering** determines the task state, external evidence, tool descriptions, and historical information visible to the model at the current step. Context requires management of source, timeliness, priority, and capacity; retrieving content does not mean the content is reliable. Chapter 6 discusses context structuring and output contracts.
+**ReAct** interleaves reasoning and action when the next information need depends on the last observation [7](#ref-2-7). Suppose the requester has passed the requisite identity checks. An authorized lookup reports an existing recovery request. The next decision now concerns its status. If the lookup instead reports temporary unavailability, the system still lacks grounds to open a fresh request. Rephrasing a reply cannot supply the missing observation.
 
-**The ReAct method** interleaves reasoning and action, giving the model an opportunity to adjust candidates using observations. It helps describe a reasoning–action interface, but tool-call safety, state management, and execution permissions are still provided by the system. Chapters 9–13 respectively develop planning, iteration, tools, action, and recovery.
+**Loop engineering** turns successive choices into testable transitions. The controller tracks objects already queried, conditions still outstanding and the remaining budget. When two consecutive reads return the same pending revision, an immediate third read may add little. A service that promises notification on completion lets the controller suspend work until the event or a deadline. Distinct states for waiting, handoff and termination prevent a pause from being reported as completion.
 
-**Loop engineering** sets state transitions, budget, feedback, verification, retry, escalation, and termination conditions for multi-step tasks. Every iteration of the loop should have verifiable information gain or a clear reason to end; it must not unconditionally “ask the model one more time.”
+**Runtime engineering** addresses the gap between a control decision and its execution. A wait may span a process restart, and a notification may arrive twice. On recovery the system uses durable records to identify the original request, match the notification to a revision and check for withdrawal. A conversation summary alone may leave two situations indistinguishable. The request may have been sent with acknowledgment pending, or it may never have been sent. Identical screens can conceal different permissible next actions.
 
-**Runtime engineering** manages the task lifecycle under real service conditions. Beyond controlling a single loop, it must handle session persistence, event ordering, concurrency conflicts, reconnection after disconnection, timeouts, cancellation, resource reclamation, and state recovery. The related designs are discussed in depth in Chapters 22–25.
+**Production governance** assigns authority to change these rules and defines which tasks a change affects. Stricter recovery requirements can apply immediately to new requests, while pending cases need an explicit transition policy. Recording the policy version behind each decision lets operators locate cases requiring reassessment. Even a service limited to drafting instructions needs owners for data access, content changes and corrections. Write authority adds responsibility for reconciling effects and remedying errors.
 
-**Production governance** connects technical configuration with organizational responsibility. Models, prompts, tools, permissions, data, and evaluation sets can all change; organizations need version records, release gates, monitoring, rollback, audit, and incident response. Evaluation and capacity are covered in Chapters 26–27, and reliability, security, and production governance in Chapters 28–30.
+### 2.7.2 When an observation can change the next step
+
+A fixed workflow can read fresh information. An order status may be enough to select a predefined response. When order and payment records disagree, the next inquiry can depend on which transaction diverged. Interleaved reasoning and action in ReAct can narrow the search after each observation. Each query consumes budget and still needs access limits and stopping conditions.
+
+Consider two possible query results. If both lead to the same handoff and the recipient has no use for the information, another query only delays the handoff. If one rules out a duplicate charge and the other requires suspending automated action, the query has direct decision value.
 
 ### 2.7.3 Engineering evolution should be driven by task needs
 
@@ -813,9 +817,7 @@ The six layers do not need to be adopted all at once by every system. If a task 
 
 When a task must read dynamic facts but its steps are fixed and its branches limited, a fixed retrieval workflow is usually easier to validate. It can call authoritative interfaces, hand the results to the model for interpretation, and let predetermined rules decide when to end, without having the model choose within an open action space. A bounded loop has a clear justification only when task paths cannot be fully enumerated in advance, environment feedback genuinely changes the next step, and the value of that adaptation is sufficient to cover the additional risk.
 
-The need for runtime engineering also depends on task duration and concurrency conditions. Short synchronous requests may use simple in-process control, whereas long-running, asynchronous, or interruptible tasks require persistent events, checkpoints, leases, cancellation, and recovery. Before adopting a more complex runtime, a team should identify which failures can be resolved only by these mechanisms and write recovery objectives into tests.
-
-Production governance is not a layer added only at the end. Even a system that performs only single-turn generation needs model and prompt versions, data boundaries, quality evaluation, and an accountable owner; once the system gains tools and execution permissions, governance expands further to authorization, monitoring, incidents, and rollback. Evolution means that responsibility increases layer by layer with capability; early stages equally need governance proportionate to their risk.
+Control strategy and runtime requirements can vary independently. A fixed approval workflow that waits for days needs persistence and recovery. A feedback loop comparing several read-only queries may finish within one process. The options in Table 2.15 can therefore be combined. The value of observations guides control design, the state that must survive interruption guides runtime design, and responsibility for the consequences determines governance.
 
 <a id="tab-2-15"></a>
 
@@ -839,13 +841,9 @@ Runtime engineering needs to preserve consistent state under disconnection, time
 
 Evidence for production governance includes accountable owners, risk acceptance, release gates, monitoring metrics, permission reviews, rollback drills, and incident handling. Governance documents must connect to actual system versions and events, not be generic checklists. Evidence from every layer together answers whether the system is effective, whether it operates within its boundaries, and whether it can recover after failure.
 
-### 2.7.5 The expansion path in later chapters
+### 2.7.5 From decision boundaries to interfaces
 
-This chapter has established the basic relationship from model candidates to a controlled action loop. Chapter 3 further fixes `Goal`, `AgentState`, `ModelRequest`, `ToolCall`, `ToolResult`, and `Event` as shared contracts, so that goals, state, actions, results, and events can be grounded in stable interfaces and invariants.
-
-Chapters 5–8 continue along model interaction, discussing instruction hierarchy, structured context, model routing, and reasoning methods respectively; Chapters 9–13 extend to planning, tool selection, action execution, traces, and recovery, enabling the feedback loop to handle more complex task paths; Chapters 14–17 further connect working state, long-term memory, retrieval knowledge, and controlled adaptation, making the context window a manageable view within a state and memory architecture.
-
-Chapters 22–25 place the action loop within a runtime that supports sessions, events, streaming interaction, cancellation, and real-time collaboration, while Chapters 26–30 establish evidence for evaluation, capacity, reliability, security, and production governance. As mechanisms are added layer by layer, one chain of responsibility runs throughout: the model proposes candidates, the system grants permissions, the environment provides facts, and independent evidence verifies results. Figure 2.2 summarizes the added responsibilities, key boundaries, and corresponding chapters for the six layers.
+The responsibilities in Fig. 2.2 can coexist in one request. The model proposes, the host authorizes, the tool reports and the controller updates state. A single “success” message obscures whether generation, authorization or execution succeeded. Chapter 3 gives these distinctions separate representations.
 
 ![Six-stage engineering evolution across prompt engineering, context engineering, ReAct, loop engineering, runtime engineering, and production governance, showing the added responsibility, key boundary, and corresponding chapters for each stage](../../images/part1/fig_02_02_engineering_evolution-EN.svg)
 
