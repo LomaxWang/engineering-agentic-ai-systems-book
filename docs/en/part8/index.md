@@ -1,8 +1,8 @@
 # Part VIII: Applications, Capstone Projects, and Future Directions
 
-For the same expense request, one system can explain the relevant policy and another can create a ticket after approval. Both may consult identical sources. An explanation can be corrected in review. A system making the write also needs to establish who can submit, how to recognize a repeated request, and who is responsible for correcting an erroneous write.
+How much work an agent can undertake depends in part on whether someone can independently check the result before using it. A software patch can be tested in isolation. The value of educational feedback may become apparent only when a learner solves a new problem unaided. In healthcare and finance, designers must also identify decisions reserved for qualified professionals and opportunities to intervene before an error causes harm.
 
-Chapters 31–33 examine when actions can be delegated through the work products, domain constraints, and organizational costs involved. Chapter 34 holds the task and policy fixed to compare how three architectures handle those responsibilities. Chapter 35 identifies claims that still need to be tested when tasks extend over time and the environment changes.
+Chapters 31–33 compare these conditions in terms of work products, professional standards and organizational costs. Chapter 34 holds tasks and rules fixed to compare how three architectures allocate execution and verification. Chapter 35 examines questions that arise as tasks extend over time and environments change.
 
 ## Chapters and capabilities
 

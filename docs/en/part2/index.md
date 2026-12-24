@@ -1,6 +1,6 @@
 # Part II: Model Interaction and Reasoning Foundations
 
-An account review service receives a syntactically valid request to freeze an account. The identifier exists and the operation is supported. The account, however, belongs to another customer. A schema validator can accept the request while an ownership check rejects it. The two checks establish different facts about the same message.
+A model may receive instructions, retrieved documents and tool results in adjacent passages. Their origins and authority differ. A similar distinction applies to outputs. A request can satisfy a schema while referring to a resource that belongs to another user. Format validation and access checks answer different questions.
 
 Chapter 5 traces instructions to their sources and separates trusted policy from retrieved content. Chapter 6 follows that distinction through context assembly, structured output and business validation. Chapter 7 considers when a router can substitute a different model while preserving the assumptions of the calling service. Chapter 8 examines how a fixed budget changes the choice between a single response, decomposition and the comparison of several candidates.
 

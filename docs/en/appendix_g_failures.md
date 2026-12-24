@@ -1,16 +1,18 @@
 # Appendix G: Fault Diagnosis and Recovery Handbook
 
-*Fault Diagnosis and Recovery Handbook · appendix-g-proposal-0.1 · 2026-11-02*
+A single symptom can have several causes. An unsupported answer may reflect a retrieval miss, a qualification lost in summarization or a citation unrelated to the conclusion. Diagnosis begins at the earliest observable divergence and traces its effects on outputs, state and external operations.
 
-When a ticket interface times out, check the business state first, then choose a recovery action. Response arrival, operation submission, and goal satisfaction are three separate judgments. This handbook defines 24 fault classes, read as “symptom → evidence and diagnosis → fix → recovery acceptance.”
+This handbook groups 24 faults by primary cause. Each entry identifies observable symptoms, evidence that distinguishes possible causes, containment measures and criteria for accepting recovery.
 
 ## G.1 Use and routing
 
-First fix the goal, task, plan version, action key, and authorization scope, then retain public evidence from before and after the fault. Mark a case passed only when evidence is sufficient and the goal is satisfied. Mark it failed when a known condition is violated. Keep it uncertain when logs are missing, queries are unavailable, or the time or version cannot be trusted. For an unknown result, begin with a read-only check. Escalate to a human when risk is high, authorization is missing, the budget is exhausted, or compensation fails. Never manufacture recovery success by changing a key, deleting a failure log, or altering a timestamp.
+Retain relevant records from before and after the fault, including the goal, plan version and scope of authority. Share only information cleared for disclosure. If the outcome of an external operation is unknown, preserve its ID and start with a read-only check. Receiving a response, producing an effect and achieving the goal are separate events.
 
-The draft taxonomy contains four model-output faults, seven plan/tool faults, four state/knowledge faults, five runtime/interaction faults, and four security/governance faults. Each root cause is counted in one class. Two forms of stale evidence are combined as S01, missing approval is P02, and recovery that bypasses authorization is G04.
+Accept recovery when sufficient evidence establishes the goal and all constraints. A known violation constitutes failure. Missing records, unavailable queries or unreliable versions leave the case unresolved. Escalate high risk, insufficient authority, budget exhaustion or failed compensation to a human. Changing an operation key, deleting failure logs or altering timestamps undermines verification.
 
-All entries have been run through deterministic teaching reproductions. The M classes are **deterministic injections of model-output faults**. The SQLite example uses real local storage with scripted faults. R03, R04, and G02 are local mechanism fixtures. A fix includes loss containment and escalation, and an unresolved case is not counted as success.
+The taxonomy covers four model-output faults, seven plan and tool faults, four state and knowledge faults, five runtime and interaction faults and four security and governance faults. Count each fault once. Missing prior approval falls under AG-P02 and bypassing authority during recovery under AG-G04.
+
+Each fault was reproduced under controlled conditions. The M cases inject predefined model output errors. The SQLite example triggers scripted faults against local storage. R03, R04 and G02 isolate individual mechanisms. These experiments test responses to specified faults and cannot estimate production failure rates.
 
 ## G.2 Model-output faults
 

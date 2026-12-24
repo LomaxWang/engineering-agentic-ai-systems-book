@@ -1,8 +1,8 @@
 # Part IV: Memory, Knowledge, and Agent Learning
 
-An agent working on a task needs its current goal and any unmet conditions. Across tasks it also needs experience and preferences that still apply. Explaining an organizational rule requires access to the relevant version of that rule. Changing future behavior requires evidence that the update helps. These four kinds of information interact, and each has its own source, validity period, and rules for modification.
+An agent can draw on experience only if it can tell which conditions have changed. An accurate record of a previous task may be irrelevant today. Conversely, the best current source can mislead someone reconstructing an earlier decision.
 
-A policy research and expense request assistant runs through the part as a common example. Chapter 14 establishes the authoritative state of a task. Chapter 15 organizes memory across sessions. Chapter 16 connects knowledge to sources the system can check. Chapter 17 turns failures and feedback into verified changes that can be rolled back. The source, scope, and revocation conditions of a record determine when it can be used again.
+Chapter 14 examines the state of a task in progress. Chapter 15 considers what may persist across sessions. Chapter 16 traces judgments to external sources, and Chapter 17 asks when the evidence warrants changing future behavior. Reuse depends on knowing where information came from, when it applies and what invalidates it.
 
 ## Scope of the four kinds of information
 
@@ -23,10 +23,10 @@ A policy research and expense request assistant runs through the part as a commo
 | Acceptance of experience | Failure trace, candidate, repair set, and regression holdout set | Acceptance or rejection, release scope, and rollback version | Chapters 26, 30, and 35 |
 | Revocation and deletion | Object, principal's authorization, deletion scope | Status of online copies, backup retention, and restore constraints | Appendices C, E, and F |
 
-Resolve identity and applicability before ranking by relevance. Changes to authoritative approvals, permissions, and policies require their own authorized procedures, regardless of what a model proposes. [Appendix C](../appendix_c_schemas.md) describes local schemas and their version boundaries.
+Restrict retrieval to accessible sources and applicable versions before ranking by relevance. A model may propose a change. Updating permissions or authoritative records requires the appropriate controls. [Appendix C](../appendix_c_schemas.md) describes local schemas and their versions.
 
-## A second request after the policy changes
+## Current use and historical reproduction
 
-When the same employee travels again, the system can still find the previous approval receipt, a temporary departure time, and a lodging limit. Each record is genuine and has a different scope. The receipt applies to the previous revision of the request. The departure constraint expired at the end of that session. The lodging limit depends on the new stay date and the policy in force.
+Suppose a library changes a default parameter value. To generate a call for a project today, an assistant needs the version installed in that project. To explain an experiment from a year ago, it needs the dependency record from that run and the corresponding documentation. Identical search terms can call for different sources.
 
-If the system uses the old limit, first trace how that value entered the decision. A restored task snapshot might have carried old approval. A profile might have retained the temporary constraint. The retriever might have missed the new clause. The last case specifically calls for investigating retrieval. After a change, verify that historical queries can still find clauses that applied at the time. A fix for the current request should preserve the basis for auditing earlier decisions.
+An obsolete value might come from a restored environment snapshot, a temporary setting saved as a preference or documentation for the wrong release. Only the last points directly to document selection. A regression suite needs historical tasks too. Without them, always preferring the latest manual could appear to solve the problem.

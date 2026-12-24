@@ -1,5 +1,9 @@
 # Part IX: Engineering Practice, Runnable Code, and Testing
 
+A successful run leaves several questions open. Can another environment reproduce it? Which behaviors survive a component change? How does the system recover from a fault? What can a release rollback restore? Chapters 36–39 address these questions through environment records, layered tests, regression and fault injection, and release drills.
+
+## How the implementation relates to the architecture comparison
+
 [Chapter 34](../part8/ch34_capstone_reference_architectures.md) compares three architectures across 50 policies and 60 expense requests. This part retains the project labels PRJ-1, PRJ-2, and PRJ-3 while introducing a separate shared implementation in `examples/ch36/src/book_reference/`. Chapter 36 starts from one request and two policies so that proposal, approval, write, and recovery ordering can be audited step by step. Subsequent chapters construct targeted test data for their respective verification goals.
 
 The difference between Parts VIII and IX is sharpest during failure recovery. In Chapter 34, the process stops before submission, so recovery can re-verify the request cleanly. In Chapter 36, the ticket has already been written while the client never received confirmation. Recovery must first determine the outcome of the original operation; issuing a fresh write immediately risks creating a duplicate ticket.

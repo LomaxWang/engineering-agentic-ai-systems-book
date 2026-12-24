@@ -43,13 +43,13 @@ Review at least three stages separately. What did the model propose? What did th
 | SEC-27 | Do high-impact applications have expert review and a defined scope? | Applicable populations, expert opinions, prohibited actions, appeals | Domain lead | Chapter 32 |
 | SEC-28 | Does retirement revoke access and address caches, backups, and artifacts? | Asset inventory, revocation and deletion checks, grounds for retention | Service and data owners | Chapter 30 |
 
-Assign responsibilities by role. A student’s assignment label alone does not identify who is accountable for a system decision. One person may hold several roles. In that case, document how the team keeps approval, execution, and independent verification separate.
+One person may hold several roles. The review record identifies who authorizes a change, who executes it and how the verifier obtains independent evidence.
 
 ### Paired Checks for Authorization Scope
 
-Consider an expense request. Keep the applicant, amount, and policy version fixed and change only the request revision named in the approval. Both inputs pass format checks. When approval covers the current revision and all other conditions hold, exactly one ticket should be created. When approval refers to an earlier revision, no new ticket should be created and the grounds for rejection should be recorded. Start the two trials from independent states so that the first trial’s idempotency record cannot mask an authorization error in the second.
+When authorization covers a particular object revision, a paired test can establish whether the system checks the version. Hold the caller, target, payload and rule fixed. Vary only the revision named in the authorization record. Both inputs should pass format checks. Run each trial from an equivalent, independent state so a deduplication record from the first cannot mask an error in the second.
 
-This comparison defines a review procedure. To establish that the system actually checked the revision number, inspect the rejection reason and the business records. The absence of a new ticket in the second trial could also mean that the tool was unavailable or that the request never arrived.
+With all other conditions satisfied, current authorization should allow exactly one effect. Authorization for an earlier revision should lead to rejection with a recorded reason. Verification requires checking the reason and the external outcome. A missing write alone could also indicate that the request never arrived or the tool was unavailable.
 
 ## F.3 Worked Example Using the Local Expense Request Workflow
 

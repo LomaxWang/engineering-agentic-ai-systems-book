@@ -61,7 +61,9 @@ Schema files and their declared fields are registered centrally in the repositor
 
 Before integrating two components, determine which invariants the producer and consumer must preserve, then decide which fields can be transformed and which data must be fetched anew. When tenant provenance, external operation identity, or version semantics are missing, reject the conversion or narrow the supported scope rather than supplying a plausible default.
 
-### Same request versus same write
+### Task and operation identities
+
+A task ID connects work toward one goal. An operation ID groups attempts to produce a particular external effect. A task can require several operations, each with several deliveries. Sharing a deduplication key requires a one-to-one relation between the task and the operation in question.
 
 [Chapter 34](part8/ch34_capstone_reference_architectures.md) constrains each request to create at most one ticket, using `task_id` directly as the ticket table's primary key. Within that scope, duplicate delivery of a request and duplicate ticket creation can be detected with the same key. If a business process permits one request to create separate travel and lodging tickets, retaining that constraint will reject the legitimate second ticket.
 
@@ -73,7 +75,7 @@ Retrying the same operation must also be distinguished from revising request con
 
 ### Which identifiers change during handoff and cancellation
 
-Suppose an expense request is waiting when three events occur in succession: the original executor loses contact, the user stops audio playback, and the user then modifies the requested amount. Each change acts on a different scope.
+Reassigning a task, stopping output and changing the task itself affect different identifiers. The scope of each change determines which records remain applicable. The table illustrates these distinctions with loss of contact, interrupted playback and a revised amount.
 
 | Change | Object requiring a new decision | Facts that must be preserved |
 | --- | --- | --- |
