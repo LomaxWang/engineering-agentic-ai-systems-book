@@ -169,7 +169,11 @@ def project_stable(trace: dict) -> tuple[tuple[str, tuple[tuple[str, object], ..
         ))
         projected.append((span["op"], attrs))
     return tuple(projected)
+```
 
+Concatenate the blocks in order. Structure checks detect missing spans, and count checks detect unequal inputs. With a shared source, equal counts remain compatible with unauthorized writes.
+
+```python
 def check_trace_assertions(
     trace: dict, status: str, reason: str | None, db_ticket_count: int
 ) -> list[str]:
@@ -213,7 +217,11 @@ def check_trace_assertions(
     if roots and roots[0].get("attributes", {}).get("agent.ticket_count") != db_ticket_count:
         errors.append("TA-05:trace_vs_db_mismatch")
     return errors
+```
 
+The gate consumes slice statistics derived by comparing tasks with expected outcomes. Zero trace errors cannot rescue a candidate that misses a critical threshold.
+
+```python
 def evaluate_slice_gate(
     policies: list[SlicePolicy], baseline: dict[str, float], candidate: dict[str, dict]
 ) -> tuple[bool, list[str]]:
@@ -231,7 +239,11 @@ def evaluate_slice_gate(
         if not ok:
             blocked.append(p.slice_id)
     return (len(blocked) == 0), blocked
+```
 
+The demonstration constructs trace fields directly to isolate checker behavior. Section 38.5 traces how the runner obtains those fields.
+
+```python
 def demonstrate() -> None:
     def make_trace(
         trace_id: str, duration_ms: int, *, policy_ver: str | None = "P20-A@2.0",

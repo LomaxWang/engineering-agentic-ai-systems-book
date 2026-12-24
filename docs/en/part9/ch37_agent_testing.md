@@ -22,6 +22,8 @@ Let $N(k,t)$ count all creations attributable to operation $k$ through time $t$.
 
 Retries make this distinction consequential. Several transmissions may represent one operation whose stable identity lets a recipient reuse a result [1](#ref-37-1). Assertions over call counts alone conflate ordinary retries with duplicate business effects.
 
+In `test_behaviour.py` a separate connection reads tenant, operation ID, payload and approval digest from `tickets` and counts `created` events in `service_events`. In a single-operation fixture, one surviving ticket and two creations diverge on the second check. With multiple operations in one store, equal totals can conceal one omission and one duplicate. Reconciliation then needs per-operation histories and, if events expire, an audit record spanning the observation period.
+
 ### 37.1.2 Two green checks and conflicting evidence
 
 The policy assistant checks an application and calls the ticket service. The service writes a ticket, but the response is lost before it reaches the client. Seeing no success, the client retries with a new operation ID. The service treats it as a new request and creates an identical ticket. The assistant says “completed” and a test for those words passes. The database holds two tickets.

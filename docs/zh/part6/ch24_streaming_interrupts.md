@@ -178,7 +178,11 @@ class BoundedInterruptibleStream:
         self.flushed = 0
         self.accepted_results: list[dict] = []
         self.stale_count = 0
+```
 
+各段按顺序拼接运行，保留类内缩进。生产者等候低水位期间也必须能收到取消。两个事件几乎同时到达时，唤醒后的代次检查决定旧块能否入队。
+
+```python
     async def push(self, chunk: Chunk) -> bool:
         if chunk.generation_id != self.active_gen:
             return False
@@ -210,7 +214,11 @@ class BoundedInterruptibleStream:
             self.bp_resumes += 1
             self.bp_allow.set()
         return chunk
+```
 
+切换代次使旧块失效，清队列只能追回尚未交付的块。已经交给界面的内容仍需在呈现前核对代次。设置取消事件只通知上游，任务退出要等它实际返回。
+
+```python
     def interrupt(self, target_gen: int) -> bool:
         if target_gen != self.active_gen:
             return False
@@ -245,7 +253,11 @@ class BoundedInterruptibleStream:
             return False
         self.accepted_results.append(data)
         return True
+```
 
+下段将打断放进实际事件循环。若生产者只能等消费者腾出空间，打断后停止消费反而可能让旧任务一直挂起。
+
+```python
 async def demonstrate() -> None:
     stream = BoundedInterruptibleStream(cap=16, high=12, low=4)
 

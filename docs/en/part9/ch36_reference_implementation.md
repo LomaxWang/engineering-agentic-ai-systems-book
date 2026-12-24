@@ -40,9 +40,9 @@ A seed controls only the designated random source. Remote models, external datab
 
 Chapter 37 checks the results with independent assertions. Chapters 38 and 39 connect the checks to fault regression and release gates.
 
-### 36.1.4 Equivalence between runs
+### 36.1.4 Distinguishing creation from recovery by receipt
 
-The first choice in comparing two runs is the object of comparison. Detecting packaging omissions requires matching file inventories and content digests. Checking whether the same rules governed an application may permit different temporary paths, run identifiers and wall-clock times. For scheduling studies, relative event order may be the most important evidence. Defining equality before execution prevents discrepancies from being dismissed after the fact.
+Before a run, look up the request’s operation identifier and record whether a receipt exists. One ticket after a clean start indicates creation. If the database already held the same receipt and still holds one ticket, service events distinguish reuse from deletion followed by recreation. A final database digest alone loses that distinction.
 
 Consider two ticket receipts. Fresh databases may assign different internal identifiers to the same business object. A file comparison flags a difference, while dropping every identifier could conceal duplicate writes. Linking applications and receipts by business operation allows comparison of distinct ticket counts, ownership and final states. Internal identifiers can be renamed while reference relationships and cardinalities remain invariant.
 

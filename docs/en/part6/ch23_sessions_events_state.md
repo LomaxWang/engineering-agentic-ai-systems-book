@@ -188,7 +188,11 @@ class IdempotencyConflictError(ValueError):
 def payload_digest(payload: dict) -> str:
     raw = json.dumps(payload, sort_keys=True, separators=(",", ":"), ensure_ascii=False)
     return hashlib.sha256(raw.encode("utf-8")).hexdigest()[:16]
+```
 
+Concatenate the blocks of this listing in order, preserving indentation. Before reduction, old payloads move to the current schema. Mutating the original event would change the input to a second replay.
+
+```python
 def upcast_event(raw_event: dict) -> dict:
     ev = deepcopy(raw_event)
     version = ev.get("schema_version")
@@ -209,7 +213,11 @@ def initial_state(session_id: str) -> dict:
         "session_id": session_id, "status": "created", "last_sequence": 0,
         "pending_intents": {}, "committed_effects": {}, "seen_event_ids": [],
     }
+```
 
+Reduction advances only through legal contiguous transitions. Calling the ticket service from replay could create a ticket on every recovery.
+
+```python
 def apply_event(state: dict, raw_event: dict) -> dict:
     ev = upcast_event(raw_event)
     dedup_key = f"{ev.get('producer', 'session-authority')}:{ev['event_id']}"
@@ -236,7 +244,11 @@ def apply_event(state: dict, raw_event: dict) -> dict:
     nxt["last_sequence"] = ev["sequence"]
     nxt["seen_event_ids"].append(dedup_key)
     return nxt
+```
 
+A snapshot saves prefix computation. Redelivery needs a receipt lookup and a payload comparison so that a changed request cannot inherit approval by reusing a key.
+
+```python
 def replay_from_snapshot(session_id: str, events: list[dict], snapshot: dict | None = None) -> dict:
     state = deepcopy(snapshot) if snapshot is not None else initial_state(session_id)
     tail = sorted((e for e in events if e["sequence"] > state["last_sequence"]), key=lambda e: e["sequence"])

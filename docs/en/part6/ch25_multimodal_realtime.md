@@ -155,7 +155,11 @@ class MultimodalCoordinator:
         self.stale_rejects: list[str] = []
         self.committed: dict[str, MMEvent] = {}
         self.visions: list[MMEvent] = []
+```
 
+Concatenate the blocks in order, retaining class indentation. A frame captured at calibrated time 100 ms, received at 140 ms and bound at 180 ms is 40 ms old on receipt and 80 ms old at binding. An admission check cannot establish freshness at action time.
+
+```python
     def _apply_revision(self, event: MMEvent) -> bool:
         prev = self.committed.get(event.chunk_id)
         if prev is not None and (int(event.is_final), event.revision) <= (
@@ -182,7 +186,11 @@ class MultimodalCoordinator:
             return False
         self._buffer.append(event)
         return True
+```
 
+A wider buffer may retain late frames but also delays release. Waiting cannot correct systematic clock bias or restore the identity of a replaced object.
+
+```python
     def flush_ready(self, now_ms: int) -> list[MMEvent]:
         ready = [
             e for e in self._buffer if e.calibrated_et + self.jitter_window_ms <= now_ms
@@ -205,7 +213,11 @@ class MultimodalCoordinator:
             return None
         best = min(candidates, key=lambda v: abs(v.calibrated_et - speech.calibrated_et))
         return best.object_id
+```
 
+Turn preference and temporal distance rank candidates. With no same-turn frame the code falls back to other turns. Before a write, such a match still requires confirmation of the current object and authority.
+
+```python
 def demonstrate() -> None:
     # 1. Dual-clock reordering and skew calibration: camera runs 200 ms fast (skew=-200);
     #    frame-v2 arrives 70 ms after the speech event.

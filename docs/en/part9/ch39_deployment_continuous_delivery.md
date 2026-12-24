@@ -218,7 +218,11 @@ class ReleaseBundle:
         return canonical_digest({
             "code_ref": self.code_ref, "policy": self.policy, "schema_version": self.schema_version,
         })
+```
 
+Concatenate the blocks in order. Even a resident permission entry must pass release and epoch checks when read.
+
+```python
 @dataclass(frozen=True)
 class CacheEntry:
     allow_high_risk: bool
@@ -246,7 +250,11 @@ class EpochFencedPermissionCache:
         self._entries.clear()
         self.epoch += 1
         return cleared
+```
 
+A 420 yuan request can expose stale authorization. A service rejecting every request would also pass this probe, so the test needs a valid positive request.
+
+```python
 class StagingRollbackController:
     def __init__(self, initial: ReleaseBundle) -> None:
         self.bundle = initial
@@ -270,7 +278,11 @@ class StagingRollbackController:
         if op_id not in bucket:
             bucket.append(op_id)
         return "completed"
+```
 
+The controller pauses intake, restores the target release and advances the cache epoch. On reopening, a 220 yuan request tests availability and the original operation ID tests preservation of a prior ticket.
+
+```python
     def five_element_rollback(self, target: ReleaseBundle, legit_op: tuple[str, str]) -> bool:
         prev_epoch = self.cache.epoch
         self.intake_enabled = False
@@ -430,6 +442,8 @@ The four drills have distinct pass conditions. The second must reproduce the inc
 ## Chapter summary
 
 Even after code and configuration revert to an earlier release, cached authorizations can still alter the next write. Rollback acceptance must answer three questions simultaneously: are high-risk requests rejected as required, can legitimate requests continue to execute, and can every business record committed before switchover be reconciled item by item? The sandbox drills in this chapter verify partial conditions for these questions under fixed fixtures. Multi-replica cache propagation, real identity services, and cross-system compensation still require verification in the target deployment environment.
+
+Chapter 1 distinguishes authority to act from the ability to observe feedback. Rollback brings the distinction into focus. Blocking the 420 yuan probe tests the restored boundary for new requests. Preserving an existing legitimate ticket honors an earlier commitment. For a write still awaiting acknowledgment at cutover, the recovery owner must query the original operation and keep the outcome open until resolved. Reverting software leaves responsibility for actions already entrusted to another system intact.
 
 ## References
 

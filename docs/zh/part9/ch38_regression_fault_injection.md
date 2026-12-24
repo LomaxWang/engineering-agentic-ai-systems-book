@@ -169,7 +169,11 @@ def project_stable(trace: dict) -> tuple[tuple[str, tuple[tuple[str, object], ..
         ))
         projected.append((span["op"], attrs))
     return tuple(projected)
+```
 
+各段顺序拼接运行。结构检查能发现缺少的跨度，计数检查能发现两个输入值不相等。若两者同源，计数一致仍可能伴随违规写入。
+
+```python
 def check_trace_assertions(
     trace: dict, status: str, reason: str | None, db_ticket_count: int
 ) -> list[str]:
@@ -213,7 +217,11 @@ def check_trace_assertions(
     if roots and roots[0].get("attributes", {}).get("agent.ticket_count") != db_ticket_count:
         errors.append("TA-05:trace_vs_db_mismatch")
     return errors
+```
 
+切片门禁接收的是各任务与预期结果比较后的统计量。即使轨迹错误为零，只要关键切片低于要求，候选仍应被阻断。
+
+```python
 def evaluate_slice_gate(
     policies: list[SlicePolicy], baseline: dict[str, float], candidate: dict[str, dict]
 ) -> tuple[bool, list[str]]:
@@ -231,7 +239,11 @@ def evaluate_slice_gate(
         if not ok:
             blocked.append(p.slice_id)
     return (len(blocked) == 0), blocked
+```
 
+下段直接构造轨迹字段，用于隔离检查器的行为。第38.5节再追踪运行器如何取得这些字段。
+
+```python
 def demonstrate() -> None:
     def make_trace(
         trace_id: str, duration_ms: int, *, policy_ver: str | None = "P20-A@2.0",
