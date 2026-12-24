@@ -134,7 +134,7 @@
 | Item | Caption |
 | --- | --- |
 | [Fig. 9.1](part3/ch09_task_decomposition_planning.md#fig-9-1) | Dependencies in a request workflow |
-| [Table 9.1](part3/ch09_task_decomposition_planning.md#tab-9-1) | Subtask Schema (chapter proposal) |
+| [Table 9.1](part3/ch09_task_decomposition_planning.md#tab-9-1) | Example subtask schema |
 | [Fig. 9.2](part3/ch09_task_decomposition_planning.md#fig-9-2) | From a proposed plan to permission to act |
 | [Table 9.2](part3/ch09_task_decomposition_planning.md#tab-9-2) | Plan Defect Matrix |
 | [Table 9.3](part3/ch09_task_decomposition_planning.md#tab-9-3) | Deterministic experiment results for three plan-processing configurations |
@@ -155,7 +155,7 @@
 | Item | Caption |
 | --- | --- |
 | [Fig. 11.1](part3/ch11_tool_discovery_calling.md#fig-11-1) | Tool admission and result verification |
-| [Table 11.1](part3/ch11_tool_discovery_calling.md#tab-11-1) | Selected tool cards (all twelve appear in `tool_registry.yaml`) |
+| [Table 11.1](part3/ch11_tool_discovery_calling.md#tab-11-1) | Selected tool cards from the twelve-tool catalog |
 | [Table 11.2](part3/ch11_tool_discovery_calling.md#tab-11-2) | Error semantics and response boundaries |
 | [Fig. 11.2](part3/ch11_tool_discovery_calling.md#fig-11-2) | Trust boundaries for local and remote tools |
 | [Table 11.3](part3/ch11_tool_discovery_calling.md#tab-11-3) | Selection results by catalog group |
@@ -178,7 +178,7 @@
 | Item | Caption |
 | --- | --- |
 | [Fig. 13.1](part3/ch13_action_traces_recovery.md#fig-13-1) | From the user’s goal to independent verification |
-| [Table 13.1](part3/ch13_action_traces_recovery.md#tab-13-1) | Action Trace Fields (Local Projection of the Chapter Proposal) |
+| [Table 13.1](part3/ch13_action_traces_recovery.md#tab-13-1) | Example action trace fields |
 | [Table 13.2](part3/ch13_action_traces_recovery.md#tab-13-2) | Acceptance Rules |
 | [Fig. 13.2](part3/ch13_action_traces_recovery.md#fig-13-2) | Recovery decisions after verification |
 | [Table 13.3](part3/ch13_action_traces_recovery.md#tab-13-3) | Initial judgments and query costs by verification method |

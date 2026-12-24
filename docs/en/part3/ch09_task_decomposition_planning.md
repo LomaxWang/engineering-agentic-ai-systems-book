@@ -2,17 +2,40 @@
 
 ## Abstract
 
-The difficulty of task planning is turning a natural-language objective into a checkable object with dependencies, constraints, budgets, and acceptance criteria. Starting from a case involving omitted approval, this chapter defines goals, subtasks, preconditions, postconditions, resources, and acceptance evidence. It compares linear plans, directed acyclic graphs (DAGs), and hierarchical decomposition, and presents a plan proposal separated from trusted tool capabilities together with a static validator. Three deterministic experimental groups covering 20 synthetic goals distinguish an invalid candidate, infeasibility within the goal model, unknown verification, and execution failure. Even a structurally valid plan can fail when tools change or evidence is missing.
+Planning translates goals into actions that change state under specified conditions. This chapter develops state transitions, search and task decomposition, comparing sequential, partially ordered and hierarchical plans. A ticket approval illustrates causal dependencies. Twenty synthetic instances distinguish candidate validity, goal reachability and successful execution.
 
 ## Keywords
 
 task decomposition; planning; directed acyclic graph; hierarchical task network (HTN); precondition; plan validation; acceptance evidence.
 
-## 9.1 A Planning Incident Caused by a Missing Dependency
+## 9.1 Planning Problems and State Spaces
 
-### 9.1.1 A Plan That Looks Complete but Crosses a Boundary at Execution Time
+### 9.1.1 Actions, Goals and Reachability
 
-**Case-09-01, an original teaching construction.** A user asks an assistant to consult an enterprise policy, confirm whether they satisfy the application conditions, organize the materials, and submit a ticket after the responsible person approves it. The model returns four steps: “query the policy; organize the materials; submit the application; check the status.” Each step sounds reasonable, and the last one is a check. An engineer passes the four lines in order to the tool-calling layer. The submission endpoint returns success, so the assistant reports, “The application is complete.”
+A task description specifies a desired change. Planning identifies actions and orderings that can bring it about. A candidate solution in Chapter 8 might be a final arrangement satisfying all constraints. Planning also asks whether that arrangement is reachable from the current state. Identical goals may require different plans when starting points, available operations or restrictions on intermediate states differ.
+
+In a finite, deterministic, fully observable model, let $\mathcal S$ be the state space, $s_0$ the initial state and $\mathcal G\subseteq\mathcal S$ the states satisfying the goal. The transition $T(s,a)$ is defined only where the preconditions of action $a$ hold. States as vertices and applicable actions as directed edges form the state-space graph. A sequential plan of length $m$ satisfies
+
+$$
+s_{i+1}=T(s_i,a_i)\quad(0\le i<m),\qquad s_m\in\mathcal G.
+\tag{9.1}
+$$
+
+Safety conditions on intermediate states require stepwise checks. Inspecting only the final state can miss an earlier violation whose visible effects were subsequently overwritten. In the propositional representation used by STRIPS, actions can add and delete facts [1](#ref-9-1). A precondition true at the outset can disappear before the action that needs it. Checking a dependency requires identifying the step that establishes a fact and testing whether any intervening action can invalidate it.
+
+A state-space graph describes possible evolutions and may contain cycles. A task dependency graph describes the work in a particular plan and the orderings it must respect. Reworking an intermediate product can appear as a new attempt with a distinct identity in the task graph. Dependencies within the current version can then remain acyclic even as the process revisits a business state.
+
+### 9.1.2 Search, Decomposition and Plan Quality
+
+Forward search enumerates actions applicable to the current state. It suits a well-defined starting point with few applicable actions. Backward reasoning identifies actions that can establish a goal fact and treats their unmet preconditions as subgoals. Hierarchical task networks refine compound tasks through domain methods [3](#ref-9-3). A method library narrows the search but may exclude an otherwise feasible path. Exhausting its methods establishes a conclusion only within the permitted refinements.
+
+Consider two partial paths with incurred cost $g$ and estimated remaining cost $h$. For $(g,h)$ equal to $(2,8)$ and $(5,2)$, ordering by cost incurred favors the first path, whereas ordering by $g+h$ favors the second. Given a feasible solution costing 9 and a valid lower bound $h$, the first path cannot yield a cheaper solution. A model’s empirical estimate with the same value can guide ordering but cannot by itself justify pruning.
+
+Completeness means that the algorithm finds a solution whenever one exists under the stated assumptions. Optimality further requires that no alternative improves on the returned solution under the specified objective. Exhaustive exploration of a finite reachable space can rule out solutions within the model. If remaining resources affect action availability, duplicate detection must account for them. Merging paths with identical business fields but different balances may discard the only feasible continuation.
+
+### 9.1.3 A Plan That Looks Complete but Crosses a Boundary at Execution Time
+
+In a simulated application process, a user asks an assistant to consult an enterprise policy, confirm whether they satisfy the application conditions, organize the materials, and submit a ticket after the responsible person approves it. The model returns four steps: “query the policy; organize the materials; submit the application; check the status.” Each step sounds reasonable, and the last one is a check. An engineer passes the four lines in order to the tool-calling layer. The submission endpoint returns success, so the assistant reports, “The application is complete.”
 
 The problem is not that the submission tool is disconnected. The plan has no traceable work units for “verify eligibility” and “obtain approval”, and it does not make them preconditions of submission. If the executor checks only parameter types, it can accept the submission before eligibility is verified or approval is obtained. Endpoint success describes request processing. It does not show that the business operation met its requirements, and it does not prove that the ticket reached the state specified by the user.
 
@@ -26,17 +49,17 @@ Diagnosis should trace each goal condition backward instead of first asking the 
 
 **Fig. 9.1** Dependencies in a request workflow
 
-### 9.1.2 What the Fix Must Change
+### 9.1.4 What the Fix Must Change
 
 The repaired candidate should contain at least six nodes: policy lookup, eligibility verification, material preparation, approval, submission, and status verification. Policy lookup and material preparation can proceed independently. Approval waits for both eligibility and materials. Submission waits for approval. Status verification reads the business state after submission. The diagram shows what should happen, not that any node has completed.
 
-The accompanying mock deliberately retains runtime preconditions and the approval guard in every group. A candidate that omits approval is rejected by the static validator. If static gating is bypassed and the candidate is sent directly to the mock, it is still blocked before submission. This tests whether the two control layers can identify the gap. It does not reproduce a real privilege incident and does not submit an application to a real enterprise system. The opening claim that an executor checking only parameters would cross the boundary is a teaching assumption. The later data are not production measurements under that assumption.
+The accompanying mock deliberately retains runtime preconditions and the approval guard in every group. A candidate that omits approval is rejected by the static validator. If static gating is bypassed and the candidate is sent directly to the mock, it is still blocked before submission. This tests whether the two control layers can identify the gap. It does not reproduce a real privilege incident and does not submit an application to a real enterprise system. The example assumes an executor that checks only parameters. The later data are not production measurements under that assumption.
 
 Residual risks must also remain visible. Approval being valid during planning does not mean it will remain valid during execution. Policy versions can change, approvals can be revoked, and user identity can change, making a plan stale. The original Stanford Research Institute Problem Solver (STRIPS) paper already distinguishes planning-stage operators from actual action routines [1](#ref-9-1). Following that distinction, this chapter uses an engineering split: the plan constrains the candidate structure, the trusted execution boundary decides whether the current operation may occur, and independent business evidence decides whether the task is complete.
 
-### 9.1.3 The systematic scope of this chapter
+### 9.1.5 Representation, Generation, Validation and Selection
 
-The opening incident is a motivating case, not the definition of planning. This chapter treats planning as the construction and validation of a candidate sequence or graph that connects a goal to observable acceptance conditions under constraints. The discussion is organized around four questions:
+The missing approval exposes four distinct planning decisions.
 
 1. **Representation.** How are goals, subtasks, preconditions, postconditions, dependencies, resources, and acceptance evidence represented?
 2. **Generation.** How do linear plans, directed acyclic graphs, and hierarchical decomposition differ in expressiveness and cost?
@@ -53,13 +76,14 @@ A goal is the state and constraints that a user or business wants to achieve. A 
 
 Goals and tasks are not in a one-to-one relationship. One goal may have several task decompositions, and one task may support several acceptance conditions. A request to “confirm whether the application was accepted” can be verified by reading the ticketing system state. “I submitted it” is only a description of an action. If the goal requires only a draft, the system should not add a submission action to appear complete. Planning must prevent both omission and overreach.
 
-This chapter uses a finite propositional model to make these distinctions. Let the initial state be a set of facts S₀, the goal conditions be G, and the actions be A. An action a has preconditions Pre(a), add effects Add(a), and delete effects Del(a). The model allows the action only when Pre(a) belongs to the current facts. The successor state is:
+Represent each state in Eq. (9.1) by its true propositions. Let $S_0$ be the initial fact set and $G$ the required goal facts. Action $a$ has preconditions $\mathrm{Pre}(a)$, add effects $\mathrm{Add}(a)$ and delete effects $\mathrm{Del}(a)$. All preconditions must hold in the current fact set $S$.
 
-```text
-S' = (S - Del(a)) ∪ Add(a), provided that Pre(a) ⊆ S
-```
+$$
+S'=(S\setminus\mathrm{Del}(a))\cup\mathrm{Add}(a),\qquad \mathrm{Pre}(a)\subseteq S.
+\tag{9.2}
+$$
 
-Here S is a checkable model state. The symbols do not directly denote the real external world. For a sequential plan, simulate every action and then check whether G belongs to the final state. The original STRIPS model includes a world model, operators, and a goal description [1](#ref-9-1). We use a smaller propositional set so readers can inspect the code end to end, and do not implement the first-order theorem-proving process from the original work.
+Here $S$ is a model state. The symbols do not directly denote the real external world. For a sequential plan, simulate every action and then check whether $G\subseteq S_{\mathrm{final}}$, equivalently whether the final state belongs to $\mathcal G$. The original STRIPS model includes a world model, operators, and a goal description [1](#ref-9-1). We use a smaller propositional set so readers can inspect the code end to end, and do not implement the first-order theorem-proving process from the original work.
 
 A planner needs a task definition that specifies the business goal and the meaning of each state transition. The experiments in this chapter reference a goal with `goal_ref` and carry sandbox predicates in `goal_conditions`. Local positive propositions and a closed-world assumption are not promoted to a book-wide fact standard. In production, “no approval was found” should usually remain unknown or unsatisfied. It must not be inferred that approval never occurred.
 
@@ -69,7 +93,7 @@ A precondition is a condition that must hold before an action is allowed or can 
 
 Acceptance evidence is a record that an independent observer uses to determine whether an acceptance condition holds. It should link the goal, task, object, and condition, and state the source, time, and version. Writing `postconditions: [submitted]` in a plan expresses an expectation. It is not evidence that submission succeeded. The conclusion requires reading external state, validating a receipt, or observing the result through an independent test. Ch13 and D maintain the shared definition of the evidence structure. This chapter stores only a minimal mock record.
 
-“Independent” also needs a concrete meaning. The mock observer in this chapter does not trust a completion flag inserted into the candidate. It generates evidence from the state actually updated by the trusted action model, separate from the plan-generation path. The generator, simulator, and tests still came from the same writing session, so this is only logical path separation. It cannot replace D’s independent human review and reproduction in a clean environment.
+“Independent” also needs a concrete meaning. The mock observer in this chapter does not trust a completion flag inserted into the candidate. It generates evidence from the state actually updated by the trusted action model, separate from the plan-generation path. The same authors designed the generator, simulator and tests, so the separation applies only to the logical paths. It cannot replace independent human review and reproduction in a clean environment.
 
 Acceptance granularity should match task granularity. Policy lookup can accept a source identifier and version. Eligibility verification can accept the computed condition result. Submission can accept that a ticket exists. Final status verification can accept that the ticket reached the specified state. If one node simultaneously “looks up, decides, approves, writes, and confirms”, failure makes it almost impossible to know which conditions hold, and repeated writes become hard to avoid. Splitting every word into a task adds meaningless dependency and tracking costs. A boundary that can be observed, fail, and be accepted independently is usually a better starting point.
 
@@ -77,7 +101,7 @@ Acceptance granularity should match task granularity. Policy lookup can accept a
 
 A constraint defines a boundary that a plan must satisfy. Approval, authority, prohibitions on writes, and a total budget cap are hard constraints. Preferring a tool, reducing wait time, and concise output are usually preferences. Preferences cannot override hard constraints. If a low-cost tool lacks authority, the planner should find another lawful path or state that the goal cannot be completed under the given conditions.
 
-A resource is a capability or allowance consumed, occupied, or awaited during execution, such as call count, model tokens, monetary cost, processing time, concurrency slots, or human approval capacity. Resource fields must include units and scope. This chapter uses only integer `credit` values and serial estimates in `duration_ms`. `credit` is a teaching unit, not currency, and `duration_ms` is not measured network latency.
+A resource is a capability or allowance consumed, occupied, or awaited during execution, such as call count, model tokens, monetary cost, processing time, concurrency slots, or human approval capacity. Resource fields must include units and scope. This chapter uses only integer `credit` values and serial estimates in `duration_ms`. `credit` is a simulated unit, not currency, and `duration_ms` is not measured network latency.
 
 For a serial budget, add the trusted tool costs and compare the sum with the cap. If task costs are cᵢ and total cost C is their sum, then C≤B must hold. Real tool costs can vary with parameters, retries, and output length, so uncertainty ranges and remaining allowance must be retained during execution. A candidate cannot bypass the budget by setting a write cost to zero. The validator must use the cost definitions in the trusted capability snapshot.
 
@@ -85,13 +109,13 @@ Time and money cannot be treated as the same resource. Total resource use across
 
 SayCan connects skill selection from language instructions with a robot’s ability to execute a skill in a particular state [7](#ref-9-7). The transferable principle for enterprise tool planning is that a semantically reasonable next step must also connect to a currently available capability. This chapter expresses that connection through a trusted tool catalog and snapshot. It does not port the robot value function or the paper’s success rates.
 
-### 9.2.4 A Subtask Schema Proposal
+### 9.2.4 Subtask Fields and Constraints
 
 A structured plan puts dependencies, preconditions, and acceptance criteria into checkable fields, but structure alone does not make a plan correct. JSON Schema keywords such as `type`, `required`, `minimum`, and `uniqueItems` express types, required fields, lower bounds, and array uniqueness [9](#ref-9-9). Rules such as unique node IDs, acyclic dependencies, and approval before submission still require semantic checks. Treating successful JSON parsing as completed planning replaces omissions in natural language with omissions hidden behind complete fields.
 
 <a id="tab-9-1"></a>
 
-**Table 9.1** Subtask Schema (chapter proposal)
+**Table 9.1** Example subtask schema
 
 |Field | Type/example | Chapter semantics and checks | Limitations |
 |---|---|---|---|
@@ -126,7 +150,7 @@ Finally, check whether the acceptance condition is too strong or too weak. If th
 
 The six actions in the complete plan cost 1, 1, 1, 1, 2, and 1 credits, for a total of 7. Submission itself costs only 2, but eligibility, materials, approval, and final status verification must also be budgeted. Reserving only 2 for the write may create a record without enough allowance to confirm the result. The system cannot claim completion or make the budget look better by deleting `verify`.
 
-Resource estimates must state which process they constrain. This chapter adds the teaching estimates in `duration_ms`, so the complete chain has a 60 ms serial estimate. That is not the graph’s shortest parallel completion time. By dependencies alone, policy, eligibility, approval, submission, and verification form a five-action longest chain with a 50 ms lower bound. The bound ignores resource contention, approval waits, and network variation, so it is not a completion-time promise.
+Resource estimates must state which process they constrain. This chapter adds the simulated estimates in `duration_ms`, so the complete chain has a 60 ms serial estimate. That is not the graph’s shortest parallel completion time. By dependencies alone, policy, eligibility, approval, submission, and verification form a five-action longest chain with a 50 ms lower bound. The bound ignores resource contention, approval waits, and network variation, so it is not a completion-time promise.
 
 Distinguish the plan budget from the trusted environment budget. A candidate that requests 100 credits cannot turn an environment allowance of 6 into 100. If the candidate self-limits to 6, it must obey that limit even when the environment offers 10, unless a clear new version is submitted. The code uses the smaller of the two caps. This prevents both a candidate from expanding its allowance and a consumer from ignoring the plan’s own cost constraint.
 
@@ -136,7 +160,7 @@ In a real system, estimates usually reserve allowance for verification and failu
 
 ### 9.3.1 Linear Decomposition: Clear Order, Hidden Constraints
 
-A linear plan places tasks in a total order. It takes a goal, initial information, and available actions and returns a sequence of steps. This representation is easy to explain and accept step by step when tools are few, dependencies are mostly serial, and external state is stable. For Case-09-01, the complete chain is lookup, eligibility, materials, approval, submission, and verification.
+A linear plan places tasks in a total order. It takes a goal, initial information, and available actions and returns a sequence of steps. This representation is easy to explain and accept step by step when tools are few, dependencies are mostly serial, and external state is stable. For the application scenario, the complete chain is lookup, eligibility, materials, approval, submission, and verification.
 
 The cost of an ordered list is unnecessary waiting. Material preparation may not need to wait for policy lookup. Forced serialization removes the opportunity to prepare early. A subtler problem is that list order hides why a dependency exists. Is approval before submission because it is required, or simply because the author wrote it first? If an optimizer later reorders steps, a plan without explicit causal edges may fail.
 
@@ -171,7 +195,6 @@ Static checking takes a candidate Plan and a trusted environment snapshot as inp
 The validator in this chapter has four layers. The first checks shape, including types, required fields, non-empty values, non-negative integers, and unknown fields. The second checks the graph and references, including unique nodes, existing predecessors, and acyclicity. The third compares tool versions, preconditions, effects, resources, and approval attributes. The fourth simulates permitted execution orders and checks preconditions, mutex invariants, and the final goal. This layering removes cheap, explicit errors first, then spends computation on causal checks.
 
 ```python
-# examples/ch09/plan_validator.py, ch09-proposal-0.1
 report = validate(candidate_plan, trusted_environment, max_orders=1000)
 if report["status"] == "VALID_UNDER_MODEL":
     # This only means that the plan may proceed to trusted pre-execution checks. It must not yet be recorded as completed.
@@ -180,7 +203,7 @@ if report["status"] == "VALID_UNDER_MODEL":
 
 The shape checker in the code supports only the subset of keywords actually used by this chapter’s schema. It is not a general JSON Schema implementation. If a formal public schema is adopted later, use a team-selected validator that supports the relevant dialect and perform a version migration. This small implementation remains so that shared dependencies and lock files need not change, and so readers can see the boundary between structural and business checks.
 
-The checking budget is also an algorithmic boundary. A topological check using adjacency lists and an in-degree queue can run in O(V+E). This chapter’s small implementation repeatedly scans ready nodes and has a higher worst-case bound, so it makes no performance promise. Enumerating all topological orders can take up to V! cases, with action simulation for each. The code budgets 1,000 complete serializations and reports UNKNOWN when the limit is exceeded. For large task graphs, use targeted threat analysis, constraint solving, or model checking instead of reusing the teaching enumerator directly.
+The checking budget is also an algorithmic boundary. A topological check using adjacency lists and an in-degree queue can run in O(V+E). This chapter’s small implementation repeatedly scans ready nodes and has a higher worst-case bound, so it makes no performance promise. Enumerating all topological orders can take up to V! cases, with action simulation for each. The code budgets 1,000 complete serializations and reports UNKNOWN when the limit is exceeded. For large task graphs, use targeted threat analysis, constraint solving, or model checking instead of reusing the example enumerator directly.
 
 VAL grounds plan validation in explicit PDDL semantics and covers richer temporal and numeric effects than this chapter [4](#ref-9-4). The engineering lesson adopted here is to state the validation semantics clearly. This serialized checker does not support action overlap, continuous quantities, stochastic effects, or concurrent writes to external systems. A separate analysis of resources, locks, and external-system consistency is still required before labeling a tool “parallel.”
 
@@ -212,7 +235,7 @@ In the local experiments, CH09-SYN-14 takes submit offline after the snapshot, w
 
 ### 9.3.7 Trace Backward from the Goal, Then Check State Forward
 
-A decomposition that is easy to inspect manually works backward from the goal to its preconditions, then verifies the result forward from the initial state. Selecting the only `verify` action that produces `verified` creates a requirement for `submitted`. Selecting `submit` introduces `eligible`, `drafted`, and `approved`. Expand until every leaf condition is supported by an initial fact or an existing action. This follows the action-precondition/effect model [1](#ref-9-1). The selection rules below are a teaching derivation for this small tool domain.
+A decomposition that is easy to inspect manually works backward from the goal to its preconditions, then verifies the result forward from the initial state. Selecting the only `verify` action that produces `verified` creates a requirement for `submitted`. Selecting `submit` introduces `eligible`, `drafted`, and `approved`. Expand until every leaf condition is supported by an initial fact or an existing action. This follows the action-precondition/effect model [1](#ref-9-1). The selection rules below are a derivation for this small tool domain.
 
 Backward tracing should maintain at least three objects: unsupported conditions, selected actions, and support relations. A plain to-do list can cause the same condition to be expanded repeatedly on different branches. For example, both `submit` and `approve` require `eligible`. In this chapter’s single-request, no-revocation model, one `qualify` action can support both consumers without verifying eligibility twice.
 
@@ -226,11 +249,7 @@ Cycles in decomposition graphs have different meanings. An executable candidate 
 
 ### 9.3.8 How a Complete Candidate Is Checked Layer by Layer
 
-In CH09-SYN-01, the root record supplies `plan-01`, version 1, a goal reference, and a snapshot ID. The task array contains six actions. The first JSONL record gives the complete experimental object without reproducing all the JSON here. The entry point `trace_plan.py` saves separate outputs for validation, feasibility diagnosis, and mock execution so that the reader can inspect more than the final pass verdict.
-
-```powershell
-python examples/ch09/trace_plan.py
-```
+In CH09-SYN-01, the root record supplies `plan-01`, version 1, a goal reference, and a snapshot ID. The task array contains six actions. Validation, feasibility diagnosis and simulated execution yield separate observations.
 
 The first layer checks whether the object can be interpreted under the contract. An empty `acceptance` field gives no way to assess the subtask. Negative credit values undermine budget comparisons. Because Python treats bool as a subclass of int, the implementation explicitly requires an integer type and rejects `True` as a value of 1 credit. Type checks address input shape. They say nothing yet about the feasibility of the business goal.
 
@@ -323,7 +342,7 @@ All these remedies share a limit. Plans may improve only within the user’s aut
 
 A diagnostic should identify the object it rules out, the grounds for doing so, and the permissible remedy. `CYCLE` rejects the current dependency graph because the remaining nodes admit no topological ordering. `BUDGET_EXCEEDED` rejects the combination of current costs and cap based on itemized trusted catalog costs. UNSAT_MODEL rules out goal reachability within the modeled budget, which requires conflicting goals, a necessary cost bound, or exhaustive analysis of reachable states. A generic “plan failed” would lose these distinctions.
 
-The validator stores codes and location details in `errors` and the relevant ordering prefix in `witness`. Feasibility search reports its own status, expansion count, and success witness. These fields support review but do not constitute an infeasibility certificate that a separate proof checker can verify independently. In particular, exhaustive search depends on a correct implementation and an accurate environment model. Independent reproduction by D must examine both assumptions beyond checking for the word UNSAT.
+The validator stores codes and location details in `errors` and the relevant ordering prefix in `witness`. Feasibility search reports its own status, expansion count, and success witness. These fields support review but do not constitute an infeasibility certificate that a separate proof checker can verify independently. In particular, exhaustive search depends on a correct implementation and an accurate environment model. Independent reproduction must examine both assumptions beyond checking for the word UNSAT.
 
 When errors coexist, avoid premature conclusions. A candidate might contain a dangling dependency and use a retired tool. The dangling reference alone warrants rejection but cannot explain every business constraint. After repairing the reference, recheck tools and budget. The implementation returns early on some errors, so its report need not cover every defect or identify a minimal conflict set. Treat diagnostics as findings to date and rerun the relevant checks whenever the candidate changes.
 
@@ -349,7 +368,7 @@ Plan quality spans at least parseability, dependency validity, causal executabil
 
 Valmeekam and colleagues specify an action domain, problem descriptions, extraction rules, and external validation procedures, distinguishing autonomous generation from assisted planning [5](#ref-9-5). This chapter adopts their verifiable evaluation design without extrapolating findings on 2023 models to all current models. All inputs, candidates, and faults here are original synthetic examples. Model calls totaled 0.
 
-**Exp-09-01, a deterministic mock experiment.** The input contains 20 business-goal instances with stable IDs and 6 shared tools. Of these goals, 15 are solvable under the given model and budget, and 5 are intentionally unsolvable. Instances include a complete plan, missing approval, missing eligibility, a dependency cycle, a precondition without an ordering constraint, underreported resources, execution-time drift, and missing evidence. This controlled demonstration uses data drawn largely from a single source. They cannot estimate failure probabilities in real business systems.
+The deterministic simulation input contains 20 business-goal instances with stable IDs and 6 shared tools. Of these goals, 15 are solvable under the given model and budget, and 5 are intentionally unsolvable. Instances include a complete plan, missing approval, missing eligibility, a dependency cycle, a precondition without an ordering constraint, underreported resources, execution-time drift, and missing evidence. This controlled demonstration uses data drawn largely from a single source. They cannot estimate failure probabilities in real business systems.
 
 ### 9.5.2 How the Three Groups Run
 
@@ -359,7 +378,7 @@ All three groups retain the same runtime approval, precondition, and budget guar
 
 One confound is explicit. Converting a list into a chain removes original cycles or missing edges, and catalog normalization corrects understated resource requirements. The structured group retains these defects. The third group also adds feasibility search. The experiment therefore compares three specific local processing configurations and cannot isolate the causal effect of free text versus JSON.
 
-### 9.5.3 Denominators, Costs, and Reproduction Entry Points
+### 9.5.3 Denominators and Computational Costs
 
 The structural dependency validity rate divides by 20 the number of candidates free of shape errors, duplicate IDs, dangling dependencies, and cycles. The text group is scored after conversion to a chain. Static validity requires every permitted serialization to satisfy preconditions, mutual exclusions, and the goal. Goal feasibility accuracy counts SAT/UNSAT diagnoses that match manually verifiable ground truth, with UNKNOWN reported separately. The first two groups assume feasibility by default. The third performs additional search.
 
@@ -367,15 +386,7 @@ Execution succeeds when the independent mock observer’s evidence satisfies the
 
 Planning cost comprises UTF-8 payload bytes, local adaptation, validation and search time, and the number of states expanded. Timing excludes execution and includes offline scoring for every group, so it does not measure generation latency alone. With no model calls, tokens are unmeasured (null) and billed cost is 0. Byte counts cannot stand in for unmeasured tokens. Mock execution credits are listed separately and have no monetary value.
 
-Run the following from the repository root.
-
-```powershell
-python examples/ch09/make_cases.py
-python examples/ch09/run_experiment.py
-uv run --no-sync pytest tests/ch09 -q -o cache_dir=editorial/author-c/Ch09/.pytest_cache
-```
-
-The initial run used Windows and Python 3.11.11 with fixed data, no random seed, and one repetition. Data preparation and the experiment both exited with code 0, and all 26 behavioral tests passed. See `summary.json` for the definitive code and environment versions and SHA-256 hashes. All 60 case-by-group records are in `examples/ch09/results/exp09-01/results.jsonl`. The author ran the experiment locally. D has not independently reproduced it.
+The deterministic run used Windows and Python 3.11.11. Each of the 20 fixed inputs ran once in each of three configurations, yielding 60 records.
 
 ### 9.5.4 How to Interpret the Results
 
@@ -411,7 +422,7 @@ Any later real-model evaluation should keep the goal, tool domain, budget, and a
 
 ### 9.5.6 How to Read the Three Evidence Types for an Instance
 
-The summary table is useful for comparing configurations, but diagnosis requires per-case outputs. `examples/ch09/results/worked_traces.json` selects 10 examples from the original 20 without changing the main denominator, and records static reports, feasibility search, and direct-mock results separately. `direct_mock` means the trusted runtime guard was retained. It simulates the candidate with those guards active. By contrast, `gated_dispatch` records whether static gating admits the candidate. The two fields do not describe a single real external dispatch.
+The summary table is useful for comparing configurations, but diagnosis requires per-case outputs. A diagnostic subset of 10 of the 20 instances records static reports, feasibility search, and direct-mock results separately. `direct_mock` means the trusted runtime guard was retained. It simulates the candidate with those guards active. By contrast, `gated_dispatch` records whether static gating admits the candidate. The two fields do not describe a single real external dispatch.
 
 For CH09-SYN-01, the static report is VALID_UNDER_MODEL, search is SAT_MODEL, and the direct mock is accepted_mock. The search witness shows a model-internal action sequence, while the runtime evidence shows that this mock established the target facts. The two support different propositions. A search witness cannot replace execution evidence, and one successful simulation cannot establish that every permitted ordering of the task graph is safe.
 
@@ -421,13 +432,15 @@ Finally compare 14 and 15. Both are statically valid and solvable in the model. 
 
 Per-case records also permit checking the aggregate denominator. A candidate rejected by the gate generates no dispatch event but still counts as unsuccessful in the 20-case denominator. Solvable goals are counted separately. Real model-call count remains zero. The added exercise script only organizes existing results for inspection and adds no model measurement, independent reproduction, or production evidence.
 
+In Table 9.3, 8 of the 10 admitted candidates completed their tasks. Starting instead from the 15 solvable goals reveals 5 whose candidates were rejected before execution. Search results for these five can inform plan reconstruction. The two admitted candidates that did not finish call for a comparison of planning snapshots with execution observations. Both groups contribute to noncompletion but require different remedies.
+
 ## 9.6 Summary and Task-Graph Contract
 
 ### 9.6.1 Who Receives the Deliverable and Which Boundaries Remain
 
 A plan intended for downstream systems should deliver a goal reference, immutable candidate version, tasks and dependencies, trusted capability snapshot reference, resource estimate, constraints, acceptance conditions, and validation report. The report should state its validation semantics, coverage, failure witnesses, and reasons for `UNKNOWN`. A paragraph saying “I will do the following” forces consumers to guess these fields again at execution time.
 
-Ch10 consumes the candidate and diagnosis, revises the plan after new observations, and preserves the boundary around actions already taken. Ch11 supplies tool capabilities and authorization data before calls. Ch12 owns external operations and side effects. Ch13 owns cross-step evidence and business acceptance. Ch22 owns scheduling and runtime. These are chapter-level proposals, not frozen public contracts.
+Ch10 consumes the candidate and diagnosis, revises the plan after new observations, and preserves the boundary around actions already taken. Ch11 supplies tool capabilities and authorization data before calls. Ch12 owns external operations and side effects. Ch13 owns cross-step evidence and business acceptance. Ch22 owns scheduling and runtime.
 
 Offline planning is one execution mode. ReAct interleaves actions and environmental observations with generation of subsequent steps [8](#ref-9-8), illustrating how plans adapt during interaction. It provides no automatic guarantee of full plan validation, access control, or independent acceptance. This chapter delivers a candidate that can be checked before the first execution. For decisions to continue, revise, stop, or escalate after an observation, see [Ch10](ch10_iterative_reasoning_revision.md). See [Ch11](ch11_tool_discovery_calling.md) for tool semantics, [Ch12](ch12_action_execution.md) for operations, [Ch13](ch13_action_traces_recovery.md) for outcome evidence, and [Ch22](../part6/ch22_orchestration_runtime.md) for scheduling.
 
@@ -450,7 +463,7 @@ The core judgment is whether the goal is measurable, tasks have explicit conditi
 | valid under model | Passes the specified checks relative to a given model | It does not mean real-world completion |
 | acceptance evidence | An independent observation supporting an acceptance condition | Model self-report is not independent acceptance |
 
-### Limitations
+### 9.6.3 Limitations
 
 The validator covers only the finite discrete propositions and serialization rules in this chapter. It does not implement full PDDL, HTN planning, or production scheduling. Shape checks cover only a local schema subset. Real resource uncertainty, scoped approvals, concurrency, and distributed consistency require additional system support.
 
