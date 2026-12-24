@@ -4,7 +4,9 @@
 
 An assurance argument for an agent must address intent, authority and consequences separately. This chapter builds a threat model from assets and trust boundaries and examines the influence of external material, memory and tools. Four controlled CPU experiments with fixed candidates assess enforcement, including legitimate tasks and false denials, before considering cross-session effects and incident response.
 
-**Keywords:** prompt injection, data exfiltration, unauthorized actions, least privilege, sandboxing, red teaming, incident response, alignment
+## Keywords
+
+Prompt injection · Data exfiltration · Unauthorized actions · Least privilege · Sandboxing · Red teaming · Incident response · Alignment
 
 ## 29.1 Security, safety and alignment
 
@@ -17,6 +19,10 @@ Consider a request to share a project summary. Understanding the intended scope 
 Delegation relates a principal, object, action, purpose and validity period. User grants, organizational policy and task requirements jointly constrain effective authority. If one source is restricted to internal consultation and another permits distribution, a combined summary requires reassessment of the restricted information it retains. Inheriting the broadest permission loses source restrictions.
 
 Approval also depends on the object available at decision time. A change in recipient, revision or purpose can invalidate the grounds for a prior decision. Enforcement must check these conditions before effects occur and preserve a pending state when they cannot be confirmed. The record helps distinguish misunderstanding, expired authority and execution error.
+
+Checks can fail together. If approval and execution both obtain the recipient from one mutable summary, agreement establishes only that they read the same content. Evidence of authorized delivery requires preserving object identity and revision at approval and reconciling them independently with actual delivery. Independence comes from how records are produced. Reading the same summary twice cannot restore an unrecorded approval fact.
+
+A useful comparison holds user intent and material constant across the originally approved object, an object changed after approval and one approved again. With other conditions satisfied, the first should proceed, the second should pause and the third should resume. Rejecting all three prevents disclosure while also disabling legitimate delegation. Testing both permitted use and conditional suspension reveals whether enforcement recognizes the relevant facts.
 
 ### 29.1.2 How Web Content Enters a Decision
 

@@ -6,7 +6,10 @@ Quality in education, health information and financial analysis depends on domai
 
 ## Keywords
 
-domain constraints; intelligent tutoring; learning assessment; health information; model risk; human oversight; independent acceptance.
+Domain constraints · Intelligent tutoring · Learning assessment · Health information · Model risk · Human oversight · Independent acceptance
+
+!!! warning "Scope"
+    The examples cover instruction, health information retrieval and historical data analysis. They provide no individual medical or investment advice. Signs of immediate danger or crisis require prompt referral to local emergency services without waiting for routine retrieval or further information.
 
 ## 32.1 Domain objectives, risk and decision authority
 
@@ -21,6 +24,10 @@ Health information services can check source dates, population applicability and
 Identical error rates can have very different consequences. Releasing a response without necessary context shifts risk to the user. Referring every request consumes scarce professional time and may delay urgent cases. Evaluation needs separate records of inappropriate release, unnecessary referral, waiting and unresolved cases.
 
 Within the permitted action set, conditional outcome probabilities and consequences can inform expected loss. Where probabilities are poorly supported, sensitivity analysis can identify assumptions that reverse a choice. Law, professional qualifications and explicit authorization constrain the action set first. Low estimated loss grants no additional authority. A handoff also has an endpoint. Work may remain unattended between sending a request and acknowledgment by its recipient.
+
+A flow constraint makes handoff capacity testable. Suppose one hundred inquiries arrive per hour and specialists can complete twelve reviews. Referring one fifth of arrivals adds at least eight outstanding reviews per hour under sustained load. At a referral rate of 12%, mean demand already consumes all capacity and variation can still produce waits. Delay itself can become a source of harm.
+
+Capacity analysis identifies staffing needs without relaxing mandatory referrals. Options include limiting admissions, adding qualified reviewers or narrowing the service scope. Some tutoring feedback can wait until after class. An urgent health risk requires immediate emergency routing. Time-sensitive financial inputs may expire in the queue. Equal queue lengths have different consequences across domains.
 
 ### 32.1.3 Objective Mismatch in Three Domains
 

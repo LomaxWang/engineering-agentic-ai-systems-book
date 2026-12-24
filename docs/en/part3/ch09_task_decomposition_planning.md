@@ -6,7 +6,7 @@ Planning translates goals into actions that change state under specified conditi
 
 ## Keywords
 
-task decomposition; planning; directed acyclic graph; hierarchical task network (HTN); precondition; plan validation; acceptance evidence.
+Task decomposition · Planning · Directed acyclic graph · Hierarchical task network (HTN) · Precondition · Plan validation · Acceptance evidence
 
 ## 9.1 Planning Problems and State Spaces
 

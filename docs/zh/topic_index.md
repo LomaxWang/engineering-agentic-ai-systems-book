@@ -9,9 +9,9 @@
 | 智能体与助手 | [第1章 智能体人工智能概论](part1/ch01_agentic_ai_overview.md) |
 | 行动自主权 | [第1章 智能体人工智能概论](part1/ch01_agentic_ai_overview.md) |
 | 目标与行为边界 | [第1章 智能体人工智能概论](part1/ch01_agentic_ai_overview.md) |
-| 模型不确定性 | [第2章 从大语言模型到 AI 智能体](part1/ch02_from_llms_to_agents.md) |
-| 反馈闭环 | [第2章 从大语言模型到 AI 智能体](part1/ch02_from_llms_to_agents.md) |
-| 工程演进 | [第2章 从大语言模型到 AI 智能体](part1/ch02_from_llms_to_agents.md) |
+| 模型不确定性 | [第2章 从大语言模型到智能体](part1/ch02_from_llms_to_agents.md) |
+| 反馈闭环 | [第2章 从大语言模型到智能体](part1/ch02_from_llms_to_agents.md) |
+| 工程演进 | [第2章 从大语言模型到智能体](part1/ch02_from_llms_to_agents.md) |
 | 控制架构 | [第3章 智能体架构基础](part1/ch03_agent_architecture.md) |
 | 端口与适配器 | [第3章 智能体架构基础](part1/ch03_agent_architecture.md) |
 | 组件契约 | [第3章 智能体架构基础](part1/ch03_agent_architecture.md) |

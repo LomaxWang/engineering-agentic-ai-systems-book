@@ -6,7 +6,7 @@ Patches and research reports require traceability to independently checkable req
 
 ## Keywords
 
-software engineering; knowledge work; patch acceptance; evidence provenance; citation verification; human review; total cost.
+Software engineering · Knowledge work · Patch acceptance · Evidence provenance · Citation verification · Human review · Total cost
 
 ## 31.1 Acceptance evidence in software and knowledge work
 
@@ -21,6 +21,10 @@ A patch can be checked against exact input–output pairs, relations across inpu
 A research report can be assessed one independently decidable claim at a time. Suppose a source reports a reduction in mean elapsed time on one dataset. Claiming that every user waited less changes both the statistic and the population. Accurate transcription from a genuine source leaves both generalizations unsupported.
 
 Pairing a claim with its source passage permits separate examination of subjects, comparator, metric and qualifications. Several articles reusing one dataset cannot simply be counted as independent replications. Recording dependencies also identifies conclusions affected by later data revisions.
+
+Input transformations provide partial checks when a full reference answer is unavailable. With a fixed snapshot and stable unique sort key, concatenating two consecutive ten-item pages should give the same identifier sequence as fetching the first twenty items at once. Sequence comparison also detects reordering and duplication. Ties without a secondary key can yield different legal orders. The specification must then define a tie-break or the check must permit ties.
+
+A synthesis has a related invariant. Adding a preprint alongside the published account of the same trial should preserve the independent trial count. Follow-up duration may change if the publication adds observations. In both settings, what the transformation preserves determines which differences count as defects. Two outputs can still omit the same fact, leaving a need for independent examples.
 
 ### 31.1.3 A Boundary Fix That Leaves a Regression
 

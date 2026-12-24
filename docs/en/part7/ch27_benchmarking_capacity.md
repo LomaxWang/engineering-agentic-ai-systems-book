@@ -22,6 +22,10 @@ Demand on an exclusive resource pool sums occupancy across visits. Suppose each 
 
 These bounds omit bursts and waiting. A batch can push its last task past a deadline even when average demand fits. Variation in service times further widens waiting times near saturation. Deliverable capacity must also satisfy tail latency, failure rate and queue stability requirements under representative arrivals.
 
+A discrete model illustrates the difference. Let $B_t$ be the backlog just before $A_t$ arrivals at the start of second $t$. With capacity for 15 equal tasks per second, $B_{t+1}=\max(0,B_t+A_t-15)$. From an empty queue, twelve arrivals each second for four seconds leave zero backlog at each boundary. Delivering all 48 at once instead leaves 33, 18, 3 and 0. Mean arrival rate and final queue length coincide.
+
+Under a two-slot deadline only 30 burst arrivals can finish on time. Sampling queue length after four seconds misses the entire overload. For variable task sizes the recurrence can track outstanding work at the bottleneck, with execution order determining which requests miss deadlines.
+
 ### 27.1.3 Long-tail failures during peak periods
 
 Continuing the illustrative case from Chapter 26, suppose an enterprise opens its procurement agent to several departments. In the pilot run, the average end-to-end task latency is 18 s, below the 25 s target set by the team. During low-traffic weekday mornings, users can complete catalog lookups, budget checks, and procurement draft generation in succession, and the model latency shown on the dashboard has no obvious anomaly.

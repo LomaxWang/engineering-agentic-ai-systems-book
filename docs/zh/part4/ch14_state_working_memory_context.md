@@ -8,7 +8,7 @@
 
 ## 关键词
 
-任务状态（task state）；工作记忆（working memory）；模型上下文（model context）；状态摘要（state summary）；来源（provenance）；乐观并发控制（optimistic concurrency control）；有效期（validity interval）；数据最小化（data minimization）。
+任务状态；工作记忆；模型上下文；状态摘要；来源；乐观并发控制；有效期；数据最小化
 
 ## 14.1 从观测历史到任务状态
 

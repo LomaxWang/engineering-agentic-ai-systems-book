@@ -22,7 +22,7 @@
 
 **[7](part1/ch01_agentic_ai_overview.md#ref-1-7)** Yao S, Zhao J, Yu D, Du N, Shafran I, Narasimhan K, Cao Y (2023) ReAct: Synergizing Reasoning and Acting in Language Models. In: International Conference on Learning Representations. <https://arxiv.org/abs/2210.03629>.
 
-## 第2章 从大语言模型到 AI 智能体
+## 第2章 从大语言模型到智能体
 
 [返回本章](part1/ch02_from_llms_to_agents.md)。
 

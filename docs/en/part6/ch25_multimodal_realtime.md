@@ -24,6 +24,10 @@ Calibration leaves residual uncertainty. If two event estimates each carry an un
 
 Temporal proximity generates candidates. An object may have been selected before speech began or replaced after speech ended. Binding a reference to an object identifier and selection interval makes the interpretation testable after a refresh. When two objects remain eligible, an external write warrants preserving the ambiguity and requesting confirmation.
 
+The value of a waiting window depends on decisions that new evidence can change. Suppose binding a spoken reference immediately has error probability 0.2. Waiting 80 milliseconds gives a one-half chance of a pointing event that resolves ambiguity, leaving the error probability unchanged otherwise. Expected error falls to 0.1. For loss $L$ per error, the delay is worth at most $0.1L$. A duplicate frame with the same arrival probability might contribute no information.
+
+This comparison applies where trade-offs are permitted. A write requiring explicit reference must move to clarification if ambiguity persists at timeout. Window evaluation must include unresolved requests in its denominator. Accuracy restricted to completed bindings can reward policies that abandon difficult cases.
+
 ### 25.1.3 How a visual frame arriving 70 ms late triggers a misjudgment
 
 The following constructed scenario illustrates multimodal temporal misalignment and does not correspond to a real corporate incident. An enterprise expense-reimbursement and compliance-inspection assistant receives speech audio, camera video, uploaded policy documents, and field sensor readings from a mobile terminal. An employee holds up a phone to inspect paper receipts, panning the camera while speaking with the agent. The first version of the coordination gateway merges inputs in arrival order: when speech ends, it grabs the most recently received visual frame in memory for model inference; during playback, any microphone energy spike above a fixed threshold immediately interrupts the current utterance.

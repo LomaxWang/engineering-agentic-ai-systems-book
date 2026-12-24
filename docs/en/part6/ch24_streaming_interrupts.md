@@ -28,6 +28,10 @@ This calculation assumes concurrent stages, fixed service times, and sufficient 
 
 A data channel carries content for consumption in order. A control channel carries demand, pause requests, and cancellations. Pausing generally preserves queued data for later use. Cancelling a turn may invalidate its entire backlog. If a stop request must wait behind the content it invalidates, control delay peaks precisely when a prompt response matters most. Scheduling control signals separately reduces that wait but creates an ordering problem. A cancellation can overtake earlier data, so each receiver needs to identify the turn to which each fragment belongs.
 
+Granularity also changes the wait for initial output. Suppose fragments arrive every 20 milliseconds and the sender batches four per call. The fragments wait 60, 40, 20 and 0 milliseconds respectively, adding 30 milliseconds on average. With fixed call overhead, batching reduces call count to one quarter. This calculation assumes uninterrupted arrivals. A lone final fragment can wait indefinitely without a flush timer or end signal.
+
+Revisable transcripts impose a separate semantic constraint. Provisional text can appear with a revision identifier. Incomplete tool arguments reaching a flush deadline can only be staged downstream. Displayed text admits replacement, while executing the arguments may cause an external effect. Transport latency and eligibility to act therefore require separate conditions.
+
 ### 24.1.3 Four incremental stream classes and commit boundaries
 
 [Chapter 22](ch22_orchestration_runtime.md) examines how cancellation reaches a running task. [Chapter 23](ch23_sessions_events_state.md) defines session and turn identity. Streaming adds a decision at each consumer about whether an arriving fragment remains valid. The Pipecat pipeline [3](#ref-24-3) and the LiveKit Agents cascade [4](#ref-24-4) illustrate different ways to divide processing into stages. Table 24.1 classifies four types of increments by downstream use.

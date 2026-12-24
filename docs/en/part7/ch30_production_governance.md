@@ -4,7 +4,9 @@
 
 Production governance connects service objectives, active versions and accountability to individual tasks. This chapter compares three deployment tiers and examines admission, in-flight work, observability and retirement. An R17/R18 rollback exercise and CPU experiments reconcile the effective state of code, models, prompts, tools, knowledge and caches.
 
-**Keywords:** production deployment, release manifests, observability, service level objectives, canary rollouts, rollback, auditing, governance
+## Keywords
+
+Production deployment · Release manifests · Observability · Service level objectives · Canary rollouts · Rollback · Auditing · Governance
 
 ## 30.1 Production governance and change control
 
@@ -17,6 +19,10 @@ Release governance therefore connects tasks to their runtime composition. A long
 A canary release limits exposure while gathering evidence. Random request assignment can balance traffic but split a session across versions. Tenant assignment preserves continuity, although a few large tenants can dominate results. Assignment units affect both the scope of failure and the number of statistically independent observations.
 
 Suppose a thousand canary calls come from only two tenants, each sharing a knowledge configuration. If a configuration triggers failure, repeated requests from the same tenant add no configuration coverage. Expansion decisions should examine task volume, independent configurations and complete business cycles separately. Signals of irreversible harm warrant stopping rules that act before aggregate changes become statistically apparent.
+
+Canary control must account for delayed outcomes. Suppose one hundred tasks arrive each minute, a tenth enter the candidate and business outcomes become observable ten minutes later. Even if the first task fails, about a hundred candidate tasks can enter before an outcome-based alarm becomes possible. Two more minutes to roll back add roughly twenty exposures under continued admission. Faster polling saves time only after outcomes appear.
+
+A limit of twenty unverified exposures can instead be implemented as an in-flight cap. Each admission holds a slot until independent confirmation. Long delays stall expansion and slow evidence collection. For rare severe errors, early checks of policy versions and approval paths can pause expansion before outcomes arrive. Subsequent business results remain necessary to validate these leading indicators.
 
 ### 30.1.2 Responsibility for a Deployed Service
 

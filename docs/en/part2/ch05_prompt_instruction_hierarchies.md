@@ -4,7 +4,9 @@
 
 Prompts supply a model with tasks, constraints and examples. A system must also establish who may issue instructions, when they apply and who may authorize execution. This chapter relates scope and conflict resolution to message roles, example selection and output contracts. A refund review illustrates the execution boundary. A comparison of two layouts on 30 tasks investigates source attribution and informs regression testing and rollback.
 
-**Keywords:** prompt engineering, instruction hierarchy, trust boundaries, few-shot examples, prompt versioning, behavioral regression, indirect prompt injection
+## Keywords
+
+Prompt engineering · Instruction hierarchy · Trust boundaries · Few-shot examples · Prompt versioning · Behavioral regression · Indirect prompt injection
 
 ## 5.1 Sources, Instruction Hierarchies, and Authorization to Act
 

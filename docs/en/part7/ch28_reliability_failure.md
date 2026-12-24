@@ -4,7 +4,9 @@
 
 Agent reliability depends on timely business outcomes, propagation paths and the state retained after recovery. Failure dependencies motivate deadline propagation, retry budgets, idempotency checks, circuit breakers and isolation. A slow tool, CPU experiments covering eight fault classes and a lost order response illustrate cascades, recovery and external reconciliation.
 
-**Keywords:** fault classification, cascading failures, retry storms, circuit breakers, fault injection, graceful degradation, reliability budgets
+## Keywords
+
+Fault classification · Cascading failures · Retry storms · Circuit breakers · Fault injection · Graceful degradation · Reliability budgets
 
 ## 28.1 Reliability, failure dependencies and recovery
 
@@ -17,6 +19,10 @@ Reliability concerns fulfillment of a function under stated conditions over a sp
 Starting from failure to obtain a valid result by the deadline, loss of any mandatory step can trigger the top event. Where either a primary or a fallback path suffices, both must fail to trigger that branch. Logical conjunction does not imply statistical independence. The paths may share an account quota, configuration or data source.
 
 Suppose a common dependency fails with probability 1%, disabling both paths. Otherwise the paths fail independently with probability 2% each. Joint failure has probability 0.01 plus 0.99 times the square of 0.02, or 1.0396%. Even eliminating both local faults leaves a 1% floor. The value of isolation depends on which shared dependency it removes.
+
+Redundancy across paths differs from redundancy over time. Suppose the first call fails with probability 0.1. Let $r$ be the conditional probability that a second attempt fails given failure of the first. Both fail with probability $0.1r$. Independent transient faults with $r=0.1$ leave a failure probability of 0.01. Persistent overload with $r=0.9$ leaves 0.09 despite the same retry opportunity. Estimating retry value requires observations conditional on earlier failure.
+
+Simultaneous retries also change the conditions faced by other clients. A downstream service accepting a hundred calls per second may already have ninety-five new calls scheduled. Reissuing ten failed calls in that second exceeds capacity. Each client may have time left while aggregate behavior prolongs the incident. Joint accounting for retry reservations and new admissions connects individual recovery to service load.
 
 ### 28.1.2 How a Slow Tool Propagates Failure
 

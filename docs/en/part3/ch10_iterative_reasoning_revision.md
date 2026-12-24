@@ -6,7 +6,7 @@ Online planning revises pending decisions as observations arrive. Its scope depe
 
 ## Keywords
 
-Iterative planning, checkpoint, plan revision, progress evidence, plan stability, long-horizon execution, side-effect protection.
+Iterative planning · Checkpoint · Plan revision · Progress evidence · Plan stability · Long-horizon execution · Side-effect protection
 
 ## 10.1 Online Planning and the Scope of Revision
 

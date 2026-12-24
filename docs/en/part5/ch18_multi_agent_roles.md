@@ -22,6 +22,12 @@ Suppose total work is $W$, the longest dependency path takes time $L$, and each 
 
 Suppose preparation takes 2 units, two independent checks take 6 and 4, and synthesis takes 3. Serial execution takes 15. Two workers can finish by time 11 if both checks start immediately after preparation. Adding 5 units of dispatch and handoff on the critical path raises completion time to 16. A third worker cannot shorten that fixed dependency chain. Assigning an independent review to that worker calls for measuring defects found and the cost of review.
 
+Specialization introduces an opportunity cost. Suppose policy interpretation and numerical verification take Alice 3 and 4 minutes respectively, and Ben 5 and 12. Assigning each operation to its fastest worker gives both to Alice and takes 7 minutes. With parallel work, Ben can interpret the policy while Alice checks the numbers. Both results are ready after 5 minutes. Alice is faster at either task, yet reserving her time for numerical work saves the team more elapsed time.
+
+The objective here is the latest finish time. Billing by worker minutes reverses the ranking. The parallel assignment consumes 9 minutes of labor and the serial assignment only 7. If Alice must sign the interpretation, her review introduces a further dependency. Organizational forms supply allocation and adjudication rules [2](#ref-18-2). The preferred assignment depends on acceptance authority, cost and dependencies.
+
+This distinction also determines where timing ends. Once both checks return, someone must still accept, reconcile and deliver the result. Stopping the clock at the last model response can misclassify omitted acceptance work as time saved.
+
 ### 18.1.3 A policy answer that never reached the applicant
 
 An enterprise wants a policy-research and ticketing assistant. Employees submit expense facts. The assistant consults the specified policy version, explains eligibility, and prepares the draft ticket needed for further processing. The team initially assigns the work to one agent. It reads the task, retrieves policies, prepares an answer, checks the evidence, and delivers the result to the applicant. To improve reliability, the developers add research, preparation, and verification roles and let them discuss their work. This fictional case illustrates an organizational problem.

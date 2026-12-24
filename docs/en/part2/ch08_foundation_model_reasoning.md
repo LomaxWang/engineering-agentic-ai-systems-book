@@ -4,7 +4,9 @@
 
 Foundation models can propose solutions, decompose problems, expand states and evaluate results. This chapter distinguishes candidate coverage, correct selection and final delivery. Shared errors, verifier mistakes and stopping rules determine the returns to additional inference. Scheduling and four-person assignment problems provide independently checkable constraints for locating failures in representation, search and verification.
 
-**Keywords:** task decomposition, candidate sampling, search, verifiers, uncertainty, calibration, reasoning artifacts
+## Keywords
+
+Task decomposition · Candidate sampling · Search · Verifiers · Uncertainty · Calibration · Reasoning artifacts
 
 ## 8.1 Choosing a Solution Strategy from Task Constraints
 

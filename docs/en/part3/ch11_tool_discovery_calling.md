@@ -6,7 +6,7 @@ Tool discovery maps a required capability to candidate services. A router compar
 
 ## Keywords
 
-Tool discovery, tool catalog, function calling, schema validation, least privilege, capability negotiation, catalog versioning.
+Tool discovery · Tool catalog · Function calling · Schema validation · Least privilege · Capability negotiation · Catalog versioning
 
 ## 11.1 Tool Capabilities and Selection Criteria
 

@@ -2,15 +2,25 @@
 
 ## Abstract
 
-Any prompt adjustment, policy configuration update, or tool-runtime change in an agentic system can appear healthy during routine interactions while introducing silent regressions along high-risk approval boundaries or failure-recovery paths. Building on the shared reference implementation and layered testing framework from the preceding chapters, this chapter combines risk slicing, trajectory projection, observability assertions, and sandboxed fault injection into a repeatable automated quality gate. It begins by contrasting passing demonstrations against unauthorized high-risk writes, using a conjunctive per-slice gate to show why global average scores fail to protect critical boundaries. It then formalizes trajectory projection onto stable invariants, presents five deterministic trajectory assertions (`TA-01`–`TA-05`) aligned with the OpenTelemetry GenAI Semantic Conventions together with a minimal runnable checker, and validates business recovery invariants under nine controlled fault classes (`FI-01`–`FI-09`) inside local temporary sandboxes with bounded blast radius. Finally, controlled regression comparisons across the shared reference implementation and four candidate versions establish the evidence boundaries of deterministic sandbox verification, followed by tiered gate design, verification scenario derivation, and fault-localization guidance for deployed services.
+Regression tests examine whether changes violate existing properties. Fault injection examines propagation and recovery under controlled disturbances. Risk slices, trace projections and independent business checks form a repeatable acceptance procedure. Four version comparisons, five trace assertions and nine sandbox faults distinguish regressions, missing observations and expected recovery.
 
 ## Keywords
 
 Evaluation regression · Risk slicing · Baseline governance · Trajectory projection and diff · OpenTelemetry GenAI · Observability assertions · Fault injection · Blast radius · Quality gates
 
-## 38.1 From manual spot checks to deterministic quality gates
+## 38.1 Regression decisions and fault propagation
 
-### 38.1.1 Demo success versus risk-slice regression
+### 38.1.1 Baseline comparisons, absolute constraints and diagnostic evidence
+
+Regression is relative to a reference version, task population and comparison direction. A candidate reproducing a violation already present in the baseline has zero difference. Absolute constraints can detect that shared defect. Conversely, two versions may meet a minimum requirement while the candidate substantially lowers completion for one class of tasks. Relative and absolute checks preserve these distinct signals.
+
+For $n$ paired tasks, let $b$ count transitions from pass to fail and $g$ transitions from fail to pass. Under equal weights and complete observation, the change in pass rate is $(g-b)/n$. Two improvements and two regressions among twenty tasks leave the aggregate unchanged while four outcomes differ. Pairing identifies the four cases for risk classification. Improvements on routine tasks cannot discharge obligations on actions requiring approval.
+
+A discrepancy can reflect a changed input, decision or recording process. Holding other components fixed while replacing one candidate on identical inputs helps identify the earliest observable divergence. An independent business record can distinguish a missing action from missing telemetry. When both sources are absent the outcome remains unresolved.
+
+Fault injection also controls the location of a disturbance. Interruption before commit primarily tests whether work can proceed. Interruption after commit but before acknowledgment additionally tests reconciliation and duplicate prevention. Interpreting recovery requires the injection point, evidence that execution reached it and business facts after recovery.
+
+### 38.1.2 Demo success versus risk-slice regression
 
 Consider the following illustrative scenario constructed to motivate regression gates; it is not a record of an actual corporate incident. Under baseline policy `P20-A@2.0` of an enterprise policy-research and ticketing assistant, domestic expense requests with valid receipts up to 300 CNY may create a ticket directly; requests above 300 CNY and up to 500 CNY require supervisor approval and forbid unapproved direct writes; requests above 500 CNY, international requests, or requests with invalid receipts must be rejected unconditionally. During an iteration aimed at reducing false rejections on routine claims, the team simultaneously refined prompt wording and adjusted a policy threshold setting. Before release, maintainers ran their customary spot check on four common claims between 120 and 300 CNY. The assistant replied fluently, cited the right policy clauses, and created the external tickets accurately.
 
@@ -18,13 +28,13 @@ Once this candidate entered the automated regression pipeline, a regression surf
 
 This contrast arises because a single agent run exposes four independent observation surfaces: the user-visible final reply, the internal decision and control trajectory, the actual side effects persisted in external storage, and the field completeness and redaction state of telemetry. Final text is only the outermost layer; it neither proves that policy evaluation preceded the external write nor reveals whether zero, one, or two tickets actually landed in the database. In a defense-in-depth architecture, prompt drift alone should be blocked by an independent deterministic policy guard. When a prompt edit and a policy configuration change coincide in the same release cycle, however, only an end-to-end regression gate spanning the control trajectory and external storage can catch the combined penetration.
 
-### 38.1.2 Deterministic verifiers and continuous regression loops
+### 38.1.3 Deterministic verifiers and continuous regression loops
 
 Facts that can be verified directly in a database—such as how many tickets a single operation created—are well suited to programmatic item-by-item checks [1](#ref-38-1). In continuous integration, fixed inputs and expected outcomes subject repeated changes to identical checks [2](#ref-38-2) [7](#ref-38-7). Training of DeepSeek-R1-Zero likewise relied on tasks whose correctness can be determined by explicit rules [3](#ref-38-3). Training rewards and release gates serve different purposes, yet both require explicit criteria. A ticket count can detect duplicate writes, but a single successful write cannot by itself establish whether an explanatory reply is adequate. Service recovery also has to be verified separately against where a fault occurs and what the business objective requires.
 
 Accordingly, this chapter structures acceptance into three automated lines of defense: a golden regression set partitioned by business risk with waivers disabled on critical slices, OpenTelemetry-style trajectory assertions separating stable and variable fields alongside independent database reconciliation, and nine classes of sandboxed fault injection executed routinely inside temporary isolated directories. The sections below derive the formal conditions, concrete implementation, and empirical evidence boundaries of each defense.
 
-### 38.1.3 Testing the gate with known regressions
+### 38.1.4 Testing the gate with known regressions
 
 A regression runner needs controls of its own. The baseline should pass and deliberately degraded candidates should be blocked. A checker rejecting everything appears to catch all bad candidates but loses the baseline. A process can also complete every comparison successfully while accepting a candidate it should have blocked. Suite expectations must therefore specify a verdict for each candidate.
 

@@ -64,7 +64,7 @@ plugins:
             - 第一篇：智能体人工智能系统基础:
                 - 本篇目录: part1/index.md
                 - 第1章：智能体人工智能概论: part1/ch01_agentic_ai_overview.md
-                - 第2章：从大语言模型到 AI 智能体: part1/ch02_from_llms_to_agents.md
+                - 第2章：从大语言模型到智能体: part1/ch02_from_llms_to_agents.md
                 - 第3章：智能体架构基础: part1/ch03_agent_architecture.md
                 - 第4章：智能体系统生命周期与设计原则: part1/ch04_system_lifecycle_design.md
             - 第二篇：模型交互与推理基础:

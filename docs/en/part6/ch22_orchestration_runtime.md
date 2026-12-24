@@ -24,6 +24,10 @@ Alternating between two tenants can give each the same number of starts. Suppose
 
 Charging estimated cost against a quota can regulate long-run shares, but estimation errors accumulate. A scheduler can reconcile balances against actual usage on completion and limit the length of a single nonpreemptible operation. Reconciliation changes subsequent allocations. The second control bounds the time until the current holder yields the device. Long-run shares alone say little about individual deadlines.
 
+The unit of service changes the interpretation of fairness. For two equally weighted tenants with continuous backlogs and service allocations $x_1,x_2$, Jain’s index [1](#ref-22-1) is $J=(x_1+x_2)^2/[2(x_1^2+x_2^2)]$. Over the ten rounds above, counting starts gives $J=1$. Counting device time gives $J=1000^2/[2(100^2+900^2)]\approx0.61$. The same trace supports different conclusions depending on what the provider promised to allocate.
+
+With reservations, service time can first be divided by the contracted share. A tenant with insufficient demand may leave its reservation unused without experiencing exclusion. Conversely, giving each tenant one millisecond also yields an index of 1. Ready backlog, total service and longest uninterrupted wait supply separate evidence about demand, utilization and starvation.
+
 ### 22.1.3 Congestion under fan-out
 
 Consider a hypothetical enterprise policy assistant serving two tenants. Alpha mostly submits individual travel queries. Beta compares multiple policies in batches at month end. The engineering team replaces the synchronous loop with asynchronous calls so a slow tool will no longer block other requests. In a demonstration, a single task can consult five sources in parallel, substantially reducing its wait.
