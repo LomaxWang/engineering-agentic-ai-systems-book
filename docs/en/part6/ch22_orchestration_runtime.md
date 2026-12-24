@@ -390,13 +390,13 @@ Percentiles use linear interpolation between sorted observations at zero-based p
 | Tenant beta completed / rejected for overload | 25 / 0 | 25 / 0 | 16 / 9 |
 | Active handles remaining at shutdown | 0 | 0 | 0 |
 
-The drop from 27 to six peak handles measures concurrent resource use. For beta, completions fell from 25 to 16 and nine requests were rejected at admission. To attribute a disadvantage to scheduler starvation would require the set of ready tenants at each dispatch and service time allocated to each. Completion counts cannot distinguish waiting on a dependency from repeatedly losing a dispatch opportunity while ready.
-
 The bounded policy limited peak active steps and handles to 6, compared with 27 for the unbounded policy. This shows that the concurrency bound took effect in the simulation. The experiment does not establish that a real service would fail at 27 concurrent calls. Without real downstream rate limits or contention, the unbounded policy was faster under the simulated service times. Production selection needs evidence under operating constraints.
 
 Consider the resource savings alongside all task outcomes. Serial and unbounded policies each completed 46/50, or 92%, with 4 cancellations. The bounded policy completed 37/50, or 74%, canceled 4, and rejected 9, or 18%. The bounded policy's P95 of 328.45 ms applies to a smaller set of completed tasks than the serial P95 of 3,507.13 ms. Their ratio cannot show end-to-end speedup at the same service level. Rejection can be clearer to a user than a timeout and still leaves a request unfulfilled.
 
 The breakdown by tenant adds detail. Under the bounded policy, alpha completed 21/25 and had 0/25 rejections. Beta completed 16/25 and had 9/25 rejections. Beta's fan-out increased step-level queue pressure and it incurred more rejections. Even similar tail latencies for completed tasks would leave a large difference in service received. To test isolation, hold alpha's task distribution and arrival rate fixed, then increase beta's load and measure whether alpha still meets completion and tail latency targets.
+
+To attribute a disadvantage to scheduler starvation would require the set of ready tenants at each dispatch and service time allocated to each. Completion counts cannot distinguish waiting on a dependency from repeatedly losing a dispatch opportunity while ready.
 
 Resource bounds expose overload through explicit states. Appropriate limits still depend on deadlines, rejection costs, and downstream capacity. When a limit changes, compare the full outcome distribution to see which tasks bear the cost.
 

@@ -268,7 +268,11 @@ def check_command(
     if status in TERMINAL:
         return {"deduplicated": False, "accepted": False, "reason": "terminal_session"}
     return None
+```
 
+下面把同一段历史从空状态和第三条事件后的快照分别重放。若两次结果不同，可以先核对快照覆盖的最后序号，再查尾部是否重复应用了边界事件。
+
+```python
 def demonstrate() -> None:
     sid = "S23-demo"
     events = [

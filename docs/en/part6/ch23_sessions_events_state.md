@@ -268,7 +268,11 @@ def check_command(
     if status in TERMINAL:
         return {"deduplicated": False, "accepted": False, "reason": "terminal_session"}
     return None
+```
 
+The demonstration replays one history from an empty state and from the snapshot after event three. If the states diverge, the last sequence covered by the snapshot identifies the boundary to check for a repeated event.
+
+```python
 def demonstrate() -> None:
     sid = "S23-demo"
     events = [
