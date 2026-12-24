@@ -12,7 +12,7 @@
 
 全书分九篇、39章，另有8个附录。前三篇讨论系统怎样选择并执行行动，第四至第六篇考察信息、协作和运行时如何影响这些行动，最后三篇将系统置于评估、行业应用与工程实践中检验。
 
-[序言](preface.md) · [缩略语与符号表](abbreviations.md) · [作者与贡献者](authors.md) · [图表目录](figures_tables.md)
+[序言](preface.md) · [缩略语与符号表](abbreviations.md) · [作者信息](authors.md) · [图表目录](figures_tables.md)
 
 - [第一篇：智能体人工智能系统基础](part1/index.md) · 第1—4章
 - [第二篇：模型交互与推理基础](part2/index.md) · 第5—8章

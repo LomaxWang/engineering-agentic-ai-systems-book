@@ -1,16 +1,4 @@
-# 作者与贡献者
-
-## 作者、机构与联系方式
-
-| 作者 | English name | 单位 | 联系邮箱 |
-| --- | --- | --- | --- |
-| 於俊 | Jun Yu | 中国科学技术大学，合肥，中国 | [harryjun@ustc.edu.cn](mailto:harryjun@ustc.edu.cn) |
-| 陈长汶 | Changwen Chen | 香港理工大学，香港，中国 | [changwen.chen@polyu.edu.hk](mailto:changwen.chen@polyu.edu.hk) |
-| 余烨 | Ye Yu | 合肥工业大学，合肥，中国 | [yuye@hfut.edu.cn](mailto:yuye@hfut.edu.cn) |
-
-ORCID：於俊 [0000-0002-3197-8103](https://orcid.org/0000-0002-3197-8103)；余烨 [0000-0002-8646-8426](https://orcid.org/0000-0002-8646-8426)。
-
-[於俊个人主页](https://faculty.ustc.edu.cn/yujun_AI/zh_CN/index.htm)
+# 作者信息
 
 ## 作者简介
 
@@ -25,8 +13,6 @@ ORCID：於俊 [0000-0002-3197-8103](https://orcid.org/0000-0002-3197-8103)；�
 **余烨**
 
 余烨，合肥工业大学，合肥，中国。
-
-## 其他贡献者
 
 **于璠**
 
@@ -127,3 +113,15 @@ ORCID：於俊 [0000-0002-3197-8103](https://orcid.org/0000-0002-3197-8103)；�
 **孙见青**
 
 孙见青，云知声智能科技股份有限公司，中国。
+
+## 公开联系方式
+
+| 作者 | English name | 单位 | 联系邮箱 |
+| --- | --- | --- | --- |
+| 於俊 | Jun Yu | 中国科学技术大学，合肥，中国 | [harryjun@ustc.edu.cn](mailto:harryjun@ustc.edu.cn) |
+| 陈长汶 | Changwen Chen | 香港理工大学，香港，中国 | [changwen.chen@polyu.edu.hk](mailto:changwen.chen@polyu.edu.hk) |
+| 余烨 | Ye Yu | 合肥工业大学，合肥，中国 | [yuye@hfut.edu.cn](mailto:yuye@hfut.edu.cn) |
+
+ORCID：於俊 [0000-0002-3197-8103](https://orcid.org/0000-0002-3197-8103)；余烨 [0000-0002-8646-8426](https://orcid.org/0000-0002-8646-8426)。
+
+[於俊个人主页](https://faculty.ustc.edu.cn/yujun_AI/zh_CN/index.htm)

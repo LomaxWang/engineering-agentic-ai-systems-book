@@ -87,10 +87,17 @@ def test_public_overview_and_front_matter():
             assert name not in page
             assert f"**/{name}" in config["exclude_docs"]
         authors = (root / "authors.md").read_text(encoding="utf-8")
-        section = "## 其他贡献者" if locale == "zh" else "## Other Contributors"
-        main, contributors = authors.split(section)
-        assert len(re.findall(r"^\*\*.+\*\*$", main, re.M)) == 3
-        assert len(re.findall(r"^\*\*.+\*\*$", contributors, re.M)) == 25
+        names = re.findall(r"^\*\*(.+?)\*\*$", authors, re.M)
+        assert len(names) == len(set(names)) == 28
+        metadata = (root / "publication_metadata.md").read_text(encoding="utf-8")
+        if locale == "en":
+            assert config["site_author"].split(", ") == names
+            assert ", ".join(names) in metadata
+        else:
+            assert "、".join(
+                f"{zh_name}（{en_name}）"
+                for zh_name, en_name in zip(names, config["site_author"].split(", "), strict=True)
+            ) in metadata
 
 
 def test_public_repository_links_use_the_renamed_slug():

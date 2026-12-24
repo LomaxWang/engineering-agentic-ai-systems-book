@@ -12,7 +12,7 @@ Delegating a task to an agent leaves some decisions open until execution. An age
 
 The handbook comprises nine parts, 39 chapters and eight appendices. Parts I–III examine how systems choose and execute actions. Parts IV–VI explore how information, cooperation and runtime behavior shape those actions. Parts VII–IX test the resulting designs through evaluation, applications and engineering practice.
 
-[Preface](preface.md) · [Abbreviations and Symbols](abbreviations.md) · [Authors and Contributors](authors.md) · [Figures and Tables](figures_tables.md)
+[Preface](preface.md) · [Abbreviations and Symbols](abbreviations.md) · [Authors](authors.md) · [Figures and Tables](figures_tables.md)
 
 - [Part I: Agentic AI Systems Foundations](part1/index.md) · Chapters 1–4
 - [Part II: Model Interaction and Reasoning Foundations](part2/index.md) · Chapters 5–8
