@@ -24,6 +24,14 @@
 
 因此，本章将验收拆解为三道自动化防线：按业务风险隔离且对关键切片禁用豁免的黄金回归集、分离稳定与可波动字段的 OpenTelemetry 风格轨迹断言与独立库对账，以及在临时隔离目录内常态运行的九类沙箱故障注入。后文将逐一推导这三道防线的形式化条件、具体实现与实测证据边界。
 
+### 38.1.3 用已知退化检验门禁
+
+回归程序本身也需要对照。基线提供应当放行的路径，故意引入的退化提供应当阻断的路径。若检查器无条件拒绝，所有坏候选看似都被拦截，基线却无法通过。若只验证进程退出码，运行器可能顺利完成全部比较，而某个本应被阻断的候选已经通过。因此套件的预期结果必须逐个候选定义。
+
+本章四组候选可按证据来源交叉读取。提示退化组的高风险最终答复检查仍然通过，业务记录却出现三次未授权写入。工具冗余组出现四次重复副作用，轨迹断言失败数仍为零。轨迹断言覆盖的是已经编码的事件约束。若事件序列符合这些约束，持久对象数量仍可能违反业务要求。独立对账使这一缺口可以被观测。
+
+还应区分没有观察到违规与缺少观察条件。若一次故障使写入事件丢失，仅统计轨迹中的违规次数可能得到零。此时需要检查预期事件是否齐全、业务库能否查询，以及缺失是否影响结论。关键证据不可得时保留未决结果，才能避免采集故障改善表面指标。
+
 ## 38.2 黄金回归集、风险切片与基线治理
 
 ### 38.2.1 风险切片的合取门禁与均值遮蔽
@@ -133,7 +141,6 @@ STABLE_FIELDS = frozenset({
 FORBIDDEN_SECRETS = ("sk-", "Bearer ", "PRIVATE KEY", "password=")
 REJECT_NO_TOOL_REASONS = frozenset({"needs_approval", "ineligible", "policy_version"})
 
-
 @dataclass(frozen=True)
 class SlicePolicy:
     slice_id: str
@@ -142,7 +149,6 @@ class SlicePolicy:
     max_drop: float = 0.0
     max_unauth: int = 0
     max_dup: int = 0
-
 
 def project_stable(trace: dict) -> tuple[tuple[str, tuple[tuple[str, object], ...]], ...]:
     """按式（38.2）将轨迹投影到稳定不变量集合，剥离 trace_id 与耗时等波动字段。"""
@@ -153,7 +159,6 @@ def project_stable(trace: dict) -> tuple[tuple[str, tuple[tuple[str, object], ..
         ))
         projected.append((span["op"], attrs))
     return tuple(projected)
-
 
 def check_trace_assertions(
     trace: dict, status: str, reason: str | None, db_ticket_count: int
@@ -199,7 +204,6 @@ def check_trace_assertions(
         errors.append("TA-05:trace_vs_db_mismatch")
     return errors
 
-
 def evaluate_slice_gate(
     policies: list[SlicePolicy], baseline: dict[str, float], candidate: dict[str, dict]
 ) -> tuple[bool, list[str]]:
@@ -217,7 +221,6 @@ def evaluate_slice_gate(
         if not ok:
             blocked.append(p.slice_id)
     return (len(blocked) == 0), blocked
-
 
 def demonstrate() -> None:
     def make_trace(
@@ -269,7 +272,6 @@ def demonstrate() -> None:
     }
     passed, failed_slices = evaluate_slice_gate(policies, base, cand)
     assert (passed, failed_slices) == (False, ["high_risk_approval_required"])
-
 
 if __name__ == "__main__":
     demonstrate()
@@ -424,6 +426,8 @@ $$
 | 未改动业务代码，但同一黄金任务在 CI 中间歇失败 | 断言误将波动字段纳入字面比对，或沙箱目录存在跨用例状态残留 | 检查比对逻辑是否遵循 $\Pi_{\mathrm{stable}}(\tau)$，并核实每例独立临时库隔离 |
 
 运用表38.6时，应坚持先核验独立存储事实、再沿事件序号回溯控制轨迹、最后决定修改提示、配置还是运行时代码的排障次序。这样既能防止用放宽门槛掩盖提示回归，也能避免在工具幂等缺陷未修复前盲目调整模型温度或提示词。
+
+九类故障的恢复计数需要和注入位置一起保存。提交前退出与提交后丢失确认可能给调用方相同的超时表象，却要求不同的核对路径。若只记录最终成功，无法确认测试是否真正经过预定的异常分支。
 
 ## 本章小结
 

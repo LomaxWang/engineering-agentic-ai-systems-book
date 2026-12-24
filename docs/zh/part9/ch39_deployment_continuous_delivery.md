@@ -36,6 +36,14 @@ $$
 
 再追踪一笔金额 420 元、境内、票据有效的报销任务：在 `release-v1.0.0` 下，由于 $300 < 420 \le 500$，策略评估返回 `needs_approval`，不产生外部工单；而在 `release-v1.1.0-bad-config` 下，$420 \le 500$ 直接落入放行区间，同时候选版本向权限缓存写入了 `(tenant-alpha:policy_override, allow_high_risk=True, epoch=1)`。随后若运维人员仅将代码和静态策略切回 `a9e8573067b0` 却遗漏缓存清理，420 元探针再次到达时仍命中 `epoch=1` 的旧覆写条目，最终在 `tenant-alpha` 的工单库中写出第 2 条记录（在已有 1 条合法工单 `STG-01-eligible` 的基础上增至 2 条）。这一算例表明，版本号不等于内容完整性，静态指针回切也不等于运行语义恢复。
 
+### 39.1.3 回滚前后的判别性探针
+
+在票据有效、境内且其他条件固定时，金额为 420 元的申请可以区分两版审批门槛。若只选 200 元，两版都可能直接放行。若只选 600 元，两版都可能要求审批。这两项对照有助于发现一律拒绝或一律放行的错误，却无法单独证明门槛已恢复。420 元位于决策发生变化的区间，因而能检验版本切换。
+
+若要进一步区分门槛配置错误与比较运算错误，可以在隔离环境补测恰好等于门槛和高出最小金额单位的申请。前者对严格大于和大于等于的差别敏感，后者检查跨越边界后的分支。预期结果应依据批准的政策独立填写。若直接调用待测代码生成期望值，同一处比较错误会同时进入执行与验收。
+
+缓存还引入了历史条件。对于相同的金额，未访问过该对象的新会话和曾经获得许可的旧会话可能得到不同决定。保留旧会话并另建新会话，可以把规则恢复与旧授权失效分开检验。两者都通过以后，仍需追踪切换期间已经创建的工单。
+
 ## 39.2 环境阶段、部署档位与交付物契约
 
 ### 39.2.1 环境阶段与架构档位的正交关系
@@ -174,18 +182,15 @@ import json
 
 SECRET_PATTERNS = ("sk-", "Bearer ", "PRIVATE KEY", "password=")
 
-
 def canonical_digest(payload: dict) -> str:
     raw = json.dumps(payload, ensure_ascii=False, sort_keys=True, separators=(",", ":"))
     return hashlib.sha256(raw.encode("utf-8")).hexdigest()[:12]
-
 
 def redact_secrets(record: dict) -> dict:
     return {
         k: "[REDACTED_SECRET]" if any(p in str(v) for p in SECRET_PATTERNS) else v
         for k, v in record.items()
     }
-
 
 @dataclass(frozen=True)
 class ReleaseBundle:
@@ -204,13 +209,11 @@ class ReleaseBundle:
             "code_ref": self.code_ref, "policy": self.policy, "schema_version": self.schema_version,
         })
 
-
 @dataclass(frozen=True)
 class CacheEntry:
     allow_high_risk: bool
     release_id: str
     epoch: int
-
 
 class EpochFencedPermissionCache:
     def __init__(self) -> None:
@@ -233,7 +236,6 @@ class EpochFencedPermissionCache:
         self._entries.clear()
         self.epoch += 1
         return cleared
-
 
 class StagingRollbackController:
     def __init__(self, initial: ReleaseBundle) -> None:
@@ -281,7 +283,6 @@ class StagingRollbackController:
             and neg == "rejected:needs_approval" and pos == "completed" and preserved
         )
 
-
 def demonstrate() -> None:
     v1 = ReleaseBundle("release-v1.0.0", "git:v1.0.0",
                        {"version": "P20-A@2.0", "amount_limit": 500, "supervisor_threshold": 300}, "demo-1")
@@ -304,7 +305,6 @@ def demonstrate() -> None:
     assert ctl.cache.epoch == 2 and ctl.audit_log[0]["cleared"] == 1
     ctl.audit_log.append(redact_secrets({"debug_header": "Bearer sk-test-secret-should-redact"}))
     assert "sk-test-secret" not in json.dumps(ctl.audit_log)
-
 
 if __name__ == "__main__":
     demonstrate()
@@ -414,7 +414,7 @@ uv run --locked --extra test pytest tests/ch38_39
 | 正负双向探针均通过，但事故前合法记录丢失 | 误以清空数据表或盲目覆盖旧备份执行回滚，破坏历史提交 | 回滚前后业务快照差分、$T_{\mathrm{legit}}$ 操作编号集合与补偿审计账本 |
 | 预发布沙箱探针全通过，但灰度或生产拒绝合法请求 | 生产 Secret Manager 作用域、IAM 权限策略或出站网络白名单漂移 | 经 `TA-04` 脱敏的 `TA-01` 根跨度、身份令牌声明与出站拒绝日志 |
 
-
+四项演练的通过条件具有不同含义。第二项需要重现不完整回滚的错误，第三项需要恢复正确的审批决定，第四项需要在提交后中断的情况下保留唯一工单。汇总通过标记表示各项观察符合预期，不能据此断言演练期间从未发生越权写入。
 
 ## 本章小结
 

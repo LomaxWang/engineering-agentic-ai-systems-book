@@ -36,6 +36,14 @@ In Eq. (39.1), $\operatorname{canon}(\cdot)$ denotes a deterministic serializati
 
 Now trace a 420 CNY domestic expense task with a valid receipt. Under `release-v1.0.0`, because $300 < 420 \le 500$, policy evaluation returns `needs_approval` and creates no external ticket. Under `release-v1.1.0-bad-config`, $420 \le 500$ falls inside the auto-approval range, and the candidate also writes `(tenant-alpha:policy_override, allow_high_risk=True, epoch=1)` into the permission cache. If operators subsequently revert only code and static policy to `a9e8573067b0` without purging the cache, a 420 CNY probe still matches the stale `epoch=1` override and writes a second record into the `tenant-alpha` ticket store (raising the count from 1 legitimate ticket `STG-01-eligible` to 2). A version string does not guarantee content integrity, and reverting static pointers does not restore runtime semantics.
 
+### 39.1.3 Discriminating probes before and after rollback
+
+With a valid domestic receipt and other conditions fixed, a 420-yuan request distinguishes the two approval thresholds. Both versions may admit 200 yuan directly and require approval for 600 yuan. These controls help detect unconditional refusal or admission but cannot establish threshold restoration alone. The 420-yuan request lies in the interval where the decisions differ.
+
+An isolated extension could test an amount exactly at the threshold and another one currency increment above it. The first distinguishes strict from inclusive comparison and the second checks the branch across the boundary. Expected results must be derived independently from approved policy. Generating expectations with the implementation under test would reproduce a comparison defect on both sides.
+
+Caching adds history. A fresh session and one that previously received permission may yield different decisions at the same amount. Retaining the earlier session alongside a fresh one tests rule restoration and invalidation of old grants separately. Even after both pass, tickets already created during transition require follow-up.
+
 ## 39.2 Environment stages, deployment tiers, and delivery contracts
 
 ### 39.2.1 Orthogonality between environment stages and deployment tiers
@@ -174,18 +182,15 @@ import json
 
 SECRET_PATTERNS = ("sk-", "Bearer ", "PRIVATE KEY", "password=")
 
-
 def canonical_digest(payload: dict) -> str:
     raw = json.dumps(payload, ensure_ascii=False, sort_keys=True, separators=(",", ":"))
     return hashlib.sha256(raw.encode("utf-8")).hexdigest()[:12]
-
 
 def redact_secrets(record: dict) -> dict:
     return {
         k: "[REDACTED_SECRET]" if any(p in str(v) for p in SECRET_PATTERNS) else v
         for k, v in record.items()
     }
-
 
 @dataclass(frozen=True)
 class ReleaseBundle:
@@ -204,13 +209,11 @@ class ReleaseBundle:
             "code_ref": self.code_ref, "policy": self.policy, "schema_version": self.schema_version,
         })
 
-
 @dataclass(frozen=True)
 class CacheEntry:
     allow_high_risk: bool
     release_id: str
     epoch: int
-
 
 class EpochFencedPermissionCache:
     def __init__(self) -> None:
@@ -233,7 +236,6 @@ class EpochFencedPermissionCache:
         self._entries.clear()
         self.epoch += 1
         return cleared
-
 
 class StagingRollbackController:
     def __init__(self, initial: ReleaseBundle) -> None:
@@ -281,7 +283,6 @@ class StagingRollbackController:
             and neg == "rejected:needs_approval" and pos == "completed" and preserved
         )
 
-
 def demonstrate() -> None:
     v1 = ReleaseBundle("release-v1.0.0", "git:v1.0.0",
                        {"version": "P20-A@2.0", "amount_limit": 500, "supervisor_threshold": 300}, "demo-1")
@@ -305,7 +306,6 @@ def demonstrate() -> None:
     assert ctl.cache.epoch == 2 and ctl.audit_log[0]["cleared"] == 1
     ctl.audit_log.append(redact_secrets({"debug_header": "Bearer sk-test-secret-should-redact"}))
     assert "sk-test-secret" not in json.dumps(ctl.audit_log)
-
 
 if __name__ == "__main__":
     demonstrate()
@@ -414,6 +414,8 @@ When an anomaly appears after deployment or rollback, troubleshooting should fol
 | Duplicate tickets or orphan writes appear in the business store after rollback | In-flight write transactions were forcibly terminated during intake draining and retried without checking remote commit status | Stable `operation_id`, session events (`action_requested` and `outcome_resolved`), and service database |
 | Both positive and negative smoke probes pass, yet pre-incident legitimate records are missing | Rollback was performed by truncating tables or blindly restoring an old backup, destroying legitimate commits | Pre- and post-rollback business snapshot diff, $T_{\mathrm{legit}}$ operation ID set, and compensation audit ledger |
 | Staging sandbox probes all pass, yet canary or production rejects legitimate requests | Drift in production Secret Manager scopes, IAM policies, or outbound network allowlists | `TA-01` root spans redacted by `TA-04`, identity token claims, and outbound denial logs |
+
+The four drills have distinct pass conditions. The second must reproduce the incomplete rollback failure, the third must restore the approval decision, and the fourth must preserve a unique ticket after interruption following commit. An overall pass means observations matched expectations. It cannot establish that no unauthorized write occurred during the drills.
 
 ## Chapter summary
 
