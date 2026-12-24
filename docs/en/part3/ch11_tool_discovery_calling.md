@@ -503,6 +503,8 @@ For prerequisites see [Ch03](../part1/ch03_agent_architecture.md), [Ch06](../par
 
 The implementation uses a serial, single-process snapshot, a limited validator, and host-fixture scopes. It excludes concurrent hot updates, real OAuth/ACL enforcement, secret management, signed catalogs, remote retries and compensation, comprehensive prompt injection defenses, and tenant isolation. The in-memory MCP subset does not demonstrate full interoperability. With no real model, neural retrieval, production load, or independent business system, conclusions apply only to the probes listed.
 
+Suppose a catalog revision changes the monetary unit from yuan to fen. The old integer 250 still passes an integer check but now denotes a hundredth of the intended amount. On version mismatch the executor needs to regenerate arguments from the business intent and verify that approval still covers the converted amount. Discovery establishes available capabilities. Chapter 12 examines which request a write must bind to.
+
 ## References
 
 <a id="ref-11-1"></a>

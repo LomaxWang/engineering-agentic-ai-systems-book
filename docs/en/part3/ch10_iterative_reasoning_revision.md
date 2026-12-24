@@ -447,9 +447,11 @@ New observations justify revision, current facts supply its starting point, rema
 
 ### 10.6.3 Limitations
 
+The work saved by local revision depends on which results retain valid support. Loss of a flight can leave passenger verification usable. A change of dates may invalidate fares, lodging and date-specific approvals together. Invalidated premises propagate along dependencies, potentially reaching well beyond the steps nearest the failure.
+
 All ten experimental chains reuse an eleven-node skeleton with a disturbance at one fixed point. The study measures no real models, tool selection, network latency, sustained repeated disturbances, or production scale. The author supplied fallback capabilities and recoverability conditions, so the results cannot estimate real-world success probabilities. Conservative closure can replace excessive amounts of future work and does not solve for an optimal plan under arbitrary business semantics.
 
-Side-effect protection relies on an in-memory ledger. Unknown outcomes trigger escalation alone, without simulating full remote verification. The example omits concurrent commits, atomic persistence, crash recovery, real authorization, and compensation execution. Integration with live systems requires executor and runtime adapters for these functions.
+The in-memory ledger recognizes prior operations within the current process. An unknown receipt triggers escalation in the experiment without remote verification or compensation. Recovery across restarts or concurrent submissions requires durable operation identity, atomic records and valid authorization. Once that evidence is lost, a new feasible plan cannot establish whether the last submission took effect.
 
 ## References
 

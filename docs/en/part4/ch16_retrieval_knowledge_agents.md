@@ -518,6 +518,8 @@ Recall@3 is 6/8, or 0.75, by Eq. (16.4). Task-level evidence support is 4/8, or 
 
 Changing the generator while keeping the candidates, selections, and amounts fixed cannot improve either score. Citation consistency checks whether the answer faithfully reflects the source it cites. Task-level support checks whether that source answers the question. Together these checks reveal when a system accurately restates the wrong provision.
 
+These counts bound two interventions. With the top three fixed, even a perfect selector can support at most six of eight answers. Restoring only the missing passages for questions 7 and 8 leaves selection errors on 4 and 6 intact, and the new passages may still lose in ranking. Where access is valid but no rule applies, a larger pool can even invite spurious answers. Abstention needs its own evaluation.
+
 ## 16.6 Combining and deploying knowledge services
 
 ### 16.6.1 Choosing a knowledge access path by task

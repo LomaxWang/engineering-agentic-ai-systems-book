@@ -406,7 +406,7 @@ The deterministic run used Windows and Python 3.11.11. Each of the 20 fixed inpu
 |Execution successes / feasible goals|11/15|9/15|8/15|
 |Execution successes / admitted candidates|11/20|9/20|8/10|
 
-The text configuration scores higher on some instances because the adapter supplies serialization and catalog normalization. This gives no evidence of an inherent advantage for free text. Validation yields fewer overall successes than direct structured execution because it rejects candidates that understate resources, even when the trusted runtime can achieve the goal in this particular order at actual catalog costs. Validation exposes a contract mismatch, and the experiment includes no subsequent repair.
+Across all goals, the three configurations succeeded on 11, nine and eight tasks. Serializing lists and importing catalog costs removed some cycles, missing dependencies or understated costs before execution in the text adapter. The third configuration also searched for feasible solutions and rejected understated costs even when the actual order happened to fit the budget. Isolating representation would require a common canonical action graph and search budget, with constraints lost in each conversion recorded separately.
 
 The third group rejects bad candidates for 5 solvable goals. This need not mean that the goals were misclassified as infeasible. Bounded search still returns SAT_MODEL for them. Admission tests whether the current graph is sufficiently correct. Feasibility diagnosis asks only whether some solution exists in the model. Users can therefore regenerate the candidate while keeping hard constraints intact.
 
@@ -467,7 +467,7 @@ The core judgment is whether the goal is measurable, tasks have explicit conditi
 
 The validator covers only the finite discrete propositions and serialization rules in this chapter. It does not implement full PDDL, HTN planning, or production scheduling. Shape checks cover only a local schema subset. Real resource uncertainty, scoped approvals, concurrency, and distributed consistency require additional system support.
 
-The experiment consists of one deterministic mock run over 20 synthetic instances from the same source, with 0 model calls. It includes no measurements of real models or validation against external systems. Adapter and search differences preclude comparisons of format superiority or model capability. UNSAT is relative to the model and budget. UNKNOWN differs from failure, and static validity cannot replace independent business acceptance. Future revisions should prioritize real inputs and independent reproduction evidence without filling in speculative performance figures.
+One deterministic simulation covered 20 synthetic instances from a common source with zero model calls. Infeasibility is relative to the model and budget. An inconclusive search can leave feasible paths unexplored. A serial workflow can express a fixed order with ample resources. Explicit dependencies and resource constraints become valuable when branches compete for a quota or one commit can invalidate another branch’s precondition. Even a statically valid plan requires independent acceptance after execution.
 
 ## References
 

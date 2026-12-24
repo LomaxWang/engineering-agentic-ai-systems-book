@@ -553,7 +553,7 @@ Table 14.6 defines the main state objects and their limits.
 
 A worker may pause after reading approval, during which the user withdraws the request. The resumed worker still holds an approval that was valid when read. Chapter 6's context assembly can limit model visibility. It cannot constrain changes after the read. At submission the executor must establish permission for the current revision again.
 
-If application and submission records share a database, check revision, approval, and validity and write a unique submission in one transaction. With an external booking service, the local transaction can record the intent. The remote service still needs to validate the request. If the receipt is lost, Chapter 23's recovery procedure looks up the external outcome by business request ID. Retry when there is evidence that no action occurred or the remote service guarantees idempotency for that ID.
+A local transaction can combine approval checks and a write. For external booking, the local intent, provider receipt and summary read by the model advance at different times. A request number alone leaves the booking pending. A summary can say “Booking requested, awaiting confirmation.” Claiming ticket issuance would be premature. When the receipt arrives, update the business record and invalidate summaries derived from the older revision. Reconciliation can then resume even if the entire conversational context is discarded.
 
 ## References
 
