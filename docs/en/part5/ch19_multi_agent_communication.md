@@ -2,15 +2,29 @@
 
 ## Abstract
 
-Multi-agent collaboration needs rules for when messages arrive, when execution authorization takes effect, and when a result can change task state. Starting from duplicate claims and late submissions, this chapter compares message passing, shared task boards, and blackboards. It distinguishes tasks, messages, assignment epochs, and results, then specifies the rules for claiming, acknowledging, leasing, renewing, submitting, verifying, canceling, and reassigning work. It covers deduplication, atomic updates, clocks, and external side effects. A fault scenario with three workers and twenty tasks includes an event-by-event walkthrough and a local persistent queue run that distinguish simulated behavior, business effects, and distributed execution.
+A coordination protocol must maintain a unique valid assignment despite late, duplicated or lost messages. This chapter distinguishes topology, causal order and state commitment, compares message passing, task boards and blackboards, and examines safety and progress through claims, renewals and takeover.
 
 ## Keywords
 
 Communication protocol · Coordination · Lease · Acknowledgment · Assignment epoch · Idempotency · Consistency · Failure recovery
 
-## 19.1 Duplicate claims and late results
+## 19.1 Message passing and coordination semantics
 
-### 19.1.1 Two members both report completion
+### 19.1.1 Information flow and decision rights
+
+A communication network determines who can send information to whom. A coordination protocol specifies what information suffices to change shared state. A hub collects reports in a star network and can become a queueing point. Direct communication in a fully connected network entails $n(n-1)$ sends if each of $n$ members unicasts once to every other member per round. A task board transfers the costs of exchange to concurrency control, refresh and conflict resolution.
+
+The choice depends on what members need to know. Independent workers may report only at a join. Joint changes to one object require consistent premises and coordinated commitment. A blackboard lets workers discover opportunities from shared intermediate results when processing order is hard to predict. It also requires scheduling rules for activation and invalidation.
+
+### 19.1.2 Causal order and unique commitment
+
+Local execution order, the relation between a send and its corresponding receipt, and their transitive closure define a causal partial order. Two independent reports may be unordered. Arrival order is adequate for display but cannot establish whose authority is newer. The assignment service must order changes in ownership of a given task.
+
+Let $e$ be the current assignment epoch and $e'$ the epoch received by a submitter. An atomic operation can check $e'=e$, worker identity, task revision and eligibility, then change a pending state to completed. This excludes a second terminal transition for that revision. An unconditional write following a separate epoch read allows takeover between the two operations. Even accurate reads can then lead to a stale overwrite.
+
+Preventing duplicate commitment is a safety property. Progress after a worker fails depends on regaining access to the authority, obtaining a new epoch and retrieving the required inputs. During a prolonged partition, refusing unconfirmed submissions may preserve safety while leaving recovery or human intervention necessary.
+
+### 19.1.3 Two members both report completion
 
 Return to the enterprise policy-research and ticketing assistant. The coordinator asks worker A to check the policies for a claim and prepare a draft. A starts reading the policies, but its claim acknowledgment is lost. The coordinator assumes work never started and assigns the same task to B. B returns a result quickly, and the verifier accepts it. A then submits a draft that still cites older intermediate material. The system overwrites the task record with the last message to arrive, and the user receives A's version. This fictional case illustrates a protocol failure.
 
@@ -20,7 +34,7 @@ In [Chapter 18](ch18_multi_agent_roles.md), the team assigned accountability for
 
 A prompt asking workers to avoid duplicates gives them no way to discover a reassignment. Silence also leaves the coordinator unable to tell whether a worker missed the task, is still running, or has finished but failed to report. Make the relationship between authorization and result checkable. Treat timeouts as uncertain outcomes.
 
-### 19.1.2 Arrival order and effective order
+### 19.1.4 Arrival order and effective order
 
 Track at least two timelines. The message timeline records sends, delivery, redelivery, and acknowledgment. The task timeline records grants, revocation, takeover, candidate acceptance, and closure. Messages can arrive out of order or repeat. Task transitions still require their stated preconditions.
 
@@ -28,7 +42,7 @@ If A holds assignment epoch seven and B holds epoch eight, A's late submission c
 
 Wall-clock timestamps from different machines do not establish the causal order of distributed events. Lamport's work on event ordering and logical clocks provides a basis for analyzing that relationship. [1](#ref-19-1) The protocol uses request correlation, task versions, and authoritative state to interpret messages. Timestamps help diagnosis, while the authorization checks govern effects.
 
-### 19.1.3 Safety and recovery conditions
+### 19.1.5 Safety and recovery conditions
 
 The protocol requires three safety properties. A task can have at most one execution grant the system recognizes as valid at a time. Submissions from stale assignments, canceled tasks, or mismatched revisions cannot change the current result. Redelivery cannot apply a closure operation twice. These guarantees require the receiver to run the checks and update durable authoritative state atomically. External services need their own enforcement.
 
@@ -462,6 +476,8 @@ Suppose A loses the acknowledgment after submitting. Its candidate is later retu
 If A reuses the ID with different content, reject the conflict so the historical acceptance is not attached to the new content. If A chooses a fresh ID, process it as a new submission and reject the stale epoch and holder. None of these paths should trigger a ticket write. Check any actual write separately by operation ID with the ticket service.
 
 If A disappears awaiting a ticket-creation reply, B can reject decisions from A's old epoch after taking over. The ticket may already exist. B needs the original operation ID to query business state. If the result is temporarily unavailable, record both that B has current authority and that the original result remains unknown. The task assignment establishes the first fact and only business evidence can resolve the second. See [Chapter 13](../part3/ch13_action_traces_recovery.md).
+
+Table 19.6 reports 18 qualifying completions and zero unresolved tasks. Cancellation and escalation after isolation account for the other two. Counting terminal outcomes as business successes would credit both as deliveries. Completion counts alone would leave their ownership unresolved in the report.
 
 ## Chapter summary
 

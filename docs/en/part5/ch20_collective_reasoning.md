@@ -2,15 +2,27 @@
 
 ## Abstract
 
-Agents can agree on a conclusion while drawing on the same inadequate evidence. Starting with a team that adopts an outdated policy, this chapter separates independent generation, evidence exchange, cross-examination, decision aggregation, and termination. It compares voting, evidence-based adjudication, preservation of disagreement, and task negotiation. A claim-evidence matrix governs citations, counterevidence, and revisions. The chapter also defines the adjudicator's authority, protections for minority views, and bounded stop rules. An equal-budget design and a round-by-round walkthrough use twenty conflicting policy questions to define and distinguish correctness, consensus, disagreement retention, and cost. A deterministic script checks the review procedure. An equal-budget comparison using real models remains unrun.
+Collective decisions can pool dispersed information or amplify a shared error. This chapter distinguishes voting, debate and negotiation through dependence and decision loss. It examines evidence exchange, dissent and stopping rules, comparing label accuracy with evidence quality under fixed scripts.
 
 ## Keywords
 
 Collective reasoning · Debate · Negotiation · Evidence-based adjudication · Disagreement · Error correlation · Abstention · Decision aggregation
 
-## 20.1 Agreement based on incorrect evidence
+## 20.1 Evidence and aggregation in collective decisions
 
-### 20.1.1 Three votes for a conclusion from one outdated rule
+### 20.1.1 Types of collective decision
+
+Factual judgment, choice among alternatives and negotiation require different aggregation rules. Establishing a proposition calls for sources and counterexamples. Comparing feasible alternatives calls for objectives and acceptable trade-offs. Negotiation lets parties make concessions toward a mutually acceptable agreement. All three may occur within one task. Members can negotiate a delivery date but cannot negotiate the effective date of an existing document.
+
+Debate changes the information available to participants. Forming independent candidates before sharing evidence preserves initial disagreement. If members first see a supervisor’s judgment, subsequent agreement reflects both their observations and their reliance on the supervisor. Initial answers, sources and reasons for revisions help distinguish convergence through new evidence from reuse of a shared premise.
+
+### 20.1.2 Independence in majority judgment
+
+Suppose three members answer a binary question independently, each with probability $p$ of being correct. A correct majority requires exactly two or three correct votes, giving $3p^2(1-p)+p^3$. At $p=0.8$ the probability is 0.896. If all three copy one judgment with the same marginal accuracy, the majority is correct with probability 0.8.
+
+Consider a mixture in which all three use a common source of accuracy $p$ with probability $c$ and otherwise answer independently. With $c=0.75$, majority accuracy is $0.75\times0.8+0.25\times0.896=0.824$. The number of members and individual accuracy are unchanged. The difference comes from error dependence. Agreement frequency alone cannot identify this illustrative mixing probability without additional assumptions, since independent judgments can also agree.
+
+### 20.1.3 How three members reach the wrong consensus
 
 An enterprise policy-research assistant receives an application for 350 units. The receipt is valid, domestic rules apply, and supervisor approval is still pending. Two of three members say the application can proceed, and the third says it still needs approval. The coordinator opens discussion. The first member posts a clause saying only amounts above 400 require approval. The second agrees. The third accepts the quotation without checking the version. All three finally agree and deliver a flawed answer.
 
@@ -20,7 +32,7 @@ The quotation exists in the earlier policy. The application date falls after the
 
 Check separately whether a quotation exists, applies to the question, sufficiently supports the conclusion, and has the members' agreement. A vote measures the last item. Unanimity can conceal missing information about any of the other three.
 
-### 20.1.2 Consensus as a group state
+### 20.1.4 Consensus as a group state
 
 Consensus means members agree on a specific proposition. Correctness means the proposition holds under the given facts, rules, and evaluation criteria. A fully decidable policy question can have a predetermined answer. Open research may permit checking only evidence strength and uncertainty. Both require an acceptance criterion independent of agreement.
 
@@ -30,7 +42,7 @@ A minority view can uncover a critical exception or misread a clause. Preserve i
 
 Before accepting a judgment, check source applicability, the handling of material counterevidence, and whether further review fits the remaining budget.
 
-### 20.1.3 The systematic scope of this chapter
+### 20.1.5 The systematic scope of this chapter
 
 The outdated-policy case motivates a broader question about collective reasoning: when several agents produce or revise a judgment, what process makes the final result more reliable and more accountable? The chapter separates four objects that are often conflated:
 
@@ -435,6 +447,8 @@ A version check can run regardless of the vote. For Q01, compare date and effect
 The five runs reuse the same twenty questions and policy family. Aggregate inference across enterprises requires independent questions. The 100/100 review result follows from deterministic rule checks. The real-model equal-budget experiment remains unrun.
 
 The run records per-call inputs and outputs, initial candidates, review history, stop reasons, actual bytes, and the claim-evidence matrix. For a real-model extension, fix endpoints, sampling, token measurement, repeats, and raw-result collection separately.
+
+In Table 20.5, the 17 incorrect initial consensuses represent about 24.6% of 69 agreements and 17% of all 100 runs. The former measures errors potentially missed by stopping on agreement. The latter measures the frequency of this event across runs. Five fixed seeds reuse the same questions, so the 100 runs do not represent 100 independently sampled problems.
 
 ## Chapter summary
 
