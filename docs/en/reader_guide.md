@@ -8,6 +8,20 @@ This handbook approaches these questions from the perspective of system design. 
 
 A model proposes an action. The host checks its arguments, principal and scope. The service may then accept the operation for processing. In the reimbursement example, drafting, submission, approval and payment are four separate operations. A submission receipt establishes only one of them. [Table 1.10](part1/ch01_agentic_ai_overview.md#tab-1-10) maps these decisions to the capabilities they require.
 
+## Guide to the nine parts
+
+| Part | Chapters | Central question |
+| --- | --- | --- |
+| [Part I: Agentic AI Systems Foundations](part1/index.md) | 1–4 | Which decisions depend on feedback, and which actions require separate authority? |
+| [Part II: Model Interaction and Reasoning Foundations](part2/index.md) | 5–8 | How can instructions and evidence form a verifiable model request? |
+| [Part III: Core Agent Capabilities](part3/index.md) | 9–13 | How does a plan become an external operation whose effects can be checked? |
+| [Part IV: Memory, Knowledge, and Agent Learning](part4/index.md) | 14–17 | What can persist, and when must it be corrected or withdrawn? |
+| [Part V: Multi-Agent and Environment Interaction Systems](part5/index.md) | 18–21 | What independent information does specialization add, and what does coordination cost? |
+| [Part VI: Runtime Engineering and Interaction Infrastructure](part6/index.md) | 22–25 | How do concurrency, interruption and recovery affect task state? |
+| [Part VII: Evaluation, Trustworthiness, and Production Governance](part7/index.md) | 26–30 | Under what load and risk conditions can a release proceed? |
+| [Part VIII: Applications, Capstone Projects, and Future Directions](part8/index.md) | 31–35 | How do domain constraints and responsibilities affect architecture choices? |
+| [Part IX: Engineering Practice, Runnable Code, and Testing](part9/index.md) | 36–39 | Which repeatable tests can establish what recovery and rollback preserve? |
+
 ## Reading by engineering problem
 
 | Problem | Starting point | Evidence to examine |

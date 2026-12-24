@@ -1,12 +1,22 @@
 # Preface
 
-A user closes a conversation after an assistant reports that a request has been submitted. The service desk has no record of it. The transcript may contain a plausible explanation, a correctly formed tool call and a success message from a service that saved a draft. To find where the promise diverged from the outcome, an engineer needs to know what the user authorized, which operation ran and which observation justified the final report.
+Large language models let people describe a goal in ordinary language and leave software to interpret the request, find relevant information and select tools at run time. In a conventional business application, designers usually specify the commands in advance and constrain the inputs through the interface. Natural language relaxes that constraint. “Take care of this expense” could mean explaining a reimbursement rule or submitting a claim on someone’s behalf. Before the first reply, the designer faces a question of authority. Who decides what changes those words may set in motion?
 
-A service receipt for a saved draft explains the discrepancy. This handbook examines how to connect language models to environments where actions have consequences. Some decisions belong in a fixed workflow. Others depend on evidence acquired during execution. Designers must decide where to allow discretion and how to detect when it exceeds available evidence, authority or resources.
+Part of the difficulty in moving from language models to agentic systems lies in timing. The model sees information assembled at one instant. The action takes place later. A policy may have changed, the user may have revised the amount, or a colleague may already have submitted the claim. Even a faithful interpretation of the original request can lead to an action whose justification has expired.
+
+Consider a user who closes a conversation after the assistant reports that a request has been submitted. The service desk has no record of it. The transcript contains a well-formed tool call and the service did return a success message. Only the receipt reveals that the service confirmed saving a draft. This small distinction changes the verdict on the entire task. An evaluation of tool invocation and a separate assessment of the fluency of the reply could both have passed.
+
+## A systems engineering perspective
+
+Holding inputs, tools and scoring rules fixed helps researchers identify what a reasoning method improves. In a service that operates over time, those fixed conditions become design decisions. Someone must maintain the sources, determine which state the model may see, handle revocation during a wait and establish grounds for recovery after a timeout. Applying a controlled result in the field requires finding out which conditions still hold.
+
+Our unit of analysis is a task from its inception to its conclusion. A model can propose several actions. A controller selects among them in light of the goal, available resources and delegated authority. Feedback from the environment informs the next decision. Sometimes the value of feedback lies in ruling out an action. Discovering that a claim has already been submitted gives the system a reason to stop retrying. Designers can vary the ability to adapt to new information independently of the authority to act.
+
+This distinction provides a basis for comparing architectures. When rules are explicit and steps predictable, a predefined workflow makes each step easy to verify. When facts are missing, sources conflict or the path depends on a new observation, bounded discretion may save work. Its value depends on which previously unresolved tasks the system can now complete, how much waiting and computation the added choices entail, and which errors become harder to detect or correct.
 
 ## Organization
 
-Figure FM-1 can be read in two directions. Following execution, a goal passes through model interpretation and system authorization to an external effect. Following evidence back, a failure can force designers to revise the goal or withdraw authority previously delegated.
+Two questions run through the nine parts and 39 chapters. How does a request lead to action? What grounds do we have for believing that the action achieved its purpose? Figure FM-1 shows how the two lines of inquiry intersect.
 
 <a id="fig-fm-1"></a>
 
@@ -14,8 +24,16 @@ Figure FM-1 can be read in two directions. Following execution, a goal passes th
 
 **Fig. FM-1** Organization of the handbook and the feedback from engineering practice to system design
 
-## Evidence and scope
+Parts I–III begin with goals, architecture and design principles. They examine how models interpret instructions, assemble context, propose plans and invoke tools. By the time an action takes effect, the original request has undergone several transformations. Each can lose a condition. Each also offers a point at which to check it.
 
-A controlled example can isolate a failure that is difficult to observe in a production trace. A simulation can show how a queue responds to a specified arrival process. Neither tells us how often that failure or workload occurs at a particular organization. Throughout the handbook we distinguish results reported in the literature, constructed examples and measurements made under stated conditions.
+Parts IV–VI follow tasks across turns, participants and long-running services. Does evidence collected by one agent still apply when another receives it? When a user interrupts, which outputs can be discarded and which actions must remain on record? Memory, coordination and runtime mechanisms determine which commitments a system can sustain as circumstances change.
 
-The [introduction](reader_guide.md) suggests routes through the material for readers working on a particular system. The appendices collect definitions, measurement conventions, interface examples and operational records that recur across those routes.
+Parts VII and VIII examine how to measure fulfillment of those commitments and how professional practice and organizational responsibilities shape acceptable risk. Part IX puts selected claims to the test in runnable implementations, tests and release drills. If recovery can produce a duplicate effect, the remedy may reach back to the original interface design or even require narrowing the task delegated to the system.
+
+## Methods, evidence and readers
+
+Recurring examples in policy research and expense processing let us vary mechanisms under comparable business conditions. A constructed example can isolate an easily overlooked error. A simulation can show how a queue responds to a specified load. A measurement records what happened with a particular version in a particular environment. Estimating how often the same problem arises in an organization requires its workload distribution and operational records.
+
+We hope researchers will find hypotheses worth testing, architects will be able to identify responsibilities that warrant separate components, and engineers will know which records to examine when accounts disagree. Models, tools and services will change. A conclusion remains useful in a new setting when readers can identify the conditions on which it depends and the observations that would overturn it.
+
+The [introduction](reader_guide.md) suggests routes through the material by engineering problem. The appendices collect definitions, measurement conventions, interface examples and operational records shared across chapters.
