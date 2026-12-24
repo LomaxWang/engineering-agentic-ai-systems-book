@@ -1,7 +1,7 @@
 site_name: 智能体人工智能系统工程手册：从大语言模型到生产级智能体
 site_url: https://datascale-ai.github.io/engineering-agentic-ai-systems-book/
 site_description: 从大语言模型到生产级智能体的系统工程手册
-site_author: Handbook of Engineering Agentic AI Systems Contributors
+site_author: Jun Yu, Changwen Chen, Ye Yu, Fan Yu, Cong Wang, Yang Luo, Ran Zhang, Wenzhuo Du, Xin Xu, Ke Wang, Zhili Wang, Zhongyi Liu, Xuhong Cao, Guanlin Mu, Guanjun Liu, Yuefeng Zou, Lin Xu, Xinyu Chen, Fengxin Chen, Xuan Li, Gongpeng Zhao, Can Wang, Feng Zhao, Jiaen Liang, Wei Huang, Shengping Liu, Qingsong Liu, Jianqing Sun
 repo_name: GitHub
 repo_url: https://github.com/datascale-ai/engineering-agentic-ai-systems-book/tree/main
 
@@ -40,6 +40,11 @@ theme:
         icon: material/weather-night
         name: 切换至日间模式
 
+# Retain submission-only material in both source editions.
+exclude_docs: |
+  **/publication_metadata.md
+  **/acknowledgements.md
+
 plugins:
   - search
   - glightbox
@@ -54,10 +59,7 @@ plugins:
           site_name: 智能体人工智能系统工程手册：从大语言模型到生产级智能体
           nav:
             - 全书导览: index.md
-            - 题名与出版元数据: publication_metadata.md
             - 序言: preface.md
-            - 致谢: acknowledgements.md
-            - 引言: reader_guide.md
             - 缩略语与符号表: abbreviations.md
             - 作者信息: authors.md
             - 图表目录: figures_tables.md
@@ -138,11 +140,8 @@ plugins:
           theme:
             language: en
           nav:
-            - Contents: index.md
-            - Title and Publication Information: publication_metadata.md
+            - Book overview: index.md
             - Preface: preface.md
-            - Acknowledgements: acknowledgements.md
-            - Introduction: reader_guide.md
             - Abbreviations and Symbols: abbreviations.md
             - Authors: authors.md
             - Figures and Tables: figures_tables.md

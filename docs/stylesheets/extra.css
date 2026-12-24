@@ -193,12 +193,10 @@
 /* Front matter pages are reference material rather than a chapter sequence.
  * Hide Material's automatic previous/next band there, while retaining it for
  * part and chapter pages where sequential reading is useful. */
-html:has(link[rel="canonical"][href$="/reader_guide/"]) .md-footer__inner,
 html:has(link[rel="canonical"][href$="/abbreviations/"]) .md-footer__inner,
 html:has(link[rel="canonical"][href$="/authors/"]) .md-footer__inner,
 html:has(link[rel="canonical"][href$="/figures_tables/"]) .md-footer__inner,
 html:has(link[rel="canonical"][href$="/asset_contract/"]) .md-footer__inner,
-html:has(link[rel="canonical"][href$="/preface/"]) .md-footer__inner,
-html:has(link[rel="canonical"][href$="/acknowledgements/"]) .md-footer__inner {
+html:has(link[rel="canonical"][href$="/preface/"]) .md-footer__inner {
   display: none;
 }
