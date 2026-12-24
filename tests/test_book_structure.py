@@ -41,7 +41,7 @@ def test_part_boundaries_and_chapter_content():
 
 def test_front_matter_appendices_and_public_assets_exist():
     required = {
-        "index.md", "preface.md", "reader_guide.md", "abbreviations.md",
+        "index.md", "preface.md", "publication_metadata.md", "abbreviations.md",
         "authors.md", "figures_tables.md", "asset_contract.md", "acknowledgements.md",
         "afterword.md",
         "appendix_a_terms.md", "appendix_b_metrics.md", "appendix_c_schemas.md",
@@ -63,7 +63,7 @@ def test_mkdocs_config_and_python_project_metadata_are_valid():
     assert project["project"]["requires-python"] == ">=3.11"
 
 
-def test_public_book_metadata_matches_latest_proposal_and_manuscript_scope():
+def test_public_overview_and_front_matter():
     zh = (DOCS / "zh" / "index.md").read_text(encoding="utf-8")
     en = (DOCS / "en" / "index.md").read_text(encoding="utf-8")
     config = yaml.safe_load((ROOT / "mkdocs.yml").read_text(encoding="utf-8"))
@@ -73,10 +73,24 @@ def test_public_book_metadata_matches_latest_proposal_and_manuscript_scope():
     assert "Handbook of Engineering Agentic AI Systems: From LLMs to Production-Grade Agents" == english_site_name
     assert "智能体人工智能系统工程手册：从大语言模型到生产级智能体" in zh
     assert config["site_name"] == "智能体人工智能系统工程手册：从大语言模型到生产级智能体"
-    for page in (zh, en):
-        assert "2026年12月30日" in page or "December 30, 2026" in page
-        assert "第九篇" in page or "Part IX" in page
-        assert "提案" in page or "proposal" in page.lower()
+    for locale, page in (("zh", zh), ("en", en)):
+        root = DOCS / locale
+        assert "提案" not in page and "proposal" not in page.lower()
+        for chapter in chapter_files(locale):
+            assert page.count(f"]({chapter.relative_to(root).as_posix()})") == 1
+        for part in EXPECTED_PARTS:
+            assert f"](part{part}/index.md)" in page
+        assert "](preface.md)" in page
+        assert not (root / "reader_guide.md").exists()
+        assert 'id="fig-fm-1"' in (root / "preface.md").read_text(encoding="utf-8")
+        for name in ("publication_metadata.md", "acknowledgements.md"):
+            assert name not in page
+            assert f"**/{name}" in config["exclude_docs"]
+        authors = (root / "authors.md").read_text(encoding="utf-8")
+        section = "## 其他贡献者" if locale == "zh" else "## Other Contributors"
+        main, contributors = authors.split(section)
+        assert len(re.findall(r"^\*\*.+\*\*$", main, re.M)) == 3
+        assert len(re.findall(r"^\*\*.+\*\*$", contributors, re.M)) == 25
 
 
 def test_public_repository_links_use_the_renamed_slug():

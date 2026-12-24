@@ -11,41 +11,41 @@
     <text x="32" y="47" text-anchor="start" font-size="25.42" font-weight="700" fill="#152c43">The nine parts of this book</text>
     <path d="M32 62L1018 62" fill="none" stroke="#b5cad9" stroke-width="1"/>
     <rect x="32" y="84" width="320" height="91" rx="8" fill="#eaf3fa" stroke="#b2c1cd"/>
-    <text x="47" y="115" text-anchor="start" font-size="13.12" font-weight="700" fill="#21577e">01</text>
-    <text x="78" y="115" text-anchor="start" font-size="16.4" font-weight="650" fill="#152c43">Agentic AI systems foundations</text>
-    <text x="47" y="150" text-anchor="start" font-size="11.5" font-weight="500" fill="#52677b">Chapters 1–4 · Goals, control, architecture, lifecycle</text>
+    <text x="47" y="107" font-size="14" font-weight="600" fill="#21577e">Part I  ·  Chapters 1–4</text>
+    <text x="47" y="135" font-size="16" font-weight="700" fill="#152c43">Agentic AI systems foundations</text>
+    <text x="47" y="160" font-size="14" font-weight="500" fill="#41596f">Goals, control, architecture, lifecycle</text>
     <rect x="365" y="84" width="320" height="91" rx="8" fill="#eaf3fa" stroke="#b2c1cd"/>
-    <text x="380" y="115" text-anchor="start" font-size="13.12" font-weight="700" fill="#21577e">02</text>
-    <text x="411" y="115" text-anchor="start" font-size="16.4" font-weight="650" fill="#152c43">Model interaction and reasoning</text>
-    <text x="380" y="150" text-anchor="start" font-size="11.5" font-weight="500" fill="#52677b">Chapters 5–8 · Prompts, context, routing, reasoning</text>
+    <text x="380" y="107" font-size="14" font-weight="600" fill="#21577e">Part II  ·  Chapters 5–8</text>
+    <text x="380" y="135" font-size="16" font-weight="700" fill="#152c43">Model interaction and reasoning</text>
+    <text x="380" y="160" font-size="14" font-weight="500" fill="#41596f">Prompts, context, routing, reasoning</text>
     <rect x="698" y="84" width="320" height="91" rx="8" fill="#eaf3fa" stroke="#b2c1cd"/>
-    <text x="713" y="115" text-anchor="start" font-size="13.12" font-weight="700" fill="#21577e">03</text>
-    <text x="744" y="115" text-anchor="start" font-size="16.4" font-weight="650" fill="#152c43">Core agent capabilities</text>
-    <text x="713" y="150" text-anchor="start" font-size="11.5" font-weight="500" fill="#52677b">Chapters 9–13 · Planning, calls, execution, recovery</text>
+    <text x="713" y="107" font-size="14" font-weight="600" fill="#21577e">Part III  ·  Chapters 9–13</text>
+    <text x="713" y="135" font-size="16" font-weight="700" fill="#152c43">Core agent capabilities</text>
+    <text x="713" y="160" font-size="14" font-weight="500" fill="#41596f">Planning, calls, execution, recovery</text>
     <rect x="32" y="196" width="320" height="91" rx="8" fill="#e5f5ef" stroke="#b2c1cd"/>
-    <text x="47" y="227" text-anchor="start" font-size="13.12" font-weight="700" fill="#21577e">04</text>
-    <text x="78" y="227" text-anchor="start" font-size="16.4" font-weight="650" fill="#152c43">Memory, knowledge, and learning</text>
-    <text x="47" y="262" text-anchor="start" font-size="11.5" font-weight="500" fill="#52677b">Chapters 14–17 · State, memory, retrieval, adaptation</text>
+    <text x="47" y="219" font-size="14" font-weight="600" fill="#21577e">Part IV  ·  Chapters 14–17</text>
+    <text x="47" y="247" font-size="16" font-weight="700" fill="#152c43">Memory, knowledge, and learning</text>
+    <text x="47" y="272" font-size="14" font-weight="500" fill="#41596f">State, memory, retrieval, adaptation</text>
     <rect x="365" y="196" width="320" height="91" rx="8" fill="#e5f5ef" stroke="#b2c1cd"/>
-    <text x="380" y="227" text-anchor="start" font-size="13.12" font-weight="700" fill="#21577e">05</text>
-    <text x="411" y="227" text-anchor="start" font-size="16.4" font-weight="650" fill="#152c43">Agents and environments</text>
-    <text x="380" y="262" text-anchor="start" font-size="11.5" font-weight="500" fill="#52677b">Chapters 18–21 · Roles, coordination, perception</text>
+    <text x="380" y="219" font-size="14" font-weight="600" fill="#21577e">Part V  ·  Chapters 18–21</text>
+    <text x="380" y="247" font-size="16" font-weight="700" fill="#152c43">Agents and environments</text>
+    <text x="380" y="272" font-size="14" font-weight="500" fill="#41596f">Roles, coordination, perception</text>
     <rect x="698" y="196" width="320" height="91" rx="8" fill="#e5f5ef" stroke="#b2c1cd"/>
-    <text x="713" y="227" text-anchor="start" font-size="13.12" font-weight="700" fill="#21577e">06</text>
-    <text x="744" y="227" text-anchor="start" font-size="16.4" font-weight="650" fill="#152c43">Runtime and interaction</text>
-    <text x="713" y="262" text-anchor="start" font-size="11.5" font-weight="500" fill="#52677b">Chapters 22–25 · Scheduling, sessions, real-time I/O</text>
+    <text x="713" y="219" font-size="14" font-weight="600" fill="#21577e">Part VI  ·  Chapters 22–25</text>
+    <text x="713" y="247" font-size="16" font-weight="700" fill="#152c43">Runtime and interaction</text>
+    <text x="713" y="272" font-size="14" font-weight="500" fill="#41596f">Scheduling, sessions, real-time I/O</text>
     <rect x="32" y="308" width="320" height="91" rx="8" fill="#fff0db" stroke="#b2c1cd"/>
-    <text x="47" y="339" text-anchor="start" font-size="13.12" font-weight="700" fill="#21577e">07</text>
-    <text x="78" y="339" text-anchor="start" font-size="16.4" font-weight="650" fill="#152c43">Evaluation, trust, and governance</text>
-    <text x="47" y="374" text-anchor="start" font-size="11.5" font-weight="500" fill="#52677b">Chapters 26–30 · Metrics, capacity, reliability, governance</text>
+    <text x="47" y="331" font-size="14" font-weight="600" fill="#21577e">Part VII  ·  Chapters 26–30</text>
+    <text x="47" y="359" font-size="16" font-weight="700" fill="#152c43">Evaluation, trust, and governance</text>
+    <text x="47" y="384" font-size="14" font-weight="500" fill="#41596f">Metrics, capacity, reliability, governance</text>
     <rect x="365" y="308" width="320" height="91" rx="8" fill="#fff0db" stroke="#b2c1cd"/>
-    <text x="380" y="339" text-anchor="start" font-size="13.12" font-weight="700" fill="#21577e">08</text>
-    <text x="411" y="339" text-anchor="start" font-size="16.4" font-weight="650" fill="#152c43">Applications and future work</text>
-    <text x="380" y="374" text-anchor="start" font-size="11.5" font-weight="500" fill="#52677b">Chapters 31–35 · Industries, projects, adoption</text>
+    <text x="380" y="331" font-size="14" font-weight="600" fill="#21577e">Part VIII  ·  Chapters 31–35</text>
+    <text x="380" y="359" font-size="16" font-weight="700" fill="#152c43">Applications and future work</text>
+    <text x="380" y="384" font-size="14" font-weight="500" fill="#41596f">Industries, projects, adoption</text>
     <rect x="698" y="308" width="320" height="91" rx="8" fill="#fff0db" stroke="#b2c1cd"/>
-    <text x="713" y="339" text-anchor="start" font-size="13.12" font-weight="700" fill="#21577e">09</text>
-    <text x="744" y="339" text-anchor="start" font-size="16.4" font-weight="650" fill="#152c43">Engineering, code, and tests</text>
-    <text x="713" y="374" text-anchor="start" font-size="11.5" font-weight="500" fill="#52677b">Chapters 36–39 · Code, regression tests, delivery</text>
+    <text x="713" y="331" font-size="14" font-weight="600" fill="#21577e">Part IX  ·  Chapters 36–39</text>
+    <text x="713" y="359" font-size="16" font-weight="700" fill="#152c43">Engineering, code, and tests</text>
+    <text x="713" y="384" font-size="14" font-weight="500" fill="#41596f">Code, regression tests, delivery</text>
     <path d="M872 400V425H192V402" fill="none" stroke="#21766a" stroke-width="2" marker-end="url(#arrow)"/>
     <text x="526" y="457" text-anchor="middle" font-size="14.76" font-weight="500" fill="#21766a">Tests and production observations inform design and operations</text>
   </g>

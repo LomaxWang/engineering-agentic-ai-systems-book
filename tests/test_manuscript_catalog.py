@@ -63,7 +63,7 @@ def test_missing_chapter_fails_loudly(tmp_path):
 
 
 def test_new_public_materials_are_substantive_and_have_no_placeholder():
-    for filename in ('reader_guide.md', 'abbreviations.md', 'appendix_e_config.md', 'appendix_f_security.md'):
+    for filename in ('preface.md', 'abbreviations.md', 'appendix_e_config.md', 'appendix_f_security.md'):
         text = (ROOT / 'docs/zh' / filename).read_text()
         assert '写作占位' not in text
         assert '占位页' not in text
