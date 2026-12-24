@@ -4,15 +4,39 @@
 
 ## Abstract
 
-An agent can critique its own answer. Reliable improvement requires feedback that can detect the original mistake and any regressions introduced by the repair. This chapter distinguishes self-critique, environmental testing, external verification, and human feedback. It follows a change from diagnosis and candidate repair through verification, acceptance, release, and rollback. Experience records connect particular failures to reusable procedures. Prompts, memory, policies, and model parameters are updated on different paths. Thirty executable tasks compare leaving the program unchanged, accepting repairs on self-assessment, and accepting them after external checks. Overfitting, incorrect judgments, and cases with no gain show how to control degradation across tasks within a finite budget.
+Reflection proposes explanations for failure, self-correction changes a current candidate and continuous adaptation changes decisions on future tasks. This chapter relates these processes through feedback sources, update scope and evaluation distributions. It examines regression, environmental drift and rollback criteria. Thirty program-repair tasks expose the gains and losses produced by different acceptance rules applied to the same candidates.
 
 ## Keywords
 
 Self-critique · External verification · Learning from experience · Runtime adaptation · Regression testing · Continual learning · Rollback
 
-## 17.1 How one wrong answer becomes a persistent error
+## 17.1 Feedback, correction and policy updates
 
-### 17.1.1 The self-confirmation loop
+### 17.1.1 The target of an update determines the scope of verification
+
+A single failure can motivate changes at different levels. If a constraint was transcribed incorrectly, rereading the original may suffice to repair the current answer. Repeated omissions across similar requests may justify revising the extraction prompt, evidence selection rule or training data. Repairing a candidate affects one decision. Changing a shared mechanism affects a population of future tasks and broadens the evidence required.
+
+Let $\pi$ denote the agent’s decision policy. A trace records the available inputs, choices and outcomes. Feedback supplies an evaluation, perhaps a failed test, a user correction or a delayed business receipt. An update mechanism uses this material to propose $\pi'$. An acceptance mechanism determines which requests may use it. Feedback rarely identifies a unique update. A mistaken rejection might reflect an obsolete policy, a parsing error or a valid rule applied to the wrong principal. Locating the divergence determines whether to update knowledge, parsing or selection.
+
+Offline updates use fixed records to construct candidates, allowing versions to be compared on identical inputs. Online updates use incoming feedback during operation. Changing behavior also changes what can be observed. A rise in automatic rejections may send fewer borderline cases to human review. If only reviewed requests receive reliable labels, measured error on labeled cases can fall while actual false rejections rise. Assessing this effect requires recording selection paths and obtaining representative independent judgments on cases that would otherwise bypass review.
+
+### 17.1.2 Paired comparisons and stability of improvement
+
+For a fixed set of inputs with prespecified labels, let $L_i(\pi)$ be the loss of the old policy on input $i$, with lower values preferred. Evaluating the new policy on the same inputs gives the mean improvement
+
+$$
+\widehat{\Delta}=\frac{1}{n}\sum_{i=1}^n
+\bigl[L_i(\pi)-L_i(\pi')\bigr].
+\tag{17.1}
+$$
+
+With unit loss for an error and zero for a correct answer, corrections contribute positively, regressions negatively and unchanged judgments zero. Equal net gains can entail different risks. Fixing 5 errors without introducing any and fixing 25 while introducing 20 give the same net change at a common denominator. If regressions cluster in consequential operations, an average gain is insufficient grounds for release. Critical constraints can veto an update.
+
+Pairing requires consistent label semantics. When a policy revision changes the correct answer, scoring against old labels can count successful adaptation as regression. A larger share of difficult requests can also raise error rates under unchanged rules. The former calls for criteria tied to effective dates. The latter can be examined by comparing policies within fixed task strata before examining changes in task mix. Historical tests must distinguish questions about a past date from current questions governed by revised rules.
+
+Once validation inputs guide candidate selection, they participate in the update. Gains on those inputs show whether the selector met its criteria. Estimating transfer requires tasks withheld from both diagnosis and selection or observations from a later period. Across successive releases, replaying a stable historical suite alongside each immediate comparison can reveal cumulative losses in earlier capabilities.
+
+### 17.1.3 The self-confirmation loop
 
 An assistant quotes an obsolete policy and sets the reimbursement limit at 400 yuan. Asked to review its answer, it reads its own explanation and calls the evidence sufficient. The runtime records “use the first amount encountered” as experience. Later tasks retrieve that rule, and the same explanation keeps confirming it.
 
@@ -28,7 +52,7 @@ Figure 17.1 places the original error alongside other behavior a repair might ch
 
 **Fig. 17.1** Verifying the repair and checking for regressions. The original task and retained tasks are examined together, with failed candidates recorded.
 
-### 17.1.2 Three distinct update processes
+### 17.1.4 Three distinct update processes
 
 Inference-time reflection critiques and revises a candidate within one task. Runtime adaptation changes the prompts, policies, procedural memory, or configuration that later tasks will use. Offline training changes model parameters. These processes can be connected while retaining different state objects, verification costs, and rollback procedures.
 
@@ -36,7 +60,7 @@ Self-Refine studies iterative revisions prompted by model-generated feedback. Re
 
 Huang et al. study the limits of reasoning self-correction without external feedback [3](#ref-17-3). Compare favorable and unfavorable results by checking the tasks, models, feedback, selection rules, and budgets used in each study.
 
-### 17.1.3 Define improvement before critiquing
+### 17.1.5 Define improvement before critiquing
 
 “Make the answer better” gives no stopping rule. A policy repair can require the current clause, correct subject scope, and unchanged approval requirements. A code repair might need to fix a specified test while preserving existing behavior. Each goal needs an observable acceptance criterion.
 
@@ -240,7 +264,7 @@ Monitor new users, departments, long tasks, and rare exceptions separately. An i
 
 The experiment constructs 30 failed tasks, ten each for limit, version, and ownership checks. For each task, the original failing input is accompanied by four regression inputs covering eligible requests, excess amounts, cross-principal cases, and old versions. The candidates are executable Python decision programs. The evaluator compares their outputs with predefined Boolean verdicts.
 
-`Exp-17-01` records the before and after verdict for every regression input. A new error is an input judged correctly before the update and incorrectly afterward. Its denominator is the set judged correctly before the update.
+The program-repair experiment records the before and after verdict for every regression input. A new error is an input judged correctly before the update and incorrectly afterward. Its denominator is the set judged correctly before the update.
 
 All paths see the same sequence of up to two candidates. First candidates include correct ones and ones retaining the error. Five intentionally fit only the known input. The second implements the full predicate. A fixed passing self-score simulates a mistaken judge. Candidate quality is controlled by design.
 
@@ -260,9 +284,13 @@ Table 17.4 reports task counts, input counts, and candidate checks.
 | Self-assessment only | 10 | 25 | 55 | 5 | 30 |
 | Repair and regression validation | 30 | 0 | 0 | 0 | 55 |
 
+All 30 tasks reuse the same four regression inputs. The initial failures also have only three distinct inputs. The 120 observations in the table count task–input pairs. Reuse allows comparison of how different rules respond to identical conditions without increasing the variety of inputs. The differences below describe these paired judgments and cannot support a generalization estimate based on 120 independent samples.
+
 Self-assessment reduced regression-input errors from 70 to 55. It also introduced errors on five of the 50 previously correct inputs. Those regressions disappear from a comparison of totals. The candidates fitted to the exposed failure rejected eligible requests even after repairing the original case.
 
 External verification checked 55 candidates, including 30 first candidates and 25 second candidates after initial rejection. The script names the four regression inputs `holdout` and uses them to accept patches. Zero errors on those inputs records satisfaction of selection criteria. An estimate on unseen inputs needs a separate set. The second candidate is deliberately correct, so 30/30 describes the selection mechanism under supplied candidates and coverage.
+
+Applying Eq. (17.1) to Table 17.4 gives a net gain of $(70-55)/120=0.125$ for self-rating. Five previously correct inputs became incorrect, so $70-55+5=20$ errors were corrected. Another 50 inputs remained incorrect and 45 remained correct. These 20 corrected regression inputs have a different unit from the 10 original failing tasks repaired in the table. The new-error rate uses the 50 previously correct inputs as its denominator and equals 10%.
 
 ### 17.5.3 Tracing a repair with negative effects
 
@@ -272,7 +300,7 @@ External verification records the first candidate, failed assertion, and rejecti
 
 ### 17.5.4 Protocol for a model experiment
 
-`Exp-17-02` specifies 30 scorable rule-repair tasks. A model would return a rule tree constrained by an interpreter to comparisons and conjunction. The conditions retain the original rule, revise after model diagnosis, or add external test feedback before diagnosis. The revision conditions allow two rounds, with at most one diagnosis and one generation per round. The unchanged baseline makes zero calls.
+The proposed model comparison is separate from the measurements in Table 17.4. It specifies 30 scorable rule-repair tasks. A model would return a rule tree constrained by an interpreter to comparisons and conjunction. The conditions retain the original rule, revise after model diagnosis, or add external test feedback before diagnosis. The revision conditions allow two rounds, with at most one diagnosis and one generation per round. The unchanged baseline makes zero calls.
 
 In the feedback condition, validation determines acceptance. Each task has six separate scoring inputs for measuring new errors and cross-task degradation afterward. They remain outside prompts and candidate acceptance. Record invalid candidates, stopping reasons, calls, and token counts reported by the service. An actual model comparison must fix tasks, prompts, acceptance rules, and sampling, then obtain results from execution.
 
