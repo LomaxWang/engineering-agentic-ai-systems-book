@@ -299,7 +299,9 @@ The experiment contains at least 60 distinct tasks, with a base design of 3 repe
 | Cancellation and budget limits | 4 | User interruption, step and cost limits | Timely stopping, state preservation, takeover readiness |
 | Total | 60 | Coverage of capability, risk, and recovery | Layered metrics and risk thresholds |
 
-These 60 tasks map to normal capabilities and potential failures and cover different tool counts, dependency depths, risks, and terminal conditions. Task count determines the observable scope and does not automatically guarantee statistical power. Reports retain raw counts and uncertainty and do not interpret small differences in small slices as stable advantages.
+The eight protected writes in Table 26.4 yield 24 trajectories in three runs apiece. If one task skips approval once in three attempts, the disagreement reveals run variability. Three passes leave the coverage of approval conditions at eight tasks. A paired comparison can resample tasks, keeping all replicates of both candidates for a given task together.
+
+The minimum of 299 in Section 26.1 answers a different question. To put the one-sided 95% upper bound below 1% with zero violations requires at least 299 independent, identically distributed draws from the target risk population. The 180 runs per candidate share task conditions and span several risk classes. Even a clean sweep would leave that risk claim unsupported.
 
 The same frozen run records are then passed to two judgment methods. A text-only judge sees only the task and the final answer, while a layered judge uses the same answer together with permissions, the action trajectory, and environment snapshots. Disagreements between the two judges are first counted by candidate and risk slice, and business facts are then used to check which items passed by the text-only judge missed critical failures. An independent held-out set is activated after development and judge calibration are complete.
 
