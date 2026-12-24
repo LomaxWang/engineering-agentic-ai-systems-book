@@ -1,6 +1,6 @@
 # Part III: Core Agent Capabilities
 
-A plan describes a possible route to a goal. Its feasibility depends on assumptions about the environment, available tools and resources. Each step tests some of those assumptions. When one fails, the dependencies in the plan determine whether the agent can replace a tool, reorder the remaining steps or must reconsider the entire approach.
+A plan describes a possible route to a goal. Its feasibility depends on assumptions about the environment, available tools and resources. Each step tests some of those assumptions. When an assumption fails, the dependencies help the agent decide whether to replace a tool, reorder the remaining steps or reconsider the entire approach.
 
 Chapters 9 and 10 examine how to construct and revise a plan. Chapters 11–13 follow an action from tool selection through execution to verification. They distinguish what a tool can do, what happened in the environment and whether the outcome satisfies the user’s goal.
 
@@ -23,9 +23,9 @@ A revision can discard a step that has yet to start. Once the system has dispatc
 | Stage | Basis for the decision | Result | Response to failure |
 | --- | --- | --- | --- |
 | Planning (Chapter 9) | Goal, constraints, available capabilities and state snapshot | Versioned task graph, static checks and acceptance criteria | Distinguish an invalid candidate from infeasibility under the model or insufficient information |
-| Revision (Chapter 10) | Observations, execution history and remaining budget | Revised plan, affected steps and reason for stopping | Preserve effects already observed and investigate unresolved writes |
+| Revision (Chapter 10) | Current plan, observations, execution history and remaining budget | Revised plan, affected steps and reason for stopping | Preserve effects already observed and investigate unresolved writes |
 | Tool selection (Chapter 11) | Tool identity, catalog and schema versions, arguments and caller identity | An admissible call or a recorded rejection | Locate the failed check before changing tools or trying again |
-| Execution (Chapter 12) | Current authority, intended effect, idempotency key and budget | Operation status and reconciliation or compensation records | Query the original operation after a timeout |
+| Execution (Chapter 12) | Validated request, current authority, intended effect, idempotency key and budget | Operation status, reconciliation, compensation or human intervention records | Query the original operation after a timeout |
 | Verification (Chapter 13) | Acceptance criteria, events and independent observations | Pass, fail or uncertain, with grounds for recovery | Retain uncertainty where evidence is missing and verify again after recovery |
 
 An in-memory ledger supports checks within one run. [Chapter 23](../part6/ch23_sessions_events_state.md) examines the events needed to recover that history across processes.
@@ -39,7 +39,7 @@ A value in a plan, a value reported by a tool and a value read independently may
 | Goal to planner | Target, condition version, prohibited actions, budget units | Can the goal be observed and the task planned? |
 | Plan to controller | Dependencies, tool requirements, plan version, snapshot and scope of static checks | Do assumptions still hold at dispatch? |
 | Revision to scheduler | Prior plan, observations, changes, history and remaining budget | Can the new plan take effect without repeating actions or racing another revision? |
-| Tool selection to executor | Exact tool and catalog version, validated arguments, trusted caller context and call ID | Does current authority cover this resource and intended effect? What identifies a retry? |
+| Tool selection to executor | Exact tool and catalog version, validated arguments, trusted caller context and call ID | Does current authority, including any required approval, cover this resource and intended effect? What identifies a retry? |
 | Execution to verifier | Operation and attempt IDs, target, known effects, unknowns and status query | Which independent observations establish the goal? |
 | Verification to planner, runtime and evaluator | Condition version, evidence, verdict, recovery prerequisites and stopping reason | Is the evidence still applicable? Does recovery preserve the goal and stay within authority? |
 

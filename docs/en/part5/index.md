@@ -23,14 +23,14 @@ These questions extend [planning](../part3/ch09_task_decomposition_planning.md),
 
 A new worker needs the task revision, input versions and current owner. The task ID can survive a revision. A handoff neither resets the budget nor changes the identity of an outstanding operation.
 
-| Interface | Participants | Conditions for use |
-| --- | --- | --- |
-| Role contract | Coordinator and workers | Specify inputs, authority, outputs, verifier and exit conditions, with one accountable owner per root task |
-| Coordination message | Sender and recipient | Check task and parent IDs, message ID, revision, assignment generation, candidate, lease and deadline against a trusted identity |
-| Candidate and evidence | Researcher and verifier | Bind digest, source version, scope and counterevidence to the current task and candidate |
-| Budget and final state | Coordinator and all roles | Preserve limits, deadline and completion, cancellation or escalation status when a worker exits |
-| Environment adapter | Observer and runtime | Associate `observe/act/query/reset` with the episode, version, capture time, action ID and queryable feedback |
-| Verification | Independent verifier and owner | Read the affected fields externally and check for duplicates, refusal or uncertainty |
+| Interface | Participants | Conditions for use | Chapter |
+| --- | --- | --- | --- |
+| Role contract | Chapter 18 supplies roles for coordination, collective reasoning and the runtime | Specify inputs, authority, outputs, verifier and exit conditions, with one accountable owner per root task | [Role contracts](ch18_multi_agent_roles.md) |
+| Coordination message | Sender and research, execution or verification workers | Check task and parent IDs, message ID, revision, assignment generation, candidate, lease and deadline. Authenticate the sender through a trusted channel | [Communication](ch19_multi_agent_communication.md) |
+| Candidate and evidence | Researcher and verifier or judge | Bind digest, source version, scope and counterevidence to the current task and candidate | [Collective reasoning](ch20_collective_reasoning.md) |
+| Budget and final state | Coordinator and all roles | Preserve authorization and message limits, deadline and completion, cancellation or escalation status. The owner remains accountable when a worker exits | [Role budgets](ch18_multi_agent_roles.md) |
+| Environment adapter | Observer, executor and runtime | Associate `observe/act/query/reset` with the episode, version, capture time, action ID and queryable feedback | [Environment interaction](ch21_perception_environment.md) |
+| Verification | Independent verifier and owner | Read the affected fields externally and check for duplicates, refusal or uncertainty | [Independent verification](ch21_perception_environment.md) |
 
 [Appendix C](../appendix_c_schemas.md) describes schema compatibility. A role name in a message cannot authenticate a remote participant. The local examples assume trusted process identities.
 
