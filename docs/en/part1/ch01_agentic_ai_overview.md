@@ -345,7 +345,7 @@ $$
 
 Here $P$ is analytical notation for possible environmental change. An engineering system does not have to compute this probability model explicitly. Network delay, user input, and external business updates can make the same action produce different outcomes. The state update function $U$ should preserve known facts, sources, times, and unresolved items. If an unknown item is filled with a guess, the next policy loses the ability to recognize an information gap.
 
-A fully observable simplified task can choose the next step directly from the current state. A partially observable task requires a belief state $b_t$. It may be a probability distribution or a finite set of evidence-bearing states. A refund service may know an order identifier while remaining unable to determine whether the service accepted an application. The system can record “sent, outcome unknown, last lookup time, and operation identifier” and then choose whether to query, wait, or hand off. This engineering representation does not claim an exact probability. It retains the information required for action selection.
+A fully observable simplified task can choose the next step directly from the current state. A partially observable task requires a belief state $b_t$, a central concept in models such as partially observable Markov decision processes [5](#ref-1-5). It may be a probability distribution or a finite set of evidence-bearing states. A refund service may know an order identifier while remaining unable to determine whether the service accepted an application. The system can record “sent, outcome unknown, last lookup time, and operation identifier” and then choose whether to query, wait, or hand off. This engineering representation does not claim an exact probability. It retains the information required for action selection.
 
 In this book, rational choice means selecting an acceptable action under current evidence, goals, and constraints. It does not mean selecting the response with the highest model probability. If the expected value, cost, and risk of action $a$ are $V(a)$, $C(a)$, and $R(a)$, the system first forms a constrained action set.
 
@@ -354,7 +354,14 @@ $$
 \tag{1.4}
 $$
 
-Only then does the policy choose within the feasible set according to the task goal. Permissions and risk limits precede model preference. For a high-impact operation, human confirmation can be a precondition, and “awaiting confirmation” should be an explicit control result.
+Only then does the policy choose within the feasible set according to the task goal. If $V(a)$ denotes the estimated value of an action under that goal, a simplified selection rule is:
+
+$$
+a_t\in\operatorname*{arg\,max}_{a\in\mathcal A^*(s_t)}V(a).
+\tag{1.5}
+$$
+
+Equation (1.5) does not require a language model to calculate exact utility. It makes the order explicit: satisfy action constraints first, then compare acceptable candidates. Permissions and risk limits precede model preference. For a high-impact operation, human confirmation can be a precondition, and “awaiting confirmation” should be an explicit control result.
 
 Information acquisition is also an action. Searching, querying a status, asking for clarification, and reading a policy version may leave the business object unchanged while changing the system's judgment about later actions. Such information has value when it reduces decision-relevant uncertainty, changes the permitted action set, or supports independent verification. Retrieval without one of these effects adds cost and delay. This explains why an open research task may need several searches while stable field extraction may require only one restricted lookup.
 
@@ -374,6 +381,14 @@ Table 1.10 maps decision variables to engineering objects.
 | Termination condition | What evidence permits continuation, success, or handoff? | Acceptance assertions, budget, cancellation, and escalation states | Treating a model stop token as task completion |
 
 This model explains the relation among state, action, feedback, and constraints. It cannot prove that a model will reason correctly, and it cannot replace business rules, identity services, or external outcome verification. Its purpose is to expose the responsibilities that components and evidence must carry. Later chapters discuss state interfaces, plan representations, tool contracts, and acceptance mechanisms.
+
+Goal-directed rationality should also be distinguished from computational bounded rationality. An idealized model may assume that a policy can compare every consequence and select an optimum. A real system is constrained by context length, call time, compute budget, available evidence, and interface capability. Under these limits, choosing to look up the current state before deciding whether to submit can be more reasonable than trying to compute a globally optimal path. Engineering evaluation should therefore not treat the optimum as the only criterion. It should ask whether the selected action satisfied explicit constraints, used available evidence, and reached an acceptable result within budget.
+
+Goals also differ in structure. Some are one-time target states, such as creating a verified draft. Others are maintenance objectives, such as monitoring for anomalies while preventing unauthorized writes. A task can combine soft objectives and hard constraints, for example reducing handling time while prohibiting business-state changes without authorization. A design should represent what it seeks to optimize separately from what it must never violate. Weighted utility can compare substitutable costs. Hard constraints express boundaries that cannot be compensated for by gains elsewhere. Treating a permission violation as an ordinary cost may let a high benefit conceal unacceptable behavior.
+
+Belief-state updates require the same discipline with evidence. A new observation may support a judgment, conflict with an earlier result, or only show that one source is temporarily unavailable. State updates should retain the source and applicable time and record unresolved conflicts. Agreement among sources does not necessarily provide independent confirmation if they rely on the same original data. Chapter 16 develops this issue for retrieval sources and evidence organization. Chapter 20 considers correlated errors when multiple agents share evidence.
+
+The decision model in this chapter clarifies engineering responsibility. It does not turn every agent system into the same solvable mathematical program. A small deterministic workflow can implement state transitions and constraint checks directly. An open-ended task may need model-generated candidates. A high-risk task may also need an authoritative external source and a human decision. Model complexity should follow task uncertainty and verifiability. Later chapters develop model candidates, planning, memory, tool execution, and multi-agent coordination, while returning to the boundaries of state, action, goals, and evidence established here.
 
 ## Chapter summary
 
