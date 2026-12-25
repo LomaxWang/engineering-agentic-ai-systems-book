@@ -507,7 +507,7 @@
 | 编号 | 图题或表题 |
 | --- | --- |
 | [图39.1](part9/ch39_deployment_continuous_delivery.md#fig-39-1) | `local`、`test` 与 `staging` 三种环境阶段拓扑及身份、数据与网络边界。沿阶段晋升逐级收紧制品不可变性、身份认证边界、秘密管理方式、数据隔离策略、网络出站白名单与可观测深度；本地与预发布模拟演练不等同于生产多活集群。图为本书原创可编辑 SVG。 |
-| [图39.2](part9/ch39_deployment_continuous_delivery.md#fig-39-2) | 从提交到预发布的持续交付流水线与发布门禁（S1—S7）。将第36章清单核验、第37章行为测试、第38章回归与故障门禁、安全扫描、人工审批与预发布双向冒烟闭环连接；任意异常沿左侧红色路径自动触发五要素回滚。图为本书原创可编辑 SVG。 |
+| [图39.2](part9/ch39_deployment_continuous_delivery.md#fig-39-2) | 从提交到预发布的持续交付流水线与发布门禁（S1—S7）。部署前，清单核验、行为测试、回归与故障测试、安全扫描或人工审批任一环节未通过，发布即暂停。预发布冒烟测试失败或部署后监测发现异常时，沿左侧红色路径执行五要素回滚并复验。图为本书原创可编辑 SVG。 |
 | [图39.3](part9/ch39_deployment_continuous_delivery.md#fig-39-3) | 故障注入、不完全回滚反例与五要素回滚恢复验收时间线（数据源：`examples/ch39/results/ch39_drill_results.json`）。图中 `t=10 ms` 至 `t=120 ms` 为每步递增 10 ms 的受控逻辑审计刻度（配合探针内 `ControlledClock` 使用），用于记录 12 个审计节点的确定性因果顺序，不表示真实生产集群部署耗时。图为本书原创数据驱动 SVG。 |
 | [表39.1](part9/ch39_deployment_continuous_delivery.md#tab-39-1) | 三种环境阶段的边界契约与回滚范围（对齐 `examples/ch39/deploy/profiles.yaml`） |
 | [表39.2](part9/ch39_deployment_continuous_delivery.md#tab-39-2) | 发布就绪检查表与 `release-v1.0.0` 基线状态（同步自 `examples/ch39/release_checklist.md`） |
