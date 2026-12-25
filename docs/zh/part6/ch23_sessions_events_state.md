@@ -190,7 +190,7 @@ def payload_digest(payload: dict) -> str:
     return hashlib.sha256(raw.encode("utf-8")).hexdigest()[:16]
 ```
 
-同一清单的各段按顺序拼接即可运行，类内方法保留原缩进。归约前先把旧载荷转换到当前模式。若转换改写原事件，第二次重放的输入就已经不同。
+同一清单的各段按顺序拼接即可运行，保留原缩进。归约前先把旧载荷转换到当前模式。若转换改写原事件，第二次重放的输入就已经不同。
 
 ```python
 def upcast_event(raw_event: dict) -> dict:
@@ -317,14 +317,14 @@ if __name__ == "__main__":
 
 真实网络通道天然伴随重传、丢包缺口与乱序到达。若客户端收到跳过前序序号的事件便直接更新界面，不仅会遗漏中间的审批或提交事实，还可能因状态机前提未满足而抛出虚假异常；若重连时直接用本地或远端缓存的旧快照覆盖较高水位的内存视图，则会出现界面时间倒流并诱发用户重复提交。
 
-稳健的客户端协调器坚持服务端权威原则，维护二元组 $(S, B)$：其中 $S$ 为截至连续序号 $S.\mathrm{seq}$ 的本地物化状态，$B$ 为按 `sequence` 索引的乱序暂存缓冲。每当收到事件 $e$ 时，协调器按如下规则动作：
+稳健的客户端协调器坚持服务端权威原则，维护二元组 $(S, B)$：其中 $S$ 为截至连续序号 $S.\mathrm{seq}$ 的本地物化状态，$B$ 为按 `sequence` 索引的乱序暂存缓冲。记按生产者作用域限定的事件去重键为 $k(e) = (e.\mathrm{producer}, e.\mathrm{id})$；每当收到事件 $e$ 时，协调器按如下互斥规则动作：
 
 $$
 \mathrm{Action}(e, S, B) =
 \begin{cases}
-\mathrm{IgnoreDup}, & e.\mathrm{seq} \le S.\mathrm{seq} \;\lor\; e.\mathrm{id} \in S.\mathrm{seen}, \\
-\mathrm{ApplyAndDrain}\bigl(\delta(S, \upsilon(e)),\, B\bigr), & e.\mathrm{seq} = S.\mathrm{seq} + 1, \\
-\mathrm{Buffer}(B \cup \{e\}) \;\land\; \mathrm{Backfill}(S.\mathrm{seq}), & e.\mathrm{seq} > S.\mathrm{seq} + 1.
+\mathrm{IgnoreDup}, & e.\mathrm{seq} \le S.\mathrm{seq} \;\lor\; k(e) \in S.\mathrm{seen}, \\
+\mathrm{ApplyAndDrain}\bigl(\delta(S, \upsilon(e)),\, B\bigr), & k(e) \notin S.\mathrm{seen} \;\land\; e.\mathrm{seq} = S.\mathrm{seq} + 1, \\
+\mathrm{Buffer}(B \cup \{e\}) \;\land\; \mathrm{Backfill}(S.\mathrm{seq}), & k(e) \notin S.\mathrm{seen} \;\land\; e.\mathrm{seq} > S.\mathrm{seq} + 1.
 \end{cases}
 \tag{23.3}
 $$
@@ -498,7 +498,7 @@ $$
 
 ## 本章小结
 
-长时交互智能体的状态可靠性来自严格的职责分离：以显式状态机和终态不可逆守卫约束生命周期边界，以权威单调序号的追加式事件日志作为唯一事实源，将待审命令、既成事件、物化视图与派生快照彻底区分。借助无外部 I/O 的确定性归约器、同键异载荷命令幂等校验以及读时模式升级器，本章实现可在所覆盖变体中维持终态一致，且进程内账本未出现重复工单记录。生产系统的外部副作用保证仍取决于外部接口幂等能力、持久化事务边界与结果核查流程。
+长时交互智能体的状态可靠性来自严格的职责分离：以显式状态机和终态不可逆守卫约束生命周期边界，以权威单调序号的追加式事件日志作为唯一事实源，将待审命令、既成事件、物化视图与派生快照彻底区分。借助无外部 I/O 的确定性归约器、按 `command_id` 索引的命令去重以及读时模式升级器，第23.5节的 20 项变体回放实验在所覆盖变体中维持了终态一致，且进程内账本未出现重复工单记录；代码清单23-1则进一步给出了同键异载荷摘要冲突检测的实现。生产系统的外部副作用保证仍取决于外部接口幂等能力、持久化事务边界与结果核查流程。
 
 水位只标明客户端已经连续处理到哪里。若第 12 条事件永久缺失，即使第 13 条到第 100 条全部到达，水位也只能停在 11。对于给定的日志前缀，只有权威服务可达、每个缺口都能在有限时间内补齐或由一致快照覆盖、两端按相同规则重放，客户端才会追上该前缀。第 23.5 节的 20 种变体在单一权威日志上检验了这一过程。服务持续追加事件时，客户端落后多久还取决于处理速率。
 
@@ -508,32 +508,32 @@ $$
 
 <a id="ref-23-1"></a>
 
-[1] Fowler M. *Event Sourcing*. martinfowler.com, Dec 2005: [https://martinfowler.com/eaaDev/EventSourcing.html](https://martinfowler.com/eaaDev/EventSourcing.html)（核验：2026-11-27）。事件溯源、状态重放与快照重建的基础理论来源。
+[1] Fowler M (2005) Event Sourcing. martinfowler.com, Dec 2005. [技术文章](https://martinfowler.com/eaaDev/EventSourcing.html)（核验：2026-11-27）。事件溯源、状态重放与快照重建的基础理论来源。
 
 <a id="ref-23-2"></a>
 
-[2] Temporal Technologies. *Deterministic Constraints and Event History Replay*. Temporal Documentation: [https://docs.temporal.io/workflow-definition](https://docs.temporal.io/workflow-definition)（核验：2026-11-27）。确定性重放约束与将非确定性副作用隔离在 Activity 中的工业实践。
+[2] Temporal Technologies (n.d.) Deterministic Constraints and Event History Replay. Temporal Documentation. [官方文档](https://docs.temporal.io/workflow-definition)（核验：2026-11-27）。确定性重放约束与将非确定性副作用隔离在 Activity 中的工业实践。
 
 <a id="ref-23-3"></a>
 
-[3] LangChain (n.d.) [Persistence](https://docs.langchain.com/oss/python/langgraph/persistence). LangGraph documentation.
+[3] LangChain (n.d.) Persistence. LangGraph documentation. [官方文档](https://docs.langchain.com/oss/python/langgraph/persistence)。
 
 <a id="ref-23-4"></a>
 
-[4] Anthropic. *Effective harnesses for long-running agents*. Anthropic Engineering Blog, Nov 2025: [https://www.anthropic.com/engineering/effective-harnesses-for-long-running-agents](https://www.anthropic.com/engineering/effective-harnesses-for-long-running-agents)（核验：2026-11-27）。介绍跨会话进度记录和功能清单。
+[4] Anthropic (2025) Effective Harnesses for Long-Running Agents. Anthropic Engineering Blog, Nov 2025. [技术文章](https://www.anthropic.com/engineering/effective-harnesses-for-long-running-agents)（核验：2026-11-27）。介绍跨会话进度记录和功能清单。
 
 <a id="ref-23-5"></a>
 
-[5] DeepSeek-AI (2026) [DeepSeek Harness: Everything is a Plugin](https://github.com/deepseek-ai/deepseek-harness). GitHub.
+[5] DeepSeek-AI (2026) DeepSeek Harness: Everything is a Plugin. GitHub. [项目仓库](https://github.com/deepseek-ai/deepseek-harness)。
 
 <a id="ref-23-6"></a>
 
-[6] Cloud Native Computing Foundation (2022) [CloudEvents Specification v1.0.2](https://github.com/cloudevents/spec/blob/v1.0.2/cloudevents/spec.md). Required Attributes, id and source.
+[6] Cloud Native Computing Foundation (2022) CloudEvents Specification v1.0.2, Required Attributes (id and source). [规范文档](https://github.com/cloudevents/spec/blob/v1.0.2/cloudevents/spec.md)。
 
 <a id="ref-23-7"></a>
 
-[7] JSON Schema (2022) [JSON Schema Validation: A Vocabulary for Structural Validation of JSON](https://json-schema.org/draft/2020-12/json-schema-validation). Draft 2020-12, §6.
+[7] JSON Schema (2022) JSON Schema Validation: A Vocabulary for Structural Validation of JSON, Draft 2020-12, §6. [规范文档](https://json-schema.org/draft/2020-12/json-schema-validation)。
 
 <a id="ref-23-8"></a>
 
-[8] Microsoft (n.d.) [Event Sourcing Pattern](https://learn.microsoft.com/en-us/azure/architecture/patterns/event-sourcing). Azure Architecture Center, Issues and considerations.
+[8] Microsoft (n.d.) Event Sourcing Pattern. Azure Architecture Center, Issues and considerations. [官方文档](https://learn.microsoft.com/en-us/azure/architecture/patterns/event-sourcing)。

@@ -163,7 +163,7 @@ The researcher cites the current accessible policy and has no approval or creati
 
 The reference path allows at most three candidate steps in a fixed topology and does not delegate recursively. A broader implementation decrements a shared budget at each handoff and uses the acknowledgement, lease, and reassignment protocol in Chapter 19.
 
-![The controller assigns a task with a generation and budget. The researcher sends evidence to the verifier, which sends its decision and release version to the executor. The result returns to the controller, and stale generations are rejected before submission.](../../images/ch34/fig-34-04-role-handoff-en.svg)
+![The controller assigns a task with a generation and budget. The researcher sends the verifier an evidence card and message envelope. The verifier sends its decision and release conditions to the executor. The executor rejects stale work before submission and returns the committed result and acceptance event to the controller.](../../images/ch34/fig-34-04-role-handoff-en.svg)
 
 <a id="fig-34-4"></a>
 
@@ -241,7 +241,7 @@ The local example uses a fixed department B context and current-policy filtering
 
 On the ordinary path, compare each of the 60 decisions with the expected action and count tickets. The runtime verifies evidence, while the reported count of correct decisions only compares the action. Fault tests address cancellation, recovery, and duplicates. Observability connects each task with its stages, event sequence, and rejection reasons. A finished model response alone says little about business completion.
 
-![The control plane provides release configuration, identity and access, and evaluation, telemetry, and rollback. The execution plane uses checkpoints and events for recovery and cancellation and rechecks evidence at commit.](../../images/ch34/fig-34-05-platform-control-en.svg)
+![The control plane governs configuration, identity and access, and release checks. The execution plane saves checkpoints and events for recovery, preserves cancellation across restarts, and rechecks authority at commit. It records the result and reconciles pending work.](../../images/ch34/fig-34-05-platform-control-en.svg)
 
 <a id="fig-34-5"></a>
 

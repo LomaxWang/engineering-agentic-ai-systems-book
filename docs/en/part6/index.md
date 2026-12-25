@@ -1,6 +1,6 @@
 # Part VI: Runtime Engineering and Interaction Infrastructure
 
-Computation, delivery and presentation occur at different times. Between them, another task may claim a shared resource, a user may interrupt playback or an object on the screen may change. The runtime must decide which work can continue and which results still apply.
+Computation, delivery, and presentation occur at different times. Between them, another task may claim a shared resource, a user may interrupt playback, or an object on the screen may change. The runtime must decide which work can continue and which results still apply.
 
 These decisions span several timescales. A scheduler allocates limited resources across tasks. Session records preserve history across interruptions. Streaming divides a response into chunks, some still being computed and others already buffered for playback. Multimodal interaction also requires deciding whether signals from different devices refer to the same event.
 
@@ -19,7 +19,7 @@ Chapter 22 examines concurrency and resource ownership. Chapter 23 considers dur
 
 ## Interfaces and measurement conditions
 
-Chapters 22, 23 and 25 use local simulations. Chapter 24 also reports loopback and live streaming measurements. Simulation controls event order, loopback measurements reflect local processing costs and live measurements also reflect network conditions and service load. Production capacity requires a separate evaluation under the intended workload.
+Chapters 22, 23, and 25 use local simulations. Alongside discrete-event simulation, Chapter 24 also reports local loopback and live streaming measurements. Simulation controls event order, loopback measurements reflect local processing costs, and live measurements also reflect network conditions and service load. Production capacity requires a separate evaluation under the intended workload.
 
 | Interface contract | Provider → Consumer | Minimum required semantics and key invariants | Main-text entry |
 | --- | --- | --- | --- |
@@ -34,8 +34,8 @@ Platform and backend engineers can read Chapters 22 through 25 in sequence, then
 
 ## Which results survive an interruption?
 
-Suppose a user listening to a description of a screen switches windows, interrupts playback and asks, “Why did the value here change?” Audio from the previous turn is still buffered. The image of the new window may arrive after the speech.
+Suppose a user listening to a description of a screen switches windows, interrupts playback, and asks, “Why did the value here change?” Audio from the previous turn is still buffered. The image of the new window may arrive after the speech.
 
-The scheduler can stop pending work. The player must also discard late chunks from the previous generation. The session log still needs the commands already sent. If the connection drops, event replay can reconstruct the session view. An unresolved external operation requires a separate query using its original ID. Stopping playback cannot undo a committed write.
+The scheduler can stop pending work. The player must also discard late chunks from the previous generation. Session records must still preserve the commands already sent. If the connection drops, event replay can reconstruct the session view. An unresolved external operation requires a separate query using its original ID. Stopping playback cannot undo a committed write.
 
-Resolving “here” requires different evidence. The last frame received may have been captured before the switch. The system must compare capture times, object identities and state versions. If clock uncertainty could change the referent, it can retain both candidates and ask for clarification.
+Resolving “here” requires different evidence. The last frame received may have been captured before the switch. The system must compare capture times of the speech and the frame, object identities, and state versions. If clock uncertainty could change the referent, retaining both candidates and asking for clarification is more reliable than choosing the last frame received.

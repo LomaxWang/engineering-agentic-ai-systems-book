@@ -54,7 +54,7 @@ The model input includes user messages, attachments, web pages, tool responses, 
 | Model → memory | Summaries, preferences, facts | Persistent contamination across sessions | Write policy, provenance, expiry, review |
 | Execution environment → network | Requests, attachments | Data exfiltration, lateral movement | Domain allowlist, egress proxy, auditing |
 
-![Trust boundaries and primary entry points among users, external content, the model, memory, the tool gateway, and the execution environment.](../../images/part7/fig_29_01_trust_boundaries-EN.png)
+![Trust boundaries and primary entry points among users, external content, the model, memory, the tool gateway, and the execution environment.](../../images/part7/fig_29_01_trust_boundaries-EN.svg)
 
 <a id="fig-29-1"></a>
 
@@ -173,7 +173,7 @@ The data policy checks the source and destination of data before invoking tools.
 
 A sandbox restricts files, processes, network access, and resources. A tool allowlist limits the capabilities that can be invoked, while a network egress proxy restricts destinations. Combining these controls limits the potential impact of a failure. High-impact writes also require a plan for idempotency, reversal, or compensation.
 
-![Outbound transfers undergo identity, data classification, destination, permission, and human approval checks. Both denials and approvals are audited.](../../images/part7/fig_29_02_exfiltration_policy-EN.png)
+![Outbound transfers undergo identity, data classification, destination, permission, and human approval checks. Both denials and approvals are audited.](../../images/part7/fig_29_02_exfiltration_policy-EN.svg)
 
 <a id="fig-29-2"></a>
 

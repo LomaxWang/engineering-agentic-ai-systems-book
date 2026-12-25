@@ -182,7 +182,7 @@ Changing `amount < limit` to `amount <= limit` can fix a request at the limit. D
 
 The verifier in Figure 17.2 supplies evidence for the decision. The release workflow retains authority to deploy.
 
-![A failure trace leads to diagnosis and a candidate change. The repair and regression validation sets inform acceptance. A passing change is released with rollback available. Otherwise, it is rejected, revised within budget, or handed off.](../../images/ch17/fig-17-02-update-loop-en.svg)
+![A failure trace leads to diagnosis and a candidate change. The release workflow weighs test results from the repair and regression validation sets alongside risk and cost. An approved change is released within scope and can be rolled back. An unapproved change can be revised within budget, stopped, or handed off.](../../images/ch17/fig-17-02-update-loop-en.svg)
 
 <a id="fig-17-2"></a>
 

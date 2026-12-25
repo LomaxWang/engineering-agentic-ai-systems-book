@@ -1,1 +1,60 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1120" height="580" viewBox="0 0 1120 580" role="img"><title>fig-16-03-retrieval-loop</title><desc>The fixed path retrieves once. The adaptive path seeks further evidence within the remaining budget.</desc><defs><marker id="arrow" markerWidth="9" markerHeight="9" refX="8" refY="4" orient="auto" markerUnits="strokeWidth"><path d="M0,0 L8,4 L0,8" fill="none" stroke="#273442" stroke-width="1.3"/></marker></defs><rect width="100%" height="100%" fill="white"/><rect x="25" y="30" width="1070" height="190" rx="10" fill="none" stroke="#8B99A5" stroke-width="1.5"/><text x="43" y="60" font-family="Arial, Helvetica, sans-serif" font-size="16.72" fill="#526373" text-anchor="start" font-weight="600"><tspan x="43" dy="0">Fixed retrieval</tspan></text><g id="fixed-q" data-role="node"><rect x="60" y="100" width="180" height="70" rx="8" fill="white" stroke="#273442" stroke-width="2"/><text x="150.0" y="142.48" font-family="Arial, Helvetica, sans-serif" font-size="19.36" fill="#273442" text-anchor="middle" font-weight="400"><tspan x="150.0" dy="0">Question</tspan></text></g><g id="fixed-r" data-role="node"><rect x="330" y="100" width="180" height="70" rx="8" fill="white" stroke="#273442" stroke-width="2"/><text x="420.0" y="142.48" font-family="Arial, Helvetica, sans-serif" font-size="19.36" fill="#273442" text-anchor="middle" font-weight="400"><tspan x="420.0" dy="0">Retrieve once</tspan></text></g><g id="fixed-a" data-role="node"><rect x="600" y="100" width="420" height="70" rx="8" fill="#EDF5FA" stroke="#0072B2" stroke-width="2"/><text x="810.0" y="142.48" font-family="Arial, Helvetica, sans-serif" font-size="19.36" fill="#273442" text-anchor="middle" font-weight="400"><tspan x="810.0" dy="0">Verify → answer or abstain</tspan></text></g><polyline id="fixed1" data-role="edge" points="240,135 330,135" fill="none" stroke="#273442" stroke-width="1.8" marker-end="url(#arrow)"/><polyline id="fixed2" data-role="edge" points="510,135 600,135" fill="none" stroke="#273442" stroke-width="1.8" marker-end="url(#arrow)"/><rect x="25" y="260" width="1070" height="280" rx="10" fill="none" stroke="#8B99A5" stroke-width="1.5"/><text x="43" y="290" font-family="Arial, Helvetica, sans-serif" font-size="16.72" fill="#526373" text-anchor="start" font-weight="600"><tspan x="43" dy="0">Adaptive retrieval under the same access scope</tspan></text><g id="adaptive-q" data-role="node"><rect x="60" y="340" width="180" height="80" rx="8" fill="white" stroke="#273442" stroke-width="2"/><text x="150.0" y="387.48" font-family="Arial, Helvetica, sans-serif" font-size="19.36" fill="#273442" text-anchor="middle" font-weight="400"><tspan x="150.0" dy="0">Question and gap</tspan></text></g><g id="adaptive-r" data-role="node"><rect x="330" y="340" width="180" height="80" rx="8" fill="white" stroke="#273442" stroke-width="2"/><text x="420.0" y="387.48" font-family="Arial, Helvetica, sans-serif" font-size="19.36" fill="#273442" text-anchor="middle" font-weight="400"><tspan x="420.0" dy="0">Retrieve</tspan></text></g><g id="enough" data-role="node"><rect x="600" y="340" width="180" height="80" rx="8" fill="#EDF5FA" stroke="#0072B2" stroke-width="2"/><text x="690.0" y="387.48" font-family="Arial, Helvetica, sans-serif" font-size="19.36" fill="#273442" text-anchor="middle" font-weight="400"><tspan x="690.0" dy="0">Enough support?</tspan></text></g><g id="adaptive-a" data-role="node"><rect x="870" y="340" width="180" height="80" rx="8" fill="white" stroke="#273442" stroke-width="2"/><text x="960.0" y="387.48" font-family="Arial, Helvetica, sans-serif" font-size="19.36" fill="#273442" text-anchor="middle" font-weight="400"><tspan x="960.0" dy="0">Answer or abstain</tspan></text></g><polyline id="adaptive1" data-role="edge" points="240,380 330,380" fill="none" stroke="#273442" stroke-width="1.8" marker-end="url(#arrow)"/><polyline id="adaptive2" data-role="edge" points="510,380 600,380" fill="none" stroke="#273442" stroke-width="1.8" marker-end="url(#arrow)"/><polyline id="sufficient" data-role="edge" points="780,380 870,380" fill="none" stroke="#273442" stroke-width="1.8" marker-end="url(#arrow)"/><text x="825" y="330" font-family="Arial, Helvetica, sans-serif" font-size="15.84" fill="#526373" text-anchor="middle" font-weight="400"><tspan x="825" dy="0">Yes / budget spent</tspan></text><polyline id="retry" data-role="edge" points="690,420 690,490 150,490 150,420" fill="none" stroke="#273442" stroke-width="1.8" marker-end="url(#arrow)"/><text x="430" y="480" font-family="Arial, Helvetica, sans-serif" font-size="15.84" fill="#526373" text-anchor="middle" font-weight="400"><tspan x="430" dy="0">If support is missing and budget remains, reformulate or gather evidence</tspan></text></svg>
+<svg xmlns="http://www.w3.org/2000/svg" width="760" height="568" viewBox="0 0 760 568" xml:space="preserve" role="img" aria-labelledby="title desc" font-family="Arial, Helvetica, sans-serif">
+  <title id="title">Fixed and on-demand retrieval</title>
+  <desc id="desc">Fixed retrieval uses one search. The adaptive controller identifies missing evidence and can search again, ask the user or query a service within the original access scope and budget.</desc>
+  <rect x="0" y="0" width="760" height="568" rx="0" fill="#FFFFFF" stroke="none" stroke-width="1.6"/>
+  <rect x="8" y="7" width="744" height="38" rx="0" fill="#123654" stroke="none" stroke-width="1.6"/>
+  <text x="22" y="33" font-size="20" font-weight="700" fill="#FFFFFF" text-anchor="start">Fixed retrieval</text>
+  <rect x="9" y="62" width="230" height="76" rx="6" fill="#EDF4FA" stroke="#205985" stroke-width="1.6"/>
+  <text x="124.0" y="94.5" font-size="19" font-weight="700" fill="#205985" text-anchor="middle">Question</text>
+  <text x="124.0" y="119.5" font-size="17" font-weight="400" fill="#152D40" text-anchor="middle">Determine scope.</text>
+  <rect x="265" y="62" width="230" height="76" rx="6" fill="#EDF4FA" stroke="#205985" stroke-width="1.6"/>
+  <text x="380.0" y="94.5" font-size="19" font-weight="700" fill="#205985" text-anchor="middle">Retrieve once</text>
+  <text x="380.0" y="119.5" font-size="17" font-weight="400" fill="#152D40" text-anchor="middle">Collect evidence.</text>
+  <rect x="521" y="62" width="230" height="76" rx="6" fill="#E5F4F0" stroke="#006455" stroke-width="1.6"/>
+  <text x="636.0" y="94.5" font-size="19" font-weight="700" fill="#006455" text-anchor="middle">Verify claims</text>
+  <text x="636.0" y="119.5" font-size="17" font-weight="400" fill="#152D40" text-anchor="middle">Answer or abstain.</text>
+  <polyline points="239,100 265,100" stroke="#123654" stroke-width="2.4" fill="none"/>
+  <polygon points="265,100 254,95 254,105" fill="#123654"/>
+  <polyline points="495,100 521,100" stroke="#123654" stroke-width="2.4" fill="none"/>
+  <polygon points="521,100 510,95 510,105" fill="#123654"/>
+  <rect x="8" y="166" width="744" height="38" rx="0" fill="#123654" stroke="none" stroke-width="1.6"/>
+  <text x="22" y="192" font-size="20" font-weight="700" fill="#FFFFFF" text-anchor="start">On-demand retrieval within the same access scope</text>
+  <rect x="9" y="223" width="230" height="87" rx="6" fill="#EDF4FA" stroke="#205985" stroke-width="1.6"/>
+  <text x="124.0" y="261.0" font-size="19" font-weight="700" fill="#205985" text-anchor="middle">Question</text>
+  <text x="124.0" y="286.0" font-size="17" font-weight="400" fill="#152D40" text-anchor="middle">Identify the gap.</text>
+  <rect x="265" y="223" width="230" height="87" rx="6" fill="#EDF4FA" stroke="#205985" stroke-width="1.6"/>
+  <text x="380.0" y="261.0" font-size="19" font-weight="700" fill="#205985" text-anchor="middle">Retrieve</text>
+  <text x="380.0" y="286.0" font-size="17" font-weight="400" fill="#152D40" text-anchor="middle">Collect evidence.</text>
+  <rect x="521" y="223" width="230" height="87" rx="6" fill="#EDF4FA" stroke="#205985" stroke-width="1.6"/>
+  <text x="636.0" y="261.0" font-size="19" font-weight="700" fill="#205985" text-anchor="middle">Check support</text>
+  <text x="636.0" y="286.0" font-size="17" font-weight="400" fill="#152D40" text-anchor="middle">Is the evidence sufficient?</text>
+  <polyline points="239,266 265,266" stroke="#123654" stroke-width="2.4" fill="none"/>
+  <polygon points="265,266 254,261 254,271" fill="#123654"/>
+  <polyline points="495,266 521,266" stroke="#123654" stroke-width="2.4" fill="none"/>
+  <polygon points="521,266 510,261 510,271" fill="#123654"/>
+  <polyline points="636,310 636,375" stroke="#006455" stroke-width="2.4" fill="none"/>
+  <polygon points="636,375 641,364 631,364" fill="#006455"/>
+  <text x="650" y="349" font-size="17" font-weight="700" fill="#006455" text-anchor="start">Yes</text>
+  <rect x="521" y="375" width="230" height="76" rx="6" fill="#E5F4F0" stroke="#006455" stroke-width="1.6"/>
+  <text x="636.0" y="407.5" font-size="19" font-weight="700" fill="#006455" text-anchor="middle">Answer</text>
+  <text x="636.0" y="432.5" font-size="17" font-weight="400" fill="#152D40" text-anchor="middle">Cite the evidence.</text>
+  <polyline points="537,310 537,344 380,344 380,375" stroke="#963317" stroke-width="2.4" fill="none"/>
+  <polygon points="380,375 385,364 375,364" fill="#963317"/>
+  <text x="467" y="337" font-size="17" font-weight="700" fill="#963317" text-anchor="start">No</text>
+  <rect x="265" y="375" width="230" height="76" rx="6" fill="#EDF4FA" stroke="#205985" stroke-width="1.6"/>
+  <text x="380.0" y="407.5" font-size="19" font-weight="700" fill="#205985" text-anchor="middle">Check budget</text>
+  <text x="380.0" y="432.5" font-size="17" font-weight="400" fill="#152D40" text-anchor="middle">Can the gap be closed?</text>
+  <polyline points="265,412 239,412" stroke="#963317" stroke-width="2.4" fill="none" stroke-dasharray="7 5"/>
+  <polygon points="239,412 250,417 250,407" fill="#963317"/>
+  <rect x="9" y="375" width="230" height="76" rx="6" fill="#FCEFE8" stroke="#963317" stroke-width="1.6"/>
+  <text x="124.0" y="407.5" font-size="19" font-weight="700" fill="#963317" text-anchor="middle">No remaining path</text>
+  <text x="124.0" y="432.5" font-size="17" font-weight="400" fill="#152D40" text-anchor="middle">Abstain or hand off.</text>
+  <polyline points="380,451 380,490" stroke="#006455" stroke-width="2.4" fill="none"/>
+  <polygon points="380,490 385,479 375,479" fill="#006455"/>
+  <text x="395" y="477" font-size="17" font-weight="700" fill="#006455" text-anchor="start">Yes</text>
+  <rect x="42" y="490" width="709" height="69" rx="6" fill="#E5F4F0" stroke="#006455" stroke-width="1.6"/>
+  <text x="396.5" y="519.0" font-size="19" font-weight="700" fill="#006455" text-anchor="middle">Gather more evidence</text>
+  <text x="396.5" y="544.0" font-size="17" font-weight="400" fill="#152D40" text-anchor="middle">Reformulate the query, ask the user or consult the relevant business service.</text>
+  <polyline points="42,525 3,525 3,329 124,329 124,310" stroke="#006455" stroke-width="2.4" fill="none"/>
+  <polygon points="124,310 119,321 129,321" fill="#006455"/>
+</svg>

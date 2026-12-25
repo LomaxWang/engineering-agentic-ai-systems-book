@@ -154,7 +154,7 @@ Rate limits, timeouts, and service unavailability are operational failures. The 
 
 A healthy endpoint without image support cannot perform a vision task, no matter how often the caller retries. Use distinct event codes for permanent incompatibility, transient service failure, and inadequate output quality so operators can see why the router acted.
 
-![Capability, privacy, and budget checks identify compatible endpoints. A verified quality shortfall triggers escalation. A service failure triggers failover. Without a compatible route, the task is queued, stopped, or handed off.](../../images/part2/fig_07_01_routing_fallback-EN.png)
+![Capability, privacy, and budget checks identify compatible endpoints. A verified quality shortfall triggers escalation. A service failure triggers failover. Without a compatible route, the task is queued, stopped, or handed off.](../../images/part2/fig_07_01_routing_fallback-EN.svg)
 
 <a id="fig-7-1"></a>
 
@@ -326,7 +326,7 @@ Relative to static routing, escalation spends 75 additional units for ten more s
 
 Applying Eq. (7.1) to Table 7.4 with a requirement to complete all 30 eligible tasks eliminates static routing. A simulated P95 ceiling of 450 ms leaves fixed L as the only feasible policy. Relaxing the ceiling to 470 ms makes escalation after verification the less expensive qualifying option. Both ceilings are illustrative. Simulated times cannot establish a latency commitment for a live service.
 
-![Simulated cost per successful business task on the horizontal axis and success rate on 30 eligible tasks on the vertical axis, comparing fixed L, static contract routing, and escalation after verification.](../../images/part2/fig_07_02_quality_cost_frontier-EN.png)
+![Simulated cost per successful business task on the horizontal axis and success rate on 30 eligible tasks on the vertical axis, comparing fixed L, static contract routing, and escalation after verification.](../../images/part2/fig_07_02_quality_cost_frontier-EN.svg)
 
 <a id="fig-7-2"></a>
 

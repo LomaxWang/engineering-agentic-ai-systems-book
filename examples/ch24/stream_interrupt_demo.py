@@ -283,7 +283,7 @@ def build_40_cases() -> List[InterruptionCase]:
             producer_chunk_ms=8.0,
         ))
 
-    # 3. 7 late tool callback cases (tool response arrives 90-210 ms AFTER user stop)
+    # 3. 7 late tool callback cases (tool response arrives 95-215 ms AFTER user stop)
     for i in range(19, 26):
         t0 = 150.0 + (i - 18) * 20.0
         cases.append(InterruptionCase(

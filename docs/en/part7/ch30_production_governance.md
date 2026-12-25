@@ -74,7 +74,7 @@ The multi-tenant platform shares scheduling capabilities, model gateways, and ob
 | Queue workers | Gateway, queue, and worker identities | Task and event stores | Interservice traffic and external tools | On-call coverage, capacity, cancellation, retries |
 | Multitenant platform | Tenant, platform, and administrator identities | Tenant-specific storage, caches, and indexes | Partitions, egress, and management plane | Platform SRE, security, and data owners |
 
-![Identity, network, data, and operational boundaries across a single instance, queue workers, and a multitenant platform.](../../images/part7/fig_30_01_deployment_tiers-EN.png)
+![Identity, network, data, and operational boundaries across a single instance, queue workers, and a multitenant platform.](../../images/part7/fig_30_01_deployment_tiers-EN.svg)
 
 <a id="fig-30-1"></a>
 
@@ -267,7 +267,7 @@ Roll back to a complete release manifest. Restoring a knowledge index requires h
 
 Kubernetes Deployment provides a rolling update and version rollback mechanism, enabling it to manage workload images. It does not automatically determine whether the prompt and knowledge snapshots match. The application release controller still needs to verify five types of versions. [3](#ref-30-3)
 
-![Code, model, prompt, tool, and knowledge versions undergo evaluation, approval, canary rollout, and monitoring before a coordinated release or full rollback.](../../images/part7/fig_30_02_linked_release-EN.png)
+![Code, model, prompt, tool, and knowledge versions undergo evaluation, approval, canary rollout, and monitoring before a coordinated release or full rollback.](../../images/part7/fig_30_02_linked_release-EN.svg)
 
 <a id="fig-30-2"></a>
 

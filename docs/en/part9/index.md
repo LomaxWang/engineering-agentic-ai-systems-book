@@ -10,7 +10,7 @@ The difference between Parts VIII and IX is sharpest during failure recovery. In
 
 ## From reproducible environments to release acceptance
 
-1. **Environment locking and baseline reproduction (Chapter 36).** Manifests, dependency locks and digests expose changes to recorded inputs. Unrecorded overrides and preexisting databases can still alter outcomes.
+1. **Environment locking and baseline reproduction (Chapter 36):** Manifests, dependency locks, and digests expose changes to recorded inputs. Unrecorded overrides and preexisting databases can still alter outcomes.
 2. **Layered behavioral testing (Chapter 37):** Unit tests, integration tests, and local end-to-end assertions protect business postconditions covering idempotency, authorization, recovery, and cancellation.
 3. **Slice regression and fault injection (Chapter 38):** Golden risk slices, OpenTelemetry GenAI-style trajectory assertions, and nine classes of sandboxed fault injection feed directly into automated quality gates.
 4. **Staging drills and five-element rollback (Chapter 39):** Build, testing, regression, security checks, approvals, positive and negative staging smoke checks, and a rollback procedure covering ingress, code, configuration, permission caches, and data reconciliation are organized into a continuous delivery pipeline.

@@ -24,7 +24,7 @@ from typing import Any, Dict, List
 
 
 # DeepSeek-style multi-channel SSE frame sequence per turn:
-# frames 0..2: reasoning_content; frames 3..24: content; frames 25..28: partial tool_calls JSON
+# frames 0..2: reasoning_content; frames 14..15: partial tool_calls JSON; remaining frames (3..13, 16..31): content
 TOTAL_SSE_FRAMES = 32
 QUEUE_CAPACITY = 16
 HIGH_WATERMARK = 12

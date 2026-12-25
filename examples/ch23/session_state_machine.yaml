@@ -29,6 +29,7 @@ transitions:
   - from: "running"
     to: ["running", "paused", "completed", "cancelled", "failed"]
     allowed_events:
+      - "turn_started"
       - "tool_intent_recorded"
       - "tool_effect_committed"
       - "turn_completed"
@@ -67,5 +68,5 @@ forbidden_transitions:
 invariants:
   - "sequence 在单个 session_id 内严格单调递增（1, 2, 3, ...），无空洞才允许推进权威物化视图。"
   - "命令（Command）表示意图，可被拒绝或去重；事件（Event）表示已持久化事实，追加后不可就地改写。"
-  - "确定性 reducer(snapshot, events[seq > snapshot.sequence]) 必须产生与全量重放字节等价的终态。"
+  - "确定性 reducer(snapshot, events[seq > snapshot.last_sequence]) 必须产生与全量重放核心业务状态等价的终态。"
   - "合法重放绝不重新触发已记录 tool_effect_committed 的外部副作用。"

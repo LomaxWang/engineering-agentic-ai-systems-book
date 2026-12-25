@@ -40,7 +40,7 @@
 | 第19章本地协调消息 | `coordination-local-1` | `revision`、`epoch`、`lease_until`、`candidate_id` | 由 `Board.envelope` 生成，`Board.submit` 接收；模式在 `examples/ch36/fixtures/study/message_schema.json`，不接收第19章概念JSON的字段拼写 |
 | 第36章任务夹具 | `demo-1` | `task_id`、`tenant`、`revision`、`assignment_epoch`、`amount`、`policy_version` | 受信本地输入，不提供真实身份、租约服务或开放工具协议 |
 
-模式文件及其声明字段集中登记在仓库的[接口来源记录](https://github.com/datascale-ai/engineering-agentic-ai-systems-book/blob/main/manuscript_metadata/interfaces.json)。阅读网页链接时注意主分支会更新；重复实验须绑定具体提交。模式检查只能验证声明范围内的结构，身份、权限、时效和业务目标仍需执行逻辑与独立观察。
+表中前六项章节 JSON 模式文件及其声明字段集中登记在仓库的[接口来源记录](https://github.com/datascale-ai/engineering-agentic-ai-systems-book/blob/main/manuscript_metadata/interfaces.json)，而第19章本地协调消息模式 `coordination-local-1` 位于 `examples/ch36/fixtures/study/message_schema.json`（第36章 `demo-1` 则为本地任务夹具约定，不单独登记在接口来源记录中）。阅读网页链接时注意主分支会更新；重复实验须绑定具体提交。模式检查只能验证声明范围内的结构，身份、权限、时效和业务目标仍需执行逻辑与独立观察。
 
 ## C.3 字段映射与禁止合并的身份
 
