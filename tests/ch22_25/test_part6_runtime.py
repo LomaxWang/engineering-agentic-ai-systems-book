@@ -65,6 +65,91 @@ def test_ch22_bounded_runtime_enforces_caps_and_releases_resources(tmp_path):
     assert res["total_reclaims"] >= 1
 
 
+def test_ch22_cancel_during_global_semaphore_wait_releases_tenant_permit():
+    """C22-02: Cancelling Task B while awaiting the global semaphore must release its tenant permit."""
+    async def _run() -> None:
+        adapter = ch22.DeterministicToolAdapter(time_scale=0.001)
+        cfg = ch22.RuntimeConfig(
+            mode="bounded_concurrency",
+            global_max_workers=1,
+            global_queue_capacity=10,
+            tenant_max_in_flight=1,
+            tenant_max_queue_depth=10,
+            control_plane_priority_lane=True,
+            time_scale=0.001,
+        )
+        rt = ch22.AsyncAgentRuntime(cfg, adapter)
+        rt._start_wall = ch22.time.perf_counter()
+        rt._global_sem = asyncio.Semaphore(1)
+        rt._tenant_sems = {
+            "tenant-alpha": asyncio.Semaphore(1),
+            "tenant-beta": asyncio.Semaphore(1),
+        }
+
+        step_a = ch22.StepSpec("work_a", "tool_read", (), 80.0)
+        spec_a = ch22.TaskSpec("T-A", "tenant-alpha", "slow_tool", 0.0, (step_a,))
+        step_b = ch22.StepSpec("work_b", "tool_write", (), 20.0, side_effect=True)
+        spec_b = ch22.TaskSpec("T-B", "tenant-beta", "fast", 0.0, (step_b,))
+        step_c = ch22.StepSpec("work_c", "tool_read", (), 10.0)
+        spec_c = ch22.TaskSpec("T-C", "tenant-beta", "fast", 0.0, (step_c,))
+
+        task_a = asyncio.create_task(rt._run_step(spec_a, step_a, ch22.CancelToken("T-A")))
+        while rt._global_in_flight < 1:
+            await asyncio.sleep(0.002)
+
+        task_b = asyncio.create_task(rt._run_step(spec_b, step_b, ch22.CancelToken("T-B")))
+        while not (rt._tenant_sems["tenant-beta"].locked() and rt._tenant_queued["tenant-beta"] == 1):
+            await asyncio.sleep(0.002)
+
+        # Task B now holds tenant-beta's sole permit and is blocked on _global_sem.acquire().
+        task_b.cancel()
+        try:
+            await task_b
+            assert False, "expected CancelledError for Task B"
+        except asyncio.CancelledError:
+            pass
+
+        # Tenant-beta's permit and queue counters must be released immediately; B must not start work.
+        assert not rt._tenant_sems["tenant-beta"].locked()
+        assert rt._tenant_queued["tenant-beta"] == 0
+        assert rt._global_in_flight == 1
+        assert not any(ev["task_id"] == "T-B" and ev["kind"] == "step_started" for ev in rt.events)
+        assert ("tenant-beta", "T-B:work_b") not in adapter.committed_effects
+
+        await task_a
+
+        # A subsequent tenant-beta task must be able to acquire the released permit and finish.
+        res_c, _ = await asyncio.wait_for(
+            rt._run_step(spec_c, step_c, ch22.CancelToken("T-C")),
+            timeout=1.0,
+        )
+        assert res_c["step_id"] == "work_c"
+        assert rt._global_in_flight == 0
+        assert rt._global_queued == 0
+        assert adapter.active_handles == 0
+        await rt._assert_semaphore_restored(rt._global_sem, 1, "global")
+        await rt._assert_semaphore_restored(rt._tenant_sems["tenant-alpha"], 1, "tenant-alpha")
+        await rt._assert_semaphore_restored(rt._tenant_sems["tenant-beta"], 1, "tenant-beta")
+
+    asyncio.run(_run())
+
+
+def test_ch23_state_machine_yaml_matches_allowed_transitions():
+    """C23-02: Declarative session_state_machine.yaml transitions must match ALLOWED_TRANSITIONS."""
+    fsm = yaml.safe_load((ROOT / "examples/ch23/session_state_machine.yaml").read_text(encoding="utf-8"))
+    yaml_states = {s["name"] for s in fsm["states"]}
+    assert yaml_states == set(ch23.ALLOWED_TRANSITIONS.keys())
+    yaml_terminals = {s["name"] for s in fsm["states"] if s["terminal"]}
+    assert yaml_terminals == ch23.TERMINAL_STATES
+
+    by_from = {t["from"]: t for t in fsm["transitions"]}
+    assert set(by_from.keys()) == set(ch23.ALLOWED_TRANSITIONS.keys())
+    for state, allowed_map in ch23.ALLOWED_TRANSITIONS.items():
+        entry = by_from[state]
+        assert set(entry["allowed_events"]) == set(allowed_map.keys()), f"event mismatch for {state}"
+        assert set(entry["to"]) == set(allowed_map.values()), f"target state mismatch for {state}"
+
+
 def test_ch23_session_fsm_and_20_reconnect_variants(tmp_path):
     fsm = yaml.safe_load((ROOT / "examples/ch23/session_state_machine.yaml").read_text(encoding="utf-8"))
     assert len(fsm["states"]) == 6

@@ -1,5 +1,5 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="1200" height="744" viewBox="0 0 1200 744" role="img" aria-labelledby="title desc">
-<title id="title">Figure 22.1 Runtime components and fault domains</title>
+<title id="title">Figure 22.1 Runtime components and control paths</title>
 <desc id="desc">The control plane, orchestration and scheduling, and execution and storage have different fault boundaries and communication paths.</desc>
 <defs>
   <filter id="card-shadow" x="-6%" y="-6%" width="112%" height="118%">
@@ -15,7 +15,7 @@
 <rect width="1200" height="744" fill="#FFFFFF"/>
 <rect x="36" y="30" width="176" height="20" rx="10" fill="#EFF6FF" stroke="#BFDBFE" stroke-width="1"/>
 <text x="124" y="43.8" text-anchor="middle" font-family="'Consolas', 'DejaVu Sans Mono', monospace" font-size="8.82" font-weight="700" fill="#1E40AF">PART VI · Chapter 22 RUNTIME</text>
-<text x="36" y="76" font-size="18.06" font-weight="700" fill="#0F172A">Fig. 22.1   Runtime components and fault domains</text>
+<text x="36" y="76" font-size="18.06" font-weight="700" fill="#0F172A">Fig. 22.1   Runtime components and control paths</text>
 <text x="36" y="96" font-size="10.5" fill="#64748B">Proposed design. Isolation, state storage, and cancellation paths require implementation. The experiment covers only some mechanisms.</text>
 <line x1="36" y1="106" x2="1164" y2="106" stroke="#E2E8F0" stroke-width="1.2"/>
 <g data-tier="t1">
@@ -38,7 +38,7 @@
 <rect x="36" y="288" width="4.5" height="162" fill="#1E40AF"/>
 <line x1="214" y1="288" x2="214" y2="450" stroke="#BFDBFE" stroke-width="1.1"/>
 </g>
-<rect x="54" y="329.0" width="78" height="19" rx="9.5" fill="#1E40AF"/><text x="93" y="342.0" text-anchor="middle" font-family="'Consolas', 'DejaVu Sans Mono', monospace" font-size="8.568" font-weight="700" fill="#FFFFFF">DOMAIN 02</text><text x="54" y="368.0" font-size="12.18" font-weight="700" fill="#0F172A">Orchestration and scheduling</text>
+<rect x="54" y="329.0" width="78" height="19" rx="9.5" fill="#1E40AF"/><text x="93" y="342.0" text-anchor="middle" font-family="'Consolas', 'DejaVu Sans Mono', monospace" font-size="8.568" font-weight="700" fill="#FFFFFF">DOMAIN 02</text><text x="54" y="368.0" font-size="10.8" font-weight="700" fill="#0F172A">Orchestration and scheduling</text>
 <text x="54" y="387.0" font-size="9.66" fill="#64748B">Bounded work and tenant quotas</text>
 <text x="54" y="405.0" font-size="9.66" fill="#64748B">Leases and takeover protocol</text>
 </g>

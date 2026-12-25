@@ -58,7 +58,7 @@
 <rect x="244.0" y="256.0" width="192.0" height="3.5" fill="#B45309"/>
 <line x1="244.0" y1="288.0" x2="436.0" y2="288.0" stroke="#FDE68A" stroke-width="1"/></g>
 <text data-in="m1" x="256.0" y="276.8" font-size="11.4" font-weight="700" fill="#0F172A">Ingress detect</text>
-<rect x="370.0" y="263.8" width="56.0" height="18" rx="9" fill="#FFFFFF" stroke="#FDE68A" stroke-width="1"/><text data-in="m1" x="398.0" y="276.0" text-anchor="middle" font-family="'Consolas', 'DejaVu Sans Mono', monospace" font-size="8.8" font-weight="700" fill="#B45309">+5–10ms</text>
+<rect x="370.0" y="263.8" width="56.0" height="18" rx="9" fill="#FFFFFF" stroke="#FDE68A" stroke-width="1"/><text data-in="m1" x="398.0" y="276.0" text-anchor="middle" font-family="'Consolas', 'DejaVu Sans Mono', monospace" font-size="8.8" font-weight="700" fill="#B45309">+4–10ms</text>
 <circle cx="260.0" cy="307.2" r="2.2" fill="#B45309" fill-opacity="0.75"/><text data-in="m1" x="269.0" y="311.0" font-size="10.0" fill="#334155">VAD or stop event arrives</text>
 <circle cx="260.0" cy="326.7" r="2.2" fill="#B45309" fill-opacity="0.75"/><text data-in="m1" x="269.0" y="330.5" font-size="10.0" fill="#334155">Gateway enters high-prio path</text>
 </g>
@@ -124,7 +124,7 @@
 <rect x="384.0" y="407.8" width="86.0" height="18" rx="9" fill="#FFFFFF" stroke="#99F6E4" stroke-width="1"/><text data-in="phys" x="427.0" y="420.0" text-anchor="middle" font-family="'Consolas', 'DejaVu Sans Mono', monospace" font-size="8.8" font-weight="700" fill="#0F766E">DMA ≤ 1 frame</text>
 <circle cx="52.0" cy="463.3" r="2.2" fill="#0F766E" fill-opacity="0.75"/><text data-in="phys" x="61.0" y="467.0" font-size="10.5" fill="#334155">One audio frame already in hardware DMA cannot be recalled</text>
 <circle cx="52.0" cy="487.3" r="2.2" fill="#0F766E" fill-opacity="0.75"/><text data-in="phys" x="61.0" y="491.0" font-size="10.5" fill="#334155">UI-only stop cannot flush queues; P95 latency spikes to 850 ms</text>
-<circle cx="52.0" cy="511.3" r="2.2" fill="#0F766E" fill-opacity="0.75"/><text data-in="phys" x="61.0" y="515.0" font-size="10.5" fill="#334155">Full pipeline flushes Q1/Q2; 40/40 cases stop within 21 ms</text>
+<circle cx="52.0" cy="511.3" r="2.2" fill="#0F766E" fill-opacity="0.75"/><text data-in="phys" x="61.0" y="515.0" font-size="10.5" fill="#334155">Full pipeline flushes Q1/Q2; 40/40 sim cases stop within 21 ms</text>
 </g>
 <g data-card-group="late">
 <clipPath id="clip-late"><rect x="504.0" y="398.0" width="660.0" height="148.0" rx="9"/></clipPath>
@@ -134,10 +134,10 @@
 <rect x="504.0" y="398.0" width="660.0" height="3.5" fill="#BE123C"/>
 <line x1="504.0" y1="434.0" x2="1164.0" y2="434.0" stroke="#FECDD3" stroke-width="1"/></g>
 <g transform="translate(517.0,409.0)"><path d="M8 1.5 L13.5 3.8 V8.2 C13.5 11.4 11.1 13.7 8 14.8 C4.9 13.7 2.5 11.4 2.5 8.2 V3.8 Z" stroke="#BE123C" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" fill="none"/><path d="M5.7 8.1 L7.3 9.7 L10.6 6.4" stroke="#BE123C" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" fill="none"/></g>
-<text data-in="late" x="539.0" y="421.0" font-size="12.2" font-weight="700" fill="#0F172A">Late tool callback isolation zone (t &gt; t4 epoch fence)</text>
+<text data-in="late" x="539.0" y="421.0" font-size="12.2" font-weight="700" fill="#0F172A">Late tool callback isolation zone (t &gt; t4 generation fence)</text>
 <rect x="1070.0" y="407.8" width="84.0" height="18" rx="9" fill="#FFFFFF" stroke="#FECDD3" stroke-width="1"/><text data-in="late" x="1112.0" y="420.0" text-anchor="middle" font-family="'Consolas', 'DejaVu Sans Mono', monospace" font-size="8.8" font-weight="700" fill="#BE123C">gen_id fence</text>
 <circle cx="520.0" cy="463.3" r="2.2" fill="#BE123C" fill-opacity="0.75"/><text data-in="late" x="529.0" y="467.0" font-size="10.5" fill="#334155">Stale async tool reply arrives with generation_id = 2 while session is at generation_id = 3</text>
-<circle cx="520.0" cy="487.3" r="2.2" fill="#BE123C" fill-opacity="0.75"/><text data-in="late" x="529.0" y="491.0" font-size="10.5" fill="#334155">Epoch fencing blocks it at entry: never merged into the new turn; logged for audit only</text>
+<circle cx="520.0" cy="487.3" r="2.2" fill="#BE123C" fill-opacity="0.75"/><text data-in="late" x="529.0" y="491.0" font-size="10.5" fill="#334155">Generation fencing blocks it at entry: never merged into the new turn; logged for audit only</text>
 <circle cx="520.0" cy="511.3" r="2.2" fill="#BE123C" fill-opacity="0.75"/><text data-in="late" x="529.0" y="515.0" font-size="10.5" fill="#334155">If already committed externally, mark as committed for independent Chapters 12 and 13 reconciliation</text>
 </g>
 </g></svg>

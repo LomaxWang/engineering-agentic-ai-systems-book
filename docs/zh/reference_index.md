@@ -498,21 +498,21 @@
 
 [返回本章](part6/ch23_sessions_events_state.md)。
 
-**[1](part6/ch23_sessions_events_state.md#ref-23-1)** Fowler M. *Event Sourcing*. martinfowler.com, Dec 2005: [https://martinfowler.com/eaaDev/EventSourcing.html](https://martinfowler.com/eaaDev/EventSourcing.html)（核验：2026-11-27）。事件溯源、状态重放与快照重建的基础理论来源。
+**[1](part6/ch23_sessions_events_state.md#ref-23-1)** Fowler M (2005) Event Sourcing. martinfowler.com, Dec 2005. [技术文章](https://martinfowler.com/eaaDev/EventSourcing.html)（核验：2026-11-27）。事件溯源、状态重放与快照重建的基础理论来源。
 
-**[2](part6/ch23_sessions_events_state.md#ref-23-2)** Temporal Technologies. *Deterministic Constraints and Event History Replay*. Temporal Documentation: [https://docs.temporal.io/workflow-definition](https://docs.temporal.io/workflow-definition)（核验：2026-11-27）。确定性重放约束与将非确定性副作用隔离在 Activity 中的工业实践。
+**[2](part6/ch23_sessions_events_state.md#ref-23-2)** Temporal Technologies (n.d.) Deterministic Constraints and Event History Replay. Temporal Documentation. [官方文档](https://docs.temporal.io/workflow-definition)（核验：2026-11-27）。确定性重放约束与将非确定性副作用隔离在 Activity 中的工业实践。
 
-**[3](part6/ch23_sessions_events_state.md#ref-23-3)** LangChain (n.d.) [Persistence](https://docs.langchain.com/oss/python/langgraph/persistence). LangGraph documentation.
+**[3](part6/ch23_sessions_events_state.md#ref-23-3)** LangChain (n.d.) Persistence. LangGraph documentation. [官方文档](https://docs.langchain.com/oss/python/langgraph/persistence)。
 
-**[4](part6/ch23_sessions_events_state.md#ref-23-4)** Anthropic. *Effective harnesses for long-running agents*. Anthropic Engineering Blog, Nov 2025: [https://www.anthropic.com/engineering/effective-harnesses-for-long-running-agents](https://www.anthropic.com/engineering/effective-harnesses-for-long-running-agents)（核验：2026-11-27）。介绍跨会话进度记录和功能清单。
+**[4](part6/ch23_sessions_events_state.md#ref-23-4)** Anthropic (2025) Effective Harnesses for Long-Running Agents. Anthropic Engineering Blog, Nov 2025. [技术文章](https://www.anthropic.com/engineering/effective-harnesses-for-long-running-agents)（核验：2026-11-27）。介绍跨会话进度记录和功能清单。
 
-**[5](part6/ch23_sessions_events_state.md#ref-23-5)** DeepSeek-AI (2026) [DeepSeek Harness: Everything is a Plugin](https://github.com/deepseek-ai/deepseek-harness). GitHub.
+**[5](part6/ch23_sessions_events_state.md#ref-23-5)** DeepSeek-AI (2026) DeepSeek Harness: Everything is a Plugin. GitHub. [项目仓库](https://github.com/deepseek-ai/deepseek-harness)。
 
-**[6](part6/ch23_sessions_events_state.md#ref-23-6)** Cloud Native Computing Foundation (2022) [CloudEvents Specification v1.0.2](https://github.com/cloudevents/spec/blob/v1.0.2/cloudevents/spec.md). Required Attributes, id and source.
+**[6](part6/ch23_sessions_events_state.md#ref-23-6)** Cloud Native Computing Foundation (2022) CloudEvents Specification v1.0.2, Required Attributes (id and source). [规范文档](https://github.com/cloudevents/spec/blob/v1.0.2/cloudevents/spec.md)。
 
-**[7](part6/ch23_sessions_events_state.md#ref-23-7)** JSON Schema (2022) [JSON Schema Validation: A Vocabulary for Structural Validation of JSON](https://json-schema.org/draft/2020-12/json-schema-validation). Draft 2020-12, §6.
+**[7](part6/ch23_sessions_events_state.md#ref-23-7)** JSON Schema (2022) JSON Schema Validation: A Vocabulary for Structural Validation of JSON, Draft 2020-12, §6. [规范文档](https://json-schema.org/draft/2020-12/json-schema-validation)。
 
-**[8](part6/ch23_sessions_events_state.md#ref-23-8)** Microsoft (n.d.) [Event Sourcing Pattern](https://learn.microsoft.com/en-us/azure/architecture/patterns/event-sourcing). Azure Architecture Center, Issues and considerations.
+**[8](part6/ch23_sessions_events_state.md#ref-23-8)** Microsoft (n.d.) Event Sourcing Pattern. Azure Architecture Center, Issues and considerations. [官方文档](https://learn.microsoft.com/en-us/azure/architecture/patterns/event-sourcing)。
 
 ## 第24章 流式流水线、流量控制与用户打断
 

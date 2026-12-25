@@ -2,23 +2,23 @@
 
 ## Abstract
 
-Durable sessions preserve business facts across disconnects, approval delays and restarts. This chapter compares current state, event history and snapshots, then examines a six-state lifecycle, command deduplication, deterministic reduction and schema evolution. Three sessions and twenty failure variants test replay, gap handling and duplicate writes and delimit what a single log can establish about external consistency.
+Durable sessions preserve business facts across disconnects, approval delays, and restarts. This chapter compares current state, event history, and snapshots, then examines a six-state lifecycle, command deduplication, deterministic reduction, and schema evolution. Three sessions and twenty failure variants test replay, gap handling, and duplicate writes and delimit what a single log can establish about external consistency.
 
 ## Keywords
 
 Session lifecycle · Event sourcing · Explicit state machine · Deterministic reducer · Snapshots and incremental replay · Reconnection reconciliation · Command idempotency · Schema evolution
 
-[external action and idempotency semantics in Chapter 12](../part3/ch12_action_execution.md), [business state and working memory in Chapter 14](../part4/ch14_state_working_memory_context.md), and [the execution runtime in Chapter 22](ch22_orchestration_runtime.md) jointly constrain session recovery. [Chapter 24](ch24_streaming_interrupts.md) examines streaming and interruption within a turn.
+[External action and idempotency semantics in Chapter 12](../part3/ch12_action_execution.md), [business state and working memory in Chapter 14](../part4/ch14_state_working_memory_context.md), and [the execution runtime in Chapter 22](ch22_orchestration_runtime.md) jointly constrain session recovery. [Chapter 24](ch24_streaming_interrupts.md) examines streaming and interruption within a turn.
 
 ## 23.1 Session histories and state representations
 
 ### 23.1.1 Information sufficient for the next decision
 
-Session state compresses interaction history. Consider two histories mapped to the same state. If the same subsequent command permits different actions or requires different business outcomes, the representation has discarded a distinction the decision needs. Sufficiency depends on the questions the service must answer. A display, an authorization decision and an audit often require different levels of historical detail.
+Session state compresses interaction history. Consider two histories mapped to the same state. If the same subsequent command permits different actions or requires different business outcomes, the representation has discarded a distinction the decision needs. Sufficiency depends on the questions the service must answer. A display, an authorization decision, and an audit often require different levels of historical detail.
 
 Two applications may both display “approved” even though the payee on one changed after approval. Approval status alone cannot determine whether payment may proceed. Binding approval to the application revision and comparing it with the current revision at execution restores that distinction. Explaining who made the change and why still requires a change record.
 
-### 23.1.2 Current values, event sourcing and snapshots
+### 23.1.2 Current values, event sourcing, and snapshots
 
 Overwriting a value suits queries concerned only with the latest state. Conditional updates can reject writes based on obsolete revisions. Event sourcing makes accepted changes authoritative and derives current values from ordered history. The same history can supply a work queue and an audit view whose projections advance at different rates. A read that includes its processed position allows the caller to determine whether a recently acknowledged change is visible.
 
@@ -74,7 +74,7 @@ Relying on an `is_done` boolean flag or the final natural-language message to in
 
 An explicit state machine does more than document nominal workflows; it enforces hard guards that block illegal transitions. Figure 23.1 uses solid arrows for valid event-driven transitions and red dashed arrows for four classes of forbidden transitions that the reducer must reject by raising an exception: first, jumping directly from `created` to `completed` without an execution turn and independent verification; second, reopening any state in the terminal domain (`completed`, `cancelled`, `failed`) back to `running`—any subsequent user need must start a new session that explicitly references the parent session identifier; third, flipping `cancelled` into `completed` upon receiving a late tool-success report—late facts may only be recorded on an independent audit or compensation trail; fourth, silently overwriting `failed` with `completed`.
 
-![Explicit session state machine with solid arrows for valid event-driven transitions and red dashed arrows for forbidden transitions blocked by the reducer](../../images/ch23/fig-23-01-session-fsm-en.svg)
+![State-transition diagram of six session states arranged from left to right: created (initial) advances via turn_started to running (active), which exchanges approval_requested and approval_granted transitions with paused (checkpoint) below. On the right, a dashed box encloses the Closed terminal domain containing completed, cancelled, and failed, entered by solid arrows from running and from paused (for timeout, denial, or cancellation). Three crimson dashed arrows marked with X highlight forbidden transitions: skipping from created directly to completed, reopening any terminal state to running, and flipping from cancelled to completed, above a bottom Core invariant bar.](../../images/ch23/fig-23-01-session-fsm-en.svg)
 
 <a id="fig-23-1"></a>
 
@@ -100,7 +100,7 @@ The complete event envelope specifies 9 required fields (`schema_version`, `sess
 | `sequence` | Positive integer, incrementing from 1 | Authoritative event store | Strict contiguous total order within a session; governs reduction and backfill watermarks | Never assigned by client clocks or concurrent worker threads |
 | `schema_version` | `event-v1` or `event-v2` | Event producer | Explicitly declares event payload version for routing to the read-time upcaster | Unknown major versions must never be silently ignored or filled with guessed values |
 | `command_id` | Nullable string | Client or trigger source | Identifies the command triggering this event to support server-side receipt deduplication | Commands represent pending intent and cannot substitute for durable `event_id` |
-| `occurred_at_ms` | Non-negative integer (ms) | Authoritative server clock | Audit timeline, approval timeouts, and phase-duration observation | Never used as the sole ordering criterion for distributed state |
+| `occurred_at_ms` | Nonnegative integer (ms) | Authoritative server clock | Audit timeline, approval timeouts, and phase-duration observation | Never used as the sole ordering criterion for distributed state |
 | `causation_id` / `correlation_id` | Nullable string | Authoritative server | Links the direct antecedent event and end-to-end trace context | For diagnostics and audit correlation only; never constitutes tool-execution authorization |
 
 For event types, the protocol fixes an enumeration of 12 lifecycle facts: `session_created`, `turn_started`, `tool_intent_recorded`, `tool_effect_committed`, `approval_requested`, `approval_granted`, `session_paused`, `session_resumed`, `turn_completed`, `session_completed`, `session_cancelled`, and `session_failed`. Write operations are deliberately split into two separate events—recording intent and confirming commit: the first persists `operation_id` and the payload digest before invoking the remote tool, and the second records the outcome after receiving external evidence (such as `ticket_id`). This split enables crash recovery to distinguish uncommitted in-flight intent from confirmed external facts.
@@ -317,21 +317,21 @@ The engineering boundaries left outside this minimal implementation must also be
 
 Real network channels naturally experience retransmissions, dropped-packet gaps, and out-of-order arrivals. If a client updates its display immediately upon receiving an event that skips earlier sequence numbers, it can miss intermediate approval or commit facts and raise spurious state-machine exceptions because prior transitions have not been applied. If a reconnecting client overwrites a higher-watermark in-memory view with a stale local or remote snapshot, the interface regresses in time and can induce the user to submit again.
 
-A reliable client reconciler enforces server authority and maintains a pair $(S, B)$, where $S$ is the local materialized state up to contiguous sequence number $S.\mathrm{seq}$ and $B$ is an out-of-order staging buffer indexed by `sequence`. Upon receiving an event $e$, the reconciler applies the following rule:
+A reliable client reconciler enforces server authority and maintains a pair $(S, B)$, where $S$ is the local materialized state up to contiguous sequence number $S.\mathrm{seq}$ and $B$ is an out-of-order staging buffer indexed by `sequence`. Writing $k(e) = (e.\mathrm{producer}, e.\mathrm{id})$ for the producer-scoped event deduplication key, the reconciler applies the following mutually exclusive rule upon receiving an event $e$:
 
 $$
 \mathrm{Action}(e, S, B) =
 \begin{cases}
-\mathrm{IgnoreDup}, & e.\mathrm{seq} \le S.\mathrm{seq} \;\lor\; e.\mathrm{id} \in S.\mathrm{seen}, \\
-\mathrm{ApplyAndDrain}\bigl(\delta(S, \upsilon(e)),\, B\bigr), & e.\mathrm{seq} = S.\mathrm{seq} + 1, \\
-\mathrm{Buffer}(B \cup \{e\}) \;\land\; \mathrm{Backfill}(S.\mathrm{seq}), & e.\mathrm{seq} > S.\mathrm{seq} + 1.
+\mathrm{IgnoreDup}, & e.\mathrm{seq} \le S.\mathrm{seq} \;\lor\; k(e) \in S.\mathrm{seen}, \\
+\mathrm{ApplyAndDrain}\bigl(\delta(S, \upsilon(e)),\, B\bigr), & k(e) \notin S.\mathrm{seen} \;\land\; e.\mathrm{seq} = S.\mathrm{seq} + 1, \\
+\mathrm{Buffer}(B \cup \{e\}) \;\land\; \mathrm{Backfill}(S.\mathrm{seq}), & k(e) \notin S.\mathrm{seen} \;\land\; e.\mathrm{seq} > S.\mathrm{seq} + 1.
 \end{cases}
 \tag{23.3}
 $$
 
 Here $\mathrm{ApplyAndDrain}$ applies $e$ and then repeatedly checks whether $S.\mathrm{seq}+1$ is already waiting in buffer $B$, popping and reducing consecutive entries until the next boundary is reached; $\mathrm{Backfill}(S.\mathrm{seq})$ requests the missing range strictly greater than $S.\mathrm{seq}$ from the authoritative server. Snapshot loading enforces a monotonic watermark guard: a candidate snapshot may replace the local view only when $S_{\mathrm{snap}}.\mathrm{seq} \ge S.\mathrm{seq}$, and replacement immediately issues $\mathrm{Backfill}(S_{\mathrm{snap}}.\mathrm{seq})$ to catch up on trailing increments. Figure 23.2 shows the complete sequence coordinating disconnect resends, idempotent deduplication, stale-snapshot loading, and gap backfill.
 
-![Reconnection reconciliation timeline showing disconnect resend deduplication, stale snapshot load, authoritative gap backfill, and deterministic convergence](../../images/ch23/fig-23-02-snapshot-replay-reconnect-en.svg)
+![Three-column sequence diagram connecting Client (Reconciler), Authoritative session server (WAL and idempotency ledger), and External ticket service across three horizontal phases. Phase 1 shows Command(command_id=cmd-3, op=op-1) creating ticket TK-1001 and persisting committed sequence 4 before a network disconnect drops the receipt. Phase 2 shows the client retrying the same command and hitting the server ledger to return the original receipt without re-calling the external service. Phase 3 shows loading a stale snapshot (seq=3) and backfilling events 4 through 6 with automatic v1-to-v2 upcasting into two bottom summary cards confirming deterministic core-state recovery and zero duplicate external calls after receipt persistence.](../../images/ch23/fig-23-02-snapshot-replay-reconnect-en.svg)
 
 <a id="fig-23-2"></a>
 
@@ -498,9 +498,9 @@ Replay checks should vary both snapshot cuts and delivery batches. Recovery from
 
 ## Chapter summary
 
-State reliability in long-running interactive agents comes from strict separation of responsibilities: constraining lifecycle boundaries through an explicit state machine with irreversible terminal-state guards, treating an append-only event log with server-assigned monotonic sequence numbers as the single source of truth, and keeping pending commands, recorded events, materialized views, and derived snapshots cleanly separated. With a deterministic reducer free of external I/O, same-key, different-payload command idempotency checks, and a read-time schema upcaster, this chapter's implementation preserves final-state consistency across all covered variants with zero duplicate ticket entries in the in-process ledger. In production systems, guarantees over external side effects still depend on external interface idempotency, durable transaction boundaries, and outcome-reconciliation workflows.
+State reliability in long-running interactive agents comes from strict separation of responsibilities: constraining lifecycle boundaries through an explicit state machine with irreversible terminal-state guards, treating an append-only event log with server-assigned monotonic sequence numbers as the single source of truth, and keeping pending commands, recorded events, materialized views, and derived snapshots cleanly separated. Combining a deterministic reducer free of external I/O, `command_id` deduplication, and a read-time schema upcaster, the 20-variant replay harness preserves final-state consistency across all covered variants with zero duplicate ticket entries in the in-process ledger, while Listing 23.1 further illustrates same-key, different-payload digest conflict detection. In production systems, guarantees over external side effects still depend on external interface idempotency, durable transaction boundaries, and outcome-reconciliation workflows.
 
-A watermark identifies the contiguous prefix the client has processed. If event 12 is permanently missing, receipt of events 13 through 100 leaves the watermark at 11. To catch up to a given prefix, the client needs access to the authoritative service, finite repair of each gap through redelivery or a consistent snapshot, and the same replay semantics as the server. The 20 variants in Section 23.5 exercise this process against a single authoritative log. With continuing appends, processing capacity also determines how far the client falls behind.
+A watermark identifies the contiguous prefix the client has processed. If event 12 is permanently missing, receipt of events 13 through 100 leaves the watermark at 11. To catch up to a given prefix, the client needs access to the authoritative service, repair of each gap within finite time through redelivery or a consistent snapshot, and the same replay semantics as the server. The 20 variants in Sect. 23.5 exercise this process against a single authoritative log. With continuing appends, processing capacity also determines how far the client falls behind.
 
 Recovery must preserve confirmed events, yet presentation may have to discard late output. [Chapter 24](ch24_streaming_interrupts.md) examines how an interruption separates these obligations.
 
@@ -516,7 +516,7 @@ Recovery must preserve confirmed events, yet presentation may have to discard la
 
 <a id="ref-23-3"></a>
 
-[3] LangChain (n.d.) [Persistence](https://docs.langchain.com/oss/python/langgraph/persistence). LangGraph documentation.
+[3] LangChain (n.d.) Persistence. LangGraph documentation. [Official documentation](https://docs.langchain.com/oss/python/langgraph/persistence).
 
 <a id="ref-23-4"></a>
 
@@ -524,16 +524,16 @@ Recovery must preserve confirmed events, yet presentation may have to discard la
 
 <a id="ref-23-5"></a>
 
-[5] DeepSeek-AI (2026) [DeepSeek Harness: Everything is a Plugin](https://github.com/deepseek-ai/deepseek-harness). GitHub.
+[5] DeepSeek-AI (2026) DeepSeek Harness: Everything is a Plugin. GitHub. [Project repository](https://github.com/deepseek-ai/deepseek-harness).
 
 <a id="ref-23-6"></a>
 
-[6] Cloud Native Computing Foundation (2022) [CloudEvents Specification v1.0.2](https://github.com/cloudevents/spec/blob/v1.0.2/cloudevents/spec.md). Required Attributes, id and source.
+[6] Cloud Native Computing Foundation (2022) CloudEvents Specification v1.0.2, Required Attributes (id and source). [Specification](https://github.com/cloudevents/spec/blob/v1.0.2/cloudevents/spec.md).
 
 <a id="ref-23-7"></a>
 
-[7] JSON Schema (2022) [JSON Schema Validation: A Vocabulary for Structural Validation of JSON](https://json-schema.org/draft/2020-12/json-schema-validation). Draft 2020-12, §6.
+[7] JSON Schema (2022) JSON Schema Validation: A Vocabulary for Structural Validation of JSON, Draft 2020-12, §6. [Specification](https://json-schema.org/draft/2020-12/json-schema-validation).
 
 <a id="ref-23-8"></a>
 
-[8] Microsoft (n.d.) [Event Sourcing Pattern](https://learn.microsoft.com/en-us/azure/architecture/patterns/event-sourcing). Azure Architecture Center, Issues and considerations.
+[8] Microsoft (n.d.) Event Sourcing Pattern. Azure Architecture Center, Issues and considerations. [Official documentation](https://learn.microsoft.com/en-us/azure/architecture/patterns/event-sourcing).

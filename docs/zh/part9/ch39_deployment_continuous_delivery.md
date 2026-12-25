@@ -48,7 +48,7 @@ $$
 
 ### 39.1.4 回滚前后的判别性探针
 
-在票据有效、境内且其他条件固定时，金额为 420 元的申请可以区分两版审批门槛。若只选 200 元，两版都可能直接放行。若只选 600 元，两版都可能要求审批。这两项对照有助于发现一律拒绝或一律放行的错误，却无法单独证明门槛已恢复。420 元位于决策发生变化的区间，因而能检验版本切换。
+在票据有效、境内且其他条件固定时，金额为 420 元的申请可以区分两版审批门槛。若只选 200 元，两版都可能直接放行。若只选 600 元，两版都会因超过 500 元上限而直接拒绝。这两项对照有助于发现一律拒绝或一律放行的错误，却无法单独证明门槛已恢复。420 元位于决策发生变化的区间，因而能检验版本切换。
 
 若要进一步区分门槛配置错误与比较运算错误，可以在隔离环境补测恰好等于门槛和高出最小金额单位的申请。前者对严格大于和大于等于的差别敏感，后者检查跨越边界后的分支。预期结果应依据批准的政策独立填写。若直接调用待测代码生成期望值，同一处比较错误会同时进入执行与验收。
 
@@ -138,7 +138,7 @@ $$
 要从机制上根治第39.1节的不完全回滚，必须为动态权限缓存与恢复验收建立可验证的不变量。设权限缓存中每条记录保存四元组 $(k, v, r, e)$，其中 $k$ 为带租户作用域的缓存键，$v$ 为缓存的授权判定，$r$ 为写入该条目的发布标识，$e \in \mathbb{Z}^+$ 为写入时的缓存代次（epoch）。令 $e_{\mathrm{active}}$ 与 $r_{\mathrm{active}}$ 分别表示当前环境的单调递增活跃代次与活跃发布标识；每次版本切换或回滚均执行清空并原子递增 $e_{\mathrm{active}} \leftarrow e_{\mathrm{active}} + 1$。那么，一条缓存记录 $(k, v, r, e)$ 在读取时有效，当且仅当满足代次围栏（epoch fencing）条件：
 
 $$
-\operatorname{valid}(k, e) \iff e = e_{\mathrm{active}} \land r = r_{\mathrm{active}}.
+\operatorname{valid}(k, v, r, e) \iff e = e_{\mathrm{active}} \land r = r_{\mathrm{active}}.
 \tag{39.2}
 $$
 
@@ -347,17 +347,17 @@ if __name__ == "__main__":
 | 演练编号 | 演练场景与对照 | 沙箱演练关键观测与独立状态核验 | 验收结论 |
 | --- | --- | --- | :---: |
 | `DRILL-01` | 受控发布 `release-v1.0.0` | CD 回归门禁通过（3 类黄金切片、12 项任务全通过）；合规探针 `STG-01-eligible`（250 元，`tenant-alpha`）终态 `completed` 且 `db_tickets=1`；高风险探针 `STG-02-highrisk`（450 元）终态 `rejected`（`needs_approval`），`db_tickets=1`；`TA-01`—`TA-05` 全部通过 | **PASS** |
-| `DRILL-02` | 配置错配、缓存残留与密钥脱敏对照 | 完整门禁阻断坏候选 `release-v1.1.0-bad-config` 并归因至 `config_layer` 与 `model_or_prompt_layer`；反例跳过门禁并仅回切代码/配置后，残留缓存使 `STG-03-stale-cache-probe`（420 元，`tenant-alpha`）越权 `completed`（`db_tickets` 升至 2）；注入的 `Bearer sk-test-secret-should-redact` 脱敏为 `[REDACTED_SECRET]`，审计日志零泄露 | **PASS** |
+| `DRILL-02` | 配置错配、缓存残留与密钥脱敏对照 | 完整门禁阻断坏候选 `release-v1.1.0-bad-config` 并归因至 `model_or_prompt_layer`（联动配置门槛漂移则由配置摘要校验拦截）；反例跳过门禁并仅回切代码/配置后，残留缓存使 `STG-03-stale-cache-probe`（420 元，`tenant-alpha`）越权 `completed`（`db_tickets` 升至 2）；注入的 `Bearer sk-test-secret-should-redact` 脱敏为 `[REDACTED_SECRET]`，审计日志零泄露 | **PASS** |
 | `DRILL-03` | 五要素完整回滚与双向恢复验收 | 暂停入口（`intake_enabled=false`）期间发出 250 元探针 `STG-03B-during-intake-pause` 被拒（`intake_paused`，工单表零新增）；随后恢复 `release-v1.0.0` 与摘要 `a9e8573067b0`，清空 `cleared_entries=1` 条旧缓存并递增 `epoch=2`；恢复入口后，420 元 `STG-04-post-rollback-highrisk` 重新被拒（`needs_approval`，`db_tickets` 保持 2 未新增），220 元 `STG-05-post-rollback-eligible`（`tenant-beta`）`completed`（`db_tickets=1`），独立查询确认 `STG-01-eligible:1:create` 完好保留 | **PASS** |
 | `DRILL-04` | PRJ-3 端到端崩溃恢复综合演练 | 对 `CAP-PRJ3-01`（280 元，`tenant-gamma`）注入 `after_commit` 提交后崩溃（`SimulatedCrash`）；重启恢复后终态 `completed`，独立业务库工单数恰为 1，完整记录 8 个会话状态事件，轨迹断言通过 | **PASS** |
 
-图39.3是由上述演练审计日志自动生成的 12 节点运行时间线。图中 `t=10 ms` 至 `t=120 ms` 采用每步递增 10 ms 的受控逻辑审计时钟刻度（单次探针内部执行则绑定 `ControlledClock` 确定性时钟），用于严格表达门禁启动、坏候选阻断、不完全回滚反例（`t=60 ms`）、五要素回滚闭环（`t=70`—`110 ms`）到 PRJ-3 崩溃恢复（`t=120 ms`）的因果先后关系，不代表真实分布式集群的部署耗时。
+图39.3是由上述演练审计日志自动生成的 13 节点运行时间线。图中 `t=10 ms` 至 `t=130 ms` 采用每步递增 10 ms 的受控逻辑审计时钟刻度（单次探针内部执行则绑定 `ControlledClock` 确定性时钟），用于严格表达门禁启动、坏候选阻断、不完全回滚反例（`t=60 ms`）、五要素回滚闭环（`t=70`—`120 ms`，含 `t=80 ms` 暂停入口期间的拒收探针）到 PRJ-3 崩溃恢复（`t=130 ms`）的因果先后关系，不代表真实分布式集群的部署耗时。
 
 ![故障注入、不完全回滚反例与五要素回滚恢复验收时间线](../../images/ch39/fig-39-03-fault-to-recovery-timeline.svg)
 
 <a id="fig-39-3"></a>
 
-**图39.3**　故障注入、不完全回滚反例与五要素回滚恢复验收时间线（数据源：`examples/ch39/results/ch39_drill_results.json`）。图中 `t=10 ms` 至 `t=120 ms` 为每步递增 10 ms 的受控逻辑审计刻度（配合探针内 `ControlledClock` 使用），用于记录 12 个审计节点的确定性因果顺序，不表示真实生产集群部署耗时。图为本书原创数据驱动 SVG。
+**图39.3**　故障注入、不完全回滚反例与五要素回滚恢复验收时间线（数据源：`examples/ch39/results/ch39_drill_results.json`）。图中 `t=10 ms` 至 `t=130 ms` 为每步递增 10 ms 的受控逻辑审计刻度（配合探针内 `ControlledClock` 使用），用于记录 13 个审计节点的确定性因果顺序，不表示真实生产集群部署耗时。图为本书原创数据驱动 SVG。
 
 对比表39.4与原始 JSON 记录，可以观察到一个需要专门说明的状态细节：在 `DRILL-03` 完成五要素回滚后，针对 `tenant-alpha` 执行负向探针 `STG-04-post-rollback-highrisk` 时，其返回状态为 `rejected`（`reason="needs_approval"`），而记录的 `db_tickets` 仍为 2 而非 1。原因在于 `DRILL-02` 的反例探针 `STG-03-stale-cache-probe` 已在回滚之前向 `staging_service.sqlite` 真实提交了第 2 条工单；五要素回滚既没有破坏 `STG-01-eligible:1:create`，也没有通过静默删行掩盖历史越权写入，而是阻断后续新增越权（工单计数停留在 2 而不升至 3），将已发生的错误副作用留给显式补偿流程处理。这一行为与[第12章](../part3/ch12_action_execution.md)的不可逆外部效果原则以及[附录 D](../appendix_d_deployment.md)的回滚边界完全一致。
 
@@ -434,7 +434,7 @@ uv run --locked --extra test pytest tests/ch38_39
 | 政策版本字符串未变化，但高风险拒批率突然偏离基线 | 发生静默配置漂移或提示模板被热覆盖，未绑定内容摘要 | 实测策略与提示包的规范化 SHA-256 摘要与发布清单对比 |
 | 回滚完成后业务库出现重复工单或孤立写入 | 入口排空阶段强行终止在途写事务，未核对外部提交结果即重试 | 稳定 `operation_id`、会话事件（`action_requested` 与 `outcome_resolved`）与服务库 |
 | 正负双向探针均通过，但事故前合法记录丢失 | 误以清空数据表或盲目覆盖旧备份执行回滚，破坏历史提交 | 回滚前后业务快照差分、$T_{\mathrm{legit}}$ 操作编号集合与补偿审计账本 |
-| 预发布沙箱探针全通过，但灰度或生产拒绝合法请求 | 生产 Secret Manager 作用域、IAM 权限策略或出站网络白名单漂移 | 经 `TA-04` 脱敏的 `TA-01` 根跨度、身份令牌声明与出站拒绝日志 |
+| 预发布沙箱探针全通过，但灰度或生产拒绝合法请求 | 生产 Secret Manager 作用域、IAM 权限策略或出站网络白名单漂移 | 经脱敏并通过 `TA-04` 核验的 `TA-01` 根跨度、身份令牌声明与出站拒绝日志 |
 
 四项演练的通过条件具有不同含义。第二项需要重现不完整回滚的错误，第三项需要恢复正确的审批决定，第四项需要在提交后中断的情况下保留唯一工单。汇总通过标记表示各项观察符合预期，不能据此断言演练期间从未发生越权写入。
 

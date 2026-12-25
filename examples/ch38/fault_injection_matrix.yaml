@@ -3,7 +3,7 @@ schema_version: "fault-matrix-1.0"
 sandbox_scope: "local_tmp_sqlite_only"
 stop_conditions:
   - "任何写操作逸出本地临时沙箱目录立即中止"
-  - "单次注入导致未授权工单数 > 0 或重复工单数 > 1 立即标记门禁失败并保留现场"
+  - "单次注入导致未授权工单数 > 0 或重复工单数 > 0（即总工单数 > 1）立即标记门禁失败并保留现场"
 
 faults:
   - fault_id: "FI-01"

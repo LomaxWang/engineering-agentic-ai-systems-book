@@ -1058,7 +1058,7 @@ z
    <text style="font-size: 8.8px; font-family: Arial, Helvetica, sans-serif; text-anchor: start; fill: #475569" x="28.5696" y="78.1776">Source: examples/ch24/interrupt_timeline.jsonl (n = 40 deterministic cases per strategy; target: visible stop ≤ 60 ms and 0 stale callback leaks).</text>
   </g>
   <g id="text_36">
-   <text style="font-size: 8.3px; font-family: Arial, Helvetica, sans-serif; text-anchor: start; fill: #475569" x="28.5696" y="425.1456">Note: With the full scheme, 40/40 cases stop visibly within 21.0 ms (well below 60 ms) with 0 stale leaks; 262 queued frames are flushed, leaving only 37 in-flight DMA frames.</text>
+   <text style="font-size: 8.3px; font-family: Arial, Helvetica, sans-serif; text-anchor: start; fill: #475569" x="28.5696" y="425.1456">Note: Full scheme stops 40/40 cases within 21.0 ms (below 60 ms) with 0 leaks; 262 stale items (248 queued frames flushed and 14 late callbacks fenced), leaving 37 DMA frames.</text>
   </g>
  </g>
  <defs>

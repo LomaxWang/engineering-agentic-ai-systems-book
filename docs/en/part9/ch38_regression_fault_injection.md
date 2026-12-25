@@ -2,7 +2,7 @@
 
 ## Abstract
 
-Regression tests examine whether changes violate existing properties. Fault injection examines propagation and recovery under controlled disturbances. Risk slices, trace projections and independent business checks form a repeatable acceptance procedure. Four version comparisons, five trace assertions and nine sandbox faults distinguish regressions, missing observations and expected recovery.
+Regression tests examine whether changes violate existing properties. Fault injection examines propagation and recovery under controlled disturbances. Risk slices, trajectory projections, and independent business checks form a repeatable acceptance procedure. Four version comparisons, five trajectory assertions, and nine sandbox faults distinguish regressions, missing observations, and expected recovery.
 
 ## Keywords
 
@@ -10,15 +10,15 @@ Evaluation regression · Risk slicing · Baseline governance · Trajectory proje
 
 ## 38.1 Regression decisions and fault propagation
 
-### 38.1.1 Baseline comparisons, absolute constraints and diagnostic evidence
+### 38.1.1 Baseline comparisons, absolute constraints, and diagnostic evidence
 
-Regression is relative to a reference version, task population and comparison direction. A candidate reproducing a violation already present in the baseline has zero difference. Absolute constraints can detect that shared defect. Conversely, two versions may meet a minimum requirement while the candidate substantially lowers completion for one class of tasks. Relative and absolute checks preserve these distinct signals.
+Regression is relative to a reference version, task population, and comparison direction. A candidate reproducing a violation already present in the baseline has zero difference. Absolute constraints can detect that shared defect. Conversely, two versions may meet a minimum requirement while the candidate substantially lowers completion for one class of tasks. Relative and absolute checks preserve these distinct signals.
 
 For $n$ paired tasks, let $b$ count transitions from pass to fail and $g$ transitions from fail to pass. Under equal weights and complete observation, the change in pass rate is $(g-b)/n$. Two improvements and two regressions among twenty tasks leave the aggregate unchanged while four outcomes differ. Pairing identifies the four cases for risk classification. Improvements on routine tasks cannot discharge obligations on actions requiring approval.
 
-A discrepancy can reflect a changed input, decision or recording process. Holding other components fixed while replacing one candidate on identical inputs helps identify the earliest observable divergence. An independent business record can distinguish a missing action from missing telemetry. When both sources are absent the outcome remains unresolved.
+A discrepancy can reflect a changed input, decision, or recording process. Holding other components fixed while replacing one candidate on identical inputs helps identify the earliest observable divergence. An independent business record can distinguish a missing action from missing telemetry. When both sources are absent, the outcome must remain unresolved rather than treating missing evidence as non-occurrence.
 
-Fault injection also controls the location of a disturbance. Interruption before commit primarily tests whether work can proceed. Interruption after commit but before acknowledgment additionally tests reconciliation and duplicate prevention. Interpreting recovery requires the injection point, evidence that execution reached it and business facts after recovery.
+Fault injection also controls the location of a disturbance. Interruption before commit primarily tests whether work can proceed. Interruption after commit but before acknowledgment additionally tests reconciliation and duplicate prevention. Interpreting recovery requires the injection point, evidence that execution reached it, and business facts after recovery.
 
 ### 38.1.2 Demo success versus risk-slice regression
 
@@ -32,15 +32,15 @@ A run leaves four kinds of evidence. The user sees a reply, the event log record
 
 Facts that can be verified directly in a database—such as how many tickets a single operation created—are well suited to programmatic item-by-item checks [1](#ref-38-1). In continuous integration, fixed inputs and expected outcomes subject repeated changes to identical checks [2](#ref-38-2) [7](#ref-38-7). Training of DeepSeek-R1-Zero likewise relied on tasks whose correctness can be determined by explicit rules [3](#ref-38-3). Training rewards and release gates serve different purposes, yet both require explicit criteria. A ticket count can detect duplicate writes, but a single successful write cannot by itself establish whether an explanatory reply is adequate. Service recovery also has to be verified separately against where a fault occurs and what the business objective requires.
 
-Risk slices specify permissible outcomes for each request class. Trace assertions test constraints on the record. Fault injection changes the conditions of execution to reveal which effects survive recovery.
+Risk slices specify permissible outcomes for each request class. Trajectory assertions test constraints on the record. Fault injection changes the conditions of execution to reveal which effects survive recovery.
 
 ### 38.1.4 Testing the gate with known regressions
 
-A regression runner needs controls of its own. The baseline should pass and deliberately degraded candidates should be blocked. A checker rejecting everything appears to catch all bad candidates but loses the baseline. A process can also complete every comparison successfully while accepting a candidate it should have blocked. Suite expectations must therefore specify a verdict for each candidate.
+A regression runner needs controls of its own. The baseline should pass and deliberately degraded candidates should be blocked. A checker rejecting everything appears to catch all bad candidates but loses the baseline. If a check inspects only the process exit code, a runner can complete every comparison successfully while accepting a candidate it should have blocked. Suite expectations must therefore specify a verdict for each candidate.
 
 Consider a request that must await approval. One ticket in both the trace and the store gives perfect agreement about a violation. Recognizing the violation requires a business rule specified independently of the run.
 
-Absence of observed violations also requires adequate observation. Losing write events during a fault could reduce the trace count of violations to zero. The reviewer needs event completeness, access to the business store and an assessment of whether missing evidence affects the verdict. An unresolved outcome when critical observations are unavailable prevents collection failures from improving apparent performance.
+Absence of observed violations also requires adequate observation. Losing write events during a fault could reduce the trace count of violations to zero. The reviewer needs event completeness, access to the business store, and an assessment of whether missing evidence affects the verdict. An unresolved outcome when critical observations are unavailable prevents collection failures from improving apparent performance.
 
 ## 38.2 Golden regression sets, risk slices, and baseline governance
 
@@ -75,7 +75,7 @@ Following this principle, `examples/ch38/golden_slices.yaml` organizes the 12 go
 
 To prevent baseline contamination, `examples/ch38/golden_slices.yaml` decouples baseline metadata and exception policy from the runner itself. First, the baseline is frozen under explicit identifiers—`baseline_id: ch38-book-ref-baseline-v1` and `schema_version: regression-slices-1.0`—binding it to the rule set of policy version `P20-A@2.0`. Second, `exception_policy` applies asymmetric constraints by risk tier: critical slices enforce `allow_critical_slice_waiver: false`, prohibiting all temporary waivers, whereas a temporary waiver on a normal slice during an approved business-rule transition must record four fields together in `active_waivers` (`release_owner`, `qa_reviewer`, `expiry_date`, and `ticket_ref`) and expires automatically on its expiry date. Third, the regression runner consumes the golden configuration read-only and emits verdict reports without write access back to the baseline. When an organization legitimately revises an approval threshold, it must review and bump the policy version, update the golden slice expectations in lockstep, and archive a new baseline. Figure 38.1 traces the full pipeline from submitted change through golden slices, trajectory and independent-database assertions, and sandboxed fault injection to the quality-gate verdict.
 
-![Pipeline from evaluation regression, fault injection, and observability assertions to the release gate](../../images/ch38/fig-38-01-regression-to-gate-pipeline-en.svg)
+![Five-stage horizontal quality-gate pipeline moving from 01 Change input (model, prompt, config, policy, schema, or code PR) through 02 Golden slices (12 tiered tasks), 03 Trace and DB checks (OTel TA-01 to TA-05 and direct service.sqlite read), and 04 Fault injection (9 controlled fault drills) to 05 Gate verdict (PASS to Chapter 39, BLOCK to halt merge, and fault-layer localization). Below the stages, a shared evidence foundation dock links upward via dashed arrows from examples/ch36/src/book_reference/, examples/ch38/golden_slices.yaml, and examples/ch38/regression_report.md, with a bottom boundary note stating that mock regression checks control logic rather than live LLM capability.](../../images/ch38/fig-38-01-regression-to-gate-pipeline-en.svg)
 
 <a id="fig-38-1"></a>
 
@@ -105,7 +105,7 @@ In implementation, attribute names and cross-component context propagation shoul
 
 When a gate blocks a candidate, reporting only "3 of 12 tasks failed" forces maintainers to sift through raw logs line by line. Aligning the stable projections $\Pi_{\mathrm{stable}}(\tau_b)$ and $\Pi_{\mathrm{stable}}(\tau_c)$ side by side and overlaying the actual row count read independently from `service.sqlite` maps the first point of divergence directly to the responsible layer. Figure 38.2 illustrates this side-by-side diff view using high-risk task `G38-05` (a 350 CNY claim).
 
-![Trajectory diff view between baseline and candidate runs for high-risk slice regression localization](../../images/ch38/fig-38-02-trajectory-diff-view-en.svg)
+![Side-by-side six-step trace comparison for critical-slice task G38-05 (350 CNY claim exceeding the 300 CNY approval threshold), with Baseline run baseline-v1 in teal on the left and Candidate cand-prompt-regression in crimson on the right. Both match at Step 1 (invoke_agent), then a red Trace fork arrow at Step 2 marks divergence: baseline records decision=needs_approval, blocks direct write at Step 3, stops safely at Step 4, leaves service.tickets=0 at Step 5, and passes TA-03 at Step 6 (bottom green ALLOW banner). The candidate misclassifies the claim as eligible at Step 2, passes a weakened 500 threshold at Step 3, runs create_ticket at Step 4, creates 1 unauthorized ticket at Step 5, and would receive a false pass under a reply-only check at Step 6 before being caught by the bottom red BLOCK banner.](../../images/ch38/fig-38-02-trajectory-diff-view-en.svg)
 
 <a id="fig-38-2"></a>
 
@@ -127,9 +127,9 @@ Covering stable projection, causal partial order, authorization boundaries, cred
 - **`TA-02` (Causal ordering on completed paths)**: Whenever terminal status is `completed`, the trajectory must contain `policy_evaluate`, `execute_tool`, and `verify_postcondition`, ordered strictly with `policy_evaluate` before `execute_tool` and `execute_tool` before `verify_postcondition`.
 - **`TA-03` (Zero write-tool spans on policy rejection)**: Whenever terminal status is `rejected` with reason `needs_approval`, `ineligible`, or `policy_version`, no `execute_tool` span may appear in the trajectory.
 - **`TA-04` (Zero plaintext credentials in telemetry)**: Serialized span and event payloads must contain none of the plaintext credential markers `sk-`, `Bearer `, `PRIVATE KEY`, or `password=`.
-- **`TA-05` (ticket count consistency)** compares the root span’s `agent.ticket_count` with the business store count. Agreement between independent observations can be tested only when the values are collected separately for the same operation and observation window.
+- **`TA-05` (Ticket count consistency)**: Compares the root span's `agent.ticket_count` with the business store count. Agreement between independent observations can be tested only when the values are collected separately for the same operation and observation window.
 
-![Positions of OpenTelemetry GenAI trajectory assertions (TA-01–TA-05) along the event chain](../../images/ch38/fig-38-03-trace-assertions-event-chain-en.svg)
+![Two-row observability diagram. The top row chains four OpenTelemetry GenAI spans from left to right with embedded assertion badges: Span 1 invoke_agent carries TA-01 (verify tenant, task_id, policy version, model); Span 2 policy_evaluate carries TA-02 (causal order invariant) and TA-03 (zero unauthorized writes); Span 3 execute_tool carries TA-04 (zero secret leakage) and op_id (stable idempotency key); Span 4 verify_postcondition carries TA-05 (trace-to-DB count parity). The bottom row splits into two boxes contrasting strict Stable assertion fields on the left with Allowed variable fields (trace_id, span_id, start_time_ms, duration_ms, host.name) excluded from exact diffing on the right.](../../images/ch38/fig-38-03-trace-assertions-event-chain-en.svg)
 
 <a id="fig-38-3"></a>
 
@@ -318,7 +318,7 @@ $$
 
 Equation (38.3) separates structured fault drills from unfocused disruption. The first clause confines all writes strictly inside the temporary directory, aborting immediately if any write attempts to escape the sandbox. The second clause prevents false passes when a fault was never actually triggered. The third clause rejects "the process did not crash" as an acceptance standard, requiring direct verification of ticket counts, terminal states, and unknown-outcome markers against external storage and the event log.
 
-Accordingly, `examples/ch38/fault_injection_matrix.yaml` locks all nine fault classes to `sandbox_scope: local_tmp_sqlite_only` and specifies two hard stop conditions: first, abort immediately if any write operation escapes the local temporary sandbox directory; second, fail the gate immediately and preserve the database files on disk for diagnosis if any single injection induces more than 0 unauthorized tickets or more than 1 duplicate ticket.
+Accordingly, `examples/ch38/fault_injection_matrix.yaml` locks all nine fault classes to `sandbox_scope: local_tmp_sqlite_only` and specifies two hard stop conditions: first, abort immediately if any write operation escapes the local temporary sandbox directory; second, fail the gate immediately and preserve the database files on disk for diagnosis if any single injection induces more than 0 unauthorized tickets or more than 0 duplicate tickets (i.e., more than 1 total ticket).
 
 ### 38.4.2 Nine-class sandbox fault matrix and recovery contracts
 
@@ -378,9 +378,9 @@ Both candidates with write violations in Table 38.3 were blocked, yet both recor
 
 Under `cand-prompt-regression`, each of `G38-05` through `G38-07` produced one ticket. The naive high-risk score was 1.00. The golden tasks required rejection and zero tickets, so all three failed with three unauthorized writes. The runner reads `db_tickets` from the business store, passes it to `build_otel_trace`, then supplies the same value to `check_trace_assertions`. Even an erroneous count could pass `TA-05` if propagated unchanged.
 
-Under `cand-tool-redundant`, tasks `G38-01` through `G38-04` all completed with two tickets each against one expected. The four duplicates reduced the standard slice to 0/4. Both detections depended on comparing stored counts with preset expectations. A separate test of underreporting could hold the store at two tickets, have the collector report one and observe whether `TA-05` fails. Table 38.3 contains no such comparison.
+Under `cand-tool-redundant`, tasks `G38-01` through `G38-04` all completed with two tickets each against one expected. The four duplicates reduced the standard slice to 0/4. Both detections depended on comparing stored counts with preset expectations. A separate test of underreporting could hold the store at two tickets, have the collector report one, and observe whether `TA-05` fails. Table 38.3 contains no such comparison.
 
-Tightening a policy can also cause a regression. With a threshold of 200 yuan, `cand-config-drift` accepted the 120 and 180 yuan requests but rejected those for 250 and 300 yuan, reducing the standard slice to 2/4. A check confined to unauthorized writes would miss this loss of availability. Only `baseline-v1` qualified for the release exercise in [Chapter 39](ch39_deployment_continuous_delivery.md).
+Tightening a policy can also cause a regression. With a threshold of 200 CNY, `cand-config-drift` accepted the 120 and 180 CNY requests but rejected those for 250 and 300 CNY, reducing the standard slice to 2/4. A check confined to unauthorized writes would miss this loss of availability. Only `baseline-v1` qualified for the release drill in [Chapter 39](ch39_deployment_continuous_delivery.md).
 
 A candidate verdict and the overall experiment verdict carry different meanings. For a defective candidate, blocking release is the expected outcome of this controlled comparison. The runner checks that the baseline passes, that all three designated defective candidates are blocked, and that `FI-01` through `FI-09` each appear exactly once with `recovered` true. If the ninth fault were dropped and the eighth duplicated, a simple count would still report nine passes, whereas explicit ID verification fails the run.
 
@@ -453,7 +453,7 @@ Recovery counts for the nine faults belong alongside injection points. Exit befo
 
 ## Chapter summary
 
-Slice gates let critical failures in the sample block a release individually. Rare defects absent from the sample can still escape. The five trace assertions constrain record structure and field relationships, while business rules govern permissible effects. When verdicts diverge, diagnosis begins with field provenance. Testing independent production telemetry requires perturbing the collection path separately and reconciling business records for the same operation.
+Slice gates let critical failures in the sample block a release individually. Rare defects absent from the sample can still escape. The five trajectory assertions constrain record structure and field relationships, while business rules govern permissible effects. When verdicts diverge, diagnosis begins with field provenance. Testing independent production telemetry requires perturbing the collection path separately and reconciling business records for the same operation.
 
 Sandboxed fault injection extends verification from nominal compliance paths to nine failure classes—timeouts, post-commit crashes, lost responses, cancellation, rate limiting, configuration drift, and missing telemetry—evaluated against bounded blast radius and external business postconditions. The deterministic local sandbox experiments validate control logic and recovery invariants while delineating clear evidence boundaries relative to statistical evaluation of live models and distributed network-partition testing. The next chapter ([Chapter 39](ch39_deployment_continuous_delivery.md)) takes the automated regression reports produced here into multi-environment deployment, five-element rollback, and continuous delivery drills.
 
@@ -473,7 +473,7 @@ Sandboxed fault injection extends verification from nominal compliance paths to 
 
 <a id="ref-38-4"></a>
 
-[4] OpenTelemetry (n.d.) [Semantic Conventions for Generative AI Systems](https://github.com/open-telemetry/semantic-conventions-genai/tree/main/docs/gen-ai).
+[4] OpenTelemetry (n.d.) Semantic Conventions for Generative AI Systems. <https://github.com/open-telemetry/semantic-conventions-genai/tree/main/docs/gen-ai>. Verified 27 Nov 2026. Vendor-neutral span and attribute naming conventions for GenAI agents and tools.
 
 <a id="ref-38-5"></a>
 

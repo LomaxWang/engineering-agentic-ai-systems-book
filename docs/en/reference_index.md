@@ -428,13 +428,13 @@ Numbers follow each chapter’s bibliography. Select a number to return to the e
 
 [[1](part6/ch22_orchestration_runtime.md#ref-22-1)] Jain R, Chiu D-M, Hawe W R (1984) A Quantitative Measure of Fairness and Discrimination for Resource Allocation in Shared Computer Systems. DEC Research Report TR-301. Digital Equipment Corporation. [Public preprint](https://arxiv.org/abs/cs/9809099).
 
-[[2](part6/ch22_orchestration_runtime.md#ref-22-2)] Kleppmann M (2017) Designing Data-Intensive Applications. O’Reilly Media, Sebastopol. ISBN 9781449373320. See also the author's [technical note on distributed locking and fencing tokens](https://martin.kleppmann.com/2016/02/08/how-to-do-distributed-locking.html).
+[[2](part6/ch22_orchestration_runtime.md#ref-22-2)] Kleppmann M (2017) Designing Data-Intensive Applications. O'Reilly Media, Sebastopol. ISBN 9781449373320. See also the author's [technical note on distributed locking and fencing tokens](https://martin.kleppmann.com/2016/02/08/how-to-do-distributed-locking.html).
 
 [[3](part6/ch22_orchestration_runtime.md#ref-22-3)] Little J D C (1961) A Proof for the Queuing Formula: L = λW. Operations Research 9(3):383–387. <https://doi.org/10.1287/opre.9.3.383>.
 
-[[4](part6/ch22_orchestration_runtime.md#ref-22-4)] Python Software Foundation (n.d.) Coroutines and Tasks. Python 3.11.18 documentation. [Official documentation](https://docs.python.org/3.11/library/asyncio-task.html). Accessed 13 Dec 2026
+[[4](part6/ch22_orchestration_runtime.md#ref-22-4)] Python Software Foundation (n.d.) Coroutines and Tasks. Python 3.11.18 documentation. [Official documentation](https://docs.python.org/3.11/library/asyncio-task.html). Accessed 13 Dec 2026.
 
-[[5](part6/ch22_orchestration_runtime.md#ref-22-5)] Smith N J (2018) Notes on Structured Concurrency, or: Go Statement Considered Harmful. [Author's technical essay](https://vorpus.org/blog/notes-on-structured-concurrency-or-go-statement-considered-harmful/). Accessed 13 Dec 2026
+[[5](part6/ch22_orchestration_runtime.md#ref-22-5)] Smith N J (2018) Notes on Structured Concurrency, or: Go Statement Considered Harmful. [Author's technical essay](https://vorpus.org/blog/notes-on-structured-concurrency-or-go-statement-considered-harmful/). Accessed 13 Dec 2026.
 
 ## [Chapter 23: Sessions, Events, and State Machines](part6/ch23_sessions_events_state.md)
 
@@ -442,53 +442,53 @@ Numbers follow each chapter’s bibliography. Select a number to return to the e
 
 [[2](part6/ch23_sessions_events_state.md#ref-23-2)] Temporal Technologies (n.d.) Deterministic Constraints and Event History Replay. Temporal Documentation. [Official documentation](https://docs.temporal.io/workflow-definition). Accessed 27 Nov 2026. Industrial practice for deterministic replay constraints and isolating nondeterministic side effects in Activities.
 
-[[3](part6/ch23_sessions_events_state.md#ref-23-3)] LangChain (n.d.) [Persistence](https://docs.langchain.com/oss/python/langgraph/persistence). LangGraph documentation.
+[[3](part6/ch23_sessions_events_state.md#ref-23-3)] LangChain (n.d.) Persistence. LangGraph documentation. [Official documentation](https://docs.langchain.com/oss/python/langgraph/persistence).
 
 [[4](part6/ch23_sessions_events_state.md#ref-23-4)] Anthropic (2025) Effective Harnesses for Long-Running Agents. Anthropic Engineering Blog, Nov 2025. [Technical article](https://www.anthropic.com/engineering/effective-harnesses-for-long-running-agents). Accessed 27 Nov 2026. Discusses cross-session progress records and feature checklists.
 
-[[5](part6/ch23_sessions_events_state.md#ref-23-5)] DeepSeek-AI (2026) [DeepSeek Harness: Everything is a Plugin](https://github.com/deepseek-ai/deepseek-harness). GitHub.
+[[5](part6/ch23_sessions_events_state.md#ref-23-5)] DeepSeek-AI (2026) DeepSeek Harness: Everything is a Plugin. GitHub. [Project repository](https://github.com/deepseek-ai/deepseek-harness).
 
-[[6](part6/ch23_sessions_events_state.md#ref-23-6)] Cloud Native Computing Foundation (2022) [CloudEvents Specification v1.0.2](https://github.com/cloudevents/spec/blob/v1.0.2/cloudevents/spec.md). Required Attributes, id and source.
+[[6](part6/ch23_sessions_events_state.md#ref-23-6)] Cloud Native Computing Foundation (2022) CloudEvents Specification v1.0.2, Required Attributes (id and source). [Specification](https://github.com/cloudevents/spec/blob/v1.0.2/cloudevents/spec.md).
 
-[[7](part6/ch23_sessions_events_state.md#ref-23-7)] JSON Schema (2022) [JSON Schema Validation: A Vocabulary for Structural Validation of JSON](https://json-schema.org/draft/2020-12/json-schema-validation). Draft 2020-12, §6.
+[[7](part6/ch23_sessions_events_state.md#ref-23-7)] JSON Schema (2022) JSON Schema Validation: A Vocabulary for Structural Validation of JSON, Draft 2020-12, §6. [Specification](https://json-schema.org/draft/2020-12/json-schema-validation).
 
-[[8](part6/ch23_sessions_events_state.md#ref-23-8)] Microsoft (n.d.) [Event Sourcing Pattern](https://learn.microsoft.com/en-us/azure/architecture/patterns/event-sourcing). Azure Architecture Center, Issues and considerations.
+[[8](part6/ch23_sessions_events_state.md#ref-23-8)] Microsoft (n.d.) Event Sourcing Pattern. Azure Architecture Center, Issues and considerations. [Official documentation](https://learn.microsoft.com/en-us/azure/architecture/patterns/event-sourcing).
 
 ## [Chapter 24: Streaming Pipelines, Flow Control, and User Interrupts](part6/ch24_streaming_interrupts.md)
 
-[[1](part6/ch24_streaming_interrupts.md#ref-24-1)] DeepSeek-AI (2025) DeepSeek-R1: Incentivizing Reasoning Capability in LLMs via Reinforcement Learning. arXiv:2501.12948, 22 Jan 2025. [https://arxiv.org/abs/2501.12948](https://arxiv.org/abs/2501.12948) (Verified 27 Nov 2026). Architectural background on staged generation of reasoning chains and final answers.
+[[1](part6/ch24_streaming_interrupts.md#ref-24-1)] DeepSeek-AI (2025) DeepSeek-R1: Incentivizing Reasoning Capability in LLMs via Reinforcement Learning. arXiv:2501.12948, 22 Jan 2025. [https://arxiv.org/abs/2501.12948](https://arxiv.org/abs/2501.12948). Accessed 27 Nov 2026. Architectural background on staged generation of reasoning chains and final answers.
 
-[[2](part6/ch24_streaming_interrupts.md#ref-24-2)] DeepSeek (n.d.) [Chat Completions API](https://api-docs.deepseek.com/api/create-chat-completion/). Streaming response, choices.delta.
+[[2](part6/ch24_streaming_interrupts.md#ref-24-2)] DeepSeek (n.d.) Chat Completions API (streaming response, `choices.delta`). [https://api-docs.deepseek.com/api/create-chat-completion/](https://api-docs.deepseek.com/api/create-chat-completion/). Accessed 27 Nov 2026. Serving-interface specification for streaming `reasoning_content`, `content`, and `tool_calls` delta fields.
 
-[[3](part6/ch24_streaming_interrupts.md#ref-24-3)] Pipecat (n.d.) [Pipeline & Frame Processing](https://docs.pipecat.ai/guides/learn/pipeline).
+[[3](part6/ch24_streaming_interrupts.md#ref-24-3)] Pipecat (n.d.) Pipeline & Frame Processing. [https://docs.pipecat.ai/guides/learn/pipeline](https://docs.pipecat.ai/guides/learn/pipeline). Accessed 27 Nov 2026. Engineering reference for staged frame pipelines and high-priority system interruption frames.
 
-[[4](part6/ch24_streaming_interrupts.md#ref-24-4)] LiveKit (n.d.) [Turn detection and interruptions](https://docs.livekit.io/agents/build/turns/).
+[[4](part6/ch24_streaming_interrupts.md#ref-24-4)] LiveKit (n.d.) Turn detection and interruptions. [https://docs.livekit.io/agents/build/turns/](https://docs.livekit.io/agents/build/turns/). Accessed 27 Nov 2026. Engineering reference for cascaded real-time voice pipelines and configurable interruption policies.
 
-[[5](part6/ch24_streaming_interrupts.md#ref-24-5)] Reactive Streams Initiative (n.d.) Reactive Streams Specification for Non-Blocking Backpressure (v1.0.4). [https://www.reactive-streams.org/](https://www.reactive-streams.org/) (Verified 27 Nov 2026). Specification foundation for asynchronous backpressure and explicit demand-driven pulling.
+[[5](part6/ch24_streaming_interrupts.md#ref-24-5)] Reactive Streams Initiative (n.d.) Reactive Streams Specification for Non-Blocking Backpressure (v1.0.4). [https://www.reactive-streams.org/](https://www.reactive-streams.org/). Accessed 27 Nov 2026. Specification foundation for asynchronous backpressure and explicit demand-driven pulling.
 
-[[6](part6/ch24_streaming_interrupts.md#ref-24-6)] WHATWG (n.d.) HTML Living Standard — Server-Sent Events. [https://html.spec.whatwg.org/multipage/server-sent-events.html](https://html.spec.whatwg.org/multipage/server-sent-events.html) (Verified 27 Nov 2026). Standard for HTTP streaming event framing and reconnection.
+[[6](part6/ch24_streaming_interrupts.md#ref-24-6)] WHATWG (n.d.) HTML Living Standard — Server-Sent Events. [https://html.spec.whatwg.org/multipage/server-sent-events.html](https://html.spec.whatwg.org/multipage/server-sent-events.html). Accessed 27 Nov 2026. Standard for HTTP streaming event framing and reconnection.
 
-[[7](part6/ch24_streaming_interrupts.md#ref-24-7)] Anthropic (2024) Building effective agents. Anthropic Engineering Blog, 19 Dec 2024. [https://www.anthropic.com/research/building-effective-agents](https://www.anthropic.com/research/building-effective-agents) (Verified 27 Nov 2026). Discussion of tool execution boundaries and controlled feedback loops.
+[[7](part6/ch24_streaming_interrupts.md#ref-24-7)] Anthropic (2024) Building effective agents. Anthropic Engineering Blog, 19 Dec 2024. [https://www.anthropic.com/research/building-effective-agents](https://www.anthropic.com/research/building-effective-agents). Accessed 27 Nov 2026. Discussion of tool execution boundaries and controlled feedback loops.
 
-[[8](part6/ch24_streaming_interrupts.md#ref-24-8)] Eddy W (Ed.) (2022) Transmission Control Protocol (TCP). IETF RFC 9293, Aug 2022. [https://datatracker.ietf.org/doc/html/rfc9293](https://datatracker.ietf.org/doc/html/rfc9293) (Verified 27 Nov 2026). Classical transport-layer principles for window-based flow control and backpressure stability.
+[[8](part6/ch24_streaming_interrupts.md#ref-24-8)] Eddy W (Ed.) (2022) Transmission Control Protocol (TCP). IETF RFC 9293, Aug 2022. [https://datatracker.ietf.org/doc/html/rfc9293](https://datatracker.ietf.org/doc/html/rfc9293). Accessed 27 Nov 2026. Classical transport-layer principles for window-based flow control and backpressure stability.
 
 ## [Chapter 25: Multimodal Interaction and Real-Time Coordination](part6/ch25_multimodal_realtime.md)
 
-[[1](part6/ch25_multimodal_realtime.md#ref-25-1)] LiveKit (n.d.) LiveKit Agents Architecture: Multimodal Pipelines and Real-Time Transport. [Official documentation](https://docs.livekit.io/agents/). Accessed 27 Nov 2026. Open-source engineering reference on architectural trade-offs between cascaded voice pipelines and full-duplex model chains.
+[[1](part6/ch25_multimodal_realtime.md#ref-25-1)] LiveKit (n.d.) LiveKit Agents Architecture: Multimodal Pipelines and Real-Time Transport. [https://docs.livekit.io/agents/](https://docs.livekit.io/agents/). Accessed 27 Nov 2026. Open-source engineering reference on architectural trade-offs between cascaded voice pipelines and full-duplex model chains.
 
-[[2](part6/ch25_multimodal_realtime.md#ref-25-2)] LiveKit (n.d.) Turn Detection and Adaptive Interruption Handling (`TurnHandlingOptions`). [LiveKit documentation](https://docs.livekit.io/agents/build/turns/). Accessed 27 Nov 2026. Engineering basis for semantic endpoint detection, backchannel filtering, and false-interruption recovery.
+[[2](part6/ch25_multimodal_realtime.md#ref-25-2)] LiveKit (n.d.) Turn Detection and Adaptive Interruption Handling (`TurnHandlingOptions`). [https://docs.livekit.io/agents/build/turns/](https://docs.livekit.io/agents/build/turns/). Accessed 27 Nov 2026. Engineering basis for semantic endpoint detection, backchannel filtering, and false-interruption recovery.
 
-[[3](part6/ch25_multimodal_realtime.md#ref-25-3)] Pipecat (n.d.) [Pipeline & Frame Processing](https://docs.pipecat.ai/guides/learn/pipeline).
+[[3](part6/ch25_multimodal_realtime.md#ref-25-3)] Pipecat (n.d.) Pipeline & Frame Processing. [https://docs.pipecat.ai/guides/learn/pipeline](https://docs.pipecat.ai/guides/learn/pipeline). Accessed 27 Nov 2026. Engineering reference for frame-processing real-time multimodal pipelines and transport orchestration.
 
-[[4](part6/ch25_multimodal_realtime.md#ref-25-4)] Schulzrinne H, Casner S, Frederick R, Jacobson V (2003) RTP: A Transport Protocol for Real-Time Applications. IETF RFC 3550, July 2003. <https://datatracker.ietf.org/doc/html/rfc3550>. Accessed 27 Nov 2026. Standard specification for media capture timestamps, synchronization sources, and jitter-buffer estimation.
+[[4](part6/ch25_multimodal_realtime.md#ref-25-4)] Schulzrinne H, Casner S, Frederick R, Jacobson V (2003) RTP: A Transport Protocol for Real-Time Applications. IETF RFC 3550, July 2003. [https://datatracker.ietf.org/doc/html/rfc3550](https://datatracker.ietf.org/doc/html/rfc3550). Accessed 27 Nov 2026. Standard specification for media capture timestamps, synchronization sources, and jitter-buffer estimation.
 
-[[5](part6/ch25_multimodal_realtime.md#ref-25-5)] W3C (n.d.) [Media Capture and Streams](https://www.w3.org/TR/mediacapture-streams/). MediaStreamTrack, Media Flow and Life-cycle.
+[[5](part6/ch25_multimodal_realtime.md#ref-25-5)] W3C (n.d.) Media Capture and Streams (`MediaStreamTrack`, Media Flow and Life-cycle). [https://www.w3.org/TR/mediacapture-streams/](https://www.w3.org/TR/mediacapture-streams/). Accessed 27 Nov 2026. Browser specification distinguishing track `muted`, `enabled`, and `readyState` lifecycle transitions.
 
-[[6](part6/ch25_multimodal_realtime.md#ref-25-6)] Oviatt S (1999) Ten Myths of Multimodal Interaction. Communications of the ACM 42(11):74–81. <https://doi.org/10.1145/319382.319398>.
+[[6](part6/ch25_multimodal_realtime.md#ref-25-6)] Oviatt S (1999) Ten Myths of Multimodal Interaction. Communications of the ACM 42(11):74–81. [https://doi.org/10.1145/319382.319398](https://doi.org/10.1145/319382.319398). Accessed 27 Nov 2026. Foundational empirical evidence on cross-modal temporal interdependence and parallel input interpretation.
 
-[[7](part6/ch25_multimodal_realtime.md#ref-25-7)] Skantze G (2021) Turn-taking in Conversational Systems and Human-Robot Interaction: A Review. Computer Speech & Language 67:101178. <https://doi.org/10.1016/j.csl.2020.101178>.
+[[7](part6/ch25_multimodal_realtime.md#ref-25-7)] Skantze G (2021) Turn-taking in Conversational Systems and Human-Robot Interaction: A Review. Computer Speech & Language 67:101178. [https://doi.org/10.1016/j.csl.2020.101178](https://doi.org/10.1016/j.csl.2020.101178). Accessed 27 Nov 2026. Comprehensive review of lexical, prosodic, and visual turn-taking cues, backchannels, and user interruptions.
 
-[[8](part6/ch25_multimodal_realtime.md#ref-25-8)] JSON Schema (2022) [JSON Schema Validation: A Vocabulary for Structural Validation of JSON](https://json-schema.org/draft/2020-12/json-schema-validation). Draft 2020-12, §6.
+[[8](part6/ch25_multimodal_realtime.md#ref-25-8)] JSON Schema (2022) JSON Schema Validation: A Vocabulary for Structural Validation of JSON (Draft 2020-12, §6). [https://json-schema.org/draft/2020-12/json-schema-validation](https://json-schema.org/draft/2020-12/json-schema-validation). Accessed 27 Nov 2026. Structural validation standard underlying the `mm-event-v1` shared multimodal event contract.
 
 ## [Chapter 26: Agent Evaluation Methods](part7/ch26_evaluation_methods.md)
 
@@ -730,7 +730,7 @@ Numbers follow each chapter’s bibliography. Select a number to return to the e
 
 [[3](part9/ch38_regression_fault_injection.md#ref-38-3)] DeepSeek-AI (2025) DeepSeek-R1: Incentivizing Reasoning Capability in LLMs via Reinforcement Learning. arXiv:2501.12948, 22 Jan 2025. <https://arxiv.org/abs/2501.12948>. Verified 27 Nov 2026. Reference for rule-verifiable rewards and programmatic deterministic evaluation.
 
-[[4](part9/ch38_regression_fault_injection.md#ref-38-4)] OpenTelemetry (n.d.) [Semantic Conventions for Generative AI Systems](https://github.com/open-telemetry/semantic-conventions-genai/tree/main/docs/gen-ai).
+[[4](part9/ch38_regression_fault_injection.md#ref-38-4)] OpenTelemetry (n.d.) Semantic Conventions for Generative AI Systems. <https://github.com/open-telemetry/semantic-conventions-genai/tree/main/docs/gen-ai>. Verified 27 Nov 2026. Vendor-neutral span and attribute naming conventions for GenAI agents and tools.
 
 [[5](part9/ch38_regression_fault_injection.md#ref-38-5)] Rosenthal C, Jones N, et al. (n.d.) Principles of Chaos Engineering. <https://principlesofchaos.org/>. Verified 27 Nov 2026. Principles of steady-state hypotheses, controlled experiments, and minimizing blast radius.
 
@@ -744,11 +744,11 @@ Numbers follow each chapter’s bibliography. Select a number to return to the e
 
 [[1](part9/ch39_deployment_continuous_delivery.md#ref-39-1)] OpenAI (2026) Harness engineering: Leveraging Codex in an agent-first world. OpenAI Engineering Blog, Feb 2026. <https://openai.com/index/harness-engineering/>. Verified 27 Nov 2026. Engineering reference for continuous feedback loops and repository-constraint governance.
 
-[[2](part9/ch39_deployment_continuous_delivery.md#ref-39-2)] DeepSeek-AI (2026) [DeepSeek Harness: Everything is a Plugin](https://github.com/deepseek-ai/deepseek-harness). GitHub.
+[[2](part9/ch39_deployment_continuous_delivery.md#ref-39-2)] DeepSeek-AI (2026) DeepSeek Harness: Everything is a Plugin. GitHub. <https://github.com/deepseek-ai/deepseek-harness>. Verified 27 Nov 2026. Plugin-based harness architecture illustrating runtime tool registration and rollback deregistration requirements.
 
 [[3](part9/ch39_deployment_continuous_delivery.md#ref-39-3)] Anthropic (2025) Effective harnesses for long-running agents. Anthropic Engineering Blog, Nov 2025. <https://www.anthropic.com/engineering/effective-harnesses-for-long-running-agents>. Verified 27 Nov 2026. Principles for independent end-to-end acceptance and state-artifact handoff in long-running agents.
 
-[[4](part9/ch39_deployment_continuous_delivery.md#ref-39-4)] Humble J (n.d.) [What is Continuous Delivery?](https://continuousdelivery.com/).
+[[4](part9/ch39_deployment_continuous_delivery.md#ref-39-4)] Humble J (n.d.) What is Continuous Delivery? <https://continuousdelivery.com/>. Verified 27 Nov 2026. Core continuous delivery principles and staged deployment pipeline validation.
 
 [[5](part9/ch39_deployment_continuous_delivery.md#ref-39-5)] Beyer B, Jones C, Petoff J, Murphy N R (2016) Site Reliability Engineering: How Google Runs Production Systems. O’Reilly Media. <https://sre.google/sre-book/table-of-contents/>. Verified 27 Nov 2026. Principles for release readiness reviews, incident-response runbooks, and rollback recovery verification.
 
@@ -756,4 +756,4 @@ Numbers follow each chapter’s bibliography. Select a number to return to the e
 
 [[7](part9/ch39_deployment_continuous_delivery.md#ref-39-7)] OWASP (n.d.) Secrets Management Cheat Sheet. <https://cheatsheetseries.owasp.org/cheatsheets/Secrets_Management_Cheat_Sheet.html>. Verified 27 Nov 2026. Guidelines for credential management, minimal exposure, and log redaction.
 
-[[8](part9/ch39_deployment_continuous_delivery.md#ref-39-8)] OpenTelemetry (n.d.) [Semantic Conventions for Generative AI Systems](https://github.com/open-telemetry/semantic-conventions-genai/tree/main/docs/gen-ai).
+[[8](part9/ch39_deployment_continuous_delivery.md#ref-39-8)] OpenTelemetry (n.d.) Semantic Conventions for Generative AI Systems. <https://github.com/open-telemetry/semantic-conventions-genai/tree/main/docs/gen-ai>. Verified 27 Nov 2026. Vendor-neutral span and attribute naming conventions referenced for GenAI trace operation names.

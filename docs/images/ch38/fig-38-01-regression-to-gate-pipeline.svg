@@ -1,5 +1,5 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="1200" height="480" viewBox="0 0 1200 480" role="img" aria-labelledby="title desc">
-<title id="title">图38-1 评估回归、故障注入与可观测断言到发布门禁的流水线</title>
+<title id="title">图38.1 评估回归、故障注入与可观测断言到发布门禁的流水线</title>
 <desc id="desc">展示变更提交经过黄金切片、轨迹与存储断言、9 类故障注入到门禁判决的自动化流程。</desc>
 <defs>
   <filter id="card-shadow" x="-6%" y="-6%" width="112%" height="118%">
@@ -18,7 +18,7 @@
 <rect width="1200" height="480" fill="#FFFFFF"/>
 <rect x="36" y="30" width="202.4" height="20" rx="10" fill="#EFF6FF" stroke="#BFDBFE" stroke-width="1"/>
 <text x="137.2" y="43.8" text-anchor="middle" font-family="'Consolas', 'DejaVu Sans Mono', monospace" font-size="10.5" font-weight="700" fill="#1E40AF">第九篇 · 第38章 质量门禁</text>
-<text x="36" y="76" font-size="21.5" font-weight="700" fill="#0F172A">图38-1 评估回归、故障注入与可观测断言到发布门禁的流水线</text>
+<text x="36" y="76" font-size="21.5" font-weight="700" fill="#0F172A">图38.1 评估回归、故障注入与可观测断言到发布门禁的流水线</text>
 <text x="36" y="96" font-size="12.5" fill="#64748B">所有代码、提示词与配置变更均须经由黄金切片、轨迹与独立库断言、9 类受控故障注入后方可进入第39章发布流水线</text>
 <line x1="36" y1="106" x2="1164" y2="106" stroke="#E2E8F0" stroke-width="1.2"/>
 <g data-card-group="g1">
@@ -77,7 +77,7 @@
 <text data-in="g4" x="764.0" y="149.2" font-size="13.2" font-weight="700" fill="#0F172A">沙箱故障注入</text>
 <rect x="896.6" y="135.8" width="26.4" height="18" rx="9" fill="#FFFFFF" stroke="#FDE68A" stroke-width="1"/><text data-in="g4" x="909.8" y="148.4" text-anchor="middle" font-family="'Consolas', 'DejaVu Sans Mono', monospace" font-size="10.0" font-weight="700" fill="#B45309">04</text>
 <circle cx="745.0" cy="196.1" r="2.2" fill="#B45309" fill-opacity="0.75"/><text data-in="g4" x="754.0" y="200.1" font-size="11.6" fill="#334155">9 类受控故障演练</text>
-<circle cx="745.0" cy="218.1" r="2.2" fill="#B45309" fill-opacity="0.75"/><text data-in="g4" x="754.0" y="222.1" font-size="11.6" fill="#334155">超时 / 崩溃 / 缓存</text>
+<circle cx="745.0" cy="218.1" r="2.2" fill="#B45309" fill-opacity="0.75"/><text data-in="g4" x="754.0" y="222.1" font-size="11.6" fill="#334155">超时 / 崩溃 / 漂移</text>
 <circle cx="745.0" cy="240.1" r="2.2" fill="#B45309" fill-opacity="0.75"/><text data-in="g4" x="754.0" y="244.1" font-size="11.6" fill="#334155">验证业务恢复不变量</text>
 </g>
 <line x1="933" y1="202.0" x2="958" y2="202.0" stroke="#1E40AF" stroke-width="2" marker-end="url(#arr-navy)"/>
@@ -102,6 +102,6 @@
 <g data-card-group="dock"><clipPath id="clip-dock-38"><rect x="36" y="326" width="1128" height="124" rx="10"/></clipPath><rect data-card="dock" x="36" y="326" width="1128" height="124" rx="10" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.35" filter="url(#card-shadow)"/><g clip-path="url(#clip-dock-38)"><rect x="36" y="326" width="1128" height="36" fill="#F1F5F9"/><rect x="36" y="326" width="1128" height="3.5" fill="#475569"/><line x1="36" y1="362" x2="1164" y2="362" stroke="#CBD5E1" stroke-width="1"/></g><g transform="translate(51.0,337.0)"><ellipse cx="8" cy="4" rx="5.5" ry="2" stroke="#475569" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" fill="none"/><path d="M2.5 4 V12 C2.5 13.1 5 14 8 14 C11 14 13.5 13.1 13.5 12 V4" stroke="#475569" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" fill="none"/><path d="M2.5 8 C2.5 9.1 5 10 8 10 C11 10 13.5 9.1 13.5 8" stroke="#475569" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" fill="none"/></g><text data-in="dock" x="74" y="349.8" font-size="13.5" font-weight="700" fill="#0F172A">共享证据底座（复用第36章参考核心与黄金切片配置）</text></g>
 <rect x="56.0" y="372" width="348" height="40" rx="7" fill="#EFF6FF" stroke="#BFDBFE" stroke-width="1"/><text data-in="dock" x="68.0" y="389" font-family="'Consolas', 'DejaVu Sans Mono', monospace" font-size="10.8" font-weight="700" fill="#1E3A8A">examples/ch36/src/book_reference/</text><text data-in="dock" x="68.0" y="405" font-size="11.0" fill="#334155">共享受控参考实现</text>
 <rect x="426.0" y="372" width="348" height="40" rx="7" fill="#F0FDFA" stroke="#99F6E4" stroke-width="1"/><text data-in="dock" x="438.0" y="389" font-family="'Consolas', 'DejaVu Sans Mono', monospace" font-size="10.8" font-weight="700" fill="#115E59">examples/ch38/golden_slices.yaml</text><text data-in="dock" x="438.0" y="405" font-size="11.0" fill="#334155">分级黄金任务与阈值</text>
-<rect x="796.0" y="372" width="348" height="40" rx="7" fill="#FFFBEB" stroke="#FDE68A" stroke-width="1"/><text data-in="dock" x="808.0" y="389" font-family="'Consolas', 'DejaVu Sans Mono', monospace" font-size="10.8" font-weight="700" fill="#92400E">examples/ch38/reports/regression_report.md</text><text data-in="dock" x="808.0" y="405" font-size="11.0" fill="#334155">门禁判决与差异报告</text>
+<rect x="796.0" y="372" width="348" height="40" rx="7" fill="#FFFBEB" stroke="#FDE68A" stroke-width="1"/><text data-in="dock" x="808.0" y="389" font-family="'Consolas', 'DejaVu Sans Mono', monospace" font-size="10.8" font-weight="700" fill="#92400E">examples/ch38/regression_report.md</text><text data-in="dock" x="808.0" y="405" font-size="11.0" fill="#334155">门禁判决与差异报告</text>
 <text data-in="dock" x="600.0" y="435" text-anchor="middle" font-size="11.8" font-weight="600" fill="#92400E">核心边界：mock 回归仅验证控制逻辑、权限与恢复不变量，不宣称真实模型能力；高风险切片零豁免。</text>
 </g></svg>
