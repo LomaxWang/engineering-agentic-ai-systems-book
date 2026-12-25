@@ -1,0 +1,66 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" xmlns:inkscape="http://www.inkscape.org/namespaces/inkscape" role="img" aria-labelledby="title desc" width="1440" height="440" viewBox="0 0 1440 440">
+<title id="title">Retry amplification and bounded recovery</title>
+<desc id="desc">An unprotected slow tool triggers retries at multiple layers and queue growth. Bounded retries and a circuit breaker isolate the tool and allow degraded service.</desc>
+<defs>
+<clipPath id="clip_1">
+<path transform="matrix(1,0,0,-1,0,440)" d="M0 440H1440V0H0Z"/>
+</clipPath>
+<clipPath id="clip_2">
+<path transform="matrix(1,0,0,-1,0,440)" d="M0 440H1440V0H0Z"/>
+</clipPath>
+</defs>
+<g inkscape:groupmode="layer" inkscape:label="Background">
+<path transform="matrix(1,0,0,-1,0,440)" d="M0 0H1440V440H0Z" fill="#ffffff"/>
+</g>
+<g inkscape:groupmode="layer" inkscape:label="Zones">
+<g clip-path="url(#clip_1)">
+<path transform="matrix(1,0,0,-1,48,233)" d="M0 0V100C0 104.4 3.6 108 8 108H1336C1340.4 108 1344 104.4 1344 100V0C1344-4.4 1340.4-8 1336-8H8C3.6-8 0-4.4 0 0" fill="#fbedea"/>
+<path transform="matrix(1,0,0,-1,48,378)" d="M0 0V100C0 104.4 3.6 108 8 108H1336C1340.4 108 1344 104.4 1344 100V0C1344-4.4 1340.4-8 1336-8H8C3.6-8 0-4.4 0 0" fill="#e7f4ee"/>
+</g>
+</g>
+<g inkscape:groupmode="layer" inkscape:label="Links">
+<path transform="matrix(1,0,0,-1,48,85)" stroke-width="2.5" stroke-linecap="butt" stroke-miterlimit="10" stroke-linejoin="miter" fill="none" stroke="#c6d6e2" d="M0 0H1344"/>
+<path transform="matrix(1,0,0,-1,632,183)" stroke-width="2.5" stroke-linecap="butt" stroke-miterlimit="10" stroke-linejoin="miter" fill="none" stroke="#a7423d" d="M0 0H28"/>
+<path transform="matrix(1,0,0,-1,660,183)" d="M0 0-9.09 4.169V-4.169Z" fill="#a7423d"/>
+<path transform="matrix(1,0,0,-1,1002,183)" stroke-width="2.5" stroke-linecap="butt" stroke-miterlimit="10" stroke-linejoin="miter" fill="none" stroke="#a7423d" d="M0 0H28"/>
+<path transform="matrix(1,0,0,-1,1030,183)" d="M0 0-9.09 4.169V-4.169Z" fill="#a7423d"/>
+<path transform="matrix(1,0,0,-1,632,328)" stroke-width="2.5" stroke-linecap="butt" stroke-miterlimit="10" stroke-linejoin="miter" fill="none" stroke="#0f6f64" d="M0 0H28"/>
+<path transform="matrix(1,0,0,-1,660,328)" d="M0 0-9.09 4.169V-4.169Z" fill="#0f6f64"/>
+<path transform="matrix(1,0,0,-1,1002,328)" stroke-width="2.5" stroke-linecap="butt" stroke-miterlimit="10" stroke-linejoin="miter" fill="none" stroke="#0f6f64" d="M0 0H28"/>
+<path transform="matrix(1,0,0,-1,1030,328)" d="M0 0-9.09 4.169V-4.169Z" fill="#0f6f64"/>
+</g>
+<g inkscape:groupmode="layer" inkscape:label="Panels">
+<g clip-path="url(#clip_2)">
+<path transform="matrix(1,0,0,-1,290,215)" d="M0 0V64C0 68.4 3.6 72 8 72H334C338.4 72 342 68.4 342 64V0C342-4.4 338.4-8 334-8H8C3.6-8 0-4.4 0 0" fill="#ffffff"/>
+<path transform="matrix(1,0,0,-1,290,215)" stroke-width="1.6" stroke-linecap="butt" stroke-miterlimit="10" stroke-linejoin="miter" fill="none" stroke="#a7423d" d="M0 0V64C0 68.4 3.6 72 8 72H334C338.4 72 342 68.4 342 64V0C342-4.4 338.4-8 334-8H8C3.6-8 0-4.4 0 0Z"/>
+<path transform="matrix(1,0,0,-1,660,215)" d="M0 0V64C0 68.4 3.6 72 8 72H334C338.4 72 342 68.4 342 64V0C342-4.4 338.4-8 334-8H8C3.6-8 0-4.4 0 0" fill="#ffffff"/>
+<path transform="matrix(1,0,0,-1,660,215)" stroke-width="1.6" stroke-linecap="butt" stroke-miterlimit="10" stroke-linejoin="miter" fill="none" stroke="#a7423d" d="M0 0V64C0 68.4 3.6 72 8 72H334C338.4 72 342 68.4 342 64V0C342-4.4 338.4-8 334-8H8C3.6-8 0-4.4 0 0Z"/>
+<path transform="matrix(1,0,0,-1,1030,215)" d="M0 0V64C0 68.4 3.6 72 8 72H334C338.4 72 342 68.4 342 64V0C342-4.4 338.4-8 334-8H8C3.6-8 0-4.4 0 0" fill="#ffffff"/>
+<path transform="matrix(1,0,0,-1,1030,215)" stroke-width="1.6" stroke-linecap="butt" stroke-miterlimit="10" stroke-linejoin="miter" fill="none" stroke="#a7423d" d="M0 0V64C0 68.4 3.6 72 8 72H334C338.4 72 342 68.4 342 64V0C342-4.4 338.4-8 334-8H8C3.6-8 0-4.4 0 0Z"/>
+<path transform="matrix(1,0,0,-1,290,360)" d="M0 0V64C0 68.4 3.6 72 8 72H334C338.4 72 342 68.4 342 64V0C342-4.4 338.4-8 334-8H8C3.6-8 0-4.4 0 0" fill="#ffffff"/>
+<path transform="matrix(1,0,0,-1,290,360)" stroke-width="1.6" stroke-linecap="butt" stroke-miterlimit="10" stroke-linejoin="miter" fill="none" stroke="#0f6f64" d="M0 0V64C0 68.4 3.6 72 8 72H334C338.4 72 342 68.4 342 64V0C342-4.4 338.4-8 334-8H8C3.6-8 0-4.4 0 0Z"/>
+<path transform="matrix(1,0,0,-1,660,360)" d="M0 0V64C0 68.4 3.6 72 8 72H334C338.4 72 342 68.4 342 64V0C342-4.4 338.4-8 334-8H8C3.6-8 0-4.4 0 0" fill="#ffffff"/>
+<path transform="matrix(1,0,0,-1,660,360)" stroke-width="1.6" stroke-linecap="butt" stroke-miterlimit="10" stroke-linejoin="miter" fill="none" stroke="#0f6f64" d="M0 0V64C0 68.4 3.6 72 8 72H334C338.4 72 342 68.4 342 64V0C342-4.4 338.4-8 334-8H8C3.6-8 0-4.4 0 0Z"/>
+<path transform="matrix(1,0,0,-1,1030,360)" d="M0 0V64C0 68.4 3.6 72 8 72H334C338.4 72 342 68.4 342 64V0C342-4.4 338.4-8 334-8H8C3.6-8 0-4.4 0 0" fill="#ffffff"/>
+<path transform="matrix(1,0,0,-1,1030,360)" stroke-width="1.6" stroke-linecap="butt" stroke-miterlimit="10" stroke-linejoin="miter" fill="none" stroke="#0f6f64" d="M0 0V64C0 68.4 3.6 72 8 72H334C338.4 72 342 68.4 342 64V0C342-4.4 338.4-8 334-8H8C3.6-8 0-4.4 0 0Z"/>
+</g>
+</g>
+<g font-family="Arial, Helvetica, sans-serif">
+<text x="48.00" y="57.17" font-size="34" font-weight="bold" fill="#163048">Retry amplification and bounded recovery</text>
+<text x="90.39" y="166.45" font-size="25" font-weight="bold" fill="#a7423d">Unprotected</text>
+<text x="96.91" y="204.59" font-size="17" fill="#a7423d">3 x 3 x 3 attempts</text>
+<text x="370.21" y="189.13" font-size="23" fill="#a7423d">Slow dependency</text>
+<text x="781.80" y="174.76" font-size="23" fill="#a7423d">Retries at</text>
+<text x="770.92" y="203.51" font-size="23" fill="#a7423d">three layers</text>
+<text x="1136.11" y="174.76" font-size="23" fill="#a7423d">Queue + call</text>
+<text x="1137.08" y="203.51" font-size="23" fill="#a7423d">amplification</text>
+<text x="106.35" y="311.45" font-size="25" font-weight="bold" fill="#0f6f64">Protected</text>
+<text x="87.00" y="349.59" font-size="17" fill="#0f6f64">3 total / 1 with circuit</text>
+<text x="404.10" y="319.76" font-size="23" fill="#0f6f64">End-to-end</text>
+<text x="417.51" y="348.51" font-size="23" fill="#0f6f64">deadline</text>
+<text x="738.15" y="319.76" font-size="23" fill="#0f6f64">Single retry owner</text>
+<text x="799.19" y="348.51" font-size="23" fill="#0f6f64">+ jitter</text>
+<text x="1158.50" y="319.76" font-size="23" fill="#0f6f64">Circuit +</text>
+<text x="1136.42" y="348.51" font-size="23" fill="#0f6f64">isolated pool</text>
+</g>
+</svg>

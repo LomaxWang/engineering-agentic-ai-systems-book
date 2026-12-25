@@ -190,7 +190,7 @@ With $b$ successors per state and depth $d$ below the root, a full tree without 
 
 Search quality depends on state representation and the verifier. A biased scoring function may prune the correct branch too early; increasing width can make exploration of wrong regions more expensive. Record every expansion, score, and backtrack in the budget ledger. When the budget is exhausted, return a budget-exhausted status with the best candidate found so far.
 
-![Direct solution, task decomposition, candidate sampling, and tree search with their respective checks, merge validation, voting, pruning, and expansion steps.](../../images/part2/fig_08_01_reasoning_search-EN.png)
+![Direct solution, task decomposition, candidate sampling, and tree search with their respective checks, merge validation, voting, pruning, and expansion steps.](../../images/part2/fig_08_01_reasoning_search-EN.svg)
 
 <a id="fig-8-1"></a>
 
@@ -374,7 +374,7 @@ Engineering logs should help reproduce actions without preserving the model’s 
 
 A shareable plan states a checkable next step, such as “check refund conditions after querying the order status.” It does not require the model to reveal token-by-token internal reasoning. A decision summary says which candidate was selected, which verification results supported it, and which candidates were discarded. Redact personal information, secrets, and protected business data by field, with retention controls.
 
-![Subproblem and candidate IDs, tool events, decision summaries, and verification evidence feed into an audit record linked to the task, trace, versions, and retention policy.](../../images/part2/fig_08_02_reasoning_artifacts-EN.png)
+![Subproblem and candidate IDs, tool events, decision summaries, and verification evidence feed into an audit record linked to the task, trace, versions, and retention policy.](../../images/part2/fig_08_02_reasoning_artifacts-EN.svg)
 
 <a id="fig-8-2"></a>
 

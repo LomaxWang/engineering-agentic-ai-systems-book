@@ -115,7 +115,7 @@ Treat policy and the current objective as mandatory. Rank evidence by its releva
 
 The ledger records planned and actual usage. If an item repeatedly exceeds its budget, revise the schema, split the task, or reduce the tool set instead of truncating arbitrarily at runtime. Log the IDs of omitted items so reviewers can tell whether critical evidence was lost before the call.
 
-![The assembler tags sources and subjects, ranks and deduplicates candidates, reserves space for mandatory constraints, and adds evidence and history to produce a model call manifest.](../../images/part2/fig_06_01_context_assembly-EN.png)
+![The assembler tags sources and subjects, ranks and deduplicates candidates, reserves space for mandatory constraints, and adds evidence and history to produce a model call manifest.](../../images/part2/fig_06_01_context_assembly-EN.svg)
 
 <a id="fig-6-1"></a>
 
@@ -279,7 +279,7 @@ Each layer of the validation chain checks for a different type of failure.
 
 Passing a check establishes only that layer’s conditions. Valid JSON may still omit required fields. A schema-valid object may reference the wrong account. Even a request that meets all business rules may lack authorization.
 
-![A complete response must pass JSON parsing, schema and type checks, business validation, and identity and authorization checks before an external action can proceed. Failure leads to repair or termination.](../../images/part2/fig_06_02_validation_layers-EN.png)
+![A complete response must pass JSON parsing, schema and type checks, business validation, and identity and authorization checks before an external action can proceed. Failure leads to repair or termination.](../../images/part2/fig_06_02_validation_layers-EN.svg)
 
 <a id="fig-6-2"></a>
 

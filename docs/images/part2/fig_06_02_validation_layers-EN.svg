@@ -1,0 +1,64 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" xmlns:inkscape="http://www.inkscape.org/namespaces/inkscape" role="img" aria-labelledby="title desc" width="1440" height="350" viewBox="0 0 1440 350">
+<title id="title">Structured output validation</title>
+<desc id="desc">A complete response must pass JSON parsing, schema and type checks, business validation, and identity and authorization checks before an external action can proceed. Failure leads to repair or termination.</desc>
+<defs>
+<clipPath id="clip_1">
+<path transform="matrix(1,0,0,-1,0,350)" d="M0 350H1440V0H0Z"/>
+</clipPath>
+</defs>
+<g inkscape:groupmode="layer" inkscape:label="Background">
+<path transform="matrix(1,0,0,-1,0,350)" d="M0 0H1440V350H0Z" fill="#ffffff"/>
+</g>
+<g inkscape:groupmode="layer" inkscape:label="Links">
+<path transform="matrix(1,0,0,-1,48,85)" stroke-width="2.5" stroke-linecap="butt" stroke-miterlimit="10" stroke-linejoin="miter" fill="none" stroke="#c6d6e2" d="M0 0H1344"/>
+<path transform="matrix(1,0,0,-1,253.6667,182)" stroke-width="2.5" stroke-linecap="butt" stroke-miterlimit="10" stroke-linejoin="miter" fill="none" stroke="#1c5b8b" d="M0 0H22"/>
+<path transform="matrix(1,0,0,-1,275.6667,182)" d="M0 0-9.09 4.169V-4.169Z" fill="#1c5b8b"/>
+<path transform="matrix(1,0,0,-1,481.3333,182)" stroke-width="2.5" stroke-linecap="butt" stroke-miterlimit="10" stroke-linejoin="miter" fill="none" stroke="#1c5b8b" d="M0 0H22"/>
+<path transform="matrix(1,0,0,-1,503.3333,182)" d="M0 0-9.09 4.169V-4.169Z" fill="#1c5b8b"/>
+<path transform="matrix(1,0,0,-1,709,182)" stroke-width="2.5" stroke-linecap="butt" stroke-miterlimit="10" stroke-linejoin="miter" fill="none" stroke="#1c5b8b" d="M0 0H22"/>
+<path transform="matrix(1,0,0,-1,731,182)" d="M0 0-9.09 4.169V-4.169Z" fill="#1c5b8b"/>
+<path transform="matrix(1,0,0,-1,936.6667,182)" stroke-width="2.5" stroke-linecap="butt" stroke-miterlimit="10" stroke-linejoin="miter" fill="none" stroke="#1c5b8b" d="M0 0H22"/>
+<path transform="matrix(1,0,0,-1,958.6667,182)" d="M0 0-9.09 4.169V-4.169Z" fill="#1c5b8b"/>
+<path transform="matrix(1,0,0,-1,1164.3334,182)" stroke-width="2.5" stroke-linecap="butt" stroke-miterlimit="10" stroke-linejoin="miter" fill="none" stroke="#1c5b8b" d="M0 0H22"/>
+<path transform="matrix(1,0,0,-1,1186.3334,182)" d="M0 0-9.09 4.169V-4.169Z" fill="#1c5b8b"/>
+<path transform="matrix(1,0,0,-1,150.8333,234)" stroke-width="2.5" stroke-linecap="butt" stroke-miterlimit="10" stroke-linejoin="miter" fill="none" stroke="#a7423d" d="M0 0V-31"/>
+<path transform="matrix(1,0,0,-1,378.5,234)" stroke-width="2.5" stroke-linecap="butt" stroke-miterlimit="10" stroke-linejoin="miter" fill="none" stroke="#a7423d" d="M0 0V-31"/>
+<path transform="matrix(1,0,0,-1,606.1667,234)" stroke-width="2.5" stroke-linecap="butt" stroke-miterlimit="10" stroke-linejoin="miter" fill="none" stroke="#a7423d" d="M0 0V-31"/>
+<path transform="matrix(1,0,0,-1,833.8333,234)" stroke-width="2.5" stroke-linecap="butt" stroke-miterlimit="10" stroke-linejoin="miter" fill="none" stroke="#a7423d" d="M0 0V-31"/>
+<path transform="matrix(1,0,0,-1,1061.5,234)" stroke-width="2.5" stroke-linecap="butt" stroke-miterlimit="10" stroke-linejoin="miter" fill="none" stroke="#a7423d" d="M0 0V-31"/>
+<path transform="matrix(1,0,0,-1,150.8333,265)" stroke-width="2.5" stroke-linecap="butt" stroke-miterlimit="10" stroke-linejoin="miter" fill="none" stroke="#a7423d" d="M0 0H910.667"/>
+</g>
+<g inkscape:groupmode="layer" inkscape:label="Panels">
+<g clip-path="url(#clip_1)">
+<path transform="matrix(1,0,0,-1,48,226)" d="M0 0V88C0 92.4 3.6 96 8 96H197.667C202.067 96 205.667 92.4 205.667 88V0C205.667-4.4 202.067-8 197.667-8H8C3.6-8 0-4.4 0 0" fill="#edf4fa"/>
+<path transform="matrix(1,0,0,-1,48,226)" stroke-width="1.6" stroke-linecap="butt" stroke-miterlimit="10" stroke-linejoin="miter" fill="none" stroke="#1c5b8b" d="M0 0V88C0 92.4 3.6 96 8 96H197.667C202.067 96 205.667 92.4 205.667 88V0C205.667-4.4 202.067-8 197.667-8H8C3.6-8 0-4.4 0 0Z"/>
+<path transform="matrix(1,0,0,-1,275.6667,226)" d="M0 0V88C0 92.4 3.6 96 8 96H197.667C202.067 96 205.667 92.4 205.667 88V0C205.667-4.4 202.067-8 197.667-8H8C3.6-8 0-4.4 0 0" fill="#edf4fa"/>
+<path transform="matrix(1,0,0,-1,275.6667,226)" stroke-width="1.6" stroke-linecap="butt" stroke-miterlimit="10" stroke-linejoin="miter" fill="none" stroke="#1c5b8b" d="M0 0V88C0 92.4 3.6 96 8 96H197.667C202.067 96 205.667 92.4 205.667 88V0C205.667-4.4 202.067-8 197.667-8H8C3.6-8 0-4.4 0 0Z"/>
+<path transform="matrix(1,0,0,-1,503.3333,226)" d="M0 0V88C0 92.4 3.6 96 8 96H197.667C202.067 96 205.667 92.4 205.667 88V0C205.667-4.4 202.067-8 197.667-8H8C3.6-8 0-4.4 0 0" fill="#edf4fa"/>
+<path transform="matrix(1,0,0,-1,503.3333,226)" stroke-width="1.6" stroke-linecap="butt" stroke-miterlimit="10" stroke-linejoin="miter" fill="none" stroke="#1c5b8b" d="M0 0V88C0 92.4 3.6 96 8 96H197.667C202.067 96 205.667 92.4 205.667 88V0C205.667-4.4 202.067-8 197.667-8H8C3.6-8 0-4.4 0 0Z"/>
+<path transform="matrix(1,0,0,-1,731,226)" d="M0 0V88C0 92.4 3.6 96 8 96H197.667C202.067 96 205.667 92.4 205.667 88V0C205.667-4.4 202.067-8 197.667-8H8C3.6-8 0-4.4 0 0" fill="#edf4fa"/>
+<path transform="matrix(1,0,0,-1,731,226)" stroke-width="1.6" stroke-linecap="butt" stroke-miterlimit="10" stroke-linejoin="miter" fill="none" stroke="#1c5b8b" d="M0 0V88C0 92.4 3.6 96 8 96H197.667C202.067 96 205.667 92.4 205.667 88V0C205.667-4.4 202.067-8 197.667-8H8C3.6-8 0-4.4 0 0Z"/>
+<path transform="matrix(1,0,0,-1,958.6667,226)" d="M0 0V88C0 92.4 3.6 96 8 96H197.667C202.067 96 205.667 92.4 205.667 88V0C205.667-4.4 202.067-8 197.667-8H8C3.6-8 0-4.4 0 0" fill="#edf4fa"/>
+<path transform="matrix(1,0,0,-1,958.6667,226)" stroke-width="1.6" stroke-linecap="butt" stroke-miterlimit="10" stroke-linejoin="miter" fill="none" stroke="#1c5b8b" d="M0 0V88C0 92.4 3.6 96 8 96H197.667C202.067 96 205.667 92.4 205.667 88V0C205.667-4.4 202.067-8 197.667-8H8C3.6-8 0-4.4 0 0Z"/>
+<path transform="matrix(1,0,0,-1,1186.3334,226)" d="M0 0V88C0 92.4 3.6 96 8 96H197.667C202.067 96 205.667 92.4 205.667 88V0C205.667-4.4 202.067-8 197.667-8H8C3.6-8 0-4.4 0 0" fill="#e7f4ee"/>
+<path transform="matrix(1,0,0,-1,1186.3334,226)" stroke-width="1.6" stroke-linecap="butt" stroke-miterlimit="10" stroke-linejoin="miter" fill="none" stroke="#0f6f64" d="M0 0V88C0 92.4 3.6 96 8 96H197.667C202.067 96 205.667 92.4 205.667 88V0C205.667-4.4 202.067-8 197.667-8H8C3.6-8 0-4.4 0 0Z"/>
+<path transform="matrix(1,0,0,-1,0,350)" d="M470 103H970V63H470Z" fill="#ffffff"/>
+</g>
+</g>
+<g font-family="Arial, Helvetica, sans-serif">
+<text x="48.00" y="57.17" font-size="34" font-weight="bold" fill="#163048">Structured output validation</text>
+<text x="101.62" y="173.76" font-size="23" fill="#1c5b8b">Complete</text>
+<text x="103.52" y="202.51" font-size="23" fill="#1c5b8b">response</text>
+<text x="347.83" y="173.76" font-size="23" fill="#1c5b8b">JSON</text>
+<text x="340.79" y="202.51" font-size="23" fill="#1c5b8b">parsing</text>
+<text x="563.98" y="173.76" font-size="23" fill="#1c5b8b">Schema</text>
+<text x="568.77" y="202.51" font-size="23" fill="#1c5b8b">+ types</text>
+<text x="787.18" y="173.76" font-size="23" fill="#1c5b8b">Business</text>
+<text x="782.07" y="202.51" font-size="23" fill="#1c5b8b">semantics</text>
+<text x="1014.51" y="173.76" font-size="23" fill="#1c5b8b">Identity +</text>
+<text x="995.65" y="202.51" font-size="23" fill="#1c5b8b">authorization</text>
+<text x="1243.77" y="173.16" font-size="23" font-weight="bold" fill="#0f6f64">External</text>
+<text x="1255.30" y="201.91" font-size="23" font-weight="bold" fill="#0f6f64">action</text>
+<text x="542.91" y="273.16" font-size="20" font-weight="bold" fill="#a7423d">Failure: classify, then recover or stop</text>
+</g>
+</svg>
