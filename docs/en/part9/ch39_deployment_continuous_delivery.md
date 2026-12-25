@@ -109,7 +109,7 @@ Continuous delivery validates whether a change is releasable through a staged de
 
 <a id="fig-39-2"></a>
 
-**Fig. 39.2** Seven-stage continuous delivery pipeline and release gates from commit to staging (`S1`–`S7`). The pipeline connects Chapter 36 manifest verification, Chapter 37 behavioral tests, Chapter 38 regression and fault gates, security scanning, human approval, and staging positive/negative smoke checks into a closed loop; any anomaly automatically triggers five-element rollback along the left red path
+**Fig. 39.2** Seven-stage continuous delivery pipeline and release gates from commit to staging (`S1`–`S7`). Failed manifest checks, behavioral tests, regression or fault tests, security scans or missing approval hold the release before deployment. Failed staging smoke tests or anomalies detected after deployment trigger the five-element rollback and verification shown on the left
 
 ### 39.3.2 Release readiness checklist and waiver control
 
