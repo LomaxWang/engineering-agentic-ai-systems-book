@@ -1,6 +1,7 @@
 """Regression checks for the English diagrams redrawn for a 140 mm proof."""
 
 import json
+import math
 from pathlib import Path
 import re
 from xml.etree import ElementTree as ET
@@ -11,15 +12,23 @@ import yaml
 ROOT = Path(__file__).resolve().parents[1]
 
 
+def chapter_path(chapter):
+    return next((ROOT / "docs/en").glob(f"part*/ch{chapter:02d}_*.md"))
+
+
 def figure(chapter, index):
     # Manuscript order is authoritative. The two Ch39 source stems are reversed.
-    page = next((ROOT / "docs/en").glob(f"part*/ch{chapter}_*.md"))
+    page = chapter_path(chapter)
     refs = re.findall(r"!\[.*?\]\(([^)]+)\)", page.read_text(encoding="utf-8"))
     return ET.parse(page.parent / refs[index - 1]).getroot()
 
 
 def test_print_diagrams_have_readable_labels():
-    for chapter, count in {22: 2, 23: 2, 24: 3, 25: 2, 38: 3, 39: 3}.items():
+    counts = {
+        1: 3, 2: 2, 3: 2, 4: 2, 5: 2, 6: 2, 7: 2, 8: 2,
+        22: 2, 23: 2, 24: 3, 25: 2, 38: 3, 39: 3,
+    }
+    for chapter, count in counts.items():
         for index in range(1, count + 1):
             svg = figure(chapter, index)
             width = float(svg.attrib["viewBox"].split()[2])
@@ -31,7 +40,46 @@ def test_print_diagrams_have_readable_labels():
             assert labels
             for label in labels:
                 pt = float(label.attrib["font-size"]) * 140 / 25.4 * 72 / width
+                assert label.text and label.text.strip(), (chapter, index)
                 assert pt >= 8, (chapter, index, label.text, pt)
+
+
+def test_book_map_matches_part_titles():
+    labels = [node.text for node in figure(1, 3).findall(".//{*}text")]
+    for number in range(1, 10):
+        page = ROOT / f"docs/en/part{number}/index.md"
+        title = page.read_text(encoding="utf-8").splitlines()[0]
+        part, name = title.removeprefix("# ").split(": ", 1)
+        assert part in labels and name in labels
+
+
+def test_routing_plot_matches_table_7_4():
+    source = chapter_path(7).read_text(encoding="utf-8")
+    section = source.split("**Table 7.4**", 1)[1]
+    table = section.strip().split("\n\n", 2)[1]
+    points = figure(7, 2)
+    labels = [" ".join(node.text.split()) for node in points.findall(".//{*}text")]
+    markers = {g.attrib["data-policy"]: g[0] for g in points.findall(".//{*}g[@data-policy]")}
+    assert len(markers) == 3
+    for row in table.splitlines()[2:]:
+        policy, eligible, _, total, displayed_cost, _ = map(str.strip, row.strip("|").split("|"))
+        successes, tasks = map(int, eligible.split("/"))
+        cost = int(total) / successes
+        assert displayed_cost == f"{cost:.2f}"
+        assert policy in labels and f"{eligible} · Cost {displayed_cost}" in labels
+        marker = markers.pop(policy)
+        if marker.tag.endswith("circle"):
+            x, y = float(marker.get("cx")), float(marker.get("cy"))
+        elif marker.tag.endswith("rect"):
+            x = float(marker.get("x")) + float(marker.get("width")) / 2
+            y = float(marker.get("y")) + float(marker.get("height")) / 2
+        else:
+            vertices = [tuple(map(float, pair.split(","))) for pair in marker.get("points").split()]
+            x, y = (sum(coords) / len(vertices) for coords in zip(*vertices))
+        # Axes cover cost 4–6 and success 60–100%. Use unrounded cost for geometry.
+        assert math.isclose(x, 98 + 300 * (cost - 4), abs_tol=0.001)
+        assert math.isclose(y, 390 - 780 * (successes / tasks - 0.6), abs_tol=0.001)
+    assert not markers
 
 
 def test_latency_points_match_simulation():
