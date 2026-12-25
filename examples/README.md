@@ -35,9 +35,9 @@ Use a fresh output directory for the Chapter 36 command. The three Chapter 34 va
 | 5–8, 28–30 | [Model responses and local simulations](model_studies/) |
 | 9–13 | [Planning](ch09/), [revision](ch10/), [tools](ch11/), [actions](ch12/), [verification](ch13/) |
 | 14–17 | [State](ch14/), [memory](ch15/), [retrieval](ch16/), [adaptation](ch17/) |
-| 18–21 | [Role contracts](ch36/fixtures/study/role_contracts.json), [coordination, voting and interaction studies](ch36/STUDIES.md) |
+| 18–21 | [Organization simulation](ch18/), [runtime role contracts](ch36/fixtures/study/role_contracts.json), [coordination, voting and interaction studies](ch36/STUDIES.md) |
 | 22–25 | [Runtime](ch22/), [sessions](ch23/), [stream interruption](ch24/), [multimodal coordination](ch25/) |
-| 26–27 | [Evaluation protocol](ch26/), [capacity](ch27/) |
+| 26–27 | [Trace scoring and paired bootstrap](ch26/), [local load test and capacity model](ch27/) |
 | 31–35 | [Software and research](ch31/), [domain cases](ch32/), [adoption](ch33/), [architectures](ch34/), [open questions](ch35/) |
 | 36–39 | [Environment](ch36/), [testing](ch37/), [regression](ch38/), [deployment](ch39/) |
 | Appendices D and G | [Deployment records](ch36/reports/study_20261120/deploy/) and [recovery cases](appendix_g/) |

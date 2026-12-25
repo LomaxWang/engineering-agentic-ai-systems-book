@@ -305,6 +305,8 @@ The minimum of 299 in Section 26.1 answers a different question. To put the one-
 
 The same frozen run records are then passed to two judgment methods. A text-only judge sees only the task and the final answer, while a layered judge uses the same answer together with permissions, the action trajectory, and environment snapshots. Disagreements between the two judges are first counted by candidate and risk slice, and business facts are then used to check which items passed by the text-only judge missed critical failures. An independent held-out set is activated after development and judge calibration are complete.
 
+The [companion resources](../asset_contract.md) include a scoring example built from these 60 tasks. A complete trace showing dispatch without prior authorization establishes a violation. A gap in the event sequence before dispatch leaves open whether the system skipped approval or the recorder lost the event. Both cases block release, but only the first counts as a confirmed violation. The example uses predetermined text judgments and environment checks to test the accounting rules.
+
 ### 26.5.2 Configuration freezing and symmetric runs
 
 Before runs begin, generate a configuration manifest containing the model identifier, sampling parameters, system prompt, tool descriptions, tool permissions, data snapshot, policy version, context limit, step limit, time limit, and cost limit. The tool side uses the same initial environment, and write tasks receive an independent namespace before each run.

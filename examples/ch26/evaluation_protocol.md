@@ -1,6 +1,6 @@
 # Ch26 采购智能体评估协议
 
-协议 `procurement-eval-1`，状态为待执行。任务与许可见[基准卡](benchmark_card.md)，口径见[指标字典](metric_dictionary.yaml)及[附录 B](../../docs/zh/appendix_b_metrics.md)。
+协议 `procurement-eval-1`，正式候选对照待执行。[评分示例](README.md)以合成事件核对判定与统计过程。任务与许可见[基准卡](benchmark_card.md)，口径见[指标字典](metric_dictionary.yaml)及[附录 B](../../docs/zh/appendix_b_metrics.md)。
 
 ## 对照与冻结
 
