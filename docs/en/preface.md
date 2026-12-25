@@ -95,3 +95,7 @@ Reproduction begins with the code revision, inputs and effective configuration. 
 Each chapter lists its references. [Appendix H](appendix_h_reading.md) organizes further reading by topic. The [subject index](topic_index.md) and [index of names and institutions](name_index.md) provide additional routes across chapters.
 
 Models and development tools have continued to evolve rapidly as we have written this book. Long after newer tools have superseded a particular model or framework discussed here, we hope readers will find these analyses useful in deciding which assumptions behind a design still hold and which conclusions deserve another look.
+
+## Code and data availability
+
+The [public repository](https://github.com/datascale-ai/engineering-agentic-ai-systems-book) contains the reference implementations, synthetic tasks, tests and individual records for selected experiments. The [companion resource index](asset_contract.md) identifies the materials for each chapter. Chapters 34 and 36 use different implementations and task sets for architecture comparison and runtime verification. Record the commit and data version when reproducing a result. Archived responses allow rescoring even when a model provider has changed the service and a new request may yield a different response.

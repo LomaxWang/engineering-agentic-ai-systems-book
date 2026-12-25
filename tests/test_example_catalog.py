@@ -1,44 +1,49 @@
-"""Keep the public companion-resource catalog complete and the example tree navigable."""
+"""Check the bilingual chapter index against the public examples on disk."""
 from pathlib import Path
 import re
 
 ROOT = Path(__file__).resolve().parents[1]
 BASE = "https://github.com/datascale-ai/engineering-agentic-ai-systems-book/"
+LINK = re.compile(r"\]\(" + re.escape(BASE) + r"(tree|blob)/main/([^)#]+)\)")
 
 
-def test_chapter_resource_tables_cover_all_chapters_and_resolve():
+def test_companion_indexes_match_chapters_and_each_other():
+    indexes = []
     for language in ("zh", "en"):
-        page = ROOT / "docs" / language / "asset_contract.md"
-        text = page.read_text(encoding="utf-8")
-        rows = re.findall(r"\|\s*(第)?(?:Chapters? )?(\d+)(?:—|–|-)(\d+)(?:章)?\s*\|([^\n]+)", text)
-        rows += re.findall(r"\|\s*(第)?(?:Chapters? )?(\d+)(?:章)?\s*\|([^\n]+)", text)
-        chapters = set()
-        for row in rows:
-            if len(row) == 4:
-                start, end, cells = int(row[1]), int(row[2]), row[3]
-                chapters.update(range(start, end + 1))
-            else:
-                number, cells = int(row[1]), row[2]
-                chapters.add(number)
-            targets = re.findall(r"\]\((https://github\.com/datascale-ai/engineering-agentic-ai-systems-book/(?:tree|blob)/main/[^)]+)\)", cells)
-            assert targets, f"{page}: no resource target in row {row}"
-            for target in targets:
-                relative = target.removeprefix(BASE).removeprefix("tree/main/").removeprefix("blob/main/")
-                assert (ROOT / relative).exists(), f"{page}: broken resource {target}"
-        assert chapters == set(range(1, 40)), f"{page}: chapter coverage is {sorted(chapters)}"
-        for target in re.findall(r"\]\((https://github\.com/datascale-ai/engineering-agentic-ai-systems-book/(?:tree|blob)/main/[^)]+)\)", text):
-            relative = target.removeprefix(BASE).removeprefix("tree/main/").removeprefix("blob/main/")
-            assert (ROOT / relative).exists(), f"{page}: broken resource {target}"
+        root = ROOT / "docs" / language
+        text = (root / "asset_contract.md").read_text(encoding="utf-8")
+        rows = [line for line in text.splitlines() if "](part" in line and line.startswith("| [")]
+        assert len(rows) == 39
+        for number, row in enumerate(rows, 1):
+            chapter = next(root.glob(f"part*/ch{number:02}_*.md"))
+            assert f"]({chapter.relative_to(root).as_posix()})" in row
+            directory = f"ch{number:02}"
+            if number in (5, 6, 7, 8, 28, 29, 30):
+                directory = f"model_studies/{directory}"
+            elif number == 18:
+                directory = "ch36/fixtures/study/role_contracts.json"
+            elif 19 <= number <= 21:
+                directory = f"ch36/reports/study_20261120/{directory}"
+            assert any(path.rstrip("/") == f"examples/{directory}" or
+                       path.startswith(f"examples/{directory}/") for _, path in LINK.findall(row)), row
+        links = LINK.findall(text)
+        for kind, path in links:
+            target = ROOT / path
+            assert (target.is_dir() if kind == "tree" else target.is_file()), path
+        indexes.append(links)
+    assert indexes[0] == indexes[1]
 
 
-def test_example_tree_has_no_student_b_teaching_artifacts_or_stale_readme_paths():
+def test_public_example_links_resolve():
     examples = ROOT / "examples"
-    assert not (examples / "student_b").exists()
-    assert not (examples / "student_b" / "instructor_notes.md").exists()
-    assert not (ROOT / "examples" / "figures").exists()
-    for path in [*examples.rglob("*.md"), ROOT / "tests" / "test_model_examples.py",
-                 ROOT / "tests" / "test_model_studies.py"]:
-        text = path.read_text(encoding="utf-8")
-        assert "examples/student_b/" not in text
-        assert "examples/figures/" not in text
-        assert "instructor_notes.md" not in text
+    readme = (examples / "README.md").read_text(encoding="utf-8")
+    for directory in examples.iterdir():
+        if directory.is_dir() and (not directory.name.startswith((".", "_"))):
+            assert f"]({directory.name}/)" in readme
+    for page in examples.rglob("*.md"):
+        if any(part.startswith(".") for part in page.parts):
+            continue
+        text = page.read_text(encoding="utf-8")
+        for ref in re.findall(r"\]\(([^ )#]+)", text):
+            if not ref.startswith(("https:", "http:", "mailto:")):
+                assert (page.parent / ref).exists(), (page, ref)

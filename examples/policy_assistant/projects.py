@@ -1,7 +1,7 @@
 """Shared, deterministic reference project kernel with durable events.
 
 PRJ-1: evidence -> decision -> two sandbox business tools.
-PRJ-2: researcher/executor/verifier logical handoffs and acceptance.
+PRJ-2: researcher/verifier/executor logical handoffs and acceptance.
 PRJ-3: persisted stages, generations, cancellation and release check.
 No LLM, external enterprise system, or network service is impersonated.
 """
@@ -261,6 +261,10 @@ class Project:
         self.open(task)
         tid = task["task_id"]
         state = self.get(tid)
+        if state["release"] != self.release:
+            raise ProjectError("release_mismatch")
+        if state["cancelled"]:
+            raise ProjectError("cancelled")
         if state["stage"] == "completed":
             yield {"kind": "completed", "result": state["result"]}
             return
@@ -343,6 +347,6 @@ class Project:
 def load_assets():
     root = Path(__file__).resolve().parent / "data"
     return (
-        [json.loads(s) for s in (root / "policies.jsonl").read_text().splitlines()],
-        [json.loads(s) for s in (root / "tasks.jsonl").read_text().splitlines()],
+        [json.loads(s) for s in (root / "policies.jsonl").read_text(encoding="utf-8").splitlines()],
+        [json.loads(s) for s in (root / "tasks.jsonl").read_text(encoding="utf-8").splitlines()],
     )

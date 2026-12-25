@@ -1,29 +1,45 @@
-# 全书代码、数据与图表资源
+# Companion code and data · 代码与数据
 
-本目录包含按章节整理的样例、实验输入和结果、参考实现及部署演练。中英文书稿中的解释和论证均可独立阅读，配套资料帮助读者检查输入、运行实现或复核结果。由多人共同使用的合成语料和接口放在 [policy_assistant/](policy_assistant/)，第14—17、33—35章的 SVG 图稿生成器及登记表放在 [图稿脚本](../scripts/figures/README.md)。
+[English chapter index](../docs/en/asset_contract.md) · [中文逐章索引](../docs/zh/asset_contract.md)
 
-各章节在网站的[配套资源说明](../docs/zh/asset_contract.md)按章列出入口。提交代码时请保留真实执行记录与模拟结果的边界，不要将本地耗时、固定响应或逻辑时钟写成服务性能或模型能力的证据。
+## Choosing an implementation
 
-## 主要资源组
+| Chapters | Purpose | Entry point |
+| --- | --- | --- |
+| 9–13 | Trace a request from planning to an independent check of its effects | [Action pipeline](action_pipeline/) |
+| 16 and 34 | Inspect the common policy corpus, retrieval routines and task contracts | [Policy assistant](policy_assistant/) |
+| 34 | Compare PRJ-1, PRJ-2 and PRJ-3 on the same 60 tasks | [Project comparison](ch34/) |
+| 36–39 | Recover after a committed write, test the runtime and exercise deployment controls | [Reference runtime](ch36/) and [tests](ch37/) |
 
-| 章节或用途 | 目录 |
-| --- | --- |
-| 第1—4章：需求、回放、架构契约与生命周期 | [ch01](ch01/)、[ch02](ch02/)、[ch03](ch03/)、[ch04](ch04/) |
-| 第5—8章、第28—30章：模型交互及系统模拟研究 | [model_studies](model_studies/) |
-| 第9—13章：计划、修订、工具、行动与核验 | [ch09](ch09/)、[ch10](ch10/)、[ch11](ch11/)、[ch12](ch12/)、[ch13](ch13/) |
-| 第14—17章：记忆、知识、检索与适应 | [ch14](ch14/)、[ch15](ch15/)、[ch16](ch16/)、[ch17](ch17/) |
-| 第22—27章：运行时、会话、流式交互、多模态、评估与容量 | [ch22](ch22/)、[ch23](ch23/)、[ch24](ch24/)、[ch25](ch25/)、[ch26](ch26/)、[ch27](ch27/) |
-| 第31—35章：应用、项目、企业采用与未来方向 | [ch31](ch31/)、[ch32](ch32/)、[ch33](ch33/)、[ch34](ch34/)、[ch35](ch35/) |
-| 第36—39章：复现环境、测试、故障注入、部署演练 | [ch36](ch36/)、[ch37](ch37/)、[ch38](ch38/)、[ch39](ch39/) |
-| 第34章综合项目的可运行入口 | [PRJ-1](../projects/PRJ-1/README.md)、[PRJ-2](../projects/PRJ-2/README.md)、[PRJ-3](../projects/PRJ-3/README.md) |
-| 第16、34章共享的合成语料及接口 | [policy_assistant](policy_assistant/) |
-| 附录G复现实验 | [appendix_g](appendix_g/) |
+第34章提供三种架构的统一入口。第9—13章的行动流程和第36章的运行时采用各自的任务与验收条件。项目编号相同，实验结果仍需分开统计。
 
-从仓库根目录运行离线检查：
+## Running local examples
+
+Run from the repository root with Python 3.12 and SQLite. The Chapter 34 comparison requires only the standard library. For tests, install the dependencies once with `uv sync --locked --extra test` and activate the resulting environment.
 
 ```sh
-uv run --extra test pytest
-uv run mkdocs build --clean --strict
+python examples/ch34/run_task.py --project PRJ-2 --task T01-1
+python examples/ch34/run_projects.py
+python -m examples.action_pipeline.cli regression
+python examples/ch36/run.py reproduce --output outputs/ch36-first
+python -m pytest examples/ch37/tests
 ```
 
-带外模型服务实验在对应章节的资源说明中标注。运行这类实验前应阅读其费用和数据边界说明，并另存新的输出目录，以保护已提交的原始记录。
+Use a fresh output directory for the Chapter 36 command. The three Chapter 34 variants each produce 20 tickets. The action pipeline checks 18 scenarios. The runtime tests inspect persisted effects separately from the agent's report. Use a working copy for experiments that write to their own results directory. Remote model requests are optional, may incur charges and cannot guarantee the same responses as the archived runs.
+
+## Other resources by chapter
+
+| Chapters | Resources |
+| --- | --- |
+| 1–4 | [Requirements](ch01/), [replay](ch02/), [contracts](ch03/), [lifecycle](ch04/) |
+| 5–8, 28–30 | [Model responses and local simulations](model_studies/) |
+| 9–13 | [Planning](ch09/), [revision](ch10/), [tools](ch11/), [actions](ch12/), [verification](ch13/) |
+| 14–17 | [State](ch14/), [memory](ch15/), [retrieval](ch16/), [adaptation](ch17/) |
+| 18–21 | [Role contracts](ch36/fixtures/study/role_contracts.json), [coordination, voting and interaction studies](ch36/STUDIES.md) |
+| 22–25 | [Runtime](ch22/), [sessions](ch23/), [stream interruption](ch24/), [multimodal coordination](ch25/) |
+| 26–27 | [Evaluation protocol](ch26/), [capacity](ch27/) |
+| 31–35 | [Software and research](ch31/), [domain cases](ch32/), [adoption](ch33/), [architectures](ch34/), [open questions](ch35/) |
+| 36–39 | [Environment](ch36/), [testing](ch37/), [regression](ch38/), [deployment](ch39/) |
+| Appendices D and G | [Deployment records](ch36/reports/study_20261120/deploy/) and [recovery cases](appendix_g/) |
+
+The [repository license](../LICENSE) covers the materials released under its terms. Check individual notices for external models, software and data. Some fixtures and archived reports retain the original Chinese text so that input values and checksums remain reproducible.

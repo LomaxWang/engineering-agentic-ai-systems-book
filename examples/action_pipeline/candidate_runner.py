@@ -1,4 +1,4 @@
-"""Run the C candidate in isolated local databases; no oracle in execution."""
+"""Run the extended fixture set in isolated local databases; no oracle in execution."""
 import argparse
 from collections import Counter
 from copy import deepcopy
@@ -56,7 +56,7 @@ def regression(bundle,output):
         for report in read(work/case['case_id']/'reports.json'):
             counts.update(report['counts']);verdicts[report['verdict']]+=1
     summary=dict(version=read(bundle/'data_card.json')['version'],
-        candidate_status='C proposed handoff; unsigned',cases=len(cases),
+        candidate_status='synthetic extension, separate from Chapter 34',cases=len(cases),
         deliveries=sum(c['deliveries'] for c in cases),policy_count=len(list((bundle/'policies').glob('*.json'))),
         matched=sum(r['matched'] for r in result['cases']),counts=dict(counts),verdicts=dict(verdicts),
         verified=result['valid'],failures=result['errors'],work=str(work.resolve()))

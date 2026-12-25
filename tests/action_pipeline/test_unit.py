@@ -2,9 +2,9 @@ from copy import deepcopy
 import pytest
 
 from examples.ch09.plan_validator import validate
-from examples.prj1.adapters import action_for, make_plan, registry, Gateway, host_context
-from examples.prj1.cli import HERE, read
-from examples.prj1.policy import retrieve, PolicyError
+from examples.action_pipeline.adapters import action_for, make_plan, registry, Gateway, host_context
+from examples.action_pipeline.cli import HERE, read
+from examples.action_pipeline.policy import retrieve, PolicyError
 
 
 def test_plan_cannot_remove_approval_or_redefine_goal():

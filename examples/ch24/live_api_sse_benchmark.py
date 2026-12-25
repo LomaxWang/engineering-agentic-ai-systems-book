@@ -4,7 +4,7 @@ Measures real wall-clock interruption behavior (`time.perf_counter()`) against a
 chat-completions streaming endpoint (e.g., `gpt-6.2-astra`) using only Python stdlib:
 - Real HTTPS/TLS Server-Sent Events stream (`stream=True`)
 - Real bounded `asyncio.Queue` (cap=16, HWM=12, LWM=4) feeding a rate-mismatched slow consumer
-- Mid-stream interruption triggered dynamically once 12 live SSE content chunks have arrived
+- Mid-stream interruption triggered dynamically once 20 live SSE content chunks have arrived
 - Compares 3 strategies (`ui_only_stop`, `cancel_propagation_only`, `cancel_plus_gen_and_flush`)
   on client-side SSE reader exit & TLS socket teardown latency (`producer_stop_ms`), wasted
   post-stop SSE chunks, visible stop latency, stale chunks rendered/dropped, and late async
@@ -25,6 +25,7 @@ from dataclasses import dataclass, asdict
 import http.client
 import json
 import math
+import tempfile
 import os
 from pathlib import Path
 import ssl
@@ -356,12 +357,17 @@ async def run_all(base_url: str, api_key: str, model: str, trials: int = TRIALS_
 def main() -> None:
     api_key = os.environ.get("OPENAI_API_KEY", "").strip()
     base_url = os.environ.get("OPENAI_BASE_URL", "https://api.openai.com/v1").strip()
-    model = os.environ.get("OPENAI_MODEL", "gpt-6.2-astra").strip()
+    model = os.environ.get("OPENAI_MODEL", "").strip()
     if not api_key:
         print("OPENAI_API_KEY is not set; skipping live HTTPS SSE benchmark.", file=sys.stderr)
         sys.exit(0)
+    if not model or not base_url.startswith("https://"):
+        sys.exit("Set OPENAI_MODEL and use an HTTPS endpoint for the optional live measurement.")
 
-    root = Path(__file__).resolve().parent
+    output = Path("outputs/ch24")
+    output.mkdir(parents=True, exist_ok=True)
+    root = Path(tempfile.mkdtemp(prefix="live_api_sse_benchmark-", dir=output))
+    print(f"Run directory: {root}")
     res_dir = root / "results"
     res_dir.mkdir(parents=True, exist_ok=True)
     out = asyncio.run(run_all(base_url, api_key, model))

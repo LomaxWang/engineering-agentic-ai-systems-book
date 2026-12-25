@@ -17,7 +17,7 @@
     "PRJ-2 逻辑角色交接",
     "PRJ-3 持久运行"
   ],
-  "version": "Python 3.11+、SQLite、锁定依赖；projects 各项目 config.json",
+  "version": "Python 3.12、SQLite，入口为 run_projects.py 与 run_task.py，共用 policy_assistant/projects.py",
   "budget": "每项目60次正常任务及9项故障，故障用独立临时库，0模型与外部工具调用",
   "criterion": "每项目60个决定正确，仅20张工单。取消、缺证据等拒绝路径为0张，重复与恢复路径为1张。",
   "analysis": "统计决定、工单、事件、故障及本地计时。正常与故障单列。",
@@ -26,5 +26,5 @@
   "results": [
     "examples/ch34/results/report.json"
   ],
-  "state": "已执行，本地共享 SQLite 内核；独立学生复现与团队验收待安排"
+  "state": "本地共享 SQLite 内核，归档与重跑条件见 experiment_report.md"
 }

@@ -1,35 +1,24 @@
-# 第24章 流式控制与打断延迟实验
+# Chapter 24 · Streaming interruption measurements
+
+Run the following commands from the repository root with Python 3.12. Each script creates a fresh directory under `outputs/ch24/`. The [archived measurements](results/) remain unchanged.
+
+```sh
+python examples/ch24/stream_interrupt_demo.py
+python examples/ch24/realtime_sse_benchmark.py
+```
+
+| Experiment | Inputs and measurements | Limit |
+| --- | --- | --- |
+| Discrete events | 40 cases × 3 strategies. Inspect `interrupt_timeline.jsonl` and `results/ch24_summary.json`. | Time is simulated. |
+| Loopback SSE | 36 local HTTP streams. Compare the per-trial JSONL records with the summary in `results/`. | Wall time depends on the machine. No provider is involved. |
+| Live SSE, optional | The [recorded run](results/live_llm_sse_wallclock.json) contains five trials per strategy. The client requests interruption after 20 content chunks. | The model name identifies the configured endpoint alias. Neither server-side termination nor final billing can be inferred from a client disconnect. |
+
+The optional `live_api_sse_benchmark.py` sends requests to an external provider and may incur charges. It requires a provider key, an explicit model identifier and an HTTPS endpoint. Keep credentials outside the repository. The offline checks do not require live access.
+
+## 第24章 流式控制与打断延迟
 
 [中文正文](../../docs/zh/part6/ch24_streaming_interrupts.md) · [English chapter](../../docs/en/part6/ch24_streaming_interrupts.md)
 
-先从离散事件模拟中检查取消顺序，再用本机回环服务测量实际经过的时间。在线测量可选，会调用外部服务并可能产生费用。
+前两条命令分别执行确定性模拟和本地回环测量，输出目录随运行创建。可见停止按最后一段过时内容的渲染时间计算。生产者退出、迟到的工具回调和缓冲清理需要分别检查。客户端关闭连接不能证明远端已停止计算或计费，也不能撤回已经提交的外部操作。
 
-## 1. 可复现命令
-
-从仓库根目录运行：
-
-```powershell
-# 1. 离线实验：40 项确定性离散事件模拟（Exp-24-01）与本地回环 HTTP SSE 墙钟实测（Exp-24-02）
-python examples/ch24/stream_interrupt_demo.py
-python examples/ch24/realtime_sse_benchmark.py
-python -m pytest tests/ch22_25/test_part6_runtime.py -q
-
-# 2. 可选在线实测：连接真实 OpenAI 兼容 HTTPS SSE 端点（Exp-24-03，需自行配置环境变量）
-# $env:OPENAI_API_KEY="..."; $env:OPENAI_BASE_URL="https://.../v1"; $env:OPENAI_MODEL="gpt-6.2-astra"
-# python examples/ch24/live_api_sse_benchmark.py
-```
-
-## 2. 产出文件清单
-
-- `examples/ch24/stream_interrupt_demo.py`：`Exp-24-01`，40 个确定性取消时序用例与三组对照（`ui_only_stop`、`cancel_propagation_only`、`cancel_plus_gen_and_flush`）的离散事件模拟脚本。
-- `examples/ch24/interrupt_timeline.jsonl` & `results/ch24_summary.json`：`Exp-24-01` 全部 120 条（40 用例 × 3 对照）离散事件原始日志与分位数汇总。
-- `examples/ch24/realtime_sse_benchmark.py` & `results/realtime_sse_wallclock.json`：`Exp-24-02`，本机 `127.0.0.1` 真实 HTTP/1.1 SSE + `asyncio.Queue` 墙钟实测（36 次，零密钥离线可复现）。
-- `examples/ch24/live_api_sse_benchmark.py` & `results/live_llm_sse_wallclock.json`：`Exp-24-03`，真实在线大模型（`gpt-6.2-astra`）HTTPS/TLS SSE 墙钟实测脚本与脱敏汇总（不含任何密钥或私有主机地址；CI 默认跳过）。
-- `docs/images/ch24/fig-24-03-interrupt-tail-latency.svg`：由 `interrupt_timeline.jsonl` 离散事件模拟日志直接生成的打断尾延迟分布图。
-
-## 3. 测量范围
-
-1. **可见停止（Visible Stop）**：以用户动作 `t0_user_stop_ms` 为起点、最后一条旧片段渲染 `t4_last_stale_rendered_ms` 为终点测量，不以取消函数返回时间替代。
-2. **生产停止（Producer Stop）**：独立统计上游生产者退出时刻 `t3_producer_stopped_ms` 与句柄释放状态。
-3. **旧内容清理（Stale Cleanup）**：验证旧 `generation_id` 的迟到工具回调与缓冲音频块不得混入新轮次。
-4. **不可逆边界**：已播放至声卡 DMA 的片段以及 `tool_already_committed=true` 的远端副作用明确声明无法通过流取消撤回，必须交由 Ch12/Ch13 补偿或核对流程处置。
+在线实验为可选项，使用环境变量 `OPENAI_API_KEY`、`OPENAI_MODEL` 和 `OPENAI_BASE_URL`，可能产生费用。比较历史数据时须记录服务版本和运行条件。

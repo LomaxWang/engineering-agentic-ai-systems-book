@@ -1,4 +1,18 @@
-# Ch36 本地参考实现
+# Chapter 36 · Reproducible reference runtime
+
+The three project labels identify runtime scenarios. The [Chapter 34 comparison](../ch34/) has its own task set and measurements. This runtime uses Python 3.12, SQLite, a fixed model response and a controlled clock. There is no external service or real approval.
+
+```sh
+python examples/ch36/run.py reproduce --output outputs/ch36-first
+python examples/ch36/run_study.py experiments --output outputs/coordination
+python -m pytest examples/ch37/tests
+```
+
+Run from the repository root with the test dependencies installed. Choose fresh output directories. The first command verifies the inventory, then checks one ticket and one creation event in each scenario. PRJ-3 interrupts the client **after** commit. Its first child exits with code 42 by design, and the recovery process must exit with code 0. The parent command must succeed. The second command runs the controlled comparisons for Chapters 19–21.
+
+[Inputs and checksums](asset_inventory.json) · [Runtime configuration](run_manifest.toml) · [Study reports](reports/study_20261120/)
+
+## 中文运行说明
 
 版本：`ch36-local-0.1`；2026-11-11。运行核心只用 Python 标准库；无密钥、无运行期联网、无外部工单写入。原创数据和代码采用仓库根目录 MIT 许可（见 `LICENSE`）。
 

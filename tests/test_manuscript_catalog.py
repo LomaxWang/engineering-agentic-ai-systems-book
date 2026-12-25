@@ -212,6 +212,7 @@ def test_part7_chinese_chapters_use_chinese_source_figures():
     for chapter, count in expected.items():
         path = next((ROOT / f'docs/zh/part7').glob(f'ch{chapter}_*.md'))
         source = path.read_text(encoding='utf-8')
+        assert 'images/student_b_en/' not in source
         assets = re.findall(r'!\[[^\]]*\]\(([^)]+\.svg)\)', source)
         assert len(assets) == count
         for asset in assets:

@@ -65,6 +65,10 @@ def test_chapters_have_sustained_sections_and_two_existing_figures(number):
     assert not re.search(r'查询日期：|请求字段、模型标识与用量|核查API版本|开放获取备选', refs)
 
 
+def test_public_figure_catalog_has_no_student_b_editorial_section():
+    catalog = (ROOT / 'docs/zh/figures_tables.md').read_text(encoding='utf-8')
+    assert '学生B中文终稿图表' not in catalog
+    assert not (ROOT / 'manuscript_metadata/student_b_figure_table_handoff.md').exists()
 
 
 def test_l02_cost_extension_has_four_solutions_and_proves_optimum():

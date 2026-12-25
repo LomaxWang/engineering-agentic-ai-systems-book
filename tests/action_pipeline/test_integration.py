@@ -4,11 +4,11 @@ import sqlite3
 
 import pytest
 
-from examples.prj1.adapters import action_for, TicketStore, WriteAdapter
-from examples.prj1.assistant import run
-from examples.prj1.business_reader import accept, snapshot
-from examples.prj1.cli import HERE, read, write
-from examples.prj1.policy import retrieve
+from examples.action_pipeline.adapters import action_for, TicketStore, WriteAdapter
+from examples.action_pipeline.assistant import run
+from examples.action_pipeline.business_reader import accept, snapshot
+from examples.action_pipeline.cli import HERE, read, write
+from examples.action_pipeline.policy import retrieve
 
 
 def inputs():

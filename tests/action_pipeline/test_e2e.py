@@ -5,7 +5,7 @@ import sys
 
 import pytest
 
-from examples.prj1.cli import HERE, execute_case, read
+from examples.action_pipeline.cli import HERE, execute_case, read
 
 CASES = read(HERE / 'fixtures/cases.json')
 ORACLE = read(HERE / 'fixtures/oracle.json')
@@ -37,7 +37,7 @@ def test_fixed_scenario_business_assertions(case, tmp_path):
 
 
 def test_demo_cli_has_independent_evidence(tmp_path):
-    result = subprocess.run([sys.executable,'-B','-m','examples.prj1.cli','demo','--output',str(tmp_path)],
+    result = subprocess.run([sys.executable,'-B','-m','examples.action_pipeline.cli','demo','--output',str(tmp_path)],
                             text=True,encoding='utf-8',capture_output=True)
     assert result.returncode == 0, result.stderr
     summary = json.loads(result.stdout)

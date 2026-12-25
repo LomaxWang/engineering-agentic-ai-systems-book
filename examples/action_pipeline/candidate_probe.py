@@ -31,7 +31,7 @@ def main():
         elif mutation=='counts':reports[0]['counts']['submit_attempts']=0
         else:reports[0]['verdict']='pass'
         write(target/'reports.json',reports)
-        cmd=[sys.executable,'-B','-m','examples.prj1.candidate_verify','--bundle',str(args.bundle),
+        cmd=[sys.executable,'-B','-m','examples.action_pipeline.candidate_verify','--bundle',str(args.bundle),
              '--run',str(work),'--output',str(work/'independent_rejection.json')]
         start=time.perf_counter();proc=subprocess.run(cmd,capture_output=True,text=True,encoding='utf-8')
         (work/'verifier.stdout.txt').write_text(proc.stdout,encoding='utf-8')

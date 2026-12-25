@@ -8,10 +8,10 @@ from contextlib import closing
 
 import pytest
 
-from examples.prj1.assistant import run
-from examples.prj1.candidate_data import DEFAULT_BUNDLE,build,hashes,read,write
-from examples.prj1.candidate_runner import execute
-from examples.prj1.candidate_verify import verify
+from examples.action_pipeline.assistant import run
+from examples.action_pipeline.candidate_data import DEFAULT_BUNDLE,build,hashes,read,write
+from examples.action_pipeline.candidate_runner import execute
+from examples.action_pipeline.candidate_verify import verify
 
 
 @pytest.fixture(scope='module')

@@ -1,6 +1,6 @@
-# PRJ-1 薄适配与待对接
+# 第9—13章的接口映射
 
-状态：本项目私有映射，NOT FROZEN。原定义仍在来源目录；没有复制新的权威schema。精确源文件SHA-256在本项source_versions.json；每次CLI运行environment.json也记录当时版本，复现应先核对。
+每次运行在 `environment.json` 中记录依赖的源码摘要。
 
 | 来源/当前版本 | 本项消费/转换 | 不能推断的结论 |
 |---|---|---|
@@ -14,8 +14,8 @@
 | Ch12 LocalTicketAPI | 同进程故障after_commit/query_failures；实际效果写本项SQLite | 不是实际网络超时；不覆盖断电/机器故障/远程缓存读 |
 | Ch13 verify.py | business_reader另开只读连接，核意图唯一性/指纹/实际载荷/状态，再映射open→submitted,draft→draft；source标签只作本地验证器入口 | source字符串不是认证凭证；独立代码读路径不是独立组织/人类审稿 |
 | Ch13 证据字段 | action_id=本次task_id，goal_id=intent:ID；state_version=2是读取投影，observed_at固定教学时钟；owner/attachment取真实数据库载荷，authorized由宿主批准重新核对 | 投影版本不是业务并发token；不能据此证明生产证据新鲜度 |
-| Ch13 mock_snapshots/acceptance_report | 仅盘点其字段与局限，不当作PRJ-1验收数据；select_recovery写恢复不调用 | 既有章节mock结果不是本项独立复现或D接受证据 |
+| Ch13 mock_snapshots/acceptance_report | 仅盘点其字段与局限，不当作PRJ-1验收数据；select_recovery写恢复不调用 | 既有章节mock结果不是本项独立复现 |
 
 `business_reader`对比可信目标派生的desired，不读规划器完成标记或执行器resource作为成功条件。查询不可用返回unknown；运行结束的audit_snapshot是离线诊断，不允许反向覆盖unknown。工具返回committed但行状态draft，最终仍fail。
 
-当前没有完整框架、队列、真实模型、自动审批、权限热更新、分布式预算或补偿执行器。数据正式接口、全书状态语义、F公共证据格式均待提供后映射。跨作者待办登记在G0/completion_report；无主动消息发送或接口冻结。
+当前没有完整框架、队列、真实模型、自动审批、权限热更新、分布式预算或补偿执行器。

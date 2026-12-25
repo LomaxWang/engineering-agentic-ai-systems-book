@@ -1,4 +1,4 @@
-"""Run from repository root: python -m examples.prj1.cli demo --output PATH."""
+"""Run from repository root: python -m examples.action_pipeline.cli demo --output PATH."""
 import argparse
 from copy import deepcopy
 from datetime import datetime, timezone
@@ -62,7 +62,7 @@ def execute_case(case, work):
 def main():
     parser = argparse.ArgumentParser(__doc__)
     parser.add_argument('command', choices=['setup', 'demo', 'regression', 'run'])
-    parser.add_argument('--output', type=Path, default=Path('editorial/author-c/PRJ-1/runs'))
+    parser.add_argument('--output', type=Path, default=Path('outputs/action-pipeline'))
     parser.add_argument('--request', type=Path)
     parser.add_argument('--host', type=Path, default=HERE / 'fixtures/host.json')
     args = parser.parse_args()

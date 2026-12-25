@@ -260,8 +260,7 @@ def test_ch34_execution_excludes_answer_key(tmp_path, monkeypatch):
         return original(self, task)
 
     monkeypatch.setattr(Project, "open", checked_open)
-    monkeypatch.setattr(run_projects, "HERE", tmp_path)
-    run_projects.run()
+    run_projects.run(output=tmp_path / "results")
     import json
 
     report = json.loads((tmp_path / "results/report.json").read_text())

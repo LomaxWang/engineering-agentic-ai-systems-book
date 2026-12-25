@@ -70,6 +70,8 @@ Readers can follow the book sequentially or choose a path: the foundations estab
 └── Appendices A–H: terminology, metrics, interfaces, deployment, security, failures, and references
 ```
 
+[Companion resources by chapter](docs/en/asset_contract.md) · [Running the examples](examples/README.md)
+
 ## Key features
 
 ### From model capability to system capability
