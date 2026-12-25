@@ -392,6 +392,8 @@ The three files are obtained through the [companion resources](../asset_contract
 
 `profiling_report.md` registers the existing local example entry point and the collection conventions for the procurement load test. After formal runs, the report should link versions, time breakdown, load curves, bottleneck evidence, quality results, cost, and capacity boundaries.
 
+The local load generator in the [companion resources](../asset_contract.md) records scheduled dispatch, receipt, service start, and completion separately. A task that joins the queue during warm-up and succeeds inside the measurement window contributes to successful throughput but falls outside the latency cohort defined by arrivals in that window. Conversely, tasks arriving near the end of the window must be followed to completion to retain long waits. The simulated quote service uses timed waits, so measurements include local scheduling overhead.
+
 ### 27.6.3 Performance reports use a unified structure
 
 <a id="tab-27-5"></a>

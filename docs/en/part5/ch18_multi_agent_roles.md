@@ -350,6 +350,8 @@ The 12 covers the common decision, preparation, checking, and closure work. The 
 
 The preparation stage creates a structured local record with the task, business status, references, and `external_submitted: false`. Simulated verification checks the reference set and draft consistency and records a marker. The offline fixture independently checks the policy judgment. The fixed check does not model human reading quality or use another model to evaluate meaning.
 
+The event traces in the [companion resources](../asset_contract.md) distinguish cumulative expenditure from outstanding reservations at the start of each stage. In T12, the supervisor can assign work while a member reads a policy. The role timelines show the overlap, while the root ledger accounts for both activities.
+
 ### 18.5.4 Worked results
 
 Table 18.4 summarizes the twelve fixed cases from Table 18.5. Work sums all stages. Time follows dependencies and role occupancy.

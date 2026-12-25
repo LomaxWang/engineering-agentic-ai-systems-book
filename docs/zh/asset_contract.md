@@ -20,7 +20,7 @@
 
 ## 按章节查找
 
-第5—8章和第28—30章的[实验档案](https://github.com/datascale-ai/engineering-agentic-ai-systems-book/tree/main/examples/model_studies/studies)区分了模型响应与本地模拟。第18章的角色契约与第19—21章的实验共用第36章的[运行环境](https://github.com/datascale-ai/engineering-agentic-ai-systems-book/blob/main/examples/ch36/STUDIES.md)。
+第5—8章和第28—30章的[实验档案](https://github.com/datascale-ai/engineering-agentic-ai-systems-book/tree/main/examples/model_studies/studies)区分了模型响应与本地模拟。第18章用独立的离散事件模型比较组织结构。第19—21章的实验共用第36章的[运行环境](https://github.com/datascale-ai/engineering-agentic-ai-systems-book/blob/main/examples/ch36/STUDIES.md)。
 
 | 书稿 | 配套材料 |
 | --- | --- |
@@ -41,7 +41,7 @@
 | [第15章](part4/ch15_long_term_memory.md) | [记忆实现及身份、作用域和删除测试](https://github.com/datascale-ai/engineering-agentic-ai-systems-book/tree/main/examples/ch15/) |
 | [第16章](part4/ch16_retrieval_knowledge_agents.md) | [检索实验](https://github.com/datascale-ai/engineering-agentic-ai-systems-book/tree/main/examples/ch16/)与[共享检索语料](https://github.com/datascale-ai/engineering-agentic-ai-systems-book/tree/main/examples/policy_assistant/) |
 | [第17章](part4/ch17_reflection_adaptation.md) | [适应、反思与更新接受实验](https://github.com/datascale-ai/engineering-agentic-ai-systems-book/tree/main/examples/ch17/) |
-| [第18章](part5/ch18_multi_agent_roles.md) | [研究、执行与核验角色的权限及退出条件](https://github.com/datascale-ai/engineering-agentic-ai-systems-book/blob/main/examples/ch36/fixtures/study/role_contracts.json) |
+| [第18章](part5/ch18_multi_agent_roles.md) | [组织调度与故障注入](https://github.com/datascale-ai/engineering-agentic-ai-systems-book/tree/main/examples/ch18/)、[研究、执行与核验角色的权限及退出条件](https://github.com/datascale-ai/engineering-agentic-ai-systems-book/blob/main/examples/ch36/fixtures/study/role_contracts.json) |
 | [第19章](part5/ch19_multi_agent_communication.md) | [协议故障与交接记录](https://github.com/datascale-ai/engineering-agentic-ai-systems-book/tree/main/examples/ch36/reports/study_20261120/ch19) |
 | [第20章](part5/ch20_collective_reasoning.md) | [投票与证据审查的逐轮记录](https://github.com/datascale-ai/engineering-agentic-ai-systems-book/tree/main/examples/ch36/reports/study_20261120/ch20) |
 | [第21章](part5/ch21_perception_environment.md) | [表单与网格环境中的观察和行动](https://github.com/datascale-ai/engineering-agentic-ai-systems-book/tree/main/examples/ch36/reports/study_20261120/ch21) |
@@ -49,8 +49,8 @@
 | [第23章](part6/ch23_sessions_events_state.md) | [会话状态机与事件回放](https://github.com/datascale-ai/engineering-agentic-ai-systems-book/tree/main/examples/ch23/) |
 | [第24章](part6/ch24_streaming_interrupts.md) | [流式打断实验和运行说明](https://github.com/datascale-ai/engineering-agentic-ai-systems-book/tree/main/examples/ch24/) |
 | [第25章](part6/ch25_multimodal_realtime.md) | [多模态协同与降级用例](https://github.com/datascale-ai/engineering-agentic-ai-systems-book/tree/main/examples/ch25/) |
-| [第26章](part7/ch26_evaluation_methods.md) | [评估协议](https://github.com/datascale-ai/engineering-agentic-ai-systems-book/blob/main/examples/ch26/evaluation_protocol.md)、[指标字典](https://github.com/datascale-ai/engineering-agentic-ai-systems-book/blob/main/examples/ch26/metric_dictionary.yaml)、[基准卡](https://github.com/datascale-ai/engineering-agentic-ai-systems-book/blob/main/examples/ch26/benchmark_card.md) |
-| [第27章](part7/ch27_benchmarking_capacity.md) | [容量模型](https://github.com/datascale-ai/engineering-agentic-ai-systems-book/blob/main/examples/ch27/capacity_model.md)、[负载配置](https://github.com/datascale-ai/engineering-agentic-ai-systems-book/blob/main/examples/ch27/load_profile.yaml)、[剖析报告](https://github.com/datascale-ai/engineering-agentic-ai-systems-book/blob/main/examples/ch27/profiling_report.md) |
+| [第26章](part7/ch26_evaluation_methods.md) | [合成轨迹评分与配对重抽样](https://github.com/datascale-ai/engineering-agentic-ai-systems-book/tree/main/examples/ch26/)、[评估协议](https://github.com/datascale-ai/engineering-agentic-ai-systems-book/blob/main/examples/ch26/evaluation_protocol.md)、[指标字典](https://github.com/datascale-ai/engineering-agentic-ai-systems-book/blob/main/examples/ch26/metric_dictionary.yaml)、[基准卡](https://github.com/datascale-ai/engineering-agentic-ai-systems-book/blob/main/examples/ch26/benchmark_card.md) |
+| [第27章](part7/ch27_benchmarking_capacity.md) | [并发负载发生器与延迟报告](https://github.com/datascale-ai/engineering-agentic-ai-systems-book/tree/main/examples/ch27/)、[容量模型](https://github.com/datascale-ai/engineering-agentic-ai-systems-book/blob/main/examples/ch27/capacity_model.md)、[负载配置](https://github.com/datascale-ai/engineering-agentic-ai-systems-book/blob/main/examples/ch27/load_profile.yaml)、[剖析报告](https://github.com/datascale-ai/engineering-agentic-ai-systems-book/blob/main/examples/ch27/profiling_report.md) |
 | [第28章](part7/ch28_reliability_failure.md) | [故障矩阵与事故复盘](https://github.com/datascale-ai/engineering-agentic-ai-systems-book/tree/main/examples/model_studies/ch28) |
 | [第29章](part7/ch29_security_safety_alignment.md) | [威胁模型与安全验收](https://github.com/datascale-ai/engineering-agentic-ai-systems-book/tree/main/examples/model_studies/ch29) |
 | [第30章](part7/ch30_production_governance.md) | [发布清单与治理职责](https://github.com/datascale-ai/engineering-agentic-ai-systems-book/tree/main/examples/model_studies/ch30) |

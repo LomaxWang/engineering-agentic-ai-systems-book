@@ -20,12 +20,13 @@ def test_companion_indexes_match_chapters_and_each_other():
             directory = f"ch{number:02}"
             if number in (5, 6, 7, 8, 28, 29, 30):
                 directory = f"model_studies/{directory}"
-            elif number == 18:
-                directory = "ch36/fixtures/study/role_contracts.json"
             elif 19 <= number <= 21:
                 directory = f"ch36/reports/study_20261120/{directory}"
             assert any(path.rstrip("/") == f"examples/{directory}" or
                        path.startswith(f"examples/{directory}/") for _, path in LINK.findall(row)), row
+        assert "examples/ch36/fixtures/study/role_contracts.json" in rows[17]
+        for number, entry in [(18, "organization"), (26, "evaluate"), (27, "benchmark")]:
+            assert (ROOT / "examples" / f"ch{number}" / f"{entry}.py").is_file()
         links = LINK.findall(text)
         for kind, path in links:
             target = ROOT / path
@@ -47,3 +48,20 @@ def test_public_example_links_resolve():
         for ref in re.findall(r"\]\(([^ )#]+)", text):
             if not ref.startswith(("https:", "http:", "mailto:")):
                 assert (page.parent / ref).exists(), (page, ref)
+
+
+def test_organization_schedules_match_both_editions_of_table_18_5():
+    from examples.ch18.organization import TASKS, TEAMS, run
+
+    for language in ("zh", "en"):
+        page = next((ROOT / "docs" / language / "part5").glob("ch18_*.md"))
+        lines = page.read_text(encoding="utf-8").split('id="tab-18-5"', 1)[1].splitlines()
+        rows = [line for line in lines if re.match(r"^\| T\d\d \|", line)]
+        for task, line in zip(TASKS, rows, strict=True):
+            cells = [v.strip() for v in line.strip("|").replace("／", "/").split("|")]
+            assert cells[0] == task["id"]
+            assert re.findall(r"P\d\d", cells[1]) == task["policies"]
+            assert cells[2] == task["expected"]
+            for team, cell in zip(TEAMS, cells[3:], strict=True):
+                record = run(task, team)
+                assert cell == f"{record['work']}/{record['ticks']}"

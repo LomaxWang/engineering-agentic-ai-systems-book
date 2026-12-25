@@ -1,0 +1,20 @@
+{
+  "limits": {
+    "total_work_units": 80, "recovery_reserve": 4, "max_delegation_depth": 2,
+    "member_timeout_ticks": 20, "escalation_work_units": 2
+  },
+  "delegable": ["read", "send", "draft", "verify"],
+  "single": {
+    "solo": ["read", "decide", "draft", "verify", "close"]
+  },
+  "supervisor": {
+    "lead": ["organize", "send", "decide", "close"],
+    "member_1": ["send", "read", "draft"],
+    "member_2": ["send", "read", "verify"]
+  },
+  "peers": {
+    "peer_0": ["organize", "send", "read", "decide", "close"],
+    "peer_1": ["send", "read", "draft"],
+    "peer_2": ["send", "read", "verify"]
+  }
+}

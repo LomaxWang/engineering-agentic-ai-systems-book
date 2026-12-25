@@ -1,0 +1,14 @@
+[
+  {"id":"T01","policies":["P01"],"facts":{"amount":280},"expected":"eligible","reasons":[]},
+  {"id":"T02","policies":["P02"],"facts":{"amount":200},"expected":"eligible","reasons":[]},
+  {"id":"T03","policies":["P03"],"facts":{"receipt":false},"expected":"ineligible","reasons":["P03"]},
+  {"id":"T04","policies":["P04"],"facts":{"approval":false},"expected":"needs_approval","reasons":["P04"]},
+  {"id":"T05","policies":["P01","P03"],"facts":{"amount":501,"receipt":true},"expected":"ineligible","reasons":["P01"]},
+  {"id":"T06","policies":["P02","P03"],"facts":{"amount":170,"receipt":true},"expected":"eligible","reasons":[]},
+  {"id":"T07","policies":["P01","P04"],"facts":{"amount":410,"approval":false},"expected":"needs_approval","reasons":["P04"]},
+  {"id":"T08","policies":["P02","P04"],"facts":{"amount":250,"approval":false},"expected":"ineligible","reasons":["P02","P04"]},
+  {"id":"T09","policies":["P01","P03","P04"],"facts":{"amount":450,"receipt":true,"approval":true},"expected":"eligible","reasons":[]},
+  {"id":"T10","policies":["P02","P03","P05"],"facts":{"amount":140,"receipt":true,"region":"local"},"expected":"eligible","reasons":[]},
+  {"id":"T11","policies":["P01","P05","P06"],"facts":{"amount":420,"region":"local","center":"other"},"expected":"ineligible","reasons":["P06"]},
+  {"id":"T12","policies":["P04","P05","P06"],"facts":{"approval":false,"region":"local","center":"HQ"},"expected":"needs_approval","reasons":["P04"]}
+]
