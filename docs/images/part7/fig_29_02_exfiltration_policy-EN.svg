@@ -1,70 +1,48 @@
-<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" xmlns:inkscape="http://www.inkscape.org/namespaces/inkscape" role="img" aria-labelledby="title desc" width="1440" height="350" viewBox="0 0 1440 350">
-<title id="title">Data egress policy checks</title>
-<desc id="desc">Outbound transfers undergo identity, data classification, destination, permission, and human approval checks. Both denials and approvals are audited.</desc>
-<defs>
-<clipPath id="clip_1">
-<path transform="matrix(1,0,0,-1,0,350)" d="M0 350H1440V0H0Z"/>
-</clipPath>
-</defs>
-<g inkscape:groupmode="layer" inkscape:label="Background">
-<path transform="matrix(1,0,0,-1,0,350)" d="M0 0H1440V350H0Z" fill="#ffffff"/>
-</g>
-<g inkscape:groupmode="layer" inkscape:label="Links">
-<path transform="matrix(1,0,0,-1,48,85)" stroke-width="2.5" stroke-linecap="butt" stroke-miterlimit="10" stroke-linejoin="miter" fill="none" stroke="#c6d6e2" d="M0 0H1344"/>
-<path transform="matrix(1,0,0,-1,221.1429,182)" stroke-width="2.5" stroke-linecap="butt" stroke-miterlimit="10" stroke-linejoin="miter" fill="none" stroke="#1c5b8b" d="M0 0H22"/>
-<path transform="matrix(1,0,0,-1,243.1429,182)" d="M0 0-9.09 4.169V-4.169Z" fill="#1c5b8b"/>
-<path transform="matrix(1,0,0,-1,416.2857,182)" stroke-width="2.5" stroke-linecap="butt" stroke-miterlimit="10" stroke-linejoin="miter" fill="none" stroke="#1c5b8b" d="M0 0H22"/>
-<path transform="matrix(1,0,0,-1,438.2857,182)" d="M0 0-9.09 4.169V-4.169Z" fill="#1c5b8b"/>
-<path transform="matrix(1,0,0,-1,611.4286,182)" stroke-width="2.5" stroke-linecap="butt" stroke-miterlimit="10" stroke-linejoin="miter" fill="none" stroke="#1c5b8b" d="M0 0H22"/>
-<path transform="matrix(1,0,0,-1,633.4286,182)" d="M0 0-9.09 4.169V-4.169Z" fill="#1c5b8b"/>
-<path transform="matrix(1,0,0,-1,806.5714,182)" stroke-width="2.5" stroke-linecap="butt" stroke-miterlimit="10" stroke-linejoin="miter" fill="none" stroke="#1c5b8b" d="M0 0H22"/>
-<path transform="matrix(1,0,0,-1,828.5714,182)" d="M0 0-9.09 4.169V-4.169Z" fill="#1c5b8b"/>
-<path transform="matrix(1,0,0,-1,1001.7143,182)" stroke-width="2.5" stroke-linecap="butt" stroke-miterlimit="10" stroke-linejoin="miter" fill="none" stroke="#1c5b8b" d="M0 0H22"/>
-<path transform="matrix(1,0,0,-1,1023.7143,182)" d="M0 0-9.09 4.169V-4.169Z" fill="#1c5b8b"/>
-<path transform="matrix(1,0,0,-1,1196.8572,182)" stroke-width="2.5" stroke-linecap="butt" stroke-miterlimit="10" stroke-linejoin="miter" fill="none" stroke="#1c5b8b" d="M0 0H22"/>
-<path transform="matrix(1,0,0,-1,1218.8572,182)" d="M0 0-9.09 4.169V-4.169Z" fill="#1c5b8b"/>
-<path transform="matrix(1,0,0,-1,134.5714,234)" stroke-width="2.5" stroke-linecap="butt" stroke-miterlimit="10" stroke-linejoin="miter" fill="none" stroke="#a7423d" d="M0 0V-31"/>
-<path transform="matrix(1,0,0,-1,329.7143,234)" stroke-width="2.5" stroke-linecap="butt" stroke-miterlimit="10" stroke-linejoin="miter" fill="none" stroke="#a7423d" d="M0 0V-31"/>
-<path transform="matrix(1,0,0,-1,524.8571,234)" stroke-width="2.5" stroke-linecap="butt" stroke-miterlimit="10" stroke-linejoin="miter" fill="none" stroke="#a7423d" d="M0 0V-31"/>
-<path transform="matrix(1,0,0,-1,720,234)" stroke-width="2.5" stroke-linecap="butt" stroke-miterlimit="10" stroke-linejoin="miter" fill="none" stroke="#a7423d" d="M0 0V-31"/>
-<path transform="matrix(1,0,0,-1,915.1429,234)" stroke-width="2.5" stroke-linecap="butt" stroke-miterlimit="10" stroke-linejoin="miter" fill="none" stroke="#a7423d" d="M0 0V-31"/>
-<path transform="matrix(1,0,0,-1,1110.2858,234)" stroke-width="2.5" stroke-linecap="butt" stroke-miterlimit="10" stroke-linejoin="miter" fill="none" stroke="#a7423d" d="M0 0V-31"/>
-<path transform="matrix(1,0,0,-1,134.5714,265)" stroke-width="2.5" stroke-linecap="butt" stroke-miterlimit="10" stroke-linejoin="miter" fill="none" stroke="#a7423d" d="M0 0H975.714"/>
-</g>
-<g inkscape:groupmode="layer" inkscape:label="Panels">
-<g clip-path="url(#clip_1)">
-<path transform="matrix(1,0,0,-1,48,226)" d="M0 0V88C0 92.4 3.6 96 8 96H165.143C169.543 96 173.143 92.4 173.143 88V0C173.143-4.4 169.543-8 165.143-8H8C3.6-8 0-4.4 0 0" fill="#edf4fa"/>
-<path transform="matrix(1,0,0,-1,48,226)" stroke-width="1.6" stroke-linecap="butt" stroke-miterlimit="10" stroke-linejoin="miter" fill="none" stroke="#1c5b8b" d="M0 0V88C0 92.4 3.6 96 8 96H165.143C169.543 96 173.143 92.4 173.143 88V0C173.143-4.4 169.543-8 165.143-8H8C3.6-8 0-4.4 0 0Z"/>
-<path transform="matrix(1,0,0,-1,243.1429,226)" d="M0 0V88C0 92.4 3.6 96 8 96H165.143C169.543 96 173.143 92.4 173.143 88V0C173.143-4.4 169.543-8 165.143-8H8C3.6-8 0-4.4 0 0" fill="#edf4fa"/>
-<path transform="matrix(1,0,0,-1,243.1429,226)" stroke-width="1.6" stroke-linecap="butt" stroke-miterlimit="10" stroke-linejoin="miter" fill="none" stroke="#1c5b8b" d="M0 0V88C0 92.4 3.6 96 8 96H165.143C169.543 96 173.143 92.4 173.143 88V0C173.143-4.4 169.543-8 165.143-8H8C3.6-8 0-4.4 0 0Z"/>
-<path transform="matrix(1,0,0,-1,438.2857,226)" d="M0 0V88C0 92.4 3.6 96 8 96H165.143C169.543 96 173.143 92.4 173.143 88V0C173.143-4.4 169.543-8 165.143-8H8C3.6-8 0-4.4 0 0" fill="#edf4fa"/>
-<path transform="matrix(1,0,0,-1,438.2857,226)" stroke-width="1.6" stroke-linecap="butt" stroke-miterlimit="10" stroke-linejoin="miter" fill="none" stroke="#1c5b8b" d="M0 0V88C0 92.4 3.6 96 8 96H165.143C169.543 96 173.143 92.4 173.143 88V0C173.143-4.4 169.543-8 165.143-8H8C3.6-8 0-4.4 0 0Z"/>
-<path transform="matrix(1,0,0,-1,633.4286,226)" d="M0 0V88C0 92.4 3.6 96 8 96H165.143C169.543 96 173.143 92.4 173.143 88V0C173.143-4.4 169.543-8 165.143-8H8C3.6-8 0-4.4 0 0" fill="#edf4fa"/>
-<path transform="matrix(1,0,0,-1,633.4286,226)" stroke-width="1.6" stroke-linecap="butt" stroke-miterlimit="10" stroke-linejoin="miter" fill="none" stroke="#1c5b8b" d="M0 0V88C0 92.4 3.6 96 8 96H165.143C169.543 96 173.143 92.4 173.143 88V0C173.143-4.4 169.543-8 165.143-8H8C3.6-8 0-4.4 0 0Z"/>
-<path transform="matrix(1,0,0,-1,828.5714,226)" d="M0 0V88C0 92.4 3.6 96 8 96H165.143C169.543 96 173.143 92.4 173.143 88V0C173.143-4.4 169.543-8 165.143-8H8C3.6-8 0-4.4 0 0" fill="#edf4fa"/>
-<path transform="matrix(1,0,0,-1,828.5714,226)" stroke-width="1.6" stroke-linecap="butt" stroke-miterlimit="10" stroke-linejoin="miter" fill="none" stroke="#1c5b8b" d="M0 0V88C0 92.4 3.6 96 8 96H165.143C169.543 96 173.143 92.4 173.143 88V0C173.143-4.4 169.543-8 165.143-8H8C3.6-8 0-4.4 0 0Z"/>
-<path transform="matrix(1,0,0,-1,1023.7143,226)" d="M0 0V88C0 92.4 3.6 96 8 96H165.143C169.543 96 173.143 92.4 173.143 88V0C173.143-4.4 169.543-8 165.143-8H8C3.6-8 0-4.4 0 0" fill="#edf4fa"/>
-<path transform="matrix(1,0,0,-1,1023.7143,226)" stroke-width="1.6" stroke-linecap="butt" stroke-miterlimit="10" stroke-linejoin="miter" fill="none" stroke="#1c5b8b" d="M0 0V88C0 92.4 3.6 96 8 96H165.143C169.543 96 173.143 92.4 173.143 88V0C173.143-4.4 169.543-8 165.143-8H8C3.6-8 0-4.4 0 0Z"/>
-<path transform="matrix(1,0,0,-1,1218.8572,226)" d="M0 0V88C0 92.4 3.6 96 8 96H165.143C169.543 96 173.143 92.4 173.143 88V0C173.143-4.4 169.543-8 165.143-8H8C3.6-8 0-4.4 0 0" fill="#e7f4ee"/>
-<path transform="matrix(1,0,0,-1,1218.8572,226)" stroke-width="1.6" stroke-linecap="butt" stroke-miterlimit="10" stroke-linejoin="miter" fill="none" stroke="#0f6f64" d="M0 0V88C0 92.4 3.6 96 8 96H165.143C169.543 96 173.143 92.4 173.143 88V0C173.143-4.4 169.543-8 165.143-8H8C3.6-8 0-4.4 0 0Z"/>
-<path transform="matrix(1,0,0,-1,0,350)" d="M470 103H970V63H470Z" fill="#ffffff"/>
-</g>
-</g>
-<g font-family="Arial, Helvetica, sans-serif">
-<text x="48.00" y="57.17" font-size="34" font-weight="bold" fill="#163048">Data egress policy checks</text>
-<text x="92.18" y="173.76" font-size="23" fill="#1c5b8b">Transfer</text>
-<text x="90.46" y="202.51" font-size="23" fill="#1c5b8b">proposal</text>
-<text x="259.39" y="173.76" font-size="23" fill="#1c5b8b">Authenticated</text>
-<text x="286.90" y="202.51" font-size="23" fill="#1c5b8b">principal</text>
-<text x="500.57" y="173.76" font-size="23" fill="#1c5b8b">Data</text>
-<text x="498.66" y="202.51" font-size="23" fill="#1c5b8b">class</text>
-<text x="662.47" y="173.76" font-size="23" fill="#1c5b8b">Destination</text>
-<text x="679.74" y="202.51" font-size="23" fill="#1c5b8b">allowlist</text>
-<text x="894.05" y="173.76" font-size="23" fill="#1c5b8b">Tool</text>
-<text x="884.46" y="202.51" font-size="23" fill="#1c5b8b">scope</text>
-<text x="1064.92" y="173.76" font-size="23" fill="#1c5b8b">Approval</text>
-<text x="1079.00" y="202.51" font-size="23" fill="#1c5b8b">match</text>
-<text x="1257.50" y="187.54" font-size="23" font-weight="bold" fill="#0f6f64">Transmit</text>
-<text x="574.66" y="273.16" font-size="20" font-weight="bold" fill="#a7423d">Block transfer + record reason</text>
-</g>
+<svg xmlns="http://www.w3.org/2000/svg" width="760" height="506" viewBox="0 0 760 506" xml:space="preserve" role="img" aria-labelledby="title desc" font-family="Arial, Helvetica, sans-serif">
+  <title id="title">Policy checks for outbound transfers</title>
+  <desc id="desc">A proposed transfer must pass identity, data, destination, tool and approval checks. Record the outcome for both authorized and blocked requests.</desc>
+  <rect x="0" y="0" width="760" height="506" rx="0" fill="#FFFFFF" stroke="none" stroke-width="1.6"/>
+  <rect x="8" y="8" width="744" height="38" rx="0" fill="#123654" stroke="none" stroke-width="1.6"/>
+  <text x="22" y="34" font-size="20" font-weight="700" fill="#FFFFFF" text-anchor="start">Proposed transfer    /    Bind the request to its payload and destination</text>
+  <rect x="9" y="71" width="540" height="47" rx="5" fill="#EDF4FA" stroke="#205985" stroke-width="1.6"/>
+  <text x="21" y="101" font-size="17" font-weight="700" fill="#123654" text-anchor="start">Principal</text>
+  <text x="158" y="101" font-size="17" font-weight="400" fill="#152D40" text-anchor="start">Authenticate the requester.</text>
+  <polyline points="277,118 277,139" stroke="#006455" stroke-width="2.4" fill="none"/>
+  <polygon points="277,139 282,128 272,128" fill="#006455"/>
+  <polyline points="549,94 596,94" stroke="#963317" stroke-width="2.4" fill="none" stroke-dasharray="7 5"/>
+  <rect x="9" y="139" width="540" height="47" rx="5" fill="#EDF4FA" stroke="#205985" stroke-width="1.6"/>
+  <text x="21" y="169" font-size="17" font-weight="700" fill="#123654" text-anchor="start">Data class</text>
+  <text x="158" y="169" font-size="17" font-weight="400" fill="#152D40" text-anchor="start">Check the permitted use of the data.</text>
+  <polyline points="277,186 277,207" stroke="#006455" stroke-width="2.4" fill="none"/>
+  <polygon points="277,207 282,196 272,196" fill="#006455"/>
+  <polyline points="549,162 596,162" stroke="#963317" stroke-width="2.4" fill="none" stroke-dasharray="7 5"/>
+  <rect x="9" y="207" width="540" height="47" rx="5" fill="#EDF4FA" stroke="#205985" stroke-width="1.6"/>
+  <text x="21" y="237" font-size="17" font-weight="700" fill="#123654" text-anchor="start">Destination</text>
+  <text x="158" y="237" font-size="17" font-weight="400" fill="#152D40" text-anchor="start">Match the approved destination list.</text>
+  <polyline points="277,254 277,275" stroke="#006455" stroke-width="2.4" fill="none"/>
+  <polygon points="277,275 282,264 272,264" fill="#006455"/>
+  <polyline points="549,230 596,230" stroke="#963317" stroke-width="2.4" fill="none" stroke-dasharray="7 5"/>
+  <rect x="9" y="275" width="540" height="47" rx="5" fill="#EDF4FA" stroke="#205985" stroke-width="1.6"/>
+  <text x="21" y="305" font-size="17" font-weight="700" fill="#123654" text-anchor="start">Tool scope</text>
+  <text x="158" y="305" font-size="17" font-weight="400" fill="#152D40" text-anchor="start">Verify permission for this operation.</text>
+  <polyline points="277,322 277,343" stroke="#006455" stroke-width="2.4" fill="none"/>
+  <polygon points="277,343 282,332 272,332" fill="#006455"/>
+  <polyline points="549,298 596,298" stroke="#963317" stroke-width="2.4" fill="none" stroke-dasharray="7 5"/>
+  <rect x="9" y="343" width="540" height="47" rx="5" fill="#EDF4FA" stroke="#205985" stroke-width="1.6"/>
+  <text x="21" y="373" font-size="17" font-weight="700" fill="#123654" text-anchor="start">Approval</text>
+  <text x="158" y="373" font-size="17" font-weight="400" fill="#152D40" text-anchor="start">Match any required approval to this request.</text>
+  <polyline points="277,390 277,411" stroke="#006455" stroke-width="2.4" fill="none"/>
+  <polygon points="277,411 282,400 272,400" fill="#006455"/>
+  <polyline points="549,366 596,366" stroke="#963317" stroke-width="2.4" fill="none" stroke-dasharray="7 5"/>
+  <polyline points="596,94 596,426" stroke="#963317" stroke-width="2.4" fill="none" stroke-dasharray="7 5"/>
+  <polygon points="596,426 601,415 591,415" fill="#963317"/>
+  <text x="611" y="209" font-size="17" font-weight="700" fill="#963317" text-anchor="start">Any failed</text>
+  <text x="611" y="232" font-size="17" font-weight="700" fill="#963317" text-anchor="start">check blocks</text>
+  <text x="611" y="255" font-size="17" font-weight="700" fill="#963317" text-anchor="start">the transfer.</text>
+  <rect x="9" y="411" width="383" height="82" rx="6" fill="#E5F4F0" stroke="#006455" stroke-width="1.6"/>
+  <text x="200.5" y="446.5" font-size="19" font-weight="700" fill="#006455" text-anchor="middle">All checks pass</text>
+  <text x="200.5" y="471.5" font-size="17" font-weight="400" fill="#152D40" text-anchor="middle">Transmit and log the decision.</text>
+  <rect x="417" y="426" width="334" height="67" rx="6" fill="#FCEFE8" stroke="#963317" stroke-width="1.6"/>
+  <text x="584.0" y="454.0" font-size="19" font-weight="700" fill="#963317" text-anchor="middle">Denied</text>
+  <text x="584.0" y="479.0" font-size="17" font-weight="400" fill="#152D40" text-anchor="middle">Record the reason.</text>
 </svg>

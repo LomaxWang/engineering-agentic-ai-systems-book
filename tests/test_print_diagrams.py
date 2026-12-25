@@ -16,29 +16,38 @@ def chapter_path(chapter):
     return next((ROOT / "docs/en").glob(f"part*/ch{chapter:02d}_*.md"))
 
 
-def figure(chapter, index):
+def figure(chapter, index, language="en"):
     # Manuscript order is authoritative. The two Ch39 source stems are reversed.
-    page = chapter_path(chapter)
+    page = ROOT / "docs" / language / chapter_path(chapter).relative_to(ROOT / "docs/en")
     refs = re.findall(r"!\[.*?\]\(([^)]+)\)", page.read_text(encoding="utf-8"))
     return ET.parse(page.parent / refs[index - 1]).getroot()
 
 
 def test_print_diagrams_have_readable_labels():
-    counts = {
-        1: 3, 2: 2, 3: 2, 4: 2, 5: 2, 6: 2, 7: 2, 8: 2,
-        22: 2, 23: 2, 24: 3, 25: 2, 38: 3, 39: 3,
+    # Some chapters have additional illustrations scheduled for a later proof.
+    reviewed = {
+        1: (1, 2, 3), 2: (1, 2), 3: (1, 2), 4: (1, 2),
+        5: (1, 2), 6: (1, 2), 7: (1, 2), 8: (1, 2),
+        15: (1,), 16: (2, 3), 18: (1, 2), 19: (1, 2), 21: (2,),
+        22: (1, 2), 23: (1, 2), 24: (1, 2, 3), 25: (1, 2),
+        26: (1, 2), 27: (1, 2), 28: (2,), 29: (1, 2), 30: (1, 2),
+        36: (1, 2, 3), 37: (2,), 38: (1, 2, 3), 39: (1, 2, 3),
     }
-    for chapter, count in counts.items():
-        for index in range(1, count + 1):
+    for chapter, indices in reviewed.items():
+        for index in indices:
             svg = figure(chapter, index)
             width = float(svg.attrib["viewBox"].split()[2])
             assert svg.findtext("{*}title") and svg.findtext("{*}desc")
             assert svg.find(".//{*}filter") is None
-            # This calculation is valid for this set of unscaled, single-line labels.
-            assert svg.find(".//*[@transform]") is None
+            # The ticket in Fig. 15.1 is rotated. Scaling a label or an
+            # ancestor would invalidate the direct width-based calculation.
+            for item in svg.iter():
+                if "transform" in item.attrib and item.find(".//{*}text") is not None:
+                    assert re.fullmatch(r"(?: *(?:translate|rotate)\([^)]+\))+", item.get("transform"))
             labels = svg.findall(".//{*}text")
             assert labels
             for label in labels:
+                assert "transform" not in label.attrib
                 pt = float(label.attrib["font-size"]) * 140 / 25.4 * 72 / width
                 assert label.text and label.text.strip(), (chapter, index)
                 assert pt >= 8, (chapter, index, label.text, pt)
@@ -111,3 +120,35 @@ def test_trace_fields_match_assertion_contract():
     split = labels.index("Exclude from exact comparison")
     assert labels[start:split] == contract["stable_fields"]
     assert labels[split + 1:] == contract["allowed_variable_fields"]
+
+
+def test_localized_figures_use_the_same_geometry():
+    for chapter, index in [(19, 1), (21, 2), (36, 1), (36, 2)]:
+        en = figure(chapter, index)
+        zh = figure(chapter, index, "zh")
+        assert re.search(r"[一-鿿]", zh.findtext("{*}title"))
+        assert not re.search(r"[一-鿿]", en.findtext("{*}title"))
+        assert en.attrib["viewBox"] == zh.attrib["viewBox"]
+        assert [(n.tag, n.attrib) for n in en] == [(n.tag, n.attrib) for n in zh]
+
+
+def test_recovery_figures_match_chapter_results():
+    def cells(chapter, prefix):
+        lines = chapter_path(chapter).read_text(encoding="utf-8").splitlines()
+        row, = [line for line in lines if line.startswith(f"| {prefix} |")]
+        return [value.strip() for value in row.strip("|").split("|")]
+
+    attempts = cells(28, "Downstream attempts for one timeout or slow tool")[1:]
+    labels = [n.text for n in figure(28, 2).findall(".//{*}text")]
+    assert f"Up to 3 × 3 × 3 = {attempts[0]} downstream attempts" in labels
+    assert f"{attempts[1]} attempts" in labels
+    assert f"{attempts[2]} attempt" in labels
+
+    labels = [n.text for n in figure(30, 2).findall(".//{*}text")]
+    for name, heading in [
+        ("Full version rollback", "Versions alone"),
+        ("Versions, caches, and in-flight tasks addressed", "Coordinated recovery"),
+    ]:
+        hits, total = cells(30, name)[3].split("/")
+        start = labels.index(heading)
+        assert f"{hits} of {total} queries recovered." in labels[start + 1:start + 4]

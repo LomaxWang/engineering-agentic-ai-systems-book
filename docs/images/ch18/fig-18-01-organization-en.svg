@@ -1,62 +1,73 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="900" viewBox="0 0 1200 900" role="img" aria-labelledby="title desc">
-<title id="title">Four perspectives on organizational design</title><desc id="desc">Supervisor-led and peer-to-peer describe topology. Roles define responsibilities. Markets allocate tasks. The three dimensions can be combined.</desc>
-<defs>
-<marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="context-stroke"/></marker>
-<marker id="back" viewBox="0 0 10 10" refX="1" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M 10 0 L 0 5 L 10 10 z" fill="context-stroke"/></marker>
-</defs><rect width="100%" height="100%" fill="#ffffff"/>
-<g font-family="Arial, Helvetica, sans-serif">
-<text x="44" y="42" font-size="28" fill="#203047" font-weight="700" text-anchor="start">Organizational topology, roles, and allocation</text>
-<rect x="44" y="68" width="536" height="342" rx="12" fill="#f6f8fb" stroke="#d9e0e8" stroke-width="1.8"/>
-<rect x="620" y="68" width="536" height="342" rx="12" fill="#f6f8fb" stroke="#d9e0e8" stroke-width="1.8"/>
-<rect x="44" y="442" width="536" height="342" rx="12" fill="#f6f8fb" stroke="#d9e0e8" stroke-width="1.8"/>
-<rect x="620" y="442" width="536" height="342" rx="12" fill="#f6f8fb" stroke="#d9e0e8" stroke-width="1.8"/>
-<text x="68" y="109" font-size="23" fill="#203047" font-weight="700" text-anchor="start">A  Supervisor-led topology</text>
-<text x="68" y="138" font-size="17" fill="#203047" font-weight="400" text-anchor="start">The supervisor decomposes and closes tasks</text>
-<polyline points="312,216 312,247 175,247 175,272" fill="none" stroke="#285b8e" stroke-width="2.5" marker-end="url(#arrow)"/>
-<polyline points="312,247 449,247 449,272" fill="none" stroke="#285b8e" stroke-width="2.5" marker-end="url(#arrow)"/>
-<rect x="227" y="164" width="170" height="52" rx="12" fill="#e4edf7" stroke="#285b8e" stroke-width="1.8"/>
-<text x="312" y="198" font-size="17" fill="#203047" font-weight="700" text-anchor="middle">Supervisor / owner</text>
-<rect x="103" y="272" width="144" height="54" rx="12" fill="#ffffff" stroke="#c3ceda" stroke-width="1.8"/>
-<text x="175" y="307" font-size="20" fill="#203047" font-weight="400" text-anchor="middle">Member 1</text>
-<rect x="377" y="272" width="144" height="54" rx="12" fill="#ffffff" stroke="#c3ceda" stroke-width="1.8"/>
-<text x="449" y="307" font-size="20" fill="#203047" font-weight="400" text-anchor="middle">Member 2</text>
-<text x="312" y="376" font-size="18" fill="#203047" font-weight="400" text-anchor="middle">The supervisor assigns work and receives evidence</text>
-<text x="644" y="109" font-size="23" fill="#203047" font-weight="700" text-anchor="start">B  Peer-to-peer topology</text>
-<text x="644" y="138" font-size="17" fill="#203047" font-weight="400" text-anchor="start">Peers connect directly. Every task has an owner.</text>
-<polyline points="837,221 741,278" fill="none" stroke="#285b8e" stroke-width="2.5" marker-start="url(#back)" marker-end="url(#arrow)"/>
-<polyline points="939,221 1035,278" fill="none" stroke="#285b8e" stroke-width="2.5" marker-start="url(#back)" marker-end="url(#arrow)"/>
-<polyline points="815,304 961,304" fill="none" stroke="#285b8e" stroke-width="2.5" marker-start="url(#back)" marker-end="url(#arrow)"/>
-<rect x="803" y="169" width="170" height="52" rx="12" fill="#e4f3f0" stroke="#087e82" stroke-width="1.8"/>
-<text x="888" y="202" font-size="21" fill="#203047" font-weight="700" text-anchor="middle">A*</text>
-<rect x="661" y="278" width="154" height="54" rx="12" fill="#ffffff" stroke="#c3ceda" stroke-width="1.8"/>
-<text x="738" y="313" font-size="20" fill="#203047" font-weight="400" text-anchor="middle">B</text>
-<rect x="961" y="278" width="154" height="54" rx="12" fill="#ffffff" stroke="#c3ceda" stroke-width="1.8"/>
-<text x="1038" y="313" font-size="20" fill="#203047" font-weight="400" text-anchor="middle">C</text>
-<text x="888" y="376" font-size="17" fill="#203047" font-weight="400" text-anchor="middle">* Accountable role, assigned for each task</text>
-<text x="68" y="483" font-size="23" fill="#203047" font-weight="700" text-anchor="start">C  Roles and responsibilities</text>
-<text x="68" y="512" font-size="17" fill="#203047" font-weight="400" text-anchor="start">Specify inputs, access, outputs, checks, and exits</text>
-<polyline points="207,598 244,598" fill="none" stroke="#087e82" stroke-width="2.5" marker-end="url(#arrow)"/>
-<polyline points="380,598 417,598" fill="none" stroke="#087e82" stroke-width="2.5" marker-end="url(#arrow)"/>
-<rect x="71" y="570" width="136" height="56" rx="12" fill="#e4f3f0" stroke="#087e82" stroke-width="1.8"/>
-<text x="139" y="606" font-size="22" fill="#203047" font-weight="700" text-anchor="middle">Research</text>
-<rect x="244" y="570" width="136" height="56" rx="12" fill="#e4f3f0" stroke="#087e82" stroke-width="1.8"/>
-<text x="312" y="606" font-size="22" fill="#203047" font-weight="700" text-anchor="middle">Prepare</text>
-<rect x="417" y="570" width="136" height="56" rx="12" fill="#e4f3f0" stroke="#087e82" stroke-width="1.8"/>
-<text x="485" y="606" font-size="22" fill="#203047" font-weight="700" text-anchor="middle">Verify</text>
-<text x="312" y="675" font-size="19" fill="#203047" font-weight="400" text-anchor="middle">Roles define duties. Processes execute them.</text>
-<text x="312" y="712" font-size="18" fill="#203047" font-weight="400" text-anchor="middle">One agent can perform several roles in sequence</text>
-<text x="312" y="750" font-size="17" fill="#087e82" font-weight="400" text-anchor="middle">Independent checks need evidence and suitable access</text>
-<text x="644" y="483" font-size="23" fill="#203047" font-weight="700" text-anchor="start">D  Market-based allocation</text>
-<text x="644" y="512" font-size="17" fill="#203047" font-weight="400" text-anchor="start">Select a worker under a bidding rule</text>
-<polyline points="888,579 888,608" fill="none" stroke="#285b8e" stroke-width="2.5" marker-end="url(#arrow)"/>
-<polyline points="888,659 888,688" fill="none" stroke="#285b8e" stroke-width="2.5" marker-end="url(#arrow)"/>
-<rect x="738" y="533" width="300" height="46" rx="12" fill="#ffffff" stroke="#c3ceda" stroke-width="1.8"/>
-<text x="888" y="563" font-size="19" fill="#203047" font-weight="400" text-anchor="middle">Announce goal and limits</text>
-<rect x="738" y="608" width="300" height="51" rx="12" fill="#ffffff" stroke="#c3ceda" stroke-width="1.8"/>
-<text x="888" y="640" font-size="18" fill="#203047" font-weight="400" text-anchor="middle">Bids: cost, capability, time</text>
-<rect x="738" y="688" width="300" height="46" rx="12" fill="#ffffff" stroke="#c3ceda" stroke-width="1.8"/>
-<text x="888" y="718" font-size="19" fill="#203047" font-weight="400" text-anchor="middle">Award and verify the work</text>
-<text x="888" y="772" font-size="17" fill="#203047" font-weight="400" text-anchor="middle">Works with supervisor-led or peer-to-peer teams</text>
-<rect x="44" y="826" width="1112" height="50" rx="12" fill="#eaf0f6" stroke="#eaf0f6" stroke-width="1.8"/>
-<text x="600" y="858" font-size="20" fill="#203047" font-weight="700" text-anchor="middle">Example: supervisor-led team + research, preparation, and verification roles + capability-based bids</text>
-</g></svg>
+<svg xmlns="http://www.w3.org/2000/svg" width="760" height="642" viewBox="0 0 760 642" xml:space="preserve" role="img" aria-labelledby="title desc" font-family="Arial, Helvetica, sans-serif">
+  <title id="title">Organizational topology, roles and allocation</title>
+  <desc id="desc">A supervisor-led team and a peer network can both divide responsibilities into roles and allocate tasks by bidding. The star marks the accountable peer.</desc>
+  <rect x="0" y="0" width="760" height="642" rx="0" fill="#FFFFFF" stroke="none" stroke-width="1.6"/>
+  <rect x="9" y="8" width="360" height="39" rx="0" fill="#123654" stroke="none" stroke-width="1.6"/>
+  <text x="189.0" y="34" font-size="19" font-weight="700" fill="#FFFFFF" text-anchor="middle">A    Supervisor-led topology</text>
+  <rect x="391" y="8" width="360" height="39" rx="0" fill="#123654" stroke="none" stroke-width="1.6"/>
+  <text x="571.0" y="34" font-size="19" font-weight="700" fill="#FFFFFF" text-anchor="middle">B    Peer-to-peer topology</text>
+  <rect x="76" y="70" width="226" height="55" rx="6" fill="#EDF4FA" stroke="#205985" stroke-width="1.6"/>
+  <text x="189.0" y="103.5" font-size="19" font-weight="700" fill="#205985" text-anchor="middle">Supervisor</text>
+  <rect x="15" y="181" width="152" height="53" rx="6" fill="#EDF4FA" stroke="#205985" stroke-width="1.6"/>
+  <text x="91.0" y="213.5" font-size="19" font-weight="700" fill="#205985" text-anchor="middle">Member 1</text>
+  <polyline points="109,125 109,181" stroke="#123654" stroke-width="2.4" fill="none"/>
+  <polygon points="109,181 114,170 104,170" fill="#123654"/>
+  <polyline points="129,181 129,125" stroke="#006455" stroke-width="2.4" fill="none"/>
+  <polygon points="129,125 124,136 134,136" fill="#006455"/>
+  <rect x="211" y="181" width="152" height="53" rx="6" fill="#EDF4FA" stroke="#205985" stroke-width="1.6"/>
+  <text x="287.0" y="213.5" font-size="19" font-weight="700" fill="#205985" text-anchor="middle">Member 2</text>
+  <polyline points="249,125 249,181" stroke="#123654" stroke-width="2.4" fill="none"/>
+  <polygon points="249,181 254,170 244,170" fill="#123654"/>
+  <polyline points="269,181 269,125" stroke="#006455" stroke-width="2.4" fill="none"/>
+  <polygon points="269,125 264,136 274,136" fill="#006455"/>
+  <text x="189" y="264" font-size="17" font-weight="400" fill="#152D40" text-anchor="middle">The supervisor assigns work, receives</text>
+  <text x="189" y="287" font-size="17" font-weight="400" fill="#152D40" text-anchor="middle">evidence and closes the task.</text>
+  <circle cx="571" cy="94" r="31" fill="#123654"/>
+  <text x="571" y="101" font-size="20" font-weight="700" fill="#FFFFFF" text-anchor="middle">A*</text>
+  <circle cx="470" cy="207" r="31" fill="#123654"/>
+  <text x="470" y="214" font-size="20" font-weight="700" fill="#FFFFFF" text-anchor="middle">B</text>
+  <circle cx="672" cy="207" r="31" fill="#123654"/>
+  <text x="672" y="214" font-size="20" font-weight="700" fill="#FFFFFF" text-anchor="middle">C</text>
+  <polyline points="549,116 491,184" stroke="#123654" stroke-width="2.4" fill="none"/>
+  <polygon points="491,184 501.943,178.876 494.334,172.386" fill="#123654"/>
+  <polyline points="491,184 549,116" stroke="#123654" stroke-width="2.4" fill="none"/>
+  <polygon points="549,116 538.057,121.124 545.666,127.614" fill="#123654"/>
+  <polyline points="593,116 651,184" stroke="#123654" stroke-width="2.4" fill="none"/>
+  <polygon points="651,184 647.666,172.386 640.057,178.876" fill="#123654"/>
+  <polyline points="651,184 593,116" stroke="#123654" stroke-width="2.4" fill="none"/>
+  <polygon points="593,116 596.334,127.614 603.943,121.124" fill="#123654"/>
+  <polyline points="501,207 641,207" stroke="#123654" stroke-width="2.4" fill="none"/>
+  <polygon points="641,207 630,202 630,212" fill="#123654"/>
+  <polyline points="641,207 501,207" stroke="#123654" stroke-width="2.4" fill="none"/>
+  <polygon points="501,207 512,212 512,202" fill="#123654"/>
+  <text x="571" y="264" font-size="17" font-weight="400" fill="#152D40" text-anchor="middle">Peers coordinate directly. The star marks</text>
+  <text x="571" y="287" font-size="17" font-weight="400" fill="#152D40" text-anchor="middle">the owner accountable for this task.</text>
+  <rect x="9" y="315" width="360" height="39" rx="0" fill="#123654" stroke="none" stroke-width="1.6"/>
+  <text x="189.0" y="341" font-size="19" font-weight="700" fill="#FFFFFF" text-anchor="middle">C    Role responsibilities</text>
+  <rect x="391" y="315" width="360" height="39" rx="0" fill="#123654" stroke="none" stroke-width="1.6"/>
+  <text x="571.0" y="341" font-size="19" font-weight="700" fill="#FFFFFF" text-anchor="middle">D    Market-based allocation</text>
+  <rect x="9" y="360" width="360" height="39" rx="0" fill="#EDF4FA" stroke="none" stroke-width="1.6"/>
+  <text x="24" y="385" font-size="18" font-weight="700" fill="#123654" text-anchor="start">Research</text>
+  <text x="157" y="385" font-size="17" font-weight="400" fill="#152D40" text-anchor="start">Find evidence.</text>
+  <rect x="9" y="414" width="360" height="39" rx="0" fill="#EDF4FA" stroke="none" stroke-width="1.6"/>
+  <text x="24" y="439" font-size="18" font-weight="700" fill="#123654" text-anchor="start">Prepare</text>
+  <text x="157" y="439" font-size="17" font-weight="400" fill="#152D40" text-anchor="start">Draft the ticket.</text>
+  <rect x="9" y="468" width="360" height="39" rx="0" fill="#EDF4FA" stroke="none" stroke-width="1.6"/>
+  <text x="24" y="493" font-size="18" font-weight="700" fill="#123654" text-anchor="start">Verify</text>
+  <text x="157" y="493" font-size="17" font-weight="400" fill="#152D40" text-anchor="start">Check the draft.</text>
+  <text x="189" y="541" font-size="17" font-weight="400" fill="#152D40" text-anchor="middle">One agent may hold several roles.</text>
+  <text x="189" y="564" font-size="17" font-weight="400" fill="#152D40" text-anchor="middle">Independent review needs its own evidence.</text>
+  <rect x="391" y="363" width="360" height="52" rx="5" fill="#E5F4F0" stroke="#006455" stroke-width="1.6"/>
+  <text x="571" y="395" font-size="17" font-weight="700" fill="#006455" text-anchor="middle">Announce the goal and limits</text>
+  <polyline points="571,415 571,437" stroke="#006455" stroke-width="2.4" fill="none"/>
+  <polygon points="571,437 576,426 566,426" fill="#006455"/>
+  <rect x="391" y="437" width="360" height="52" rx="5" fill="#E5F4F0" stroke="#006455" stroke-width="1.6"/>
+  <text x="571" y="469" font-size="17" font-weight="700" fill="#006455" text-anchor="middle">Compare capability, cost and time</text>
+  <polyline points="571,489 571,511" stroke="#006455" stroke-width="2.4" fill="none"/>
+  <polygon points="571,511 576,500 566,500" fill="#006455"/>
+  <rect x="391" y="511" width="360" height="52" rx="5" fill="#E5F4F0" stroke="#006455" stroke-width="1.6"/>
+  <text x="571" y="543" font-size="17" font-weight="700" fill="#006455" text-anchor="middle">Award the task and verify results</text>
+  <rect x="8" y="588" width="744" height="43" rx="0" fill="#E5F4F0" stroke="none" stroke-width="1.6"/>
+  <rect x="8" y="588" width="5" height="43" rx="0" fill="#006455" stroke="none" stroke-width="1.6"/>
+  <text x="26" y="615" font-size="17" font-weight="400" fill="#152D40" text-anchor="start">A supervisor can use bids to assign the research, preparation and verification roles.</text>
+</svg>

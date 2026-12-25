@@ -70,7 +70,7 @@ examples/
     └── regression_probe.py        # 受控缺陷对照
 ```
 
-![共享参考实现的模块依赖与独立测试边界](../../images/ch36/fig-36-01-module-dependencies.svg)
+![共享参考实现的模块依赖与独立测试边界](../../images/ch36/fig-36-01-module-dependencies-zh.svg)
 
 <a id="fig-36-1"></a>
 
@@ -190,7 +190,7 @@ approval_expires_at_ms = 4000
 
 当前时间约定满足起点早于 grant 到期、到期不晚于任务截止；类型和顺序由解析器检查。时间值必须放在同一时钟域中理解。若把这里的 4000 当作真实 Unix 毫秒时间戳，批准会早已过期；若把相对时长直接与真实当前时间比较，也会得到错误结果。真实运行时应明确单调时钟、绝对期限与重启后的转换规则，再扩展测试。
 
-![代码配置数据和结果的版本谱系](../../images/ch36/fig-36-02-version-lineage.svg)
+![代码配置数据和结果的版本谱系](../../images/ch36/fig-36-02-version-lineage-zh.svg)
 
 <a id="fig-36-2"></a>
 
