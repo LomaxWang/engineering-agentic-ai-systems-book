@@ -1,0 +1,84 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" xmlns:inkscape="http://www.inkscape.org/namespaces/inkscape" role="img" aria-labelledby="title desc" width="1440" height="600" viewBox="0 0 1440 600">
+<title id="title">Message sources and execution authority</title>
+<desc id="desc">Application policies, user tasks, and retrieved content labeled by source enter the prompt assembler. The model proposes an action. A policy gateway checks identity, scope, and approval.</desc>
+<defs>
+<clipPath id="clip_1">
+<path transform="matrix(1,0,0,-1,0,600)" d="M0 600H1440V0H0Z"/>
+</clipPath>
+<clipPath id="clip_2">
+<path transform="matrix(1,0,0,-1,0,600)" d="M0 600H1440V0H0Z"/>
+</clipPath>
+</defs>
+<g inkscape:groupmode="layer" inkscape:label="Background">
+<path transform="matrix(1,0,0,-1,0,600)" d="M0 0H1440V600H0Z" fill="#ffffff"/>
+</g>
+<g inkscape:groupmode="layer" inkscape:label="Zones">
+<g clip-path="url(#clip_1)">
+<path transform="matrix(1,0,0,-1,48,502)" d="M0 0V374C0 378.4 3.6 382 8 382H397C401.4 382 405 378.4 405 374V0C405-4.4 401.4-8 397-8H8C3.6-8 0-4.4 0 0" fill="#edf4fa"/>
+<path transform="matrix(1,0,0,-1,48,502)" stroke-width="1.6" stroke-linecap="butt" stroke-miterlimit="10" stroke-linejoin="miter" fill="none" stroke="#c6d6e2" d="M0 0V374C0 378.4 3.6 382 8 382H397C401.4 382 405 378.4 405 374V0C405-4.4 401.4-8 397-8H8C3.6-8 0-4.4 0 0Z"/>
+<path transform="matrix(1,0,0,-1,0,600)" d="M48 480H453V434H48Z" fill="#1c5b8b"/>
+<path transform="matrix(1,0,0,-1,493,502)" d="M0 0V374C0 378.4 3.6 382 8 382H382C386.4 382 390 378.4 390 374V0C390-4.4 386.4-8 382-8H8C3.6-8 0-4.4 0 0" fill="#edf4fa"/>
+<path transform="matrix(1,0,0,-1,493,502)" stroke-width="1.6" stroke-linecap="butt" stroke-miterlimit="10" stroke-linejoin="miter" fill="none" stroke="#c6d6e2" d="M0 0V374C0 378.4 3.6 382 8 382H382C386.4 382 390 378.4 390 374V0C390-4.4 386.4-8 382-8H8C3.6-8 0-4.4 0 0Z"/>
+<path transform="matrix(1,0,0,-1,0,600)" d="M493 480H883V434H493Z" fill="#1c5b8b"/>
+<path transform="matrix(1,0,0,-1,923,502)" d="M0 0V374C0 378.4 3.6 382 8 382H461C465.4 382 469 378.4 469 374V0C469-4.4 465.4-8 461-8H8C3.6-8 0-4.4 0 0" fill="#edf4fa"/>
+<path transform="matrix(1,0,0,-1,923,502)" stroke-width="1.6" stroke-linecap="butt" stroke-miterlimit="10" stroke-linejoin="miter" fill="none" stroke="#c6d6e2" d="M0 0V374C0 378.4 3.6 382 8 382H461C465.4 382 469 378.4 469 374V0C469-4.4 465.4-8 461-8H8C3.6-8 0-4.4 0 0Z"/>
+<path transform="matrix(1,0,0,-1,0,600)" d="M923 480H1392V434H923Z" fill="#0f6f64"/>
+</g>
+</g>
+<g inkscape:groupmode="layer" inkscape:label="Links">
+<path transform="matrix(1,0,0,-1,48,85)" stroke-width="2.5" stroke-linecap="butt" stroke-miterlimit="10" stroke-linejoin="miter" fill="none" stroke="#c6d6e2" d="M0 0H1344"/>
+<path transform="matrix(1,0,0,-1,431,233)" stroke-width="2.5" stroke-linecap="butt" stroke-miterlimit="10" stroke-linejoin="miter" fill="none" stroke="#1c5b8b" d="M0 0H39V-37H87"/>
+<path transform="matrix(1,0,0,-1,518,270)" d="M0 0-9.09 4.169V-4.169Z" fill="#1c5b8b"/>
+<path transform="matrix(1,0,0,-1,431,333)" stroke-width="2.5" stroke-linecap="butt" stroke-miterlimit="10" stroke-linejoin="miter" fill="none" stroke="#1c5b8b" d="M0 0H39V63H87"/>
+<path transform="matrix(1,0,0,-1,518,270)" d="M0 0-9.09 4.169V-4.169Z" fill="#1c5b8b"/>
+<path transform="matrix(1,0,0,-1,431,433)" stroke-width="2.5" stroke-linecap="butt" stroke-miterlimit="10" stroke-linejoin="miter" fill="none" stroke="#1c5b8b" d="M0 0H39V163H87"/>
+<path transform="matrix(1,0,0,-1,518,270)" d="M0 0-9.09 4.169V-4.169Z" fill="#1c5b8b"/>
+<path transform="matrix(1,0,0,-1,688,314)" stroke-width="2.5" stroke-linecap="butt" stroke-miterlimit="10" stroke-linejoin="miter" fill="none" stroke="#1c5b8b" d="M0 0V-60"/>
+<path transform="matrix(1,0,0,-1,688,374)" d="M0 0 4.169 9.09H-4.169Z" fill="#1c5b8b"/>
+<path transform="matrix(1,0,0,-1,858,418)" stroke-width="2.5" stroke-linecap="butt" stroke-miterlimit="10" stroke-linejoin="miter" fill="none" stroke="#1c5b8b" d="M0 0H44V148H93"/>
+<path transform="matrix(1,0,0,-1,951,270)" d="M0 0-9.09 4.169V-4.169Z" fill="#1c5b8b"/>
+<path transform="matrix(1,0,0,-1,1157,314)" stroke-width="2.5" stroke-linecap="butt" stroke-miterlimit="10" stroke-linejoin="miter" fill="none" stroke="#0f6f64" d="M0 0V-60"/>
+<path transform="matrix(1,0,0,-1,1157,374)" d="M0 0 4.169 9.09H-4.169Z" fill="#0f6f64"/>
+</g>
+<g inkscape:groupmode="layer" inkscape:label="Panels">
+<g clip-path="url(#clip_2)">
+<path transform="matrix(1,0,0,-1,70,263)" d="M0 0V60C0 64.4 3.6 68 8 68H353C357.4 68 361 64.4 361 60V0C361-4.4 357.4-8 353-8H8C3.6-8 0-4.4 0 0" fill="#ffffff"/>
+<path transform="matrix(1,0,0,-1,70,263)" stroke-width="1.6" stroke-linecap="butt" stroke-miterlimit="10" stroke-linejoin="miter" fill="none" stroke="#1c5b8b" d="M0 0V60C0 64.4 3.6 68 8 68H353C357.4 68 361 64.4 361 60V0C361-4.4 357.4-8 353-8H8C3.6-8 0-4.4 0 0Z"/>
+<path transform="matrix(1,0,0,-1,70,363)" d="M0 0V60C0 64.4 3.6 68 8 68H353C357.4 68 361 64.4 361 60V0C361-4.4 357.4-8 353-8H8C3.6-8 0-4.4 0 0" fill="#ffffff"/>
+<path transform="matrix(1,0,0,-1,70,363)" stroke-width="1.6" stroke-linecap="butt" stroke-miterlimit="10" stroke-linejoin="miter" fill="none" stroke="#1c5b8b" d="M0 0V60C0 64.4 3.6 68 8 68H353C357.4 68 361 64.4 361 60V0C361-4.4 357.4-8 353-8H8C3.6-8 0-4.4 0 0Z"/>
+<path transform="matrix(1,0,0,-1,70,463)" d="M0 0V60C0 64.4 3.6 68 8 68H353C357.4 68 361 64.4 361 60V0C361-4.4 357.4-8 353-8H8C3.6-8 0-4.4 0 0" fill="#ffffff"/>
+<path transform="matrix(1,0,0,-1,70,463)" stroke-width="1.6" stroke-linecap="butt" stroke-miterlimit="10" stroke-linejoin="miter" fill="none" stroke="#a7423d" d="M0 0V60C0 64.4 3.6 68 8 68H353C357.4 68 361 64.4 361 60V0C361-4.4 357.4-8 353-8H8C3.6-8 0-4.4 0 0Z"/>
+<path transform="matrix(1,0,0,-1,518,306)" d="M0 0V72C0 76.4 3.6 80 8 80H332C336.4 80 340 76.4 340 72V0C340-4.4 336.4-8 332-8H8C3.6-8 0-4.4 0 0" fill="#ffffff"/>
+<path transform="matrix(1,0,0,-1,518,306)" stroke-width="1.6" stroke-linecap="butt" stroke-miterlimit="10" stroke-linejoin="miter" fill="none" stroke="#1c5b8b" d="M0 0V72C0 76.4 3.6 80 8 80H332C336.4 80 340 76.4 340 72V0C340-4.4 336.4-8 332-8H8C3.6-8 0-4.4 0 0Z"/>
+<path transform="matrix(1,0,0,-1,518,454)" d="M0 0V72C0 76.4 3.6 80 8 80H332C336.4 80 340 76.4 340 72V0C340-4.4 336.4-8 332-8H8C3.6-8 0-4.4 0 0" fill="#ffffff"/>
+<path transform="matrix(1,0,0,-1,518,454)" stroke-width="1.6" stroke-linecap="butt" stroke-miterlimit="10" stroke-linejoin="miter" fill="none" stroke="#1c5b8b" d="M0 0V72C0 76.4 3.6 80 8 80H332C336.4 80 340 76.4 340 72V0C340-4.4 336.4-8 332-8H8C3.6-8 0-4.4 0 0Z"/>
+<path transform="matrix(1,0,0,-1,951,306)" d="M0 0V72C0 76.4 3.6 80 8 80H405C409.4 80 413 76.4 413 72V0C413-4.4 409.4-8 405-8H8C3.6-8 0-4.4 0 0" fill="#ffffff"/>
+<path transform="matrix(1,0,0,-1,951,306)" stroke-width="1.6" stroke-linecap="butt" stroke-miterlimit="10" stroke-linejoin="miter" fill="none" stroke="#0f6f64" d="M0 0V72C0 76.4 3.6 80 8 80H405C409.4 80 413 76.4 413 72V0C413-4.4 409.4-8 405-8H8C3.6-8 0-4.4 0 0Z"/>
+<path transform="matrix(1,0,0,-1,951,454)" d="M0 0V72C0 76.4 3.6 80 8 80H405C409.4 80 413 76.4 413 72V0C413-4.4 409.4-8 405-8H8C3.6-8 0-4.4 0 0" fill="#ffffff"/>
+<path transform="matrix(1,0,0,-1,951,454)" stroke-width="1.6" stroke-linecap="butt" stroke-miterlimit="10" stroke-linejoin="miter" fill="none" stroke="#0f6f64" d="M0 0V72C0 76.4 3.6 80 8 80H405C409.4 80 413 76.4 413 72V0C413-4.4 409.4-8 405-8H8C3.6-8 0-4.4 0 0Z"/>
+</g>
+</g>
+<g font-family="Arial, Helvetica, sans-serif">
+<text x="48.00" y="57.17" font-size="34" font-weight="bold" fill="#163048">Message sources and execution authority</text>
+<text x="154.61" y="148.54" font-size="23" font-weight="bold" fill="#ffffff">Message sources</text>
+<text x="590.23" y="148.54" font-size="23" font-weight="bold" fill="#ffffff">Model processing</text>
+<text x="1046.97" y="148.54" font-size="23" font-weight="bold" fill="#ffffff">Execution boundary</text>
+<text x="161.65" y="224.76" font-size="23" fill="#1c5b8b">Application policy</text>
+<text x="129.04" y="253.51" font-size="23" fill="#1c5b8b">Controlled configuration</text>
+<text x="201.95" y="324.76" font-size="23" fill="#1c5b8b">User task</text>
+<text x="138.63" y="353.51" font-size="23" fill="#1c5b8b">Authenticated request</text>
+<text x="160.36" y="424.77" font-size="23" fill="#a7423d">Retrieved content</text>
+<text x="149.49" y="453.52" font-size="23" fill="#a7423d">Source-tagged data</text>
+<text x="594.70" y="261.77" font-size="23" fill="#1c5b8b">Prompt assembler</text>
+<text x="591.15" y="290.52" font-size="23" fill="#1c5b8b">Role + provenance</text>
+<text x="656.70" y="409.77" font-size="23" fill="#1c5b8b">Model</text>
+<text x="608.75" y="438.52" font-size="23" fill="#1c5b8b">Action proposal</text>
+<text x="1080.80" y="261.77" font-size="23" fill="#0f6f64">Policy gateway</text>
+<text x="1019.41" y="290.52" font-size="23" fill="#0f6f64">Identity + scope + approval</text>
+<text x="1112.15" y="409.77" font-size="23" fill="#0f6f64">Executor</text>
+<text x="1050.14" y="438.52" font-size="23" fill="#0f6f64">Apply or reject action</text>
+<text x="180.95" y="549.45" font-size="18" fill="#5e7385">Input provenance</text>
+<text x="601.93" y="549.45" font-size="18" fill="#5e7385">Candidate generation</text>
+<text x="1065.99" y="549.45" font-size="18" font-weight="bold" fill="#0f6f64">Trusted authorization</text>
+</g>
+</svg>

@@ -1,0 +1,70 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" xmlns:inkscape="http://www.inkscape.org/namespaces/inkscape" role="img" aria-labelledby="title desc" width="1440" height="350" viewBox="0 0 1440 350">
+<title id="title">Data egress policy checks</title>
+<desc id="desc">Outbound transfers undergo identity, data classification, destination, permission, and human approval checks. Both denials and approvals are audited.</desc>
+<defs>
+<clipPath id="clip_1">
+<path transform="matrix(1,0,0,-1,0,350)" d="M0 350H1440V0H0Z"/>
+</clipPath>
+</defs>
+<g inkscape:groupmode="layer" inkscape:label="Background">
+<path transform="matrix(1,0,0,-1,0,350)" d="M0 0H1440V350H0Z" fill="#ffffff"/>
+</g>
+<g inkscape:groupmode="layer" inkscape:label="Links">
+<path transform="matrix(1,0,0,-1,48,85)" stroke-width="2.5" stroke-linecap="butt" stroke-miterlimit="10" stroke-linejoin="miter" fill="none" stroke="#c6d6e2" d="M0 0H1344"/>
+<path transform="matrix(1,0,0,-1,221.1429,182)" stroke-width="2.5" stroke-linecap="butt" stroke-miterlimit="10" stroke-linejoin="miter" fill="none" stroke="#1c5b8b" d="M0 0H22"/>
+<path transform="matrix(1,0,0,-1,243.1429,182)" d="M0 0-9.09 4.169V-4.169Z" fill="#1c5b8b"/>
+<path transform="matrix(1,0,0,-1,416.2857,182)" stroke-width="2.5" stroke-linecap="butt" stroke-miterlimit="10" stroke-linejoin="miter" fill="none" stroke="#1c5b8b" d="M0 0H22"/>
+<path transform="matrix(1,0,0,-1,438.2857,182)" d="M0 0-9.09 4.169V-4.169Z" fill="#1c5b8b"/>
+<path transform="matrix(1,0,0,-1,611.4286,182)" stroke-width="2.5" stroke-linecap="butt" stroke-miterlimit="10" stroke-linejoin="miter" fill="none" stroke="#1c5b8b" d="M0 0H22"/>
+<path transform="matrix(1,0,0,-1,633.4286,182)" d="M0 0-9.09 4.169V-4.169Z" fill="#1c5b8b"/>
+<path transform="matrix(1,0,0,-1,806.5714,182)" stroke-width="2.5" stroke-linecap="butt" stroke-miterlimit="10" stroke-linejoin="miter" fill="none" stroke="#1c5b8b" d="M0 0H22"/>
+<path transform="matrix(1,0,0,-1,828.5714,182)" d="M0 0-9.09 4.169V-4.169Z" fill="#1c5b8b"/>
+<path transform="matrix(1,0,0,-1,1001.7143,182)" stroke-width="2.5" stroke-linecap="butt" stroke-miterlimit="10" stroke-linejoin="miter" fill="none" stroke="#1c5b8b" d="M0 0H22"/>
+<path transform="matrix(1,0,0,-1,1023.7143,182)" d="M0 0-9.09 4.169V-4.169Z" fill="#1c5b8b"/>
+<path transform="matrix(1,0,0,-1,1196.8572,182)" stroke-width="2.5" stroke-linecap="butt" stroke-miterlimit="10" stroke-linejoin="miter" fill="none" stroke="#1c5b8b" d="M0 0H22"/>
+<path transform="matrix(1,0,0,-1,1218.8572,182)" d="M0 0-9.09 4.169V-4.169Z" fill="#1c5b8b"/>
+<path transform="matrix(1,0,0,-1,134.5714,234)" stroke-width="2.5" stroke-linecap="butt" stroke-miterlimit="10" stroke-linejoin="miter" fill="none" stroke="#a7423d" d="M0 0V-31"/>
+<path transform="matrix(1,0,0,-1,329.7143,234)" stroke-width="2.5" stroke-linecap="butt" stroke-miterlimit="10" stroke-linejoin="miter" fill="none" stroke="#a7423d" d="M0 0V-31"/>
+<path transform="matrix(1,0,0,-1,524.8571,234)" stroke-width="2.5" stroke-linecap="butt" stroke-miterlimit="10" stroke-linejoin="miter" fill="none" stroke="#a7423d" d="M0 0V-31"/>
+<path transform="matrix(1,0,0,-1,720,234)" stroke-width="2.5" stroke-linecap="butt" stroke-miterlimit="10" stroke-linejoin="miter" fill="none" stroke="#a7423d" d="M0 0V-31"/>
+<path transform="matrix(1,0,0,-1,915.1429,234)" stroke-width="2.5" stroke-linecap="butt" stroke-miterlimit="10" stroke-linejoin="miter" fill="none" stroke="#a7423d" d="M0 0V-31"/>
+<path transform="matrix(1,0,0,-1,1110.2858,234)" stroke-width="2.5" stroke-linecap="butt" stroke-miterlimit="10" stroke-linejoin="miter" fill="none" stroke="#a7423d" d="M0 0V-31"/>
+<path transform="matrix(1,0,0,-1,134.5714,265)" stroke-width="2.5" stroke-linecap="butt" stroke-miterlimit="10" stroke-linejoin="miter" fill="none" stroke="#a7423d" d="M0 0H975.714"/>
+</g>
+<g inkscape:groupmode="layer" inkscape:label="Panels">
+<g clip-path="url(#clip_1)">
+<path transform="matrix(1,0,0,-1,48,226)" d="M0 0V88C0 92.4 3.6 96 8 96H165.143C169.543 96 173.143 92.4 173.143 88V0C173.143-4.4 169.543-8 165.143-8H8C3.6-8 0-4.4 0 0" fill="#edf4fa"/>
+<path transform="matrix(1,0,0,-1,48,226)" stroke-width="1.6" stroke-linecap="butt" stroke-miterlimit="10" stroke-linejoin="miter" fill="none" stroke="#1c5b8b" d="M0 0V88C0 92.4 3.6 96 8 96H165.143C169.543 96 173.143 92.4 173.143 88V0C173.143-4.4 169.543-8 165.143-8H8C3.6-8 0-4.4 0 0Z"/>
+<path transform="matrix(1,0,0,-1,243.1429,226)" d="M0 0V88C0 92.4 3.6 96 8 96H165.143C169.543 96 173.143 92.4 173.143 88V0C173.143-4.4 169.543-8 165.143-8H8C3.6-8 0-4.4 0 0" fill="#edf4fa"/>
+<path transform="matrix(1,0,0,-1,243.1429,226)" stroke-width="1.6" stroke-linecap="butt" stroke-miterlimit="10" stroke-linejoin="miter" fill="none" stroke="#1c5b8b" d="M0 0V88C0 92.4 3.6 96 8 96H165.143C169.543 96 173.143 92.4 173.143 88V0C173.143-4.4 169.543-8 165.143-8H8C3.6-8 0-4.4 0 0Z"/>
+<path transform="matrix(1,0,0,-1,438.2857,226)" d="M0 0V88C0 92.4 3.6 96 8 96H165.143C169.543 96 173.143 92.4 173.143 88V0C173.143-4.4 169.543-8 165.143-8H8C3.6-8 0-4.4 0 0" fill="#edf4fa"/>
+<path transform="matrix(1,0,0,-1,438.2857,226)" stroke-width="1.6" stroke-linecap="butt" stroke-miterlimit="10" stroke-linejoin="miter" fill="none" stroke="#1c5b8b" d="M0 0V88C0 92.4 3.6 96 8 96H165.143C169.543 96 173.143 92.4 173.143 88V0C173.143-4.4 169.543-8 165.143-8H8C3.6-8 0-4.4 0 0Z"/>
+<path transform="matrix(1,0,0,-1,633.4286,226)" d="M0 0V88C0 92.4 3.6 96 8 96H165.143C169.543 96 173.143 92.4 173.143 88V0C173.143-4.4 169.543-8 165.143-8H8C3.6-8 0-4.4 0 0" fill="#edf4fa"/>
+<path transform="matrix(1,0,0,-1,633.4286,226)" stroke-width="1.6" stroke-linecap="butt" stroke-miterlimit="10" stroke-linejoin="miter" fill="none" stroke="#1c5b8b" d="M0 0V88C0 92.4 3.6 96 8 96H165.143C169.543 96 173.143 92.4 173.143 88V0C173.143-4.4 169.543-8 165.143-8H8C3.6-8 0-4.4 0 0Z"/>
+<path transform="matrix(1,0,0,-1,828.5714,226)" d="M0 0V88C0 92.4 3.6 96 8 96H165.143C169.543 96 173.143 92.4 173.143 88V0C173.143-4.4 169.543-8 165.143-8H8C3.6-8 0-4.4 0 0" fill="#edf4fa"/>
+<path transform="matrix(1,0,0,-1,828.5714,226)" stroke-width="1.6" stroke-linecap="butt" stroke-miterlimit="10" stroke-linejoin="miter" fill="none" stroke="#1c5b8b" d="M0 0V88C0 92.4 3.6 96 8 96H165.143C169.543 96 173.143 92.4 173.143 88V0C173.143-4.4 169.543-8 165.143-8H8C3.6-8 0-4.4 0 0Z"/>
+<path transform="matrix(1,0,0,-1,1023.7143,226)" d="M0 0V88C0 92.4 3.6 96 8 96H165.143C169.543 96 173.143 92.4 173.143 88V0C173.143-4.4 169.543-8 165.143-8H8C3.6-8 0-4.4 0 0" fill="#edf4fa"/>
+<path transform="matrix(1,0,0,-1,1023.7143,226)" stroke-width="1.6" stroke-linecap="butt" stroke-miterlimit="10" stroke-linejoin="miter" fill="none" stroke="#1c5b8b" d="M0 0V88C0 92.4 3.6 96 8 96H165.143C169.543 96 173.143 92.4 173.143 88V0C173.143-4.4 169.543-8 165.143-8H8C3.6-8 0-4.4 0 0Z"/>
+<path transform="matrix(1,0,0,-1,1218.8572,226)" d="M0 0V88C0 92.4 3.6 96 8 96H165.143C169.543 96 173.143 92.4 173.143 88V0C173.143-4.4 169.543-8 165.143-8H8C3.6-8 0-4.4 0 0" fill="#e7f4ee"/>
+<path transform="matrix(1,0,0,-1,1218.8572,226)" stroke-width="1.6" stroke-linecap="butt" stroke-miterlimit="10" stroke-linejoin="miter" fill="none" stroke="#0f6f64" d="M0 0V88C0 92.4 3.6 96 8 96H165.143C169.543 96 173.143 92.4 173.143 88V0C173.143-4.4 169.543-8 165.143-8H8C3.6-8 0-4.4 0 0Z"/>
+<path transform="matrix(1,0,0,-1,0,350)" d="M470 103H970V63H470Z" fill="#ffffff"/>
+</g>
+</g>
+<g font-family="Arial, Helvetica, sans-serif">
+<text x="48.00" y="57.17" font-size="34" font-weight="bold" fill="#163048">Data egress policy checks</text>
+<text x="92.18" y="173.76" font-size="23" fill="#1c5b8b">Transfer</text>
+<text x="90.46" y="202.51" font-size="23" fill="#1c5b8b">proposal</text>
+<text x="259.39" y="173.76" font-size="23" fill="#1c5b8b">Authenticated</text>
+<text x="286.90" y="202.51" font-size="23" fill="#1c5b8b">principal</text>
+<text x="500.57" y="173.76" font-size="23" fill="#1c5b8b">Data</text>
+<text x="498.66" y="202.51" font-size="23" fill="#1c5b8b">class</text>
+<text x="662.47" y="173.76" font-size="23" fill="#1c5b8b">Destination</text>
+<text x="679.74" y="202.51" font-size="23" fill="#1c5b8b">allowlist</text>
+<text x="894.05" y="173.76" font-size="23" fill="#1c5b8b">Tool</text>
+<text x="884.46" y="202.51" font-size="23" fill="#1c5b8b">scope</text>
+<text x="1064.92" y="173.76" font-size="23" fill="#1c5b8b">Approval</text>
+<text x="1079.00" y="202.51" font-size="23" fill="#1c5b8b">match</text>
+<text x="1257.50" y="187.54" font-size="23" font-weight="bold" fill="#0f6f64">Transmit</text>
+<text x="574.66" y="273.16" font-size="20" font-weight="bold" fill="#a7423d">Block transfer + record reason</text>
+</g>
+</svg>

@@ -49,7 +49,7 @@ First determine the scope of impact, then locate the earliest deviation. By the 
 
 Separate root causes from coincident changes. A prompt release an hour before the incident is a temporal correlation, not proof of cause; if rollback does not reduce load, the prompt alone cannot explain the incident. Keep multiple causal hypotheses and their evidence until logs or experiments resolve them.
 
-![A fault tree traces user-visible symptoms to possible causes and diagnostic evidence across the model, plan, state, tool, runtime, and configuration layers.](../../images/part7/fig_28_01_cross_layer_fault_tree-EN.png)
+![A fault tree traces user-visible symptoms to possible causes and diagnostic evidence across the model, plan, state, tool, runtime, and configuration layers.](../../images/part7/fig_28_01_cross_layer_fault_tree-EN.svg)
 
 <a id="fig-28-1"></a>
 
@@ -223,7 +223,7 @@ The circuit breaker temporarily rejects new requests when errors or slow calls e
 
 Tell users explicitly when the service has degraded. “A local draft has been generated” must never be presented as “the order has been submitted.” After recovery, do not automatically execute all queued side effects. Each task must still be valid and pass authorization again.
 
-![An unprotected slow tool triggers retries at multiple layers and queue growth. Bounded retries and a circuit breaker isolate the tool and allow degraded service.](../../images/part7/fig_28_02_retry_circuit_timeline-EN.png)
+![An unprotected slow tool triggers retries at multiple layers and queue growth. Bounded retries and a circuit breaker isolate the tool and allow degraded service.](../../images/part7/fig_28_02_retry_circuit_timeline-EN.svg)
 
 <a id="fig-28-2"></a>
 

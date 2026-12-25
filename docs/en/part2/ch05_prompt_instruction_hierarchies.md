@@ -53,7 +53,7 @@ The same words can call for different responses depending on their channel. If a
 
 At a minimum, tag dynamic content with `source_id`, `source_type`, `trust_class`, and `retrieved_at`. Storing only the assembled text severs its link to the sources, so reviewers cannot tell whether a sentence came from the application, the user, or a retrieval result. For personal data, also record its classification and which model environments may process it.
 
-![Application policies, user tasks, and retrieved content labeled by source enter the prompt assembler. The model proposes an action. A policy gateway checks identity, scope, and approval.](../../images/part2/fig_05_01_message_trust_boundary-EN.png)
+![Application policies, user tasks, and retrieved content labeled by source enter the prompt assembler. The model proposes an action. A policy gateway checks identity, scope, and approval.](../../images/part2/fig_05_01_message_trust_boundary-EN.svg)
 
 <a id="fig-5-1"></a>
 
@@ -416,7 +416,7 @@ Run offline regression on a candidate prompt before shadow or canary rollout. Mo
 
 Rollback must restore the complete configuration combination. Reverting only the prompt while keeping a new schema, examples, or tool descriptions may make the old behavior impossible to reproduce. The release manifest should link the prompt, model, output schema, tool catalog, and policy versions.
 
-![A change request leads to a versioned prompt bundle, static checks, a fixed regression suite, human review, and a canary rollout. On failure, the rollout stops and the previous stable version is restored.](../../images/part2/fig_05_02_prompt_release_rollback-EN.png)
+![A change request leads to a versioned prompt bundle, static checks, a fixed regression suite, human review, and a canary rollout. On failure, the rollout stops and the previous stable version is restored.](../../images/part2/fig_05_02_prompt_release_rollback-EN.svg)
 
 <a id="fig-5-2"></a>
 
