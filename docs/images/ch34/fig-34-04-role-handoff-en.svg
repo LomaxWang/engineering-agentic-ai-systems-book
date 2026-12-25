@@ -1,1 +1,39 @@
-<svg height='620' role='img' viewBox='0 0 1120 620' width='1120' xmlns='http://www.w3.org/2000/svg'><title>fig-34-04-role-handoff</title><desc>Verifiable handoffs across the controller, research, verification, and execution lanes.</desc><defs><marker id='arrow' markerHeight='9' markerUnits='strokeWidth' markerWidth='9' orient='auto' refX='8' refY='4'><path d='M0,0 L8,4 L0,8' fill='none' stroke='#273442' stroke-width='1.3'/></marker></defs><rect fill='white' height='100%' width='100%'/><text fill='#273442' font-family='Arial, Helvetica, sans-serif' font-size='23' font-weight='600' text-anchor='middle' x='110' y='45'><tspan dy='0' x='110'>Controller</tspan></text><line stroke='#A4AFB8' stroke-dasharray='5 5' x1='110' x2='110' y1='70' y2='560'/><text fill='#273442' font-family='Arial, Helvetica, sans-serif' font-size='23' font-weight='600' text-anchor='middle' x='400' y='45'><tspan dy='0' x='400'>Researcher</tspan></text><line stroke='#A4AFB8' stroke-dasharray='5 5' x1='400' x2='400' y1='70' y2='560'/><text fill='#273442' font-family='Arial, Helvetica, sans-serif' font-size='23' font-weight='600' text-anchor='middle' x='690' y='45'><tspan dy='0' x='690'>Verifier</tspan></text><line stroke='#A4AFB8' stroke-dasharray='5 5' x1='690' x2='690' y1='70' y2='560'/><text fill='#273442' font-family='Arial, Helvetica, sans-serif' font-size='23' font-weight='600' text-anchor='middle' x='1000' y='45'><tspan dy='0' x='1000'>Executor</tspan></text><line stroke='#A4AFB8' stroke-dasharray='5 5' x1='1000' x2='1000' y1='70' y2='560'/><polyline data-role='edge' fill='none' id='assign' marker-end='url(#arrow)' points='110,120 400,120' stroke='#273442' stroke-width='1.8'/><text fill='#526373' font-family='Arial, Helvetica, sans-serif' font-size='18' font-weight='400' text-anchor='middle' x='255' y='104'><tspan dy='0' x='255'>Task, generation, budget</tspan></text><polyline data-role='edge' fill='none' id='submit-evidence' marker-end='url(#arrow)' points='400,225 690,225' stroke='#273442' stroke-width='1.8'/><text fill='#526373' font-family='Arial, Helvetica, sans-serif' font-size='18' font-weight='400' text-anchor='middle' x='545' y='209'><tspan dy='0' x='545'>Evidence card and envelope</tspan></text><polyline data-role='edge' fill='none' id='accept' marker-end='url(#arrow)' points='690,330 1000,330' stroke='#273442' stroke-width='1.8'/><text fill='#526373' font-family='Arial, Helvetica, sans-serif' font-size='18' font-weight='400' text-anchor='middle' x='845' y='314'><tspan dy='0' x='845'>Decision and release</tspan></text><polyline data-role='edge' fill='none' id='business-result' marker-end='url(#arrow)' points='1000,445 110,445' stroke='#273442' stroke-width='1.8'/><text fill='#526373' font-family='Arial, Helvetica, sans-serif' font-size='18' font-weight='400' text-anchor='middle' x='560' y='430'><tspan dy='0' x='560'>Ticket and acceptance event after idempotent commit</tspan></text><polyline data-role='edge' fill='none' id='late' marker-end='url(#arrow)' points='400,530 690,530' stroke='#273442' stroke-dasharray='6 5' stroke-width='1.8'/><text fill='#526373' font-family='Arial, Helvetica, sans-serif' font-size='18' font-weight='400' text-anchor='middle' x='545' y='515'><tspan dy='0' x='545'>Reject stale generation before submission</tspan></text><text fill='#526373' font-family='Arial, Helvetica, sans-serif' font-size='20' font-weight='400' text-anchor='middle' x='560' y='595'><tspan dy='0' x='560'>Role messages propose actions. The controller retains responsibility.</tspan></text></svg>
+<svg xmlns="http://www.w3.org/2000/svg" width="760" height="547" viewBox="0 0 760 547" xml:space="preserve" role="img" aria-labelledby="title desc" font-family="Arial, Helvetica, sans-serif">
+  <title id="title">PRJ-2 role messages and acceptance</title>
+  <desc id="desc">The controller delegates research. The verifier checks the evidence before release. The executor rejects stale work and reports the idempotent result for independent acceptance.</desc>
+  <rect x="0" y="0" width="760" height="547" rx="0" fill="#FFFFFF" stroke="none" stroke-width="1.6"/>
+  <rect x="9" y="9" width="172" height="43" rx="0" fill="#123654" stroke="none" stroke-width="1.6"/>
+  <text x="95" y="37" font-size="18" font-weight="700" fill="#FFFFFF" text-anchor="middle">Controller</text>
+  <polyline points="95,52 95,450" stroke="#9BB1C0" stroke-width="1.7" fill="none" stroke-dasharray="7 5"/>
+  <rect x="199" y="9" width="172" height="43" rx="0" fill="#123654" stroke="none" stroke-width="1.6"/>
+  <text x="285" y="37" font-size="18" font-weight="700" fill="#FFFFFF" text-anchor="middle">Researcher</text>
+  <polyline points="285,52 285,450" stroke="#9BB1C0" stroke-width="1.7" fill="none" stroke-dasharray="7 5"/>
+  <rect x="389" y="9" width="172" height="43" rx="0" fill="#123654" stroke="none" stroke-width="1.6"/>
+  <text x="475" y="37" font-size="18" font-weight="700" fill="#FFFFFF" text-anchor="middle">Verifier</text>
+  <polyline points="475,52 475,450" stroke="#9BB1C0" stroke-width="1.7" fill="none" stroke-dasharray="7 5"/>
+  <rect x="579" y="9" width="172" height="43" rx="0" fill="#123654" stroke="none" stroke-width="1.6"/>
+  <text x="665" y="37" font-size="18" font-weight="700" fill="#FFFFFF" text-anchor="middle">Executor</text>
+  <polyline points="665,52 665,450" stroke="#9BB1C0" stroke-width="1.7" fill="none" stroke-dasharray="7 5"/>
+  <polyline points="95,121 285,121" stroke="#123654" stroke-width="2.4" fill="none"/>
+  <polygon points="285,121 274,116 274,126" fill="#123654"/>
+  <text x="190.0" y="86" font-size="17" font-weight="700" fill="#123654" text-anchor="middle">Task, generation</text>
+  <text x="190.0" y="109" font-size="17" font-weight="700" fill="#123654" text-anchor="middle">and budget</text>
+  <polyline points="285,205 475,205" stroke="#123654" stroke-width="2.4" fill="none"/>
+  <polygon points="475,205 464,200 464,210" fill="#123654"/>
+  <text x="380.0" y="170" font-size="17" font-weight="700" fill="#123654" text-anchor="middle">Evidence card</text>
+  <text x="380.0" y="193" font-size="17" font-weight="700" fill="#123654" text-anchor="middle">and envelope</text>
+  <polyline points="475,289 665,289" stroke="#123654" stroke-width="2.4" fill="none"/>
+  <polygon points="665,289 654,284 654,294" fill="#123654"/>
+  <text x="570.0" y="254" font-size="17" font-weight="700" fill="#123654" text-anchor="middle">Decision and</text>
+  <text x="570.0" y="277" font-size="17" font-weight="700" fill="#123654" text-anchor="middle">release conditions</text>
+  <rect x="325" y="312" width="426" height="46" rx="0" fill="#FCEFE8" stroke="none" stroke-width="1.6"/>
+  <text x="538" y="341" font-size="17" font-weight="700" fill="#963317" text-anchor="middle">Reject a stale generation before submission.</text>
+  <rect x="171" y="383" width="418" height="34" rx="0" fill="#FFFFFF" stroke="none" stroke-width="1.6"/>
+  <text x="380" y="406" font-size="17" font-weight="700" fill="#006455" text-anchor="middle">Ticket result and acceptance event after commit</text>
+  <polyline points="665,427 95,427" stroke="#006455" stroke-width="2.4" fill="none"/>
+  <polygon points="95,427 106,432 106,422" fill="#006455"/>
+  <rect x="8" y="468" width="744" height="66" rx="0" fill="#EDF4FA" stroke="none" stroke-width="1.6"/>
+  <rect x="8" y="468" width="5" height="66" rx="0" fill="#205985" stroke="none" stroke-width="1.6"/>
+  <text x="26" y="495" font-size="17" font-weight="400" fill="#152D40" text-anchor="start">Role messages carry proposals and evidence. The controller retains responsibility for</text>
+  <text x="26" y="518" font-size="17" font-weight="400" fill="#152D40" text-anchor="start">checking the durable result and closing the task.</text>
+</svg>

@@ -1,97 +1,56 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 390" width="1280" height="390" font-family="system-ui, -apple-system, &#39;Segoe UI&#39;, Roboto, Helvetica, Arial, sans-serif">
-  <defs>
-    
-    <marker id="arrowCard" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
-      <path d="M 0 1.5 L 8.5 5 L 0 8.5 z" fill="#41648A" />
-    </marker>
-    
-    <marker id="arrowSmall" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="5.5" markerHeight="5.5" orient="auto-start-reverse">
-      <path d="M 0 1.5 L 8.5 5 L 0 8.5 z" fill="#1B3A5E" />
-    </marker>
-  </defs>
-
-  
-  <rect width="1280" height="390" fill="#FFFFFF" />
-
-  
-  <text x="36" y="64" font-size="32" font-weight="800" fill="#14293E" letter-spacing="0.2">
-    From Prompt Engineering to Production Governance
-  </text>
-
-  
-  <line x1="36" y1="84" x2="1244" y2="84" stroke="#CBD5E1" stroke-width="1.8" />
-
-  
-  
-  
-
-  
-  <g transform="translate(36, 128)">
-    <rect x="0" y="0" width="180" height="114" rx="12" fill="#ECF4FC" stroke="#537294" stroke-width="1.6" />
-    <text x="90" y="42" text-anchor="middle" font-size="18.5" font-weight="700" fill="#14293E">Prompt</text>
-    <text x="90" y="64" text-anchor="middle" font-size="18.5" font-weight="700" fill="#14293E">Engineering</text>
-    <text x="90" y="92" text-anchor="middle" font-size="14.5" font-weight="500" fill="#334E68">Expressing Goals</text>
-  </g>
-
-  
-  <line x1="216" y1="185" x2="236" y2="185" stroke="#41648A" stroke-width="2.2" marker-end="url(#arrowCard)" />
-
-  
-  <g transform="translate(242, 128)">
-    <rect x="0" y="0" width="180" height="114" rx="12" fill="#ECF4FC" stroke="#537294" stroke-width="1.6" />
-    <text x="90" y="42" text-anchor="middle" font-size="18.5" font-weight="700" fill="#14293E">Context</text>
-    <text x="90" y="64" text-anchor="middle" font-size="18.5" font-weight="700" fill="#14293E">Engineering</text>
-    <text x="90" y="92" text-anchor="middle" font-size="14" font-weight="500" fill="#334E68">Sources &amp; Freshness</text>
-  </g>
-
-  
-  <line x1="422" y1="185" x2="442" y2="185" stroke="#41648A" stroke-width="2.2" marker-end="url(#arrowCard)" />
-
-  
-  <g transform="translate(448, 128)">
-    <rect x="0" y="0" width="180" height="114" rx="12" fill="#ECF4FC" stroke="#537294" stroke-width="1.6" />
-    <text x="90" y="54" text-anchor="middle" font-size="22" font-weight="700" fill="#14293E">ReAct</text>
-    <text x="90" y="90" text-anchor="middle" font-size="13.5" font-weight="500" fill="#334E68">Candidates &amp; Observations</text>
-  </g>
-
-  
-  <line x1="628" y1="185" x2="648" y2="185" stroke="#41648A" stroke-width="2.2" marker-end="url(#arrowCard)" />
-
-  
-  <g transform="translate(654, 128)">
-    <rect x="0" y="0" width="180" height="114" rx="12" fill="#ECF4FC" stroke="#537294" stroke-width="1.6" />
-    <text x="90" y="42" text-anchor="middle" font-size="18.5" font-weight="700" fill="#14293E">Loop</text>
-    <text x="90" y="64" text-anchor="middle" font-size="18.5" font-weight="700" fill="#14293E">Engineering</text>
-    <text x="90" y="92" text-anchor="middle" font-size="14" font-weight="500" fill="#334E68">Budgets &amp; Verification</text>
-  </g>
-
-  
-  <line x1="834" y1="185" x2="854" y2="185" stroke="#41648A" stroke-width="2.2" marker-end="url(#arrowCard)" />
-
-  
-  <g transform="translate(860, 128)">
-    <rect x="0" y="0" width="180" height="114" rx="12" fill="#ECF4FC" stroke="#537294" stroke-width="1.6" />
-    <text x="90" y="42" text-anchor="middle" font-size="18.5" font-weight="700" fill="#14293E">Runtime</text>
-    <text x="90" y="64" text-anchor="middle" font-size="18.5" font-weight="700" fill="#14293E">Engineering</text>
-    <text x="90" y="92" text-anchor="middle" font-size="13.5" font-weight="500" fill="#334E68">Cancellation &amp; Recovery</text>
-  </g>
-
-  
-  <line x1="1040" y1="185" x2="1060" y2="185" stroke="#41648A" stroke-width="2.2" marker-end="url(#arrowCard)" />
-
-  
-  <g transform="translate(1066, 128)">
-    <rect x="0" y="0" width="180" height="114" rx="12" fill="#ECF4FC" stroke="#537294" stroke-width="1.6" />
-    <text x="90" y="42" text-anchor="middle" font-size="18.5" font-weight="700" fill="#14293E">Production</text>
-    <text x="90" y="64" text-anchor="middle" font-size="18.5" font-weight="700" fill="#14293E">Governance</text>
-    <text x="90" y="92" text-anchor="middle" font-size="14" font-weight="500" fill="#334E68">Permissions &amp; Changes</text>
-  </g>
-
-  
-  <g transform="translate(36, 282)">
-    <rect x="0" y="0" width="1210" height="72" rx="12" fill="#E8F6F1" />
-    <text x="605" y="43" text-anchor="middle" font-size="18.5" font-weight="600" fill="#1B3A5E" letter-spacing="0.2">
-      Account Recovery Example:  Explain Rules  →  Check Account  →  Read Feedback  →  Controlled Request  →  Verify &amp; Audit
-    </text>
-  </g>
+<svg xmlns="http://www.w3.org/2000/svg" width="760" height="579" viewBox="0 0 760 579" xml:space="preserve" role="img" aria-labelledby="title desc" font-family="Arial, Helvetica, sans-serif">
+  <title id="title">Engineering responsibilities in account recovery</title>
+  <desc id="desc">Six layers add distinct responsibilities, from specifying a request to governing production changes. Each layer retains dependencies on other checks.</desc>
+  <rect x="0" y="0" width="760" height="579" rx="0" fill="#FFFFFF" stroke="none" stroke-width="1.6"/>
+  <rect x="8" y="7" width="226" height="39" rx="0" fill="#123654" stroke="none" stroke-width="1.6"/>
+  <text x="121.0" y="33" font-size="19" font-weight="700" fill="#FFFFFF" text-anchor="middle">Layer</text>
+  <rect x="237" y="7" width="269" height="39" rx="0" fill="#123654" stroke="none" stroke-width="1.6"/>
+  <text x="371.5" y="33" font-size="19" font-weight="700" fill="#FFFFFF" text-anchor="middle">Account recovery task</text>
+  <rect x="509" y="7" width="243" height="39" rx="0" fill="#123654" stroke="none" stroke-width="1.6"/>
+  <text x="630.5" y="33" font-size="19" font-weight="700" fill="#FFFFFF" text-anchor="middle">Additional safeguard</text>
+  <rect x="8" y="50" width="744" height="74" rx="0" fill="#EDF4FA" stroke="none" stroke-width="1.6"/>
+  <text x="20" y="81" font-size="18" font-weight="700" fill="#123654" text-anchor="start">Prompt engineering</text>
+  <text x="20" y="104" font-size="18" font-weight="700" fill="#123654" text-anchor="start">Chapter 5</text>
+  <text x="249" y="81" font-size="17" font-weight="400" fill="#152D40" text-anchor="start">Specify the request and</text>
+  <text x="249" y="104" font-size="17" font-weight="400" fill="#152D40" text-anchor="start">prohibit a direct reset.</text>
+  <text x="521" y="81" font-size="17" font-weight="400" fill="#152D40" text-anchor="start">Authenticate the user and</text>
+  <text x="521" y="104" font-size="17" font-weight="400" fill="#152D40" text-anchor="start">check tool permissions.</text>
+  <rect x="8" y="127" width="744" height="74" rx="0" fill="#FFFFFF" stroke="none" stroke-width="1.6"/>
+  <text x="20" y="158" font-size="18" font-weight="700" fill="#123654" text-anchor="start">Context engineering</text>
+  <text x="20" y="181" font-size="18" font-weight="700" fill="#123654" text-anchor="start">Chapter 6</text>
+  <text x="249" y="158" font-size="17" font-weight="400" fill="#152D40" text-anchor="start">Select current records, rules</text>
+  <text x="249" y="181" font-size="17" font-weight="400" fill="#152D40" text-anchor="start">and available tools.</text>
+  <text x="521" y="158" font-size="17" font-weight="400" fill="#152D40" text-anchor="start">Check the original source</text>
+  <text x="521" y="181" font-size="17" font-weight="400" fill="#152D40" text-anchor="start">and its authority.</text>
+  <rect x="8" y="204" width="744" height="74" rx="0" fill="#EDF4FA" stroke="none" stroke-width="1.6"/>
+  <text x="20" y="235" font-size="18" font-weight="700" fill="#123654" text-anchor="start">ReAct</text>
+  <text x="20" y="258" font-size="18" font-weight="700" fill="#123654" text-anchor="start">Chapters 9–13</text>
+  <text x="249" y="235" font-size="17" font-weight="400" fill="#152D40" text-anchor="start">Use the lookup result to</text>
+  <text x="249" y="258" font-size="17" font-weight="400" fill="#152D40" text-anchor="start">choose the next inquiry.</text>
+  <text x="521" y="235" font-size="17" font-weight="400" fill="#152D40" text-anchor="start">Enforce action limits and</text>
+  <text x="521" y="258" font-size="17" font-weight="400" fill="#152D40" text-anchor="start">stopping conditions.</text>
+  <rect x="8" y="281" width="744" height="74" rx="0" fill="#FFFFFF" stroke="none" stroke-width="1.6"/>
+  <text x="20" y="312" font-size="18" font-weight="700" fill="#123654" text-anchor="start">Loop engineering</text>
+  <text x="20" y="335" font-size="18" font-weight="700" fill="#123654" text-anchor="start">Chapters 9–13</text>
+  <text x="249" y="312" font-size="17" font-weight="400" fill="#152D40" text-anchor="start">Track progress, verify results</text>
+  <text x="249" y="335" font-size="17" font-weight="400" fill="#152D40" text-anchor="start">and limit further attempts.</text>
+  <text x="521" y="312" font-size="17" font-weight="400" fill="#152D40" text-anchor="start">Persist state and recover</text>
+  <text x="521" y="335" font-size="17" font-weight="400" fill="#152D40" text-anchor="start">interrupted work.</text>
+  <rect x="8" y="358" width="744" height="74" rx="0" fill="#EDF4FA" stroke="none" stroke-width="1.6"/>
+  <text x="20" y="389" font-size="18" font-weight="700" fill="#123654" text-anchor="start">Runtime engineering</text>
+  <text x="20" y="412" font-size="18" font-weight="700" fill="#123654" text-anchor="start">Chapters 22–25</text>
+  <text x="249" y="389" font-size="17" font-weight="400" fill="#152D40" text-anchor="start">Handle timeouts, cancellation</text>
+  <text x="249" y="412" font-size="17" font-weight="400" fill="#152D40" text-anchor="start">and concurrent requests.</text>
+  <text x="521" y="389" font-size="17" font-weight="400" fill="#152D40" text-anchor="start">Assign responsibility for</text>
+  <text x="521" y="412" font-size="17" font-weight="400" fill="#152D40" text-anchor="start">risk and approvals.</text>
+  <rect x="8" y="435" width="744" height="74" rx="0" fill="#FFFFFF" stroke="none" stroke-width="1.6"/>
+  <text x="20" y="466" font-size="18" font-weight="700" fill="#123654" text-anchor="start">Production governance</text>
+  <text x="20" y="489" font-size="18" font-weight="700" fill="#123654" text-anchor="start">Chapters 26–30</text>
+  <text x="249" y="466" font-size="17" font-weight="400" fill="#152D40" text-anchor="start">Review access changes and</text>
+  <text x="249" y="489" font-size="17" font-weight="400" fill="#152D40" text-anchor="start">roll back faulty releases.</text>
+  <text x="521" y="466" font-size="17" font-weight="400" fill="#152D40" text-anchor="start">Retain evaluation results</text>
+  <text x="521" y="489" font-size="17" font-weight="400" fill="#152D40" text-anchor="start">and operational events.</text>
+  <rect x="8" y="526" width="744" height="43" rx="0" fill="#E5F4F0" stroke="none" stroke-width="1.6"/>
+  <rect x="8" y="526" width="5" height="43" rx="0" fill="#006455" stroke="none" stroke-width="1.6"/>
+  <text x="26" y="553" font-size="17" font-weight="400" fill="#152D40" text-anchor="start">Each layer adds a responsibility. A later layer still depends on checks made by the others.</text>
 </svg>

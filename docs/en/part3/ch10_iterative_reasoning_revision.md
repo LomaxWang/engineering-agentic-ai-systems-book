@@ -199,7 +199,7 @@ A substitute tool with fully equivalent results could in principle preserve more
 
 <a id="fig-10-2"></a>
 
-![Completed nodes A and B remain in the history. The revised plan resumes at C₂ and proceeds to D₂ with the remaining budget.](../../images/ch10/figures/Fig-10-02-EN.svg)
+![Completed nodes A and B remain in the history. The revised plan resumes at C2 and proceeds to D2 with the remaining budget.](../../images/ch10/figures/Fig-10-02-EN.svg)
 
 **Fig. 10.2** Preserving history across a plan revision
 

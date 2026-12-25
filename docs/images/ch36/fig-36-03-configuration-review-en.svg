@@ -1,39 +1,59 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="990" viewBox="0 0 1200 990" role="img" aria-labelledby="title desc">
-<title id="title">Review configuration before accepting a baseline</title><desc id="desc">The example has no implicit environment overrides. Validate manifest fields and CLI options and save resolved configuration. Drift blocks execution. The maintainer reviews differences, checks expectations, and explicitly seals a verified baseline.</desc>
-<defs>
-<marker id="blue" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 10 5 0 10Z" fill="#285b8e"/></marker>
-<marker id="teal" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 10 5 0 10Z" fill="#087e82"/></marker>
-<marker id="amber" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 10 5 0 10Z" fill="#a96a16"/></marker>
-</defs>
-<rect width="1200" height="990" fill="white"/>
-<g font-family="Arial, Helvetica, sans-serif" fill="#203047">
-<text x="40" y="48" text-anchor="start" font-size="28" fill="#203047" font-weight="700">Review configuration changes before updating the baseline</text>
-<rect x="90" y="115" width="660" height="110" rx="12" fill="#e4edf7" stroke="#285b8e" stroke-width="2"/>
-<text x="420.0" y="149" text-anchor="middle" font-size="23" fill="#203047" font-weight="700">Input: run_manifest.toml</text>
-<text x="420.0" y="181" text-anchor="middle" font-size="20" fill="#203047">Pin environment, inputs, and budget. No implicit overrides.</text>
-<path d="M420 225V270" fill="none" stroke="#285b8e" stroke-width="2.8" marker-end="url(#blue)"/>
-<rect x="90" y="270" width="660" height="120" rx="12" fill="#e4edf7" stroke="#285b8e" stroke-width="2"/>
-<text x="420.0" y="304" text-anchor="middle" font-size="23" fill="#203047" font-weight="700">Allowlist parsing and content digest checks</text>
-<text x="420.0" y="336" text-anchor="middle" font-size="20" fill="#203047">CLI: project, output directory, resume, and teaching fault point</text>
-<text x="420.0" y="364" text-anchor="middle" font-size="20" fill="#203047">Unknown field, out-of-scope input, or drift → reject</text>
-<path d="M420 390V445" fill="none" stroke="#087e82" stroke-width="2.8" marker-end="url(#teal)"/>
-<rect x="90" y="445" width="660" height="115" rx="12" fill="#e4f3f0" stroke="#087e82" stroke-width="2"/>
-<text x="420.0" y="479" text-anchor="middle" font-size="23" fill="#203047" font-weight="700">Save effective run configuration</text>
-<text x="420.0" y="511" text-anchor="middle" font-size="20" fill="#203047">Resume requires the original identity</text>
-<path d="M420 560V615" fill="none" stroke="#087e82" stroke-width="2.8" marker-end="url(#teal)"/>
-<rect x="90" y="615" width="660" height="115" rx="12" fill="#e4f3f0" stroke="#087e82" stroke-width="2"/>
-<text x="420.0" y="649" text-anchor="middle" font-size="23" fill="#203047" font-weight="700">Run with independent acceptance checks</text>
-<text x="420.0" y="681" text-anchor="middle" font-size="20" fill="#203047">New output folder. Retain evidence on failure.</text>
-<path d="M750 330H825" fill="none" stroke="#a96a16" stroke-width="2.8" marker-end="url(#amber)"/>
-<rect x="825" y="270" width="310" height="290" rx="12" fill="#fff2dc" stroke="#a96a16" stroke-width="2"/>
-<text x="980.0" y="304" text-anchor="middle" font-size="23" fill="#203047" font-weight="700">Maintainer reviews diff</text>
-<text x="980.0" y="336" text-anchor="middle" font-size="18" fill="#203047">Locate code, config, or data change</text>
-<text x="980.0" y="364" text-anchor="middle" font-size="20" fill="#203047">Explain compatibility impact</text>
-<text x="980.0" y="392" text-anchor="middle" font-size="20" fill="#203047">Review expectations and test</text>
-<text x="980.0" y="420" text-anchor="middle" font-size="20" fill="#203047">Run seal after review</text>
-<text x="980.0" y="448" text-anchor="middle" font-size="17" fill="#203047">Distribute and reproduce new baseline</text>
-<path d="M980 270V175H750" fill="none" stroke="#a96a16" stroke-width="2.8" marker-end="url(#amber)" stroke-dasharray="8 6"/>
-<rect x="90" y="815" width="1045" height="105" rx="12" fill="#f6f8fb" stroke="#a6b4c4" stroke-width="2"/>
-<text x="612.5" y="849" text-anchor="middle" font-size="23" fill="#203047" font-weight="700">Matching digests give consistency with a baseline. Use a trusted source for that baseline.</text>
-<text x="612.5" y="881" text-anchor="middle" font-size="20" fill="#203047">Production release also requires authenticated and governed distribution</text>
-</g></svg>
+<svg xmlns="http://www.w3.org/2000/svg" width="760" height="621" viewBox="0 0 760 621" xml:space="preserve" role="img" aria-labelledby="title desc" font-family="Arial, Helvetica, sans-serif">
+  <title id="title">Configuration checks and baseline changes</title>
+  <desc id="desc">Normal runs validate the existing inventory. A maintainer reviews changes and explicitly updates the inventory before reproducing against a new baseline.</desc>
+  <rect x="0" y="0" width="760" height="621" rx="0" fill="#FFFFFF" stroke="none" stroke-width="1.6"/>
+  <rect x="9" y="7" width="360" height="39" rx="0" fill="#123654" stroke="none" stroke-width="1.6"/>
+  <text x="189.0" y="33" font-size="19" font-weight="700" fill="#FFFFFF" text-anchor="middle">Run or reproduce</text>
+  <rect x="391" y="7" width="360" height="39" rx="0" fill="#123654" stroke="none" stroke-width="1.6"/>
+  <text x="571.0" y="33" font-size="19" font-weight="700" fill="#FFFFFF" text-anchor="middle">Maintain the baseline</text>
+  <rect x="9" y="72" width="338" height="94" rx="6" fill="#EDF4FA" stroke="#205985" stroke-width="1.6"/>
+  <text x="178.0" y="102.0" font-size="19" font-weight="700" fill="#205985" text-anchor="middle">Read run_manifest.toml</text>
+  <text x="178.0" y="127.0" font-size="17" font-weight="400" fill="#152D40" text-anchor="middle">Use the declared inputs and budget.</text>
+  <text x="178.0" y="150.0" font-size="17" font-weight="400" fill="#152D40" text-anchor="middle">No implicit environment overrides.</text>
+  <polyline points="178,166 178,195" stroke="#123654" stroke-width="2.4" fill="none"/>
+  <polygon points="178,195 183,184 173,184" fill="#123654"/>
+  <rect x="9" y="195" width="338" height="94" rx="6" fill="#EDF4FA" stroke="#205985" stroke-width="1.6"/>
+  <text x="178.0" y="225.0" font-size="19" font-weight="700" fill="#205985" text-anchor="middle">Validate options and inputs</text>
+  <text x="178.0" y="250.0" font-size="17" font-weight="400" fill="#152D40" text-anchor="middle">Check allowed fields, paths and</text>
+  <text x="178.0" y="273.0" font-size="17" font-weight="400" fill="#152D40" text-anchor="middle">content against the inventory.</text>
+  <polyline points="178,289 178,318" stroke="#123654" stroke-width="2.4" fill="none"/>
+  <polygon points="178,318 183,307 173,307" fill="#123654"/>
+  <rect x="9" y="318" width="338" height="94" rx="6" fill="#EDF4FA" stroke="#205985" stroke-width="1.6"/>
+  <text x="178.0" y="348.0" font-size="19" font-weight="700" fill="#205985" text-anchor="middle">Record effective settings</text>
+  <text x="178.0" y="373.0" font-size="17" font-weight="400" fill="#152D40" text-anchor="middle">Use a new output directory. Resume</text>
+  <text x="178.0" y="396.0" font-size="17" font-weight="400" fill="#152D40" text-anchor="middle">only with the original run identity.</text>
+  <polyline points="178,412 178,441" stroke="#123654" stroke-width="2.4" fill="none"/>
+  <polygon points="178,441 183,430 173,430" fill="#123654"/>
+  <rect x="9" y="441" width="338" height="94" rx="6" fill="#EDF4FA" stroke="#205985" stroke-width="1.6"/>
+  <text x="178.0" y="471.0" font-size="19" font-weight="700" fill="#205985" text-anchor="middle">Execute and verify</text>
+  <text x="178.0" y="496.0" font-size="17" font-weight="400" fill="#152D40" text-anchor="middle">Check stored effects independently.</text>
+  <text x="178.0" y="519.0" font-size="17" font-weight="400" fill="#152D40" text-anchor="middle">Preserve evidence on failure.</text>
+  <rect x="411" y="72" width="340" height="94" rx="6" fill="#E5F4F0" stroke="#006455" stroke-width="1.6"/>
+  <text x="581.0" y="102.0" font-size="19" font-weight="700" fill="#006455" text-anchor="middle">Review a proposed change</text>
+  <text x="581.0" y="127.0" font-size="17" font-weight="400" fill="#152D40" text-anchor="middle">Identify affected code, settings, data</text>
+  <text x="581.0" y="150.0" font-size="17" font-weight="400" fill="#152D40" text-anchor="middle">and compatibility assumptions.</text>
+  <polyline points="581,166 581,195" stroke="#006455" stroke-width="2.4" fill="none"/>
+  <polygon points="581,195 586,184 576,184" fill="#006455"/>
+  <rect x="411" y="195" width="340" height="94" rx="6" fill="#E5F4F0" stroke="#006455" stroke-width="1.6"/>
+  <text x="581.0" y="225.0" font-size="19" font-weight="700" fill="#006455" text-anchor="middle">Check the expectations</text>
+  <text x="581.0" y="250.0" font-size="17" font-weight="400" fill="#152D40" text-anchor="middle">Test the change and inspect the</text>
+  <text x="581.0" y="273.0" font-size="17" font-weight="400" fill="#152D40" text-anchor="middle">difference against the baseline.</text>
+  <polyline points="581,289 581,318" stroke="#006455" stroke-width="2.4" fill="none"/>
+  <polygon points="581,318 586,307 576,307" fill="#006455"/>
+  <rect x="411" y="318" width="340" height="94" rx="6" fill="#E5F4F0" stroke="#006455" stroke-width="1.6"/>
+  <text x="581.0" y="348.0" font-size="19" font-weight="700" fill="#006455" text-anchor="middle">Update the inventory</text>
+  <text x="581.0" y="373.0" font-size="17" font-weight="400" fill="#152D40" text-anchor="middle">The maintainer explicitly runs seal</text>
+  <text x="581.0" y="396.0" font-size="17" font-weight="400" fill="#152D40" text-anchor="middle">with a recorded reason.</text>
+  <polyline points="581,412 581,441" stroke="#006455" stroke-width="2.4" fill="none"/>
+  <polygon points="581,441 586,430 576,430" fill="#006455"/>
+  <rect x="411" y="441" width="340" height="94" rx="6" fill="#E5F4F0" stroke="#006455" stroke-width="1.6"/>
+  <text x="581.0" y="471.0" font-size="19" font-weight="700" fill="#006455" text-anchor="middle">Reproduce the new baseline</text>
+  <text x="581.0" y="496.0" font-size="17" font-weight="400" fill="#152D40" text-anchor="middle">Inspect the changed digests and</text>
+  <text x="581.0" y="519.0" font-size="17" font-weight="400" fill="#152D40" text-anchor="middle">distribute the reviewed revision.</text>
+  <polyline points="411,488 379,488 379,119 347,119" stroke="#006455" stroke-width="2.4" fill="none" stroke-dasharray="7 5"/>
+  <polygon points="347,119 358,124 358,114" fill="#006455"/>
+  <rect x="8" y="546" width="744" height="66" rx="0" fill="#FCEFE8" stroke="none" stroke-width="1.6"/>
+  <rect x="8" y="546" width="5" height="66" rx="0" fill="#963317" stroke="none" stroke-width="1.6"/>
+  <text x="26" y="573" font-size="17" font-weight="400" fill="#152D40" text-anchor="start">Reject unknown fields, invalid paths and unexpected drift. A normal run cannot repair the</text>
+  <text x="26" y="596" font-size="17" font-weight="400" fill="#152D40" text-anchor="start">inventory. The seal command records digests and does not certify human approval.</text>
+</svg>
