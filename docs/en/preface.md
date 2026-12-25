@@ -26,21 +26,21 @@ Comparisons between agent architectures call for equal care in choosing a baseli
 
 ## Organization of the book
 
-Two questions run through the nine parts and 39 chapters of this book. How does a system translate human intent into action? How can people tell whether the outcome matches what they intended? Figure FM-1 shows how the parts fit together.
+The handbook comprises nine parts and 39 chapters. Figure FM-1 places a possible sequence of actions during a task on the left and the topics of the nine parts in the center. The platform services on the right support the agent throughout the task. An agent may need to discover which tools are available when planning, obtain authorization before using a tool and consult its records when verifying the outcome.
 
 <a id="fig-fm-1"></a>
 
-![The nine parts progress from goals and model interaction through action, memory, coordination and runtime design to evaluation, applications and deployment. Operational evidence feeds back into design.](../images/Yu-FrontMatter-Fig01-EN.svg)
+![An agent interprets a task, plans, acts, verifies the outcome and updates memory. Verification can trigger replanning. The nine parts and their chapter ranges appear between this cycle and shared platform services. Engineering principles span all nine parts.](../images/Yu-FrontMatter-Fig01-EN.svg)
 
-**Fig. FM-1** Organization of the handbook and the feedback from engineering practice to system design
+**Fig. FM-1** The nine parts of the handbook and the agent execution cycle
 
-Parts I–III begin with a single agent. They examine the concepts and architecture of agentic systems, interaction with models and reasoning, and the planning and execution of actions. As a proposed course of action moves toward execution, the capabilities of tools, the caller’s authority and the means of verifying results become central design concerns.
+The arrow from verification back to planning illustrates a fundamental question in agent design. An action can reveal new information and change the conditions for the next action. When should the system follow its plan, and when should it reconsider? Parts I–III introduce agent architectures, examine how models reason with instructions and context, and explore how systems select tools, carry out plans and revise them in light of observed results.
 
-Parts IV–VI extend the discussion to longer periods and more participants. Memory and knowledge allow past experience to inform current decisions. Cooperation allows agents to divide the work. Maintaining these arrangements during concurrent execution, handoffs and interruptions requires an understanding of how the runtime preserves task state.
+A task may last several days or involve several agents. The next decision may depend on whether the information behind an earlier judgment is still current or whether another participant has already performed the same operation. Parts IV–VI examine how information travels across sessions and between participants, and how work continues after handoffs and interruptions. They approach these questions through memory and knowledge, cooperation and interaction with the environment, and runtime management of task state.
 
-Part VII examines evaluation, reliability, safety, security and governance in production. Part VIII draws on applications and integrated projects to explore how professional standards and organizational responsibilities shape architecture. It also considers open research questions. Part IX uses reference implementations, tests and deployment exercises to show how claims about system behavior can be examined in repeatable experiments.
+The engineering principles at the foot of the figure provide common criteria for comparing designs. To assess recovery, for example, we need to establish which operations took effect before an interruption, reproduce the interruption under the same conditions and verify the outcome after recovery. Part VII covers evaluation, reliability, safety, security and production governance. Part VIII draws on applications and capstone projects to examine how professional standards and organizational responsibilities shape design choices and to identify open research questions. Part IX uses reference implementations, tests and deployment exercises to examine how the designs perform in operation.
 
-[Chapter 1](part1/ch01_agentic_ai_overview.md) distinguishes model capability, control and authority to act. The questions below trace these distinctions through the nine parts.
+The table summarizes the central question of each part.
 
 | Part | Chapters | Central question |
 | --- | --- | --- |

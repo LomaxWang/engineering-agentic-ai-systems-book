@@ -1,6 +1,6 @@
 # Figures and Tables
 
-[Fig. FM-1](preface.md#fig-fm-1) Organization of the handbook
+[Fig. FM-1](preface.md#fig-fm-1) The nine parts of the handbook and the agent execution cycle
 
 ## [Chapter 1: Introduction to Agentic AI](part1/ch01_agentic_ai_overview.md)
 

@@ -30,7 +30,7 @@ def generate():
     spellings = {}
     preface = (EN / "preface.md").read_text(encoding="utf-8")
     if 'id="fig-fm-1"' in preface:
-        figures.extend(["[Fig. FM-1](preface.md#fig-fm-1) Organization of the handbook", ""])
+        figures.extend(["[Fig. FM-1](preface.md#fig-fm-1) The nine parts of the handbook and the agent execution cycle", ""])
     for path in sorted(EN.glob("part*/ch*.md")):
         source = path.read_text(encoding="utf-8")
         if "Writing scaffold:" in source:
