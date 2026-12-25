@@ -1,7 +1,7 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="760" height="852" viewBox="0 0 760 852" xml:space="preserve" role="img" aria-labelledby="title desc" font-family="Arial, Helvetica, sans-serif">
+<svg xmlns="http://www.w3.org/2000/svg" width="760" height="878" viewBox="0 0 760 878" xml:space="preserve" role="img" aria-labelledby="title desc" font-family="Arial, Helvetica, sans-serif">
   <title id="title">Visible stop latency in 120 simulated interrupts</title>
-  <desc id="desc">Each policy runs on 40 cases. The full policy stops within 21 ms in every case with no stale callbacks. The third distribution uses an expanded time scale.</desc>
-  <rect x="0" y="0" width="760" height="852" rx="0" fill="#FFFFFF" stroke="none" stroke-width="1.6"/>
+  <desc id="desc">Each policy runs on 40 cases. The full policy stops within 21 ms in every case with no stale callbacks. Rendered and dropped counts refer to stale items (frames plus callbacks). The third distribution uses an expanded time scale.</desc>
+  <rect x="0" y="0" width="760" height="878" rx="0" fill="#FFFFFF" stroke="none" stroke-width="1.6"/>
   <rect x="8" y="6" width="744" height="38" rx="0" fill="#123654" stroke="none" stroke-width="1.6"/>
   <text x="22" y="32" font-size="20" font-weight="700" fill="#FFFFFF" text-anchor="start">Visible stop latency (ms)    /    40 cases per policy</text>
   <circle cx="25" cy="71" r="4" fill="#205985"/>
@@ -475,6 +475,7 @@
   <text x="393" y="766" font-size="18" font-weight="700" fill="#152D40" text-anchor="middle">0</text>
   <text x="542" y="766" font-size="18" font-weight="700" fill="#152D40" text-anchor="middle">37</text>
   <text x="681" y="766" font-size="18" font-weight="700" fill="#152D40" text-anchor="middle">262</text>
-  <text x="15" y="807" font-size="17" font-weight="400" fill="#152D40" text-anchor="start">The full policy cancels upstream work, advances the generation and flushes both queues.</text>
-  <text x="15" y="832" font-size="17" font-weight="400" fill="#152D40" text-anchor="start">Leaks count stale callbacks. Rendered and dropped counts refer to stale frames.</text>
+  <text x="15" y="807" font-size="17" font-weight="400" fill="#152D40" text-anchor="start">The full policy cancels upstream work, advances the generation, and flushes both queues.</text>
+  <text x="15" y="832" font-size="17" font-weight="400" fill="#152D40" text-anchor="start">Rendered and dropped counts refer to stale items (299 = 285 frames + 14 callbacks;</text>
+  <text x="15" y="857" font-size="17" font-weight="400" fill="#152D40" text-anchor="start">262 = 248 + 14). Late leaks are already included in those totals; do not add them again.</text>
 </svg>

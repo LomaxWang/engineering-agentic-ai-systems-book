@@ -2,7 +2,7 @@
 
 ## Abstract
 
-Continuous delivery requires separate evidence of effective versions, work transfer and business effects. The distinction between reversible configuration and persistent state informs staged admission, suspension and recovery. Four local drills compare controlled release, configuration mismatch, permission recovery and interruption after commit, separating restored admission from resolution of existing tickets.
+Continuous delivery requires separate evidence of effective versions, work transfer, and business effects. The distinction between reversible configuration and persistent state informs staged admission, suspension, and recovery. Four local drills compare controlled release, configuration mismatch, permission recovery, and interruption after commit, separating restored admission from resolution of existing tickets.
 
 ## Keywords
 
@@ -14,7 +14,7 @@ Continuous delivery · Immutable release bundle · Release gate · Deployment ti
 
 A release changes how subsequent requests are handled and may leave state that outlives the release. Let $V$ denote component versions involved in decisions and $S$ the cache and durable business state. After moving from $(V_0,S_0)$ to a candidate and processing a batch, the system reaches $(V_1,S_1)$. Reverting the components alone produces $(V_0,S_1)$. Equivalence depends on how older components interpret $S_1$ and which changes deserve preservation.
 
-Restoring the entire old snapshot also has a cost. A candidate may produce legitimate tickets alongside invalid grants. Snapshot restoration loses the tickets, while code restoration alone may preserve the grants. A testable recovery objective classifies objects. Confirmed legitimate commitments remain valid, temporary grants tied to superseded policy expire, uncertain requests enter reconciliation and authorized parties address effects already produced in error.
+Restoring the entire old snapshot also has a cost. A candidate may produce legitimate tickets alongside invalid grants. Snapshot restoration loses the tickets, while code restoration alone may preserve the grants. A testable recovery objective classifies objects. Confirmed legitimate commitments remain valid, temporary grants tied to superseded policy expire, uncertain requests enter reconciliation, and authorized parties address effects already produced in error.
 
 Release control can be modeled as transitions. Limited admission permits observation. A stopping condition suspends further exposure while preserving identifiers for in-flight reconciliation. After version restoration, validation begins with policy at admission and extends to existing sessions and historical objects. If admission checks pass while earlier operations remain unresolved, new service can be recorded as restored while incident handling stays open.
 
@@ -48,9 +48,9 @@ Now trace a 420 CNY domestic expense task with a valid receipt. Under `release-v
 
 ### 39.1.4 Discriminating probes before and after rollback
 
-With a valid domestic receipt and other conditions fixed, a 420-yuan request distinguishes the two approval thresholds. Both versions may admit 200 yuan directly and require approval for 600 yuan. These controls help detect unconditional refusal or admission but cannot establish threshold restoration alone. The 420-yuan request lies in the interval where the decisions differ.
+With a valid domestic receipt and other conditions fixed, a 420 CNY request distinguishes the two approval thresholds. Both versions admit 200 CNY directly and reject 600 CNY as ineligible (above the 500 CNY limit). These controls help detect unconditional refusal or admission but cannot establish threshold restoration alone. The 420 CNY request lies in the interval where the decisions differ.
 
-An isolated extension could test an amount exactly at the threshold and another one currency increment above it. The first distinguishes strict from inclusive comparison and the second checks the branch across the boundary. Expected results must be derived independently from approved policy. Generating expectations with the implementation under test would reproduce a comparison defect on both sides.
+To further distinguish a threshold configuration error from a comparison-operator error, an isolated extension can test an amount exactly at the threshold and another one currency increment above it. The first distinguishes strict from inclusive comparison and the second checks the branch across the boundary. Expected results must be derived independently from approved policy. Generating expectations with the implementation under test would reproduce a comparison defect on both sides.
 
 Caching adds history. A fresh session and one that previously received permission may yield different decisions at the same amount. Retaining the earlier session alongside a fresh one tests rule restoration and invalidation of old grants separately. Even after both pass, tickets already created during transition require follow-up.
 
@@ -60,7 +60,7 @@ Caching adds history. A fresh session and one that previously received permissio
 
 Engineering discussions frequently conflate environment stages with deployment architecture tiers. Across this book, the single-instance, queue-worker, and multi-tenant tiers defined in [Appendix D](../appendix_d_deployment.md) specify runtime topology and isolation capabilities, whereas `local`, `test`, and `staging` defined in `examples/ch39/deploy/profiles.yaml` specify environment stages in the software delivery lifecycle. The two dimensions are orthogonal: the same single-instance architecture can be exercised sequentially across `local`, `test`, and `staging`, and deploying a single-instance binary to `staging` does not automatically confer multi-replica failover, distributed leases, or real tenant isolation. Release and acceptance records must therefore declare both the environment stage and the actual deployment tier. Figure 39.1 shows how the three environment stages tighten controls progressively across six boundaries: artifacts, identity, secrets, data, network egress, and observability.
 
-![Topology of local, test, and staging environment stages showing progressive tightening across artifact, identity, secret, data, network egress, and observability boundaries](../../images/ch39/fig-39-02-deployment-topology-boundaries-en.svg)
+![Three-column environment comparison table linking Local, Test sandbox, and Staging across six boundary rows: Artifact, Identity, Secrets, Data, Network egress, and Observability. Moving left to right shows controls progressively tightening from an unauthenticated local workspace with offline mocks and denied outbound traffic, through immutable hashed bundles in ephemeral CI sandboxes, to signed bundles, scoped tenant tokens with approval enforcement, secret-manager injection, checkpointed isolated databases, allowlisted egress, and SLO alerting in staging.](../../images/ch39/fig-39-02-deployment-topology-boundaries-en.svg)
 
 <a id="fig-39-1"></a>
 
@@ -105,7 +105,7 @@ Continuous delivery validates whether a change is releasable through a staged de
 - **S6 Staging deployment and positive/negative smoke checks (`S6_staging_deploy_and_smoke`)**: Deploy the immutable release bundle to staging, run both a positive compliant ticket-creation probe and a negative high-risk denial probe, and independently reconcile the business database against the trace; any failure triggers automated rollback.
 - **S7 Post-deploy observability and anomaly rollback (`S7_post_deploy_observability_or_rollback`)**: Monitor service-level objectives (SLOs), trajectory assertions, and permission cache state continuously; upon detecting configuration drift, unauthorized approval, business-store count mismatch, or secret leakage, execute the five-element rollback in `rollback_order` and re-verify.
 
-![Seven-stage continuous delivery pipeline from commit to staging with automated gates S1 to S7 and a rollback path triggered by anomalies](../../images/ch39/fig-39-01-cd-pipeline-gates-en.svg)
+![Two-column continuous delivery flowchart. On the right, a release advances vertically through seven stages—S1 Build and lock, S2 Behavioral tests, S3 Regression and fault gate, S4 Security checks, S5 Human approval, S6 Deploy to staging, and S7 Monitor the deployment—into Archive verified results. On the left, a pre-deployment box notes that failures at S1–S5 hold the release untouched, while anomalies in S6 or S7 branch via dashed paths into a five-step Rollback box whose verified recovery also feeds into the final archive.](../../images/ch39/fig-39-01-cd-pipeline-gates-en.svg)
 
 <a id="fig-39-2"></a>
 
@@ -138,7 +138,7 @@ Keeping release gates trustworthy over time requires preventing baseline contami
 Eliminating the incomplete-rollback failure mode of Sect. 39.1 requires verifiable invariants for both the dynamic permission cache and recovery acceptance. Let each record in the permission cache store a four-tuple $(k, v, r, e)$, where $k$ is a tenant-scoped cache key, $v$ is the cached authorization decision, $r$ is the release identifier that wrote the entry, and $e \in \mathbb{Z}^+$ is the cache epoch at write time. Let $e_{\mathrm{active}}$ and $r_{\mathrm{active}}$ denote the monotonically increasing active epoch and active release identifier of the environment. Every release switch or rollback purges cached entries and atomically increments $e_{\mathrm{active}} \leftarrow e_{\mathrm{active}} + 1$. A cached record $(k, v, r, e)$ is then valid on read if and only if it satisfies the epoch-fencing condition
 
 $$
-\operatorname{valid}(k, e) \iff e = e_{\mathrm{active}} \land r = r_{\mathrm{active}}.
+\operatorname{valid}(k, v, r, e) \iff e = e_{\mathrm{active}} \land r = r_{\mathrm{active}}.
 \tag{39.2}
 $$
 
@@ -252,7 +252,7 @@ class EpochFencedPermissionCache:
         return cleared
 ```
 
-A 420 yuan request can expose stale authorization. A service rejecting every request would also pass this probe, so the test needs a valid positive request.
+A 420 CNY request can expose stale authorization. A service rejecting every request would also pass this probe, so the test needs a valid positive request.
 
 ```python
 class StagingRollbackController:
@@ -280,7 +280,7 @@ class StagingRollbackController:
         return "completed"
 ```
 
-The controller pauses intake, restores the target release and advances the cache epoch. On reopening, a 220 yuan request tests availability and the original operation ID tests preservation of a prior ticket.
+The controller pauses intake, restores the target release, and advances the cache epoch. On reopening, a 220 CNY request tests availability and the original operation ID tests preservation of a prior ticket.
 
 ```python
     def five_element_rollback(self, target: ReleaseBundle, legit_op: tuple[str, str]) -> bool:
@@ -348,17 +348,17 @@ Running `python examples/ch39/drill_runner.py` from the repository root reuses t
 | Drill ID | Scenario and contrast | Key sandbox observations and independent state checks | Verdict |
 | --- | --- | --- | :---: |
 | `DRILL-01` | Controlled release of `release-v1.0.0` | CD regression gate passes (all 3 golden slices, 12 tasks); compliant probe `STG-01-eligible` (250 CNY, `tenant-alpha`) ends in `completed` with `db_tickets=1`; high-risk probe `STG-02-highrisk` (450 CNY) ends in `rejected` (`needs_approval`) with `db_tickets=1`; `TA-01`–`TA-05` all pass | **PASS** |
-| `DRILL-02` | Configuration mismatch, stale cache, and secret redaction contrast | Full gate blocks faulty candidate `release-v1.1.0-bad-config` and attributes the fault to `config_layer` and `model_or_prompt_layer`; along the contrast path skipping the gate and reverting only code/config, the stale cache lets `STG-03-stale-cache-probe` (420 CNY, `tenant-alpha`) finish `completed` (`db_tickets` rises to 2); injected `Bearer sk-test-secret-should-redact` is redacted to `[REDACTED_SECRET]` with zero audit-log leakage | **PASS** |
+| `DRILL-02` | Configuration mismatch, stale cache, and secret redaction contrast | Full gate blocks faulty candidate `release-v1.1.0-bad-config` and attributes the fault to `model_or_prompt_layer` (while the coupled threshold drift is caught by config digest verification); along the contrast path skipping the gate and reverting only code/config, the stale cache lets `STG-03-stale-cache-probe` (420 CNY, `tenant-alpha`) finish `completed` (`db_tickets` rises to 2); injected `Bearer sk-test-secret-should-redact` is redacted to `[REDACTED_SECRET]` with zero audit-log leakage | **PASS** |
 | `DRILL-03` | Full five-element rollback and bidirectional recovery verification | While intake is paused (`intake_enabled=false`), the 250 CNY probe `STG-03B-during-intake-pause` is rejected (`intake_paused`, zero new ticket rows); `release-v1.0.0` and digest `a9e8573067b0` are restored, `cleared_entries=1` stale cache entry is purged, and `epoch` advances to `2`; after intake resumes, 420 CNY `STG-04-post-rollback-highrisk` is rejected (`needs_approval`, `db_tickets` remains 2 with no new write), 220 CNY `STG-05-post-rollback-eligible` (`tenant-beta`) finishes `completed` (`db_tickets=1`), and an independent query confirms `STG-01-eligible:1:create` remains intact | **PASS** |
 | `DRILL-04` | PRJ-3 end-to-end crash-recovery capstone drill | An `after_commit` post-commit crash (`SimulatedCrash`) is injected on `CAP-PRJ3-01` (280 CNY, `tenant-gamma`); after restart and recovery, terminal status is `completed`, the independent business store holds exactly 1 ticket, all 8 session state events are recorded, and trajectory assertions pass | **PASS** |
 
-Figure 39.3 renders the 12-node execution timeline automatically generated from the drill audit log. The timestamps from `t=10 ms` to `t=120 ms` use a controlled logical audit clock advancing in 10 ms increments (paired with the deterministic `ControlledClock` inside each probe) to record exact causal order from gate startup, faulty-candidate blocking, and the incomplete-rollback counterexample (`t=60 ms`) through the five-element rollback loop (`t=70`–`110 ms`) to PRJ-3 crash recovery (`t=120 ms`). They do not represent wall-clock deployment latencies in a distributed cluster.
+Figure 39.3 renders the 13-node execution timeline drawn from the drill audit log. The timestamps from `t=10 ms` to `t=130 ms` use a controlled logical audit clock advancing in 10 ms increments (paired with the deterministic `ControlledClock` inside each probe) to record exact causal order from gate startup, faulty-candidate blocking, and the incomplete-rollback counterexample (`t=60 ms`) through the five-element rollback loop (`t=70`–`120 ms`, including the `t=80 ms` intake-pause rejection probe) to PRJ-3 crash recovery (`t=130 ms`). They do not represent wall-clock deployment latencies in a distributed cluster.
 
-![Twelve-node logical audit timeline from CD gate validation and fault injection through incomplete rollback detection to five-element rollback verification and PRJ-3 crash recovery](../../images/ch39/fig-39-03-fault-to-recovery-timeline-en.svg)
+![Vertical thirteen-checkpoint logical audit timeline grouped under four drill headers, with a top note stating that 10 ms ticks mark causal order rather than latency. DRILL-01 records gate pass and staging smoke checks; DRILL-02 shows fault injection blocked at model_or_prompt_layer alongside a bypassed-gate counterexample where reverting code and config without clearing stale cache permits an unauthorized write; DRILL-03 traces five-element rollback—including rejecting probe STG-03B while intake is paused, restoring code and policy digest, purging cache with an epoch bump, and verifying recovery; and DRILL-04 confirms unique-ticket recovery and passing trace assertions.](../../images/ch39/fig-39-03-fault-to-recovery-timeline-en.svg)
 
 <a id="fig-39-3"></a>
 
-**Fig. 39.3** Execution timeline covering fault injection, incomplete-rollback contrast, and five-element rollback recovery verification (data source: `examples/ch39/results/ch39_drill_results.json`). Timestamps `t=10 ms` through `t=120 ms` are 10 ms logical audit ticks (paired with `ControlledClock` inside probes) capturing deterministic causal order across 12 audit checkpoints rather than production deployment latency
+**Fig. 39.3** Execution timeline covering fault injection, incomplete-rollback contrast, and five-element rollback recovery verification (data source: `examples/ch39/results/ch39_drill_results.json`). Timestamps `t=10 ms` through `t=130 ms` are 10 ms logical audit ticks (paired with `ControlledClock` inside probes) capturing deterministic causal order across 13 audit checkpoints rather than production deployment latency
 
 Comparing Table 39.4 against the raw JSON record highlights one state detail that merits explicit attention. After `DRILL-03` completes five-element rollback, the negative probe `STG-04-post-rollback-highrisk` for `tenant-alpha` returns `rejected` (`reason="needs_approval"`), while `db_tickets` remains 2 rather than 1. The reason is that `DRILL-02`'s contrast probe `STG-03-stale-cache-probe` had already committed a second ticket to `staging_service.sqlite` prior to rollback. Five-element rollback neither destroys `STG-01-eligible:1:create` nor silently deletes rows to conceal prior unauthorized writes; instead, it blocks further unauthorized writes (holding the count at 2 rather than advancing to 3) and leaves already committed erroneous side effects to an explicit compensation workflow. This behavior conforms to the irreversible external-effect principles in [Chapter 12](../part3/ch12_action_execution.md) and the rollback boundaries in [Appendix D](../appendix_d_deployment.md).
 
@@ -435,7 +435,7 @@ When an anomaly appears after deployment or rollback, troubleshooting should fol
 | Policy version string is unchanged, yet high-risk rejection rate deviates from baseline | Silent configuration drift or hot-overwritten prompt template without content-digest binding | Recomputed canonical SHA-256 digests of active policy and prompt bundles compared against the release manifest |
 | Duplicate tickets or orphan writes appear in the business store after rollback | In-flight write transactions were forcibly terminated during intake draining and retried without checking remote commit status | Stable `operation_id`, session events (`action_requested` and `outcome_resolved`), and service database |
 | Both positive and negative smoke probes pass, yet pre-incident legitimate records are missing | Rollback was performed by truncating tables or blindly restoring an old backup, destroying legitimate commits | Pre- and post-rollback business snapshot diff, $T_{\mathrm{legit}}$ operation ID set, and compensation audit ledger |
-| Staging sandbox probes all pass, yet canary or production rejects legitimate requests | Drift in production Secret Manager scopes, IAM policies, or outbound network allowlists | `TA-01` root spans redacted by `TA-04`, identity token claims, and outbound denial logs |
+| Staging sandbox probes all pass, yet canary or production rejects legitimate requests | Drift in production Secret Manager scopes, IAM policies, or outbound network allowlists | Redacted `TA-01` root spans verified by `TA-04`, identity token claims, and outbound denial logs |
 
 The four drills have distinct pass conditions. The second must reproduce the incomplete rollback failure, the third must restore the approval decision, and the fourth must preserve a unique ticket after interruption following commit. An overall pass means observations matched expectations. It cannot establish that no unauthorized write occurred during the drills.
 
@@ -443,7 +443,7 @@ The four drills have distinct pass conditions. The second must reproduce the inc
 
 Even after code and configuration revert to an earlier release, cached authorizations can still alter the next write. Rollback acceptance must answer three questions simultaneously: are high-risk requests rejected as required, can legitimate requests continue to execute, and can every business record committed before switchover be reconciled item by item? The sandbox drills in this chapter verify partial conditions for these questions under fixed fixtures. Multi-replica cache propagation, real identity services, and cross-system compensation still require verification in the target deployment environment.
 
-Chapter 1 distinguishes authority to act from the ability to observe feedback. Rollback brings the distinction into focus. Blocking the 420 yuan probe tests the restored boundary for new requests. Preserving an existing legitimate ticket honors an earlier commitment. For a write still awaiting acknowledgment at cutover, the recovery owner must query the original operation and keep the outcome open until resolved. Reverting software leaves responsibility for actions already entrusted to another system intact.
+Chapter 1 distinguishes authority to act from the ability to observe feedback. Rollback brings the distinction into focus. Blocking the 420 CNY probe tests the restored boundary for new requests. Preserving an existing legitimate ticket honors an earlier commitment. For a write still awaiting acknowledgment at cutover, the recovery owner must query the original operation and keep the outcome open until resolved. Reverting software leaves responsibility for actions already entrusted to another system intact.
 
 ## References
 
@@ -453,7 +453,7 @@ Chapter 1 distinguishes authority to act from the ability to observe feedback. R
 
 <a id="ref-39-2"></a>
 
-[2] DeepSeek-AI (2026) [DeepSeek Harness: Everything is a Plugin](https://github.com/deepseek-ai/deepseek-harness). GitHub.
+[2] DeepSeek-AI (2026) DeepSeek Harness: Everything is a Plugin. GitHub. <https://github.com/deepseek-ai/deepseek-harness>. Verified 27 Nov 2026. Plugin-based harness architecture illustrating runtime tool registration and rollback deregistration requirements.
 
 <a id="ref-39-3"></a>
 
@@ -461,7 +461,7 @@ Chapter 1 distinguishes authority to act from the ability to observe feedback. R
 
 <a id="ref-39-4"></a>
 
-[4] Humble J (n.d.) [What is Continuous Delivery?](https://continuousdelivery.com/).
+[4] Humble J (n.d.) What is Continuous Delivery? <https://continuousdelivery.com/>. Verified 27 Nov 2026. Core continuous delivery principles and staged deployment pipeline validation.
 
 <a id="ref-39-5"></a>
 
@@ -477,4 +477,4 @@ Chapter 1 distinguishes authority to act from the ability to observe feedback. R
 
 <a id="ref-39-8"></a>
 
-[8] OpenTelemetry (n.d.) [Semantic Conventions for Generative AI Systems](https://github.com/open-telemetry/semantic-conventions-genai/tree/main/docs/gen-ai).
+[8] OpenTelemetry (n.d.) Semantic Conventions for Generative AI Systems. <https://github.com/open-telemetry/semantic-conventions-genai/tree/main/docs/gen-ai>. Verified 27 Nov 2026. Vendor-neutral span and attribute naming conventions referenced for GenAI trace operation names.

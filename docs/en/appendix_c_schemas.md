@@ -40,7 +40,7 @@ This appendix specifies how those objects correspond, which fields are not inter
 | Chapter 19 local coordination message | `coordination-local-1` | `revision`, `epoch`, `lease_until`, `candidate_id` | Produced by `Board.envelope` and accepted by `Board.submit`; schema lives in `examples/ch36/fixtures/study/message_schema.json` and rejects field spellings from Chapter 19's conceptual JSON |
 | Chapter 36 task fixture | `demo-1` | `task_id`, `tenant`, `revision`, `assignment_epoch`, `amount`, `policy_version` | Trusted local input; provides no real authentication, lease service, or open tool protocol |
 
-Schema files and their declared fields are registered centrally in the repository's [interface source registry](https://github.com/datascale-ai/engineering-agentic-ai-systems-book/blob/main/manuscript_metadata/interfaces.json). Note that the `main` branch evolves over time; reproducible experiments should pin a specific commit. Schema validation verifies structure only within its declared scope; identity, authorization, temporal validity, and business goals still require execution logic and independent observation.
+The first six chapter JSON Schema files and their declared fields are registered centrally in the repository's [interface source registry](https://github.com/datascale-ai/engineering-agentic-ai-systems-book/blob/main/manuscript_metadata/interfaces.json), whereas the Chapter 19 local coordination schema `coordination-local-1` lives at `examples/ch36/fixtures/study/message_schema.json` (and the Chapter 36 `demo-1` fixture is validated by local fixture contracts rather than a standalone registry entry). Note that the `main` branch evolves over time; reproducible experiments should pin a specific commit. Schema validation verifies structure only within its declared scope; identity, authorization, temporal validity, and business goals still require execution logic and independent observation.
 
 ## C.3 Field mappings and identities that must not be merged
 
@@ -75,13 +75,13 @@ Retrying the same operation must also be distinguished from revising request con
 
 ### Which identifiers change during handoff and cancellation
 
-Reassigning a task, stopping output and changing the task itself affect different identifiers. The scope of each change determines which records remain applicable. The table illustrates these distinctions with loss of contact, interrupted playback and a revised amount.
+Reassigning a task, stopping output, and changing the task itself affect different identifiers. The scope of each change determines which records remain applicable. The table illustrates these distinctions with loss of contact, interrupted playback, and a revised amount.
 
 | Change | Object requiring a new decision | Facts that must be preserved |
 | --- | --- | --- |
-| Task reassignment in [Chapter 19](part5/ch19_multi_agent_communication.md) | The new worker acquires a fresh assignment epoch, and the prior worker loses authority to commit new decisions | Original task revision and already issued operation identifiers for the new worker to query |
-| Playback interruption in [Chapter 24](part6/ch24_streaming_interrupts.md) | Whether the current output generation may still present chunks | Issued requests and their receipts for independent reconciliation |
-| Amount modification in [Chapter 14](part4/ch14_state_working_memory_context.md) | Increment the task revision and re-verify approval scope and new actions | Prior amount, original approval, and historical links to already submitted tickets |
+| Task reassignment in [Chapter 19](part5/ch19_multi_agent_communication.md) | A fresh assignment epoch granting commit authority to the new worker while revoking the prior worker's authority | Original task revision and already issued operation identifiers for the new worker to query |
+| Playback interruption in [Chapter 24](part6/ch24_streaming_interrupts.md) | The current output generation's eligibility to continue presenting chunks | Issued requests and their receipts for independent reconciliation |
+| Amount modification in [Chapter 14](part4/ch14_state_working_memory_context.md) | A new task revision with re-verified approval scope and eligibility for subsequent actions | Prior amount, original approval, and historical links to already submitted tickets |
 
 A single user action can trigger multiple handlers simultaneously. Explicitly withdrawing an entire request may stop playback and block unsubmitted actions at once, yet the two mechanisms take effect at different times. Observing silence alone does not prove that business cancellation succeeded.
 

@@ -1,7 +1,7 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="760" height="636" viewBox="0 0 760 636" xml:space="preserve" role="img" aria-labelledby="title desc" font-family="Arial, Helvetica, sans-serif">
+<svg xmlns="http://www.w3.org/2000/svg" width="760" height="656" viewBox="0 0 760 656" xml:space="preserve" role="img" aria-labelledby="title desc" font-family="Arial, Helvetica, sans-serif">
   <title id="title">Reconnecting after a lost receipt</title>
-  <desc id="desc">The session server deduplicates cmd-3. The client loads a snapshot at sequence 3 and applies events 4 through 6 without issuing another ticket.</desc>
-  <rect x="0" y="0" width="760" height="636" rx="0" fill="#FFFFFF" stroke="none" stroke-width="1.6"/>
+  <desc id="desc">Once the receipt is persisted, the session server deduplicates cmd-3 via the receipt ledger without a second ticket call. The client loads a snapshot at sequence 3 and replays events 4 through 6 so the reconstructed core business state matches the server’s.</desc>
+  <rect x="0" y="0" width="760" height="656" rx="0" fill="#FFFFFF" stroke="none" stroke-width="1.6"/>
   <rect x="8" y="6" width="220" height="72" rx="6" fill="#EDF4FA" stroke="#205985" stroke-width="1.6"/>
   <text x="118.0" y="36.5" font-size="19" font-weight="700" fill="#205985" text-anchor="middle">Client</text>
   <text x="118.0" y="61.5" font-size="17" font-weight="400" fill="#152D40" text-anchor="middle">Local snapshot</text>
@@ -36,13 +36,14 @@
   <polygon points="118,500 129,505 129,495" fill="#006455"/>
   <text x="249.0" y="490" font-size="17" font-weight="700" fill="#123654" text-anchor="middle">Send events 4, 5 and 6</text>
   <rect x="10" y="243" width="740" height="36" rx="0" fill="#FCEFE8" stroke="none" stroke-width="1.6"/>
-  <text x="380" y="267" font-size="17" font-weight="700" fill="#963317" text-anchor="middle">Server logs the commit at sequence 4. The client disconnects before receipt.</text>
+  <text x="380" y="267" font-size="17" font-weight="700" fill="#963317" text-anchor="middle">Server persists receipt at seq 4. The client disconnects before delivery.</text>
   <text x="402" y="317" font-size="17" font-weight="700" fill="#006455" text-anchor="start">Ledger hit for cmd-3</text>
   <text x="402" y="342" font-size="17" font-weight="400" fill="#152D40" text-anchor="start">No second call</text>
   <rect x="10" y="380" width="740" height="33" rx="0" fill="#EDF4FA" stroke="none" stroke-width="1.6"/>
   <text x="380" y="403" font-size="17" font-weight="700" fill="#205985" text-anchor="middle">The client reconnects with a snapshot at sequence 3.</text>
-  <rect x="8" y="550" width="744" height="66" rx="0" fill="#E5F4F0" stroke="none" stroke-width="1.6"/>
-  <rect x="8" y="550" width="5" height="66" rx="0" fill="#006455" stroke="none" stroke-width="1.6"/>
-  <text x="26" y="577" font-size="17" font-weight="400" fill="#152D40" text-anchor="start">Replay applies the missing facts to the snapshot. The resulting state matches the server,</text>
-  <text x="26" y="600" font-size="17" font-weight="400" fill="#152D40" text-anchor="start">and the business database still contains a single ticket, TK-1001.</text>
+  <rect x="8" y="550" width="744" height="88" rx="0" fill="#E5F4F0" stroke="none" stroke-width="1.6"/>
+  <rect x="8" y="550" width="5" height="88" rx="0" fill="#006455" stroke="none" stroke-width="1.6"/>
+  <text x="26" y="575" font-size="17" font-weight="400" fill="#152D40" text-anchor="start">With the receipt persisted, retrying cmd-3 hits the ledger with no second call.</text>
+  <text x="26" y="599" font-size="17" font-weight="400" fill="#152D40" text-anchor="start">Replay applies events 4–6 to the snapshot; the database keeps one ticket, TK-1001.</text>
+  <text x="26" y="623" font-size="17" font-weight="400" fill="#152D40" text-anchor="start">The reconstructed core business state matches the server’s.</text>
 </svg>

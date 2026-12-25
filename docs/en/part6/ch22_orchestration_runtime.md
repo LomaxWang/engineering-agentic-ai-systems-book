@@ -2,7 +2,7 @@
 
 ## Abstract
 
-Orchestration specifies dependencies, scheduling allocates scarce resources, and the runtime governs execution and cancellation. Readiness and service demand constrain concurrency and queueing. A local asynchronous simulation of 50 tasks for two tenants illustrates the trade-offs among completion, occupancy and tail latency under isolation, deadlines and recovery. Task termination, resource release and reversal of external effects require separate evidence.
+Orchestration specifies dependencies, scheduling allocates scarce resources, and the runtime governs execution and cancellation. This chapter derives concurrency and queueing constraints from readiness conditions and service demand and analyzes tenant isolation, deadlines, and failure takeover. A local asynchronous simulation of 50 tasks for two tenants illustrates the trade-offs among completion, occupancy, and tail latency. Task termination, resource release, and reversal of external effects require separate evidence.
 
 ## Keywords
 
@@ -16,17 +16,17 @@ The [task graph in Chapter 9](../part3/ch09_task_decomposition_planning.md) defi
 
 A task graph admits a family of execution orders. A node requiring all predecessor results becomes ready when the last input arrives. A node accepting any qualifying result may proceed as soon as one input passes validation. Identical edges can therefore imply different degrees of parallelism and different waiting times. The second rule leaves the system responsible for outstanding branches, particularly those that have already issued external requests.
 
-The ready set describes work that could logically begin. The scheduler selects a feasible subset under resource constraints. A request may require a connection, tenant quota and a tool permit simultaneously. If workers acquire connections before queuing for permits, the wait contributes to connection occupancy. The position of the admission point changes the demand observed by downstream components.
+The ready set describes work that could logically begin. The scheduler selects a feasible subset under resource constraints. A request may require a connection, tenant quota, and a tool permit simultaneously. If workers acquire connections before queueing for permits, the wait contributes to connection occupancy. The position of the admission point changes the demand observed by downstream components.
 
 ### 22.1.2 Equal opportunities and equal resource shares
 
-Alternating between two tenants can give each the same number of starts. Suppose requests hold an exclusive device for 10 and 90 milliseconds respectively. After ten rounds the tenants have occupied it for 100 and 900 milliseconds. A service priced by device time must account for this difference in its measure of fairness. A strict waiting limit for short requests also requires examining arrivals immediately after a long request starts.
+Alternating between two tenants can give each the same number of starts. Suppose requests hold an exclusive device for 10 and 90 milliseconds respectively. After ten rounds the tenants have occupied it for 100 and 900 milliseconds. A service priced by device time should account for this difference in its measure of fairness. A strict waiting limit for short requests also requires examining arrivals immediately after a long request starts.
 
 Charging estimated cost against a quota can regulate long-run shares, but estimation errors accumulate. A scheduler can reconcile balances against actual usage on completion and limit the length of a single nonpreemptible operation. Reconciliation changes subsequent allocations. The second control bounds the time until the current holder yields the device. Long-run shares alone say little about individual deadlines.
 
-The unit of service changes the interpretation of fairness. For two equally weighted tenants with continuous backlogs and service allocations $x_1,x_2$, Jain’s index [1](#ref-22-1) is $J=(x_1+x_2)^2/[2(x_1^2+x_2^2)]$. Over the ten rounds above, counting starts gives $J=1$. Counting device time gives $J=1000^2/[2(100^2+900^2)]\approx0.61$. The same trace supports different conclusions depending on what the provider promised to allocate.
+The unit of service changes the interpretation of fairness. For two equally weighted tenants with continuous backlogs and service allocations $x_1,x_2$, Jain's index [1](#ref-22-1) is $J=(x_1+x_2)^2/[2(x_1^2+x_2^2)]$. Over the ten rounds above, counting starts gives $J=1$. Counting device time gives $J=1000^2/[2(100^2+900^2)]\approx0.61$. The same trace supports different conclusions depending on what the provider promised to allocate.
 
-With reservations, service time can first be divided by the contracted share. A tenant with insufficient demand may leave its reservation unused without experiencing exclusion. Conversely, giving each tenant one millisecond also yields an index of 1. Ready backlog, total service and longest uninterrupted wait supply separate evidence about demand, utilization and starvation.
+With reservations, service time can first be divided by the contracted share. A tenant with insufficient demand may leave its reservation unused without experiencing exclusion. Conversely, giving each tenant one millisecond also yields an index of 1. Ready backlog, total service, and longest uninterrupted wait supply separate evidence about demand, utilization, and starvation.
 
 ### 22.1.3 Congestion under fan-out
 
@@ -58,7 +58,7 @@ Table 22.1 distinguishes the objects involved.
 | Execution resource | Connection, slot, or sandbox | Current and peak occupancy | Who holds it and when must it be released? |
 | External business effect | Ticket record, email, or payment | Committed, unknown, and compensated effects | What persists after the local task ends? |
 
-The design and experiments keep these categories separate. A task rejected for overload may have completed planning or earlier work before requesting resources for a later fan-out. Rejection metrics should identify which stage rejected the work.
+The design and experiments keep these categories separate. A task rejected for overload may have completed planning or earlier work before requesting resources for a later fan-out. Rejection metrics must identify which stage rejected the work.
 
 ## 22.2 The execution lifecycle and fault boundaries
 
@@ -74,7 +74,7 @@ The executor also needs a control path that can change the lifecycle. On user ca
 
 Figure 22.1 shows the responsibilities and interfaces of the orchestrator, scheduler, execution domain, and control plane.
 
-![The orchestrator tracks dependencies, the scheduler allocates resources, the execution domain manages calls, and a control path carries cancellation. Durable state supports recovery.](../../images/ch22/fig-22-01-runtime-fault-domains-sample-en.svg)
+![Three-tier runtime architecture stacking Control plane (Tenant admission, Cancellation bus, Service registry), Orchestration and scheduling (DAG scheduler, Tenant queues, Worker pool), and Execution and storage (Model adapter, Tool executor, Durable state). Tasks flow from admission through the scheduler, bounded queues, and worker pool to execution, while an out-of-band cancellation path bypasses queued work straight to active workers. A bottom note clarifies that the local simulation uses an in-memory ledger and cancellation cannot reverse a committed write.](../../images/ch22/fig-22-01-runtime-fault-domains-sample-en.svg)
 
 <a id="fig-22-1"></a>
 
@@ -131,7 +131,7 @@ Concurrency and rate represent independent limits. The second case in Example 22
 
 A bounded queue absorbs brief bursts. When the service rate stays below the arrival rate, the designer must still choose among rejection, delay, degradation, rate limiting, and capacity expansion. Unbounded waiting postpones that decision until user timeouts or memory exhaustion.
 
-Choose queue capacity alongside deadlines. In a simplified workload with similar service times, 12 steps ahead, 3 slots, and a mean service time of 0.2 s imply a rough wait of `12×0.2/3=0.8` s. Bursts and slow steps can alter it, and it gives no 95th-percentile (P95) guarantee. If only 0.3 s remain, admission may be futile even with space in the queue.
+Choose queue capacity alongside deadlines. In a simplified workload with similar service times, 12 steps ahead, 3 slots, and a mean service time of 0.2 s imply a rough wait of $12 \times 0.2 / 3 = 0.8\,\mathrm{s}$. Bursts and slow steps can alter it, and it gives no 95th-percentile (P95) guarantee. If only 0.3 s remain, admission may be futile even with space in the queue.
 
 Backpressure conveys a downstream limit to producers. A bounded queue can make a producer wait for space. If ingress can create unlimited producers waiting to enqueue, backlog moves outside the queue. An admission policy needs joint limits on ingress, queued work, and work in progress, with an explicit stage for rejection.
 
@@ -333,7 +333,7 @@ A paused leaseholder can resume after expiry and issue a late write [2](#ref-22-
 
 Figure 22.2 places dependency scheduling for a directed acyclic graph (DAG), takeover, and cancellation on a common timeline. The takeover protocol requires the resource to reject stale generations.
 
-![Ready nodes enter a bounded queue. A new worker takes over under a new generation. Cancellation stops further dispatch and triggers local cleanup. Remote effects require separate verification.](../../images/ch22/fig-22-02-dag-queue-worker-timeline-sample-en.svg)
+![Vertical five-step sequence diagram labeled t0 through t4 tracing a planned DAG lifecycle: t0 expands a ready node into five branches, t1 queues them within global and tenant limits, t2 illustrates lease expiry and worker takeover with a new fencing token and prior-effect check, t3 dispatches out-of-band cancellation outside the work queue, and t4 releases local handles while reconciling committed external writes separately. A bottom note clarifies that markers indicate order only and the local simulation omits cross-host heartbeats, lease transfer, and resource-side fencing.](../../images/ch22/fig-22-02-dag-queue-worker-timeline-sample-en.svg)
 
 <a id="fig-22-2"></a>
 
@@ -343,7 +343,7 @@ Figure 22.2 places dependency scheduling for a directed acyclic graph (DAG), tak
 
 ### 22.5.1 Experimental questions and design
 
-Runtime design often seeks lower latency, higher throughput, and reduced resource occupancy. These goals can conflict at fixed capacity. We use a two-tenant asynchronous workload to ask whether concurrency and queue limits actually bound active resources, and how completion, cancellation, and rejection change together once the limits are imposed. The experiment simulates tool service times using the standard library and contacts no real model, ERP service, or database. It examines local scheduling.
+Runtime design often seeks lower latency, higher throughput, and reduced resource occupancy. These goals can conflict at fixed capacity. This experiment uses a two-tenant asynchronous workload to ask whether concurrency and queue limits actually bound active resources, and how completion, cancellation, and rejection change together once the limits are imposed. The experiment simulates tool service times using the standard library and contacts no real model, ERP service, or database. It examines local scheduling.
 
 Each tenant submits 25 of the 50 tasks. Alpha has 17 regular tasks, 4 whose first write attempt raises an exception, and 4 canceled tasks. Beta has 12 regular tasks, 8 with five-way fan-out, and 5 that use slow tools. The task graphs, scheduled arrivals, and service time parameters are fixed. Actual coroutine interleavings depend on the event loop and host load, so runtimes, rejection counts, and activity peaks may differ across runs.
 
@@ -450,7 +450,7 @@ Isolation follows the faults to be tolerated. Short, trusted network calls can s
 
 ### 22.6.2 Deriving verification scenarios from service objectives
 
-The service introduced at the start has three objectives. It must bound downstream demand, keep short queries available, and let users stop unnecessary work. Separate experiments can examine these objectives so one aggregate performance table does not carry the full argument.
+The two-tenant service introduced in Sect. 22.1.3 has three objectives. It must bound downstream demand, keep short queries available, and let users stop unnecessary work. Separate experiments can examine these objectives so one aggregate performance table does not carry the full argument.
 
 Table 22.7 links objectives to mechanisms, faults, and observables.
 
@@ -504,7 +504,7 @@ Cancellation, recovery, and scaling involve both execution state and external ef
 
 <a id="ref-22-2"></a>
 
-[2] Kleppmann M (2017) Designing Data-Intensive Applications. O’Reilly Media, Sebastopol. ISBN 9781449373320. See also the author's [technical note on distributed locking and fencing tokens](https://martin.kleppmann.com/2016/02/08/how-to-do-distributed-locking.html).
+[2] Kleppmann M (2017) Designing Data-Intensive Applications. O'Reilly Media, Sebastopol. ISBN 9781449373320. See also the author's [technical note on distributed locking and fencing tokens](https://martin.kleppmann.com/2016/02/08/how-to-do-distributed-locking.html).
 
 <a id="ref-22-3"></a>
 
@@ -512,8 +512,8 @@ Cancellation, recovery, and scaling involve both execution state and external ef
 
 <a id="ref-22-4"></a>
 
-[4] Python Software Foundation (n.d.) Coroutines and Tasks. Python 3.11.18 documentation. [Official documentation](https://docs.python.org/3.11/library/asyncio-task.html). Accessed 13 Dec 2026
+[4] Python Software Foundation (n.d.) Coroutines and Tasks. Python 3.11.18 documentation. [Official documentation](https://docs.python.org/3.11/library/asyncio-task.html). Accessed 13 Dec 2026.
 
 <a id="ref-22-5"></a>
 
-[5] Smith N J (2018) Notes on Structured Concurrency, or: Go Statement Considered Harmful. [Author's technical essay](https://vorpus.org/blog/notes-on-structured-concurrency-or-go-statement-considered-harmful/). Accessed 13 Dec 2026
+[5] Smith N J (2018) Notes on Structured Concurrency, or: Go Statement Considered Harmful. [Author's technical essay](https://vorpus.org/blog/notes-on-structured-concurrency-or-go-statement-considered-harmful/). Accessed 13 Dec 2026.

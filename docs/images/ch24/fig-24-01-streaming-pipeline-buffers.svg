@@ -1,5 +1,5 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="1200" height="580" viewBox="0 0 1200 580" role="img" aria-labelledby="title desc">
-<title id="title">图24-1 模型到界面/播放端的流式流水线、水位线缓冲与带外打断总线</title>
+<title id="title">图24.1 模型到界面/播放端的流式流水线、水位线缓冲与带外打断总线</title>
 <desc id="desc">展示多通道流生产者、高低水位背压缓冲、媒体分片与带外高优先级取消传播总线。</desc>
 <defs>
   <filter id="card-shadow" x="-6%" y="-6%" width="112%" height="118%">
@@ -18,7 +18,7 @@
 <rect width="1200" height="580" fill="#FFFFFF"/>
 <rect x="36" y="30" width="241.4" height="20" rx="10" fill="#EFF6FF" stroke="#BFDBFE" stroke-width="1"/>
 <text x="156.7" y="43.8" text-anchor="middle" font-family="'Consolas', 'DejaVu Sans Mono', monospace" font-size="10.5" font-weight="700" fill="#1E40AF">第六篇 · 第24章 流式流水线</text>
-<text x="36" y="76" font-size="21.5" font-weight="700" fill="#0F172A">图24-1 模型到界面 / 播放端的流式流水线、水位线缓冲与带外打断总线</text>
+<text x="36" y="76" font-size="21.5" font-weight="700" fill="#0F172A">图24.1 模型到界面 / 播放端的流式流水线、水位线缓冲与带外打断总线</text>
 <text x="36" y="96" font-size="12.5" fill="#64748B">数据面采用有界高低水位背压防止内存暴涨；控制面独立高优先级打断总线绕过 FIFO 队列实现毫秒级清空</text>
 <line x1="36" y1="106" x2="1164" y2="106" stroke="#E2E8F0" stroke-width="1.2"/>
 <path d="M 454.0 170.0 L 454.0 142.0 Q 454.0 132.0 444.0 132.0 L 172.0 132.0 Q 162.0 132.0 162.0 142.0 L 162.0 168.0" fill="none" stroke="#B45309" stroke-width="2" stroke-dasharray="6 4" marker-end="url(#arr-amber)"/>
@@ -79,7 +79,7 @@
 <text data-in="s4" x="947.0" y="193.2" font-size="13.8" font-weight="700" fill="#0F172A">UI / 音频播放端</text>
 <rect x="1094.0" y="179.8" width="60.0" height="18" rx="9" fill="#FFFFFF" stroke="#BFDBFE" stroke-width="1"/><text data-in="s4" x="1124.0" y="192.4" text-anchor="middle" font-family="'Consolas', 'DejaVu Sans Mono', monospace" font-size="10.0" font-weight="700" fill="#1E40AF">DMA≤1帧</text>
 <circle cx="928.0" cy="229.3" r="2.2" fill="#1E40AF" fill-opacity="0.75"/><text data-in="s4" x="937.0" y="233.3" font-size="11.8" fill="#334155">增量渲染文本与实时字幕</text>
-<circle cx="928.0" cy="251.3" r="2.2" fill="#1E40AF" fill-opacity="0.75"/><text data-in="s4" x="937.0" y="255.3" font-size="11.8" fill="#334155">声卡 DMA 在途严格 ≤ 1 帧</text>
+<circle cx="928.0" cy="251.3" r="2.2" fill="#1E40AF" fill-opacity="0.75"/><text data-in="s4" x="937.0" y="255.3" font-size="11.8" fill="#334155">声卡 DMA 模拟设定 ≤ 1 帧</text>
 <circle cx="928.0" cy="273.3" r="2.2" fill="#1E40AF" fill-opacity="0.75"/><text data-in="s4" x="937.0" y="277.3" font-size="11.8" fill="#334155">已播内容物理不可撤回</text>
 <circle cx="928.0" cy="295.3" r="2.2" fill="#1E40AF" fill-opacity="0.75"/><text data-in="s4" x="937.0" y="299.3" font-size="11.8" fill="#334155">立即切换至新轮次上下文</text>
 </g>
@@ -91,8 +91,8 @@
 <text x="892.0" y="237.0" text-anchor="middle" font-size="11.0" font-weight="700" fill="#1E40AF">音频块</text>
 <g data-card-group="bus"><clipPath id="clip-bus-24"><rect x="36" y="382" width="1128" height="104" rx="10"/></clipPath><rect data-card="bus" x="36" y="382" width="1128" height="104" rx="10" fill="#FFFFFF" stroke="#FECDD3" stroke-width="1.5" filter="url(#card-shadow)"/><g clip-path="url(#clip-bus-24)"><rect x="36" y="382" width="1128" height="38" fill="#FFF1F2"/><rect x="36" y="382" width="1128" height="3.5" fill="#BE123C"/><line x1="36" y1="420" x2="1164" y2="420" stroke="#FECDD3" stroke-width="1"/></g><g transform="translate(52.0,394.0)"><path d="M9.2 1.5 L3.5 9 H8 L6.8 14.5 L12.5 7 H8 Z" stroke="#BE123C" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" fill="none"/></g><text data-in="bus" x="76" y="407" font-size="14" font-weight="700" fill="#0F172A">带外高优先级打断总线：InterruptionFrame / CancelToken（绕过 FIFO 数据队列双向广播）</text></g>
 <rect x="56.0" y="430" width="348" height="44" rx="7" fill="#FFF1F2" stroke="#FECDD3" stroke-width="1"/><text data-in="bus" x="70.0" y="448" font-size="12.0" font-weight="700" fill="#9F1239">① 递增 active_generation_id</text><text data-in="bus" x="70.0" y="465" font-size="11.2" fill="#334155">立起代次围栏，拦截迟到工具回调</text>
-<rect x="426.0" y="430" width="348" height="44" rx="7" fill="#FFF1F2" stroke="#FECDD3" stroke-width="1"/><text data-in="bus" x="440.0" y="448" font-size="12.0" font-weight="700" fill="#9F1239">② 通知上游生产者终止流</text><text data-in="bus" x="440.0" y="465" font-size="11.2" fill="#334155">取消 HTTP/SSE 句柄并释放算力</text>
-<rect x="796.0" y="430" width="348" height="44" rx="7" fill="#FFF1F2" stroke="#FECDD3" stroke-width="1"/><text data-in="bus" x="810.0" y="448" font-size="12.0" font-weight="700" fill="#9F1239">③ 立即清空 Q1 / Q2 缓冲</text><text data-in="bus" x="810.0" y="465" font-size="11.2" fill="#334155">丢弃积压旧帧，保证可见停止 ≤ 60 ms</text>
+<rect x="426.0" y="430" width="348" height="44" rx="7" fill="#FFF1F2" stroke="#FECDD3" stroke-width="1"/><text data-in="bus" x="440.0" y="448" font-size="12.0" font-weight="700" fill="#9F1239">② 通知上游生产者终止流</text><text data-in="bus" x="440.0" y="465" font-size="11.2" fill="#334155">取消客户端 SSE 句柄并释放本地槽位</text>
+<rect x="796.0" y="430" width="348" height="44" rx="7" fill="#FFF1F2" stroke="#FECDD3" stroke-width="1"/><text data-in="bus" x="810.0" y="448" font-size="12.0" font-weight="700" fill="#9F1239">③ 立即清空 Q1 / Q2 缓冲</text><text data-in="bus" x="810.0" y="465" font-size="11.2" fill="#334155">丢弃积压旧帧，模拟可见停止 ≤ 60 ms</text>
 <line x1="162.0" y1="382" x2="162.0" y2="324" stroke="#BE123C" stroke-width="2" stroke-dasharray="6 4" marker-end="url(#arr-crimson)"/>
 <line x1="454.0" y1="382" x2="454.0" y2="324" stroke="#BE123C" stroke-width="2" stroke-dasharray="6 4" marker-end="url(#arr-crimson)"/>
 <line x1="746.0" y1="382" x2="746.0" y2="324" stroke="#BE123C" stroke-width="2" stroke-dasharray="6 4" marker-end="url(#arr-crimson)"/>

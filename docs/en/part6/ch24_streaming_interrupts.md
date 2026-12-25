@@ -16,7 +16,7 @@ Streaming lets a downstream stage process part of its input while the rest is st
 
 A pipeline consists of processing stages and the channels between them. Each stage can change both the representation and the number of items. A decoder emits tokens, a protocol parser reconstructs events from bytes, a segmenter groups text fragments into sentences, and a synthesizer converts each sentence into multiple audio blocks. A network packet may contain part of one event or several events. Rates and queue depths become comparable only after the input and output units at each stage have been specified.
 
-Whether a stage can act early depends on what later input could change. An append-only display can usually show characters as soon as they have been decoded. A speech synthesizer may benefit from waiting for punctuation to place a pause. Even when a prefix of a structured call parses successfully, subsequent input may alter the meaning of the request. The executor needs a reliable end-of-call signal and must check the scope of the operation against the complete arguments. A common transport can thus support consumers with very different waiting requirements.
+Whether a stage can act early depends on what later input could change. An append-only display can usually show characters as soon as they have been decoded. A speech synthesizer may benefit from waiting for punctuation to place a pause. Even when a prefix of a structured call parses successfully, subsequent input may alter the meaning of the request. The executor needs a reliable end-of-call signal and must check the scope of the operation against the complete arguments. A common transport can thus support consumers with distinct waiting requirements.
 
 A **commit boundary** marks the point at which a stage releases a result for use and loses the ability to retract it unilaterally. The boundary depends on the operation. An application can erase text from the screen, but a user may already have acted on it. A remote service may have changed a record before the client reads the response. Discarding a fragment locally establishes only that local processing of the fragment has stopped.
 
@@ -24,11 +24,11 @@ A **commit boundary** marks the point at which a stage releases a result for use
 
 Pipeline stages can work on different fragments at the same time. Suppose two stages take 10 ms and 30 ms per fragment, respectively, with one output per input. In the absence of queueing and transport overhead, the first fragment still needs 40 ms to traverse both stages. With a continuous supply of work, the second stage then finishes a fragment every 30 ms. For $n$ fragments, serial processing takes $40n$ ms and pipelined processing takes $40+30(n-1)$ ms. Overlap reduces total processing time while leaving the first fragment on the full path through both stages.
 
-This calculation assumes concurrent stages, fixed service times, and sufficient input downstream. If the second stage needs the entire batch before it can start, the benefit of overlap within that batch disappears. If the first stage runs continuously at peak rate, unfinished work accumulates between the stages. A larger buffer absorbs short bursts. The slower stage still limits sustained throughput.
+This calculation assumes concurrent stages, fixed service times, and sufficient input to keep the downstream stage supplied. If the second stage needs the entire batch before it can start, the benefit of overlap within that batch disappears. If the first stage runs continuously at peak rate, unfinished work accumulates between the stages. A larger buffer absorbs short bursts. The slower stage still limits sustained throughput.
 
-A data channel carries content for consumption in order. A control channel carries demand, pause requests, and cancellations. Pausing generally preserves queued data for later use. Cancelling a turn may invalidate its entire backlog. If a stop request must wait behind the content it invalidates, control delay peaks precisely when a prompt response matters most. Scheduling control signals separately reduces that wait but creates an ordering problem. A cancellation can overtake earlier data, so each receiver needs to identify the turn to which each fragment belongs.
+A data channel carries content for consumption in order. A control channel carries demand, pause requests, and cancellations. Pausing generally preserves queued data for later use. Canceling a turn may invalidate its entire backlog. If a stop request must wait behind the content it invalidates, control delay peaks precisely when a prompt response matters most. Scheduling control signals separately reduces that wait but creates an ordering problem. A cancellation can overtake earlier data, so each receiver needs to identify the turn to which each fragment belongs.
 
-Granularity also changes the wait for initial output. Suppose fragments arrive every 20 milliseconds and the sender batches four per call. The fragments wait 60, 40, 20 and 0 milliseconds respectively, adding 30 milliseconds on average. With fixed call overhead, batching reduces call count to one quarter. This calculation assumes uninterrupted arrivals. A lone final fragment can wait indefinitely without a flush timer or end signal.
+Granularity also changes the wait for initial output. Suppose fragments arrive every 20 ms and the sender batches four per call. The fragments wait 60, 40, 20, and 0 ms, respectively, adding 30 ms on average. With fixed call overhead, batching reduces call count to one quarter. This calculation assumes uninterrupted arrivals. A lone final fragment can wait indefinitely without a flush timer or end signal.
 
 Revisable transcripts impose a separate semantic constraint. Provisional text can appear with a revision identifier. Incomplete tool arguments reaching a flush deadline can only be staged downstream. Displayed text admits replacement, while executing the arguments may cause an external effect. Transport latency and eligibility to act therefore require separate conditions.
 
@@ -53,11 +53,11 @@ Table 24.1 defines the cross-chapter interface floor. Consistent with structured
 
 ### 24.1.4 Revocable output across multiple buffers
 
-A streaming path buffers data in several places. Servers may count tokens, network stacks count bytes and devices count sample frames. For speech interruption, synthesized segments can first be expressed in playback time and then classified by whether they can be withdrawn. Speaking rate and pauses affect the mapping from text tokens to duration, so token counts cannot simply be added to audio frame counts.
+A streaming path buffers data in several places. Servers may count tokens, network stacks count bytes, and devices count sample frames. For speech interruption, synthesized segments can first be expressed in playback time and then classified by whether they can be withdrawn. Speaking rate and pauses affect the mapping from text tokens to duration, so token counts cannot simply be added to audio frame counts.
 
-Suppose successive segments of one turn occupy 120 milliseconds on the server, 60 in the client application and 40 on the device. If the first two layers can flush immediately, the device still plays its committed 40 milliseconds. If the application can only stop accepting new data and continues forwarding its queue, residual playback can reach 100 milliseconds. Identical backlogs produce different audible results.
+Suppose successive segments of one turn occupy 120 ms on the server, 60 ms in the client application, and 40 ms on the device. If the first two layers can flush immediately, the device still plays its committed 40 ms. If the application can only stop accepting new data and continues forwarding its queue, residual playback can reach 100 ms. Identical backlogs produce different audible results.
 
-This calculation assumes disjoint segments, continuous playback and immediate control. In practice the same frame can appear in both send and receive buffers, and playback advances while cancellation propagates. Taking the union of media time intervals within a generation avoids counting replicas twice. Trimming the intervals at the playback position when cancellation takes effect identifies stale content still awaiting presentation.
+This calculation assumes disjoint segments, continuous playback, and immediate control. In practice the same frame can appear in both send and receive buffers, and playback advances while cancellation propagates. Taking the union of media time intervals within a generation avoids counting replicas twice. Trimming the intervals at the playback position when cancellation takes effect identifies stale content still awaiting presentation.
 
 ## 24.2 Rate mismatch, bounded buffering, and hysteresis backpressure
 
@@ -99,7 +99,7 @@ $$
 
 In Eq. (24.2), $T_{\mathrm{cool}}$ denotes the nominal pause duration. With continuous consumption at a constant rate and no arrivals during the pause, the nominal time from the high to the low watermark is $\Delta_{\mathrm{hyst}}/r_c$ seconds. In-flight arrivals can extend it. With discrete frames, the first dequeue may follow immediately after the pause, so frame timing also matters. The low watermark should cover the wait from resuming pulls to receiving the first new frame. Free slots above the high watermark accommodate arrivals already in flight. With $B=16$, watermarks of 12 and 4, and 24 ms per frame, the nominal drain interval is 192 ms, the reserve is 96 ms, and four slots remain free. If resumption takes 120 ms, playback may stall for about 24 ms even though the buffer never overflowed.
 
-![Streaming pipeline from model to UI and playback sink with watermarked buffers Q1 and Q2, upstream backpressure feedback, and an out-of-band interrupt bus bypassing FIFO queues](../../images/ch24/fig-24-01-streaming-pipeline-buffers-en.svg)
+![Streaming pipeline and out-of-band cancellation diagram. The upper Data flow and backpressure track links Producer, bounded buffer Q1 (with watermark feedback to pause and resume the producer), TTS and Q2, and Presentation. Below, a horizontal Interrupt bus carrying CancelToken bypasses both FIFO queues to signal all four stages and drive three coordinated actions—fencing old output by advancing generation, stopping the producer to free resources, and flushing both queues—above a note that already-played audio cannot be recalled and committed remote writes still need review.](../../images/ch24/fig-24-01-streaming-pipeline-buffers-en.svg)
 
 <a id="fig-24-1"></a>
 
@@ -150,7 +150,7 @@ The two effects can occur independently. Flushing pending audio still allows a l
 
 ### 24.3.3 Minimal runnable implementation: watermark backpressure, out-of-band interrupts, and generation fencing
 
-Listing 24.1 models one session with a single producer and a single consumer on one event loop. The queue carries text. A separate path receives results from an authorized read-only policy query. A protocol adapter correlates requests, assembles messages and sets `final` on receipt of the end event. A parseable JSON prefix alone cannot establish completeness. The receiver checks generation, completion, fields and values without invoking a tool.
+Listing 24.1 models one session with a single producer and a single consumer on one event loop. The queue carries text. A separate path receives results from an authorized read-only policy query. A protocol adapter correlates requests, assembles messages, and sets `final` on receipt of the end event. A parseable JSON prefix alone cannot establish completeness. The receiver checks generation, completion, fields, and values without invoking a tool.
 
 ```python
 import asyncio
@@ -321,7 +321,7 @@ In interactive dialogue streams, user interrupts routinely interleave with natur
 | --- | --- | --- | --- |
 | Cancel–complete race (`cancel_complete_race`) | Upstream producer finishes naturally a few milliseconds before cancellation arrives | State machine throws an invalid-transition error, or stale output overwrites the new UI | Authoritative order follows the first persisted server event; if the user already stopped, record useful tail loss transparently without writing back to the new UI |
 | Duplicate cancel (`duplicate_cancel`) | User clicks Stop twice in succession, or voice activity detection and the Stop button fire 12 ms apart | The second cancel kills the newly started turn or raises duplicate connection-close errors | Bind cancel commands to target `(turn_id, generation_id)`; duplicate cancels for obsolete generations return an idempotent no-op |
-| Late tool callback (`late_tool_callback`) | A tool from the prior turn returns a success response 95 to 210 ms after stop | Stale data enters the active dialogue context and contaminates new-turn reasoning | Intercept obsolete generations at callback entry via Eq. (24.3); bar injection into active context and write to the audit log only |
+| Late tool callback (`late_tool_callback`) | A tool from the prior turn returns a success response 95 to 215 ms after stop | Stale data enters the active dialogue context and contaminates new-turn reasoning | Intercept obsolete generations at callback entry via Eq. (24.3); bar injection into active context and write to the audit log only |
 | Next-turn preemption (`next_turn_preempt`) | User submits a new question without clicking Stop first | Text from two turns interleaves, or two audio streams overlap | Synthesize an implicit out-of-band interrupt for the prior generation before admitting the new turn; strictly flush the old stream before starting the new one |
 
 An engineering contract must also acknowledge two irreversible boundaries rather than making promises that physics or distributed execution cannot keep. First, chunks already painted to the screen or submitted to sound-card hardware DMA buffers (in the simulation, at most 1 in-flight audio frame) before the stop request arrived are physical history; stream cancellation can only prevent unplayed queued frames from rendering. Second, if a remote ticketing or payment interface committed to its database before cancellation arrived, stream cancellation can only halt further generation, release local connection handles, and keep the response out of the new turn; the system must retain `tool_already_committed=true`, notify the user explicitly, and proceed through the compensation or manual reconciliation paths in [Chapter 12](../part3/ch12_action_execution.md) and [Chapter 13](../part3/ch13_action_traces_recovery.md).
@@ -330,7 +330,7 @@ An engineering contract must also acknowledge two irreversible boundaries rather
 
 ### 24.4.1 Five-timestamp model from the user's physical trigger
 
-The duration of a `cancel_token.set()` call measures local notification cost. Locating residual output requires separate observations of input detection, control handling, resource release and presentation. Figure 24.2 shows one possible ordering.
+The duration of a `cancel_token.set()` call measures local notification cost. Locating residual output requires separate observations of input detection, control handling, resource release, and presentation. Figure 24.2 shows one possible ordering.
 
 - $t_0$ marks a button press or the onset of a valid voice interruption. A test that injects a stop event should identify this proxy origin and exclude physical input detection from its claim.
 - $t_1$ marks detection at the ingress.
@@ -349,11 +349,11 @@ T_{\mathrm{vis}} &= t_4-t_0.
 \tag{24.4}
 $$
 
-Equation (24.4) defines the measurements. Predicting residual playback requires a service model. Suppose $t_1$ falls on a frame boundary with $Q>0$ queued frames, no further arrivals and uninterrupted playback at a fixed period. Natural draining gives $T_{\mathrm{vis}}=(t_1-t_0)+Q\tau_c$. If flushing and fencing finish at $t_f$ with $d$ seconds of old audio still playing continuously, then $T_{\mathrm{vis}}=(t_f-t_0)+d$. Substituting $t_2$ for $t_f$ requires simultaneous control receipt and flush completion. The simulation allows one in-flight frame, so $d\leq\tau_c$. A device may buffer several frames.
+Equation (24.4) defines the measurements. Predicting residual playback requires a service model. Suppose $t_1$ falls on a frame boundary with $Q>0$ queued frames, no further arrivals, and uninterrupted playback at a fixed period. Natural draining gives $T_{\mathrm{vis}}=(t_1-t_0)+Q\tau_c$. If flushing and fencing finish at $t_f$ with $d$ seconds of old audio still playing continuously, then $T_{\mathrm{vis}}=(t_f-t_0)+d$. Substituting $t_2$ for $t_f$ requires simultaneous control receipt and flush completion. The simulation allows one in-flight frame, so $d\leq\tau_c$. A device may buffer several frames.
 
 A late callback extends visible latency only if it causes additional presentation. Use the latest presentation end across channels. An incorrect context write still counts as leakage even if never displayed. Report local monotonic intervals separately across hosts. One-way transit estimates require clock calibration and an uncertainty estimate. Summing stage P95 values generally does not yield the end-to-end P95.
 
-![Five-timestamp decomposition of user interrupt propagation from t0 to t4 and isolation of late tool callbacks via generation fencing](../../images/ch24/fig-24-02-interrupt-propagation-timeline-en.svg)
+![Two-section interrupt decomposition diagram. The upper flow progresses from t0 User action through t1 Detection to t2 Cancellation, then branches to t3 Producer exit and t4 Visible stop, noting that the two endpoints can occur in either order and that full cancellation stops presentation far sooner than a UI-only stop. The lower section traces a tool callback arriving after t4, where a generation mismatch between the late reply and the current turn routes the callback to audit-only logging without entering active context.](../../images/ch24/fig-24-02-interrupt-propagation-timeline-en.svg)
 
 <a id="fig-24-2"></a>
 
@@ -373,7 +373,7 @@ Suppose the query returns 95 ms after interruption. Writing the result into the 
 
 Streaming interrupts involve rare races that random live load tests seldom cover systematically. This section uses a three-tier validation: a deterministic discrete-event simulation first exercises 7 timing scenarios cleanly, after which local loopback HTTP/1.1 SSE and live LLM HTTPS/TLS SSE benchmarks add operating-system wall-clock measurements.
 
-The first tier constructs 40 deterministic cancellation cases (`C24-01` through `C24-40`) spanning six scenario groups: 10 normal mid-stream interrupts (`C24-01` to `C24-10`, queue depth 2 to 6 frames, consumption period 22 ms); 8 full-queue high-watermark backpressure interrupts (`C24-11` to `C24-18`, queue depth 14 to 16 frames, consumption period 35 ms); 7 late tool callbacks (`C24-19` to `C24-25`, tool arriving 95 to 215 ms after stop); 5 duplicate cancellations (`C24-26` to `C24-30`, second cancel arriving 12 ms after the first); 5 cancel-after-tool-commit cases (`C24-31` to `C24-35`, external ticket already committed with callback delayed 65 ms); and 5 cancel–complete race and next-turn preemption cases (`C24-36` to `C24-38` where upstream finishes naturally at $t_0 + 4$ ms, and `C24-39` to `C24-40` testing next-turn preemption accompanied by an 80 ms late callback).
+The first tier constructs 40 deterministic cancellation cases (`C24-01` through `C24-40`) spanning seven timing scenarios organized into six groups: 10 normal mid-stream interrupts (`C24-01` to `C24-10`, queue depth 2 to 6 frames, consumption period 22 ms); 8 full-queue high-watermark backpressure interrupts (`C24-11` to `C24-18`, queue depth 14 to 16 frames, consumption period 35 ms); 7 late tool callbacks (`C24-19` to `C24-25`, tool arriving 95 to 215 ms after stop); 5 duplicate cancellations (`C24-26` to `C24-30`, second cancel arriving 12 ms after the first); 5 cancel-after-tool-commit cases (`C24-31` to `C24-35`, external ticket already committed with callback delayed 65 ms); and 5 cancel–complete race and next-turn preemption cases (`C24-36` to `C24-38` where upstream finishes naturally at $t_0 + 4$ ms, and `C24-39` to `C24-40` testing next-turn preemption accompanied by an 80 ms late callback).
 
 Three policies run on the exact same 40 timelines, producing 120 per-case logs:
 
@@ -397,20 +397,20 @@ Table 24.4 summarizes the complete metrics for the three policies across the 40 
 | Visible stop latency P50 / P95 / Max ($t_4 - t_0$, ms) | 376.0 / 850.0 / 850.0 | 147.5 / 570.0 / 570.0 | 16.0 / 21.0 / 21.0 |
 | Control propagation latency P50 / P95 ($t_2 - t_0$, ms) | 7.0 / 11.0 | 14.0 / 28.0 | 10.0 / 15.0 |
 | Upstream production stop latency P50 / P95 ($t_3 - t_0$, ms) | 246.0 / 290.0 | 26.0 / 36.0 | 15.5 / 19.0 |
-| Total stale chunks still rendered (frames) | 670 | 299 | 37 (at most 1 in-flight DMA frame per case) |
+| Total stale chunks still rendered (frames/callbacks) | 670 | 299 | 37 (at most 1 in-flight DMA frame per case) |
 | Proactively flushed or fenced items (frames/callbacks) | 0 | 0 | 262 |
 | Late tool callbacks leaked into next turn | 14 | 14 | 0 |
 | Upstream producer resource release rate | 0.0% | 100.0% | 100.0% |
 | External side effects faithfully retained in cancel-after-commit cases | 5 / 5 | 5 / 5 | 5 / 5 |
 | Cases with useful tail loss under cancel–complete race | 0 | 0 | 3 (`C24-36` to `C24-38`) |
 
-![End-to-end visible interrupt latency distributions across the three control policies in the 40-case discrete-event simulation against the 60 ms threshold](../../images/ch24/fig-24-03-interrupt-tail-latency-en.svg)
+![Combined latency distribution chart and summary table comparing UI only, Cancel only, and Full policy across 40 simulated interrupt cases per policy. Three stacked dot-and-box plots distinguish regular and backpressure cases against a dashed 60 ms limit, using an expanded horizontal scale for Full policy to show all cases finishing well below the limit while both baselines extend far past it. Below, an Acceptance and stale output table contrasts pass rates, late callback leaks, and rendered versus dropped stale items, with a footer clarifying that late leaks are already included in the stale-item totals.](../../images/ch24/fig-24-03-interrupt-tail-latency-en.svg)
 
 <a id="fig-24-3"></a>
 
 **Fig. 24.3** Distribution of end-to-end visible interrupt latency across the three policies (generated from the 120 discrete-event simulation logs in Sect. 24.5.1). The dashed line marks the 60 ms interactive acceptance threshold; `cancel_propagation_only` halts upstream production yet leaves visible stop P95 at 570.0 ms because queues are not flushed and no generation fence is enforced, whereas `cancel_plus_gen_and_flush` keeps all 40 cases within 21.0 ms with zero leakage
 
-Table 24.4 illustrates the gap between producer exit and presentation ending. The second policy, `cancel_propagation_only`, reduces upstream stop P95 from 290.0 ms to 36.0 ms and achieves 100.0% resource release, yet passes only 2 of 40 cases (the two shallowest-queue cases, `C24-05` at 50.0 ms and `C24-10` at 52.0 ms). The remaining 38 failures stem from three gaps. First, 299 unflushed stale frames keep draining, pushing visible stop P95 to 570.0 ms in full-watermark backpressure cases. Second, omitting a generation fence allows all 14 cases containing late tool returns (7 plain late callbacks, 5 cancel-after-commit cases, and 2 next-turn preemptions) to leak across turn boundaries. Third, in all 5 duplicate-cancellation cases (`C24-26` to `C24-30`), the second cancel arriving 12 ms later lacks a target-generation binding and terminates the newly started generation (`duplicate_cancel_idempotent = false`).
+Table 24.4 illustrates the gap between producer exit and presentation ending. The second policy, `cancel_propagation_only`, reduces upstream stop P95 from 290.0 ms to 36.0 ms and achieves 100.0% resource release, yet passes only 2 of 40 cases (the two shallowest-queue cases, `C24-05` at 50.0 ms and `C24-10` at 52.0 ms). The remaining 38 failures stem from three gaps. First, 285 unflushed queued frames (plus 14 leaked tool callbacks, 299 stale items total) still reach presentation, pushing visible stop P95 to 570.0 ms in full-watermark backpressure cases. Second, omitting a generation fence allows all 14 cases containing late tool returns (7 plain late callbacks, 5 cancel-after-commit cases, and 2 next-turn preemptions) to leak across turn boundaries. Third, in all 5 duplicate-cancellation cases (`C24-26` to `C24-30`), the second cancel arriving 12 ms later lacks a target-generation binding and terminates the newly started generation (`duplicate_cancel_idempotent = false`).
 
 The full scheme `cancel_plus_gen_and_flush` proactively flushes or fences 262 stale items, brings visible stop P95 down to 21.0 ms (maximum 21.0 ms), passes 40/40 cases, and eliminates late-callback leakage. Its 37 rendered frames correspond to at most 1 in-flight hardware DMA frame per case across the 37 non-race cases. At the same time, the full scheme makes an explicit engineering trade-off visible: in the 3 cancel–complete race cases (`C24-36` to `C24-38`), upstream completed naturally at $t_0 + 4.0$ ms, yet the out-of-band flush still discarded 3 unrendered trailing frames per case, producing 3 cases of useful tail loss. For interactive voice and streaming interfaces, prioritizing rapid silence after an explicit user stop and transparently logging tail loss is generally preferable to finishing a stale reply against the user's stated intent. Across all three policies, all 5/5 cancel-after-commit cases retain complete records of committed external side effects without altering historical facts upon stream cancellation.
 
@@ -445,7 +445,7 @@ The second wall-clock tier is a **live model HTTPS/TLS SSE measurement** ($n = 5
 
 Both wall-clock tiers exhibit the same structural ordering observed in the discrete-event simulation while adding concrete asynchronous and network behaviors. In local loopback HTTP SSE, all 36 runs achieved zero mis-executions of unclosed tool JSON fragments through closure validation. Under `ui_only_stop`, continued upstream pushing triggered 23 high-watermark backpressure pauses and drove visible stop P95 to 618.69 ms. Neither cancellation-enabled policy crossed the high watermark of 12 before the 120 ms interrupt (having skipped reasoning and unclosed tool frames), so neither triggered a backpressure pause. Even so, `cancel_propagation_only` had a producer exit P95 of 0.63 ms yet still rendered 94 stale frames across runs, holding visible stop P95 at 187.47 ms alongside 12/12 late-callback leaks. The full scheme flushed 84 queued frames immediately, left only one in-flight frame per run (12 total), reduced visible stop P95 to 8.51 ms (maximum 8.56 ms), and eliminated leakage.
 
-In the live public-network `gpt-6.2-astra` HTTPS SSE runs, rate mismatch and network bursts widened the gap further. Under `ui_only_stop`, the client received 323 unwanted chunks after stop and rendered 357 stale chunks, pushing visible stop P95 to 2,414.25 ms (maximum 2,426.89 ms). Under `cancel_propagation_only`, client-side socket shutdown stopped the local reader thread and reception at P95 = 2.32 ms (0 unwanted post-stop chunks), yet real model bursts left up to 17 residual chunks across the bounded queue and in-flight consumer in a single trial, raising natural-drain visible stop P95 to 439.00 ms (maximum 513.66 ms) with 5/5 late-callback leaks. The full scheme combined local TLS abort, generation advancement, and flushing of 34 queued chunks, bringing visible stop P95 down to 28.55 ms (P50 = 9.66 ms, maximum 29.44 ms) and cutting late-callback leaks to 0/5; a single chunk arrived inside the concurrent socket-abort window and was caught immediately by the generation fence and queue flush. Crucially, this metric in Table 24.5 measures local reader-thread exit and client TLS socket-abort latency; it does not by itself establish that the remote inference node or billing system ceased computation in the same millisecond.
+In the live public-network `gpt-6.2-astra` HTTPS SSE runs, rate mismatch and network bursts widened the gap further. Under `ui_only_stop`, the client received 323 unwanted chunks after stop and rendered 357 stale chunks, pushing visible stop P95 to 2,414.25 ms (maximum 2,426.89 ms). Under `cancel_propagation_only`, client-side socket shutdown stopped the local reader thread and reception at P95 = 2.32 ms (0 unwanted post-stop chunks), yet real model bursts left up to 17 residual chunks across the bounded queue and in-flight consumer in a single trial, raising natural-drain visible stop P95 to 439.00 ms (maximum 513.66 ms) with 5/5 late-callback leaks. The full scheme combined local TLS abort, generation advancement, and flushing of 34 queued chunks, bringing visible stop P95 down to 28.55 ms (P50 = 9.66 ms, maximum 29.44 ms) and cutting late-callback leaks to 0/5; a single chunk arrived inside the concurrent socket-abort window and was caught immediately by the generation fence and queue flush. Crucially, the client read-stream exit and socket-abort latency row in Table 24.5 measures local reader-thread exit and client TLS socket-abort latency; it does not by itself establish that the remote inference node or billing system ceased computation in the same millisecond.
 
 ### 24.5.4 Measurement definitions, reproducibility, and evidence boundaries
 
@@ -513,7 +513,7 @@ Every entry in Table 24.8 represents a hypothesis to verify rather than a forego
 
 Suppose a receipt for a ticket created during the prior turn arrives after the user interrupts speech playback. The playback queue should drop the stale turn's audio, while the business layer still reconciles the receipt under the original operation identifier. Sharing a single “discard all old messages” rule across both paths keeps stale audio silent at the cost of permanently losing evidence of an already-committed write. [Appendix C](../appendix_c_schemas.md#recovery-identity) separates the distinct scopes of output generation, execution authorization, and task revision.
 
-In the three-buffer example, shortening the server queue reduces outstanding work while potentially leaving the device’s 40 milliseconds intact. To isolate audible residue, a comparison can hold the server rate fixed, vary the client’s flush boundary and device submission granularity separately, and record when the last stale frame actually plays.
+In the three-buffer example of Sect. 24.1.4, shortening the server queue reduces outstanding work while potentially leaving the device's 40 ms intact. To isolate audible residue, a comparison can hold the server rate fixed, vary the client's flush boundary and device submission granularity separately, and record when the last stale frame actually plays.
 
 ## Chapter summary
 
@@ -525,32 +525,32 @@ Across the scenarios examined in this chapter, the five timestamps exposed the g
 
 <a id="ref-24-1"></a>
 
-[1] DeepSeek-AI (2025) DeepSeek-R1: Incentivizing Reasoning Capability in LLMs via Reinforcement Learning. arXiv:2501.12948, 22 Jan 2025. [https://arxiv.org/abs/2501.12948](https://arxiv.org/abs/2501.12948) (Verified 27 Nov 2026). Architectural background on staged generation of reasoning chains and final answers.
+[1] DeepSeek-AI (2025) DeepSeek-R1: Incentivizing Reasoning Capability in LLMs via Reinforcement Learning. arXiv:2501.12948, 22 Jan 2025. [https://arxiv.org/abs/2501.12948](https://arxiv.org/abs/2501.12948). Accessed 27 Nov 2026. Architectural background on staged generation of reasoning chains and final answers.
 
 <a id="ref-24-2"></a>
 
-[2] DeepSeek (n.d.) [Chat Completions API](https://api-docs.deepseek.com/api/create-chat-completion/). Streaming response, choices.delta.
+[2] DeepSeek (n.d.) Chat Completions API (streaming response, `choices.delta`). [https://api-docs.deepseek.com/api/create-chat-completion/](https://api-docs.deepseek.com/api/create-chat-completion/). Accessed 27 Nov 2026. Serving-interface specification for streaming `reasoning_content`, `content`, and `tool_calls` delta fields.
 
 <a id="ref-24-3"></a>
 
-[3] Pipecat (n.d.) [Pipeline & Frame Processing](https://docs.pipecat.ai/guides/learn/pipeline).
+[3] Pipecat (n.d.) Pipeline & Frame Processing. [https://docs.pipecat.ai/guides/learn/pipeline](https://docs.pipecat.ai/guides/learn/pipeline). Accessed 27 Nov 2026. Engineering reference for staged frame pipelines and high-priority system interruption frames.
 
 <a id="ref-24-4"></a>
 
-[4] LiveKit (n.d.) [Turn detection and interruptions](https://docs.livekit.io/agents/build/turns/).
+[4] LiveKit (n.d.) Turn detection and interruptions. [https://docs.livekit.io/agents/build/turns/](https://docs.livekit.io/agents/build/turns/). Accessed 27 Nov 2026. Engineering reference for cascaded real-time voice pipelines and configurable interruption policies.
 
 <a id="ref-24-5"></a>
 
-[5] Reactive Streams Initiative (n.d.) Reactive Streams Specification for Non-Blocking Backpressure (v1.0.4). [https://www.reactive-streams.org/](https://www.reactive-streams.org/) (Verified 27 Nov 2026). Specification foundation for asynchronous backpressure and explicit demand-driven pulling.
+[5] Reactive Streams Initiative (n.d.) Reactive Streams Specification for Non-Blocking Backpressure (v1.0.4). [https://www.reactive-streams.org/](https://www.reactive-streams.org/). Accessed 27 Nov 2026. Specification foundation for asynchronous backpressure and explicit demand-driven pulling.
 
 <a id="ref-24-6"></a>
 
-[6] WHATWG (n.d.) HTML Living Standard — Server-Sent Events. [https://html.spec.whatwg.org/multipage/server-sent-events.html](https://html.spec.whatwg.org/multipage/server-sent-events.html) (Verified 27 Nov 2026). Standard for HTTP streaming event framing and reconnection.
+[6] WHATWG (n.d.) HTML Living Standard — Server-Sent Events. [https://html.spec.whatwg.org/multipage/server-sent-events.html](https://html.spec.whatwg.org/multipage/server-sent-events.html). Accessed 27 Nov 2026. Standard for HTTP streaming event framing and reconnection.
 
 <a id="ref-24-7"></a>
 
-[7] Anthropic (2024) Building effective agents. Anthropic Engineering Blog, 19 Dec 2024. [https://www.anthropic.com/research/building-effective-agents](https://www.anthropic.com/research/building-effective-agents) (Verified 27 Nov 2026). Discussion of tool execution boundaries and controlled feedback loops.
+[7] Anthropic (2024) Building effective agents. Anthropic Engineering Blog, 19 Dec 2024. [https://www.anthropic.com/research/building-effective-agents](https://www.anthropic.com/research/building-effective-agents). Accessed 27 Nov 2026. Discussion of tool execution boundaries and controlled feedback loops.
 
 <a id="ref-24-8"></a>
 
-[8] Eddy W (Ed.) (2022) Transmission Control Protocol (TCP). IETF RFC 9293, Aug 2022. [https://datatracker.ietf.org/doc/html/rfc9293](https://datatracker.ietf.org/doc/html/rfc9293) (Verified 27 Nov 2026). Classical transport-layer principles for window-based flow control and backpressure stability.
+[8] Eddy W (Ed.) (2022) Transmission Control Protocol (TCP). IETF RFC 9293, Aug 2022. [https://datatracker.ietf.org/doc/html/rfc9293](https://datatracker.ietf.org/doc/html/rfc9293). Accessed 27 Nov 2026. Classical transport-layer principles for window-based flow control and backpressure stability.

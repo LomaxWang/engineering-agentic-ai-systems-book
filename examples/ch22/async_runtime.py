@@ -244,49 +244,53 @@ class AsyncAgentRuntime:
 
             acquired_global = False
             acquired_tenant = False
+            entered_in_flight = False
             try:
-                if self.config.mode == "serial":
-                    assert self._global_sem is not None
-                    await self._global_sem.acquire()
-                    acquired_global = True
-                elif self.config.mode == "bounded_concurrency":
-                    assert self._global_sem is not None
-                    tsem = self._tenant_sems[task.tenant]
-                    await tsem.acquire()
-                    acquired_tenant = True
-                    await self._global_sem.acquire()
-                    acquired_global = True
-                # unbounded_concurrency acquires no semaphore
-            finally:
-                self._global_queued -= 1
-                self._tenant_queued[task.tenant] -= 1
+                try:
+                    if self.config.mode == "serial":
+                        assert self._global_sem is not None
+                        await self._global_sem.acquire()
+                        acquired_global = True
+                    elif self.config.mode == "bounded_concurrency":
+                        assert self._global_sem is not None
+                        tsem = self._tenant_sems[task.tenant]
+                        await tsem.acquire()
+                        acquired_tenant = True
+                        await self._global_sem.acquire()
+                        acquired_global = True
+                    # unbounded_concurrency acquires no semaphore
+                finally:
+                    self._global_queued -= 1
+                    self._tenant_queued[task.tenant] -= 1
 
-            wait_ms = max(0.0, self.now_ms() - t_enq)
-            self._global_in_flight += 1
-            self._tenant_in_flight[task.tenant] += 1
-            self._peak_in_flight = max(self._peak_in_flight, self._global_in_flight)
-            self._emit("step_started", task.tenant, task.task_id, step_id=step.step_id,
-                       attempt=attempt, wait_ms=round(wait_ms, 2))
-            try:
-                if token.is_cancelled:
-                    raise asyncio.CancelledError("cancelled_after_acquire")
-                res = await self.adapter.execute(
-                    task.tenant, task.task_id, step, token, self.now_ms, attempt
-                )
-                self._emit("step_completed", task.tenant, task.task_id, step_id=step.step_id, attempt=attempt)
-                res["wait_ms"] = wait_ms
-                return res, reclaims
-            except ConnectionAbortedError:
-                reclaims += 1
-                self._emit("worker_crashed_reclaim", task.tenant, task.task_id,
-                           step_id=step.step_id, attempt=attempt, reclaims=reclaims)
-                if reclaims > self.config.max_reclaims:
-                    raise
-                # Lease expiry delay before another worker reclaims
-                await asyncio.sleep((self.config.lease_ttl_ms * 0.25) * self.config.time_scale)
+                wait_ms = max(0.0, self.now_ms() - t_enq)
+                self._global_in_flight += 1
+                self._tenant_in_flight[task.tenant] += 1
+                entered_in_flight = True
+                self._peak_in_flight = max(self._peak_in_flight, self._global_in_flight)
+                self._emit("step_started", task.tenant, task.task_id, step_id=step.step_id,
+                           attempt=attempt, wait_ms=round(wait_ms, 2))
+                try:
+                    if token.is_cancelled:
+                        raise asyncio.CancelledError("cancelled_after_acquire")
+                    res = await self.adapter.execute(
+                        task.tenant, task.task_id, step, token, self.now_ms, attempt
+                    )
+                    self._emit("step_completed", task.tenant, task.task_id, step_id=step.step_id, attempt=attempt)
+                    res["wait_ms"] = wait_ms
+                    return res, reclaims
+                except ConnectionAbortedError:
+                    reclaims += 1
+                    self._emit("worker_crashed_reclaim", task.tenant, task.task_id,
+                               step_id=step.step_id, attempt=attempt, reclaims=reclaims)
+                    if reclaims > self.config.max_reclaims:
+                        raise
+                    # Lease expiry delay before another worker reclaims
+                    await asyncio.sleep((self.config.lease_ttl_ms * 0.25) * self.config.time_scale)
             finally:
-                self._global_in_flight -= 1
-                self._tenant_in_flight[task.tenant] -= 1
+                if entered_in_flight:
+                    self._global_in_flight -= 1
+                    self._tenant_in_flight[task.tenant] -= 1
                 if acquired_global and self._global_sem is not None:
                     self._global_sem.release()
                 if acquired_tenant:
@@ -471,7 +475,20 @@ class AsyncAgentRuntime:
         outcomes = await asyncio.gather(*(self._run_task(t) for t in tasks))
         total_makespan_ms = round(self.now_ms(), 2)
         assert self._global_in_flight == 0, "resource leak: in-flight workers not released"
+        assert self._global_queued == 0, "resource leak: queued counters not released"
         assert self.adapter.active_handles == 0, "resource leak: adapter handles not released"
+        if self.config.mode == "serial":
+            assert self._global_sem is not None
+            await self._assert_semaphore_restored(self._global_sem, 1, "global(serial)")
+        elif self.config.mode == "bounded_concurrency":
+            assert self._global_sem is not None
+            await self._assert_semaphore_restored(
+                self._global_sem, self.config.global_max_workers, "global"
+            )
+            for ten, sem in self._tenant_sems.items():
+                await self._assert_semaphore_restored(
+                    sem, self.config.tenant_max_in_flight, f"tenant:{ten}"
+                )
 
         return summarize_run(
             mode=self.config.mode,
@@ -481,6 +498,25 @@ class AsyncAgentRuntime:
             peak_queued=self._peak_queued,
             peak_handles=self.adapter.peak_active_handles,
         )
+
+    @staticmethod
+    async def _assert_semaphore_restored(
+        sem: asyncio.Semaphore, expected: int, label: str
+    ) -> None:
+        acquired = 0
+        try:
+            for _ in range(expected):
+                assert not sem.locked(), (
+                    f"resource leak: {label} semaphore below expected capacity {expected}"
+                )
+                await sem.acquire()
+                acquired += 1
+            assert sem.locked(), (
+                f"resource leak: {label} semaphore exceeded expected capacity {expected}"
+            )
+        finally:
+            for _ in range(acquired):
+                sem.release()
 
 
 def percentile(values: List[float], p: float) -> float:
@@ -567,7 +603,7 @@ def build_workload_50() -> List[TaskSpec]:
     """Generate 50 deterministic tasks across 2 tenants covering all Ch22 fault modes.
 
     - tenant-alpha (25 tasks): steady mix of fast policy-lookup tasks + 4 worker-crash tasks + 4 cancel tasks
-    - tenant-beta (25 tasks): includes 8 fanout-burst tasks (6 parallel branches each) and 5 slow-tool tasks
+    - tenant-beta (25 tasks): includes 8 fanout-burst tasks (5 parallel branches each) and 5 slow-tool tasks
       to test noisy-neighbor isolation and fairness.
     """
     tasks: List[TaskSpec] = []
