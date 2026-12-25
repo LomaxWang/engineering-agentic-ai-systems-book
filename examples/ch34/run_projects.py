@@ -9,9 +9,9 @@ import tempfile
 import time
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
-from d_shared.projects import Project, ProjectError, load_assets
+from policy_assistant.projects import Project, ProjectError, load_assets
 
-HERE = Path(__file__).resolve().parent
+PROJECTS = ("PRJ-1", "PRJ-2", "PRJ-3")
 
 
 def execution_input(case):
@@ -21,12 +21,18 @@ def execution_input(case):
     return {key: case[key] for key in fields}
 
 
-def run(selected=None):
+def run(selected=None, output=None):
+    if output is None:
+        base = Path("outputs/ch34")
+        base.mkdir(parents=True, exist_ok=True)
+        output = Path(tempfile.mkdtemp(prefix="run-", dir=base))
+    else:
+        output.mkdir(parents=True, exist_ok=False)
     documents, tasks = load_assets()
     summaries = {}
     faults = []
     samples = []
-    for mode in [selected] if selected else ["PRJ-1", "PRJ-2", "PRJ-3"]:
+    for mode in [selected] if selected else PROJECTS:
         with tempfile.TemporaryDirectory() as directory:
             path = Path(directory) / "project.db"
             project = Project(path, documents)
@@ -131,19 +137,19 @@ def run(selected=None):
                         "events": p.events(task["task_id"]),
                     }
                 )
-    (HERE / "results").mkdir(exist_ok=True)
     report = {
         "evidence_kind": "local_deterministic_sqlite_reference",
         "summary": summaries,
         "faults": faults,
         "samples": samples,
     }
-    (HERE / "results/report.json").write_text(
-        json.dumps(report, ensure_ascii=False, indent=2) + "\n"
+    (output / "report.json").write_text(
+        json.dumps(report, ensure_ascii=False, indent=2) + "\n", encoding="utf-8"
     )
     print(
         json.dumps(
             {
+                "report": str(output / "report.json"),
                 "summary": {
                     k: {a: b for a, b in v.items() if a != "rows"}
                     for k, v in summaries.items()
@@ -155,11 +161,20 @@ def run(selected=None):
             indent=2,
         )
     )
-    if not all(x["passed"] for x in faults):
+    if not all(x["passed"] for x in faults) or not all(
+        x["correct"] == x["tasks"] == 60 and x["tickets"] == 20
+        and all(row["ticket_count"] == int(row["decision"] == "create") for row in x["rows"])
+        for x in summaries.values()
+    ):
         raise SystemExit(1)
 
 
 if __name__ == "__main__":
-    parser = argparse.ArgumentParser()
-    parser.add_argument("--project", choices=["PRJ-1", "PRJ-2", "PRJ-3"])
-    run(parser.parse_args().project)
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--project", choices=PROJECTS)
+    parser.add_argument("--output", type=Path, help="New directory for report.json")
+    args = parser.parse_args()
+    try:
+        run(args.project, args.output)
+    except FileExistsError:
+        parser.error("output already exists, choose a new directory")

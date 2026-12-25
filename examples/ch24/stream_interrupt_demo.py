@@ -1,4 +1,4 @@
-"""Ch24 (Proposal Sample Chapter): Streaming pipeline, backpressure, cancellation propagation,
+"""Chapter 24: Streaming pipeline, backpressure, cancellation propagation,
 and 40-case deterministic user interruption experiment.
 
 Architecture inspired by:
@@ -24,6 +24,7 @@ from __future__ import annotations
 from dataclasses import dataclass, asdict
 import json
 import math
+import tempfile
 from pathlib import Path
 from typing import Any, Dict, List, Optional, Tuple
 
@@ -415,7 +416,10 @@ def run_experiment(output_dir: Path) -> Dict[str, Any]:
 
 
 def main() -> None:
-    base = Path(__file__).resolve().parent
+    output = Path("outputs/ch24")
+    output.mkdir(parents=True, exist_ok=True)
+    base = Path(tempfile.mkdtemp(prefix="stream_interrupt_demo-", dir=output))
+    print(f"Run directory: {base}")
     summary = run_experiment(base)
     for strat, st in summary["strategies"].items():
         print(

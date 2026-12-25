@@ -174,7 +174,7 @@ uv run --project examples/ch36 --python 3.12 --locked python examples/ch36/run_s
 完整复现包含本地项目、三个章节实验和上述生命周期演练：
 
 ```powershell
-uv run --project examples/ch36 --python 3.12 --locked python examples/ch36/run_study.py all --output outputs/student-e-first
+uv run --project examples/ch36 --python 3.12 --locked python examples/ch36/run_study.py all --output outputs/study-first
 uv run --python 3.12 pytest
 ```
 

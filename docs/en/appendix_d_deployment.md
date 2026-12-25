@@ -172,7 +172,7 @@ The original teaching record remains in the local output directory for review, a
 Full reproduction covers the local projects, the three chapter studies, and the lifecycle exercise above.
 
 ```powershell
-uv run --project examples/ch36 --python 3.12 --locked python examples/ch36/run_study.py all --output outputs/student-e-first
+uv run --project examples/ch36 --python 3.12 --locked python examples/ch36/run_study.py all --output outputs/study-first
 uv run --python 3.12 pytest
 ```
 

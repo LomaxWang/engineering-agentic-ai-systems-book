@@ -17,6 +17,7 @@ import asyncio
 from dataclasses import dataclass, asdict
 import json
 import math
+import tempfile
 from pathlib import Path
 import time
 from typing import Any, Dict, List
@@ -379,7 +380,10 @@ async def run_benchmark(trials_per_strategy: int = TRIALS_PER_STRATEGY) -> Dict[
 
 
 def main() -> None:
-    root = Path(__file__).resolve().parent
+    output = Path("outputs/ch24")
+    output.mkdir(parents=True, exist_ok=True)
+    root = Path(tempfile.mkdtemp(prefix="realtime_sse_benchmark-", dir=output))
+    print(f"Run directory: {root}")
     res_dir = root / "results"
     res_dir.mkdir(parents=True, exist_ok=True)
     out = asyncio.run(run_benchmark())
