@@ -74,7 +74,7 @@ The executor also needs a control path that can change the lifecycle. On user ca
 
 Figure 22.1 shows the responsibilities and interfaces of the orchestrator, scheduler, execution domain, and control plane.
 
-![Three-tier architecture diagram separating an agent runtime into Domain 01 (Control plane), Domain 02 (Orchestration and scheduling), and Domain 03 (Execution and storage), with a bottom Limits banner. The top tier shows Gateway and tenant admission, Cancellation bus (CancelToken), and Service registry (PluginContext); a solid downward arrow admits tasks to the middle tier, while a red dashed out-of-band cancellation arrow routes around the queues to the worker pool. The middle tier links DAG scheduler, Bounded tenant queues (cap=40; global 40, per tenant 18), and Bounded worker pool (max=6; per tenant up to 3) left to right, feeding downward into Model adapter, Tool executor, and Durable state and events in the bottom tier.](../../images/ch22/fig-22-01-runtime-fault-domains-sample-en.svg)
+![Three-tier runtime architecture stacking Control plane (Tenant admission, Cancellation bus, Service registry), Orchestration and scheduling (DAG scheduler, Tenant queues, Worker pool), and Execution and storage (Model adapter, Tool executor, Durable state). Tasks flow from admission through the scheduler, bounded queues, and worker pool to execution, while an out-of-band cancellation path bypasses queued work straight to active workers. A bottom note clarifies that the local simulation uses an in-memory ledger and cancellation cannot reverse a committed write.](../../images/ch22/fig-22-01-runtime-fault-domains-sample-en.svg)
 
 <a id="fig-22-1"></a>
 
@@ -333,7 +333,7 @@ A paused leaseholder can resume after expiry and issue a late write [2](#ref-22-
 
 Figure 22.2 places dependency scheduling for a directed acyclic graph (DAG), takeover, and cancellation on a common timeline. The takeover protocol requires the resource to reject stale generations.
 
-![Four-lane swimlane timeline across DAG scheduler, Tenant queue, Worker pool, and Cancellation bus, aligned along five vertical milestone markers from t0 Node ready through t1 Fan-out, t2 Failover, t3 Cancel, and t4 Released, with a bottom Limits bar. A ready task graph expands at t0 into five queued branches (cap=40) at t1 and dispatches to the worker pool, where W1 goes offline at t2 and W2 takes over under a new generation token to fence stale writes. At t3, CancelToken.cancel() fires on the bottom out-of-band lane, with a red dashed interrupt arrow rising to Free resources (handles=0) at t4 while preserving records of committed effects.](../../images/ch22/fig-22-02-dag-queue-worker-timeline-sample-en.svg)
+![Vertical five-step sequence diagram labeled t0 through t4 tracing a planned DAG lifecycle: t0 expands a ready node into five branches, t1 queues them within global and tenant limits, t2 illustrates lease expiry and worker takeover with a new fencing token and prior-effect check, t3 dispatches out-of-band cancellation outside the work queue, and t4 releases local handles while reconciling committed external writes separately. A bottom note clarifies that markers indicate order only and the local simulation omits cross-host heartbeats, lease transfer, and resource-side fencing.](../../images/ch22/fig-22-02-dag-queue-worker-timeline-sample-en.svg)
 
 <a id="fig-22-2"></a>
 

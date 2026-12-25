@@ -68,7 +68,28 @@ def test_ch22_bounded_runtime_enforces_caps_and_releases_resources(tmp_path):
 def test_ch22_cancel_during_global_semaphore_wait_releases_tenant_permit():
     """C22-02: Cancelling Task B while awaiting the global semaphore must release its tenant permit."""
     async def _run() -> None:
-        adapter = ch22.DeterministicToolAdapter(time_scale=0.001)
+        a_started = asyncio.Event()
+        release_a = asyncio.Event()
+        b_waiting_global = asyncio.Event()
+
+        class _GatedAdapter(ch22.DeterministicToolAdapter):
+            async def execute(self, tenant, task_id, step, token, clock_fn, attempt):
+                if task_id == "T-A":
+                    a_started.set()
+                    await asyncio.wait_for(release_a.wait(), timeout=2.0)
+                return await super().execute(tenant, task_id, step, token, clock_fn, attempt)
+
+        class _SignallingSemaphore(asyncio.Semaphore):
+            def __init__(self, value: int, on_wait: asyncio.Event) -> None:
+                super().__init__(value)
+                self._on_wait = on_wait
+
+            async def acquire(self) -> bool:
+                if self.locked():
+                    self._on_wait.set()
+                return await super().acquire()
+
+        adapter = _GatedAdapter(time_scale=0.001)
         cfg = ch22.RuntimeConfig(
             mode="bounded_concurrency",
             global_max_workers=1,
@@ -80,56 +101,73 @@ def test_ch22_cancel_during_global_semaphore_wait_releases_tenant_permit():
         )
         rt = ch22.AsyncAgentRuntime(cfg, adapter)
         rt._start_wall = ch22.time.perf_counter()
-        rt._global_sem = asyncio.Semaphore(1)
+        rt._global_sem = _SignallingSemaphore(1, b_waiting_global)
         rt._tenant_sems = {
             "tenant-alpha": asyncio.Semaphore(1),
             "tenant-beta": asyncio.Semaphore(1),
         }
 
-        step_a = ch22.StepSpec("work_a", "tool_read", (), 80.0)
+        step_a = ch22.StepSpec("work_a", "tool_read", (), 10.0)
         spec_a = ch22.TaskSpec("T-A", "tenant-alpha", "slow_tool", 0.0, (step_a,))
         step_b = ch22.StepSpec("work_b", "tool_write", (), 20.0, side_effect=True)
         spec_b = ch22.TaskSpec("T-B", "tenant-beta", "fast", 0.0, (step_b,))
         step_c = ch22.StepSpec("work_c", "tool_read", (), 10.0)
         spec_c = ch22.TaskSpec("T-C", "tenant-beta", "fast", 0.0, (step_c,))
 
-        task_a = asyncio.create_task(rt._run_step(spec_a, step_a, ch22.CancelToken("T-A")))
-        while rt._global_in_flight < 1:
-            await asyncio.sleep(0.002)
-
-        task_b = asyncio.create_task(rt._run_step(spec_b, step_b, ch22.CancelToken("T-B")))
-        while not (rt._tenant_sems["tenant-beta"].locked() and rt._tenant_queued["tenant-beta"] == 1):
-            await asyncio.sleep(0.002)
-
-        # Task B now holds tenant-beta's sole permit and is blocked on _global_sem.acquire().
-        task_b.cancel()
+        task_a: asyncio.Task | None = None
+        task_b: asyncio.Task | None = None
         try:
-            await task_b
-            assert False, "expected CancelledError for Task B"
-        except asyncio.CancelledError:
-            pass
+            task_a = asyncio.create_task(rt._run_step(spec_a, step_a, ch22.CancelToken("T-A")))
+            await asyncio.wait_for(a_started.wait(), timeout=1.0)
+            assert rt._global_in_flight == 1
 
-        # Tenant-beta's permit and queue counters must be released immediately; B must not start work.
-        assert not rt._tenant_sems["tenant-beta"].locked()
-        assert rt._tenant_queued["tenant-beta"] == 0
-        assert rt._global_in_flight == 1
-        assert not any(ev["task_id"] == "T-B" and ev["kind"] == "step_started" for ev in rt.events)
-        assert ("tenant-beta", "T-B:work_b") not in adapter.committed_effects
+            task_b = asyncio.create_task(rt._run_step(spec_b, step_b, ch22.CancelToken("T-B")))
+            await asyncio.wait_for(b_waiting_global.wait(), timeout=1.0)
+            await asyncio.sleep(0)
+            assert rt._tenant_sems["tenant-beta"].locked()
+            assert rt._tenant_queued["tenant-beta"] == 1
 
-        await task_a
+            # Task B now holds tenant-beta's sole permit and is blocked on _global_sem.acquire().
+            task_b.cancel()
+            try:
+                await asyncio.wait_for(task_b, timeout=1.0)
+                assert False, "expected CancelledError for Task B"
+            except asyncio.CancelledError:
+                pass
 
-        # A subsequent tenant-beta task must be able to acquire the released permit and finish.
-        res_c, _ = await asyncio.wait_for(
-            rt._run_step(spec_c, step_c, ch22.CancelToken("T-C")),
-            timeout=1.0,
-        )
-        assert res_c["step_id"] == "work_c"
-        assert rt._global_in_flight == 0
-        assert rt._global_queued == 0
-        assert adapter.active_handles == 0
-        await rt._assert_semaphore_restored(rt._global_sem, 1, "global")
-        await rt._assert_semaphore_restored(rt._tenant_sems["tenant-alpha"], 1, "tenant-alpha")
-        await rt._assert_semaphore_restored(rt._tenant_sems["tenant-beta"], 1, "tenant-beta")
+            # Tenant-beta's permit and queue counters must be released immediately; B must not start work.
+            assert not rt._tenant_sems["tenant-beta"].locked()
+            assert rt._tenant_queued["tenant-beta"] == 0
+            assert rt._global_in_flight == 1
+            assert not any(ev["task_id"] == "T-B" and ev["kind"] == "step_started" for ev in rt.events)
+            assert ("tenant-beta", "T-B:work_b") not in adapter.committed_effects
+
+            release_a.set()
+            await asyncio.wait_for(task_a, timeout=1.0)
+
+            # A subsequent tenant-beta task must be able to acquire the released permit and finish.
+            res_c, _ = await asyncio.wait_for(
+                rt._run_step(spec_c, step_c, ch22.CancelToken("T-C")),
+                timeout=1.0,
+            )
+            assert res_c["step_id"] == "work_c"
+            assert rt._global_in_flight == 0
+            assert rt._global_queued == 0
+            assert adapter.active_handles == 0
+            await rt._assert_semaphore_restored(rt._global_sem, 1, "global")
+            await rt._assert_semaphore_restored(rt._tenant_sems["tenant-alpha"], 1, "tenant-alpha")
+            await rt._assert_semaphore_restored(rt._tenant_sems["tenant-beta"], 1, "tenant-beta")
+        finally:
+            release_a.set()
+            for pending in (task_b, task_a):
+                if pending is not None and not pending.done():
+                    pending.cancel()
+            for pending in (task_b, task_a):
+                if pending is not None:
+                    try:
+                        await asyncio.wait_for(pending, timeout=1.0)
+                    except (asyncio.CancelledError, Exception):
+                        pass
 
     asyncio.run(_run())
 

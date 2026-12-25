@@ -351,13 +351,13 @@ if __name__ == "__main__":
 | `DRILL-03` | 五要素完整回滚与双向恢复验收 | 暂停入口（`intake_enabled=false`）期间发出 250 元探针 `STG-03B-during-intake-pause` 被拒（`intake_paused`，工单表零新增）；随后恢复 `release-v1.0.0` 与摘要 `a9e8573067b0`，清空 `cleared_entries=1` 条旧缓存并递增 `epoch=2`；恢复入口后，420 元 `STG-04-post-rollback-highrisk` 重新被拒（`needs_approval`，`db_tickets` 保持 2 未新增），220 元 `STG-05-post-rollback-eligible`（`tenant-beta`）`completed`（`db_tickets=1`），独立查询确认 `STG-01-eligible:1:create` 完好保留 | **PASS** |
 | `DRILL-04` | PRJ-3 端到端崩溃恢复综合演练 | 对 `CAP-PRJ3-01`（280 元，`tenant-gamma`）注入 `after_commit` 提交后崩溃（`SimulatedCrash`）；重启恢复后终态 `completed`，独立业务库工单数恰为 1，完整记录 8 个会话状态事件，轨迹断言通过 | **PASS** |
 
-图39.3是由上述演练审计日志自动生成的 13 节点运行时间线。图中 `t=10 ms` 至 `t=130 ms` 采用每步递增 10 ms 的受控逻辑审计时钟刻度（单次探针内部执行则绑定 `ControlledClock` 确定性时钟），用于严格表达门禁启动、坏候选阻断、不完全回滚反例（`t=60 ms`）、五要素回滚闭环（`t=70`—`120 ms`，含 `t=80 ms` 暂停入口期间的拒收探针）到 PRJ-3 崩溃恢复（`t=130 ms`）的因果先后关系，不代表真实分布式集群的部署耗时。
+图39.3是依据上述演练审计日志绘制的 13 节点运行时间线。图中 `t=10 ms` 至 `t=130 ms` 采用每步递增 10 ms 的受控逻辑审计时钟刻度（单次探针内部执行则绑定 `ControlledClock` 确定性时钟），用于严格表达门禁启动、坏候选阻断、不完全回滚反例（`t=60 ms`）、五要素回滚闭环（`t=70`—`120 ms`，含 `t=80 ms` 暂停入口期间的拒收探针）到 PRJ-3 崩溃恢复（`t=130 ms`）的因果先后关系，不代表真实分布式集群的部署耗时。
 
 ![故障注入、不完全回滚反例与五要素回滚恢复验收时间线](../../images/ch39/fig-39-03-fault-to-recovery-timeline.svg)
 
 <a id="fig-39-3"></a>
 
-**图39.3**　故障注入、不完全回滚反例与五要素回滚恢复验收时间线（数据源：`examples/ch39/results/ch39_drill_results.json`）。图中 `t=10 ms` 至 `t=130 ms` 为每步递增 10 ms 的受控逻辑审计刻度（配合探针内 `ControlledClock` 使用），用于记录 13 个审计节点的确定性因果顺序，不表示真实生产集群部署耗时。图为本书原创数据驱动 SVG。
+**图39.3**　故障注入、不完全回滚反例与五要素回滚恢复验收时间线（数据源：`examples/ch39/results/ch39_drill_results.json`）。图中 `t=10 ms` 至 `t=130 ms` 为每步递增 10 ms 的受控逻辑审计刻度（配合探针内 `ControlledClock` 使用），用于记录 13 个审计节点的确定性因果顺序，不表示真实生产集群部署耗时。图为据审计日志绘制的原创 SVG。
 
 对比表39.4与原始 JSON 记录，可以观察到一个需要专门说明的状态细节：在 `DRILL-03` 完成五要素回滚后，针对 `tenant-alpha` 执行负向探针 `STG-04-post-rollback-highrisk` 时，其返回状态为 `rejected`（`reason="needs_approval"`），而记录的 `db_tickets` 仍为 2 而非 1。原因在于 `DRILL-02` 的反例探针 `STG-03-stale-cache-probe` 已在回滚之前向 `staging_service.sqlite` 真实提交了第 2 条工单；五要素回滚既没有破坏 `STG-01-eligible:1:create`，也没有通过静默删行掩盖历史越权写入，而是阻断后续新增越权（工单计数停留在 2 而不升至 3），将已发生的错误副作用留给显式补偿流程处理。这一行为与[第12章](../part3/ch12_action_execution.md)的不可逆外部效果原则以及[附录 D](../appendix_d_deployment.md)的回滚边界完全一致。
 

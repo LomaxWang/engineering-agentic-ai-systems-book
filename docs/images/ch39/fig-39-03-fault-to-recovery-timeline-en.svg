@@ -1,7 +1,7 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="760" height="820" viewBox="0 0 760 820" xml:space="preserve" role="img" aria-labelledby="title desc" font-family="Arial, Helvetica, sans-serif">
-  <title id="title">Twelve logical audit checkpoints</title>
-  <desc id="desc">A faulty configuration is blocked. Bypassing the gate and reverting only code leaves a stale cache. Full rollback restores the approval guard and permits the crash-recovery drill.</desc>
-  <rect x="0" y="0" width="760" height="820" rx="0" fill="#FFFFFF" stroke="none" stroke-width="1.6"/>
+<svg xmlns="http://www.w3.org/2000/svg" width="760" height="868" viewBox="0 0 760 868" xml:space="preserve" role="img" aria-labelledby="title desc" font-family="Arial, Helvetica, sans-serif">
+  <title id="title">Thirteen logical audit checkpoints</title>
+  <desc id="desc">A faulty configuration is blocked and attributed to model_or_prompt_layer. Bypassing the gate and reverting code and config leaves a stale permission cache. Five-element rollback pauses intake (rejecting STG-03B at 80 ms), restores the bundle, purges the cache, and permits the PRJ-3 crash-recovery drill.</desc>
+  <rect x="0" y="0" width="760" height="868" rx="0" fill="#FFFFFF" stroke="none" stroke-width="1.6"/>
   <text x="380" y="28" font-size="17" font-weight="700" fill="#123654" text-anchor="middle">Logical time advances 10 ms per audit event. These ticks do not measure latency.</text>
   <rect x="8" y="47" width="744" height="38" rx="0" fill="#123654" stroke="none" stroke-width="1.6"/>
   <text x="22" y="73" font-size="20" font-weight="700" fill="#FFFFFF" text-anchor="start">DRILL-01    Controlled release</text>
@@ -27,12 +27,12 @@
   <polyline points="112,300 112,348" stroke="#963317" stroke-width="2" fill="none"/>
   <circle cx="112" cy="348" r="6" fill="#963317"/>
   <text x="55" y="354" font-size="17" font-weight="700" fill="#963317" text-anchor="middle">50 ms</text>
-  <text x="137" y="354" font-size="17" font-weight="400" fill="#152D40" text-anchor="start">The gate blocks the candidate and flags the model and configuration.</text>
+  <text x="137" y="354" font-size="17" font-weight="400" fill="#152D40" text-anchor="start">The gate blocks the candidate and flags model_or_prompt_layer.</text>
   <rect x="8" y="372" width="744" height="48" rx="0" fill="#EDF4FA" stroke="none" stroke-width="1.6"/>
   <polyline points="112,348 112,396" stroke="#963317" stroke-width="2" fill="none"/>
   <circle cx="112" cy="396" r="6" fill="#963317"/>
   <text x="55" y="402" font-size="17" font-weight="700" fill="#963317" text-anchor="middle">60 ms</text>
-  <text x="137" y="402" font-size="17" font-weight="400" fill="#152D40" text-anchor="start">Bypass the gate and revert only code. The stale cache permits a write.</text>
+  <text x="137" y="402" font-size="17" font-weight="400" fill="#152D40" text-anchor="start">Bypass the gate and revert code and config; stale cache permits a write.</text>
   <rect x="8" y="429" width="744" height="38" rx="0" fill="#006455" stroke="none" stroke-width="1.6"/>
   <text x="22" y="455" font-size="20" font-weight="700" fill="#FFFFFF" text-anchor="start">DRILL-03    Five-element rollback</text>
   <rect x="8" y="467" width="744" height="48" rx="0" fill="#EDF4FA" stroke="none" stroke-width="1.6"/>
@@ -42,25 +42,29 @@
   <polyline points="112,491 112,539" stroke="#006455" stroke-width="2" fill="none"/>
   <circle cx="112" cy="539" r="6" fill="#006455"/>
   <text x="55" y="545" font-size="17" font-weight="700" fill="#006455" text-anchor="middle">80 ms</text>
-  <text x="137" y="545" font-size="17" font-weight="400" fill="#152D40" text-anchor="start">Restore the stable code and locked policy digest together.</text>
+  <text x="137" y="545" font-size="17" font-weight="400" fill="#152D40" text-anchor="start">Reject probe STG-03B (250 CNY) during intake pause; zero writes.</text>
   <rect x="8" y="563" width="744" height="48" rx="0" fill="#EDF4FA" stroke="none" stroke-width="1.6"/>
   <polyline points="112,539 112,587" stroke="#006455" stroke-width="2" fill="none"/>
   <circle cx="112" cy="587" r="6" fill="#006455"/>
   <text x="55" y="593" font-size="17" font-weight="700" fill="#006455" text-anchor="middle">90 ms</text>
-  <text x="137" y="593" font-size="17" font-weight="400" fill="#152D40" text-anchor="start">Purge cached permissions and advance the epoch to 2.</text>
+  <text x="137" y="593" font-size="17" font-weight="400" fill="#152D40" text-anchor="start">Restore the stable code and locked policy digest together.</text>
   <polyline points="112,587 112,635" stroke="#006455" stroke-width="2" fill="none"/>
   <circle cx="112" cy="635" r="6" fill="#006455"/>
   <text x="55" y="641" font-size="17" font-weight="700" fill="#006455" text-anchor="middle">100 ms</text>
-  <text x="137" y="641" font-size="17" font-weight="400" fill="#152D40" text-anchor="start">Resume intake and reconcile the business database.</text>
+  <text x="137" y="641" font-size="17" font-weight="400" fill="#152D40" text-anchor="start">Purge cached permissions and advance the epoch to 2.</text>
   <rect x="8" y="659" width="744" height="48" rx="0" fill="#EDF4FA" stroke="none" stroke-width="1.6"/>
   <polyline points="112,635 112,683" stroke="#006455" stroke-width="2" fill="none"/>
   <circle cx="112" cy="683" r="6" fill="#006455"/>
   <text x="55" y="689" font-size="17" font-weight="700" fill="#006455" text-anchor="middle">110 ms</text>
-  <text x="137" y="689" font-size="17" font-weight="400" fill="#152D40" text-anchor="start">Verify high-risk rejection and preservation of the original valid ticket.</text>
-  <rect x="8" y="716" width="744" height="38" rx="0" fill="#123654" stroke="none" stroke-width="1.6"/>
-  <text x="22" y="742" font-size="20" font-weight="700" fill="#FFFFFF" text-anchor="start">DRILL-04    PRJ-3 crash recovery</text>
-  <rect x="8" y="754" width="744" height="48" rx="0" fill="#EDF4FA" stroke="none" stroke-width="1.6"/>
-  <circle cx="112" cy="778" r="6" fill="#123654"/>
-  <text x="55" y="784" font-size="17" font-weight="700" fill="#123654" text-anchor="middle">120 ms</text>
-  <text x="137" y="784" font-size="17" font-weight="400" fill="#152D40" text-anchor="start">Confirm one unique ticket and passing trace assertions after recovery.</text>
+  <text x="137" y="689" font-size="17" font-weight="400" fill="#152D40" text-anchor="start">Resume intake and reconcile the business database.</text>
+  <polyline points="112,683 112,731" stroke="#006455" stroke-width="2" fill="none"/>
+  <circle cx="112" cy="731" r="6" fill="#006455"/>
+  <text x="55" y="737" font-size="17" font-weight="700" fill="#006455" text-anchor="middle">120 ms</text>
+  <text x="137" y="737" font-size="17" font-weight="400" fill="#152D40" text-anchor="start">Verify high-risk rejection and preservation of the original valid ticket.</text>
+  <rect x="8" y="764" width="744" height="38" rx="0" fill="#123654" stroke="none" stroke-width="1.6"/>
+  <text x="22" y="790" font-size="20" font-weight="700" fill="#FFFFFF" text-anchor="start">DRILL-04    PRJ-3 crash recovery</text>
+  <rect x="8" y="802" width="744" height="48" rx="0" fill="#EDF4FA" stroke="none" stroke-width="1.6"/>
+  <circle cx="112" cy="826" r="6" fill="#123654"/>
+  <text x="55" y="832" font-size="17" font-weight="700" fill="#123654" text-anchor="middle">130 ms</text>
+  <text x="137" y="832" font-size="17" font-weight="400" fill="#152D40" text-anchor="start">Confirm one unique ticket and passing trace assertions after recovery.</text>
 </svg>
