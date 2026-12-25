@@ -1,80 +1,36 @@
-<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" xmlns:inkscape="http://www.inkscape.org/namespaces/inkscape" role="img" aria-labelledby="title desc" width="1440" height="620" viewBox="0 0 1440 620">
-<title id="title">From task failure to testable hypotheses</title>
-<desc id="desc">A fault tree traces user-visible symptoms to possible causes and diagnostic evidence across the model, plan, state, tool, runtime, and configuration layers.</desc>
-<defs>
-<clipPath id="clip_1">
-<path transform="matrix(1,0,0,-1,0,620)" d="M0 620H1440V0H0Z"/>
-</clipPath>
-<clipPath id="clip_2">
-<path transform="matrix(1,0,0,-1,0,620)" d="M0 620H1440V0H0Z"/>
-</clipPath>
-</defs>
-<g inkscape:groupmode="layer" inkscape:label="Background">
-<path transform="matrix(1,0,0,-1,0,620)" d="M0 0H1440V620H0Z" fill="#ffffff"/>
-</g>
-<g inkscape:groupmode="layer" inkscape:label="Zones">
-<g clip-path="url(#clip_1)">
-<path transform="matrix(1,0,0,-1,48,439)" d="M0 0V176C0 180.4 3.6 184 8 184H310C314.4 184 318 180.4 318 176V0C318-4.4 314.4-8 310-8H8C3.6-8 0-4.4 0 0" fill="#edf4fa"/>
-<path transform="matrix(1,0,0,-1,48,439)" stroke-width="1.6" stroke-linecap="butt" stroke-miterlimit="10" stroke-linejoin="miter" fill="none" stroke="#c6d6e2" d="M0 0V176C0 180.4 3.6 184 8 184H310C314.4 184 318 180.4 318 176V0C318-4.4 314.4-8 310-8H8C3.6-8 0-4.4 0 0Z"/>
-<path transform="matrix(1,0,0,-1,0,620)" d="M48 365H366V319H48Z" fill="#1c5b8b"/>
-<path transform="matrix(1,0,0,-1,390,439)" d="M0 0V176C0 180.4 3.6 184 8 184H310C314.4 184 318 180.4 318 176V0C318-4.4 314.4-8 310-8H8C3.6-8 0-4.4 0 0" fill="#edf4fa"/>
-<path transform="matrix(1,0,0,-1,390,439)" stroke-width="1.6" stroke-linecap="butt" stroke-miterlimit="10" stroke-linejoin="miter" fill="none" stroke="#c6d6e2" d="M0 0V176C0 180.4 3.6 184 8 184H310C314.4 184 318 180.4 318 176V0C318-4.4 314.4-8 310-8H8C3.6-8 0-4.4 0 0Z"/>
-<path transform="matrix(1,0,0,-1,0,620)" d="M390 365H708V319H390Z" fill="#1c5b8b"/>
-<path transform="matrix(1,0,0,-1,732,439)" d="M0 0V176C0 180.4 3.6 184 8 184H310C314.4 184 318 180.4 318 176V0C318-4.4 314.4-8 310-8H8C3.6-8 0-4.4 0 0" fill="#edf4fa"/>
-<path transform="matrix(1,0,0,-1,732,439)" stroke-width="1.6" stroke-linecap="butt" stroke-miterlimit="10" stroke-linejoin="miter" fill="none" stroke="#c6d6e2" d="M0 0V176C0 180.4 3.6 184 8 184H310C314.4 184 318 180.4 318 176V0C318-4.4 314.4-8 310-8H8C3.6-8 0-4.4 0 0Z"/>
-<path transform="matrix(1,0,0,-1,0,620)" d="M732 365H1050V319H732Z" fill="#0f6f64"/>
-<path transform="matrix(1,0,0,-1,1074,439)" d="M0 0V176C0 180.4 3.6 184 8 184H310C314.4 184 318 180.4 318 176V0C318-4.4 314.4-8 310-8H8C3.6-8 0-4.4 0 0" fill="#edf4fa"/>
-<path transform="matrix(1,0,0,-1,1074,439)" stroke-width="1.6" stroke-linecap="butt" stroke-miterlimit="10" stroke-linejoin="miter" fill="none" stroke="#c6d6e2" d="M0 0V176C0 180.4 3.6 184 8 184H310C314.4 184 318 180.4 318 176V0C318-4.4 314.4-8 310-8H8C3.6-8 0-4.4 0 0Z"/>
-<path transform="matrix(1,0,0,-1,0,620)" d="M1074 365H1392V319H1074Z" fill="#1c5b8b"/>
-</g>
-</g>
-<g inkscape:groupmode="layer" inkscape:label="Links">
-<path transform="matrix(1,0,0,-1,48,85)" stroke-width="2.5" stroke-linecap="butt" stroke-miterlimit="10" stroke-linejoin="miter" fill="none" stroke="#c6d6e2" d="M0 0H1344"/>
-<path transform="matrix(1,0,0,-1,720,192)" stroke-width="2.5" stroke-linecap="butt" stroke-miterlimit="10" stroke-linejoin="miter" fill="none" stroke="#1c5b8b" d="M0 0V-31"/>
-<path transform="matrix(1,0,0,-1,207,223)" stroke-width="2.5" stroke-linecap="butt" stroke-miterlimit="10" stroke-linejoin="miter" fill="none" stroke="#1c5b8b" d="M0 0H1026"/>
-<path transform="matrix(1,0,0,-1,207,223)" stroke-width="2.5" stroke-linecap="butt" stroke-miterlimit="10" stroke-linejoin="miter" fill="none" stroke="#1c5b8b" d="M0 0V-32"/>
-<path transform="matrix(1,0,0,-1,207,255)" d="M0 0 4.169 9.09H-4.169Z" fill="#1c5b8b"/>
-<path transform="matrix(1,0,0,-1,207,447)" stroke-width="2.5" stroke-linecap="butt" stroke-miterlimit="10" stroke-linejoin="miter" fill="none" stroke="#1c5b8b" d="M0 0V-40"/>
-<path transform="matrix(1,0,0,-1,549,223)" stroke-width="2.5" stroke-linecap="butt" stroke-miterlimit="10" stroke-linejoin="miter" fill="none" stroke="#1c5b8b" d="M0 0V-32"/>
-<path transform="matrix(1,0,0,-1,549,255)" d="M0 0 4.169 9.09H-4.169Z" fill="#1c5b8b"/>
-<path transform="matrix(1,0,0,-1,549,447)" stroke-width="2.5" stroke-linecap="butt" stroke-miterlimit="10" stroke-linejoin="miter" fill="none" stroke="#1c5b8b" d="M0 0V-40"/>
-<path transform="matrix(1,0,0,-1,891,223)" stroke-width="2.5" stroke-linecap="butt" stroke-miterlimit="10" stroke-linejoin="miter" fill="none" stroke="#1c5b8b" d="M0 0V-32"/>
-<path transform="matrix(1,0,0,-1,891,255)" d="M0 0 4.169 9.09H-4.169Z" fill="#1c5b8b"/>
-<path transform="matrix(1,0,0,-1,891,447)" stroke-width="2.5" stroke-linecap="butt" stroke-miterlimit="10" stroke-linejoin="miter" fill="none" stroke="#1c5b8b" d="M0 0V-40"/>
-<path transform="matrix(1,0,0,-1,1233,223)" stroke-width="2.5" stroke-linecap="butt" stroke-miterlimit="10" stroke-linejoin="miter" fill="none" stroke="#1c5b8b" d="M0 0V-32"/>
-<path transform="matrix(1,0,0,-1,1233,255)" d="M0 0 4.169 9.09H-4.169Z" fill="#1c5b8b"/>
-<path transform="matrix(1,0,0,-1,1233,447)" stroke-width="2.5" stroke-linecap="butt" stroke-miterlimit="10" stroke-linejoin="miter" fill="none" stroke="#1c5b8b" d="M0 0V-40"/>
-<path transform="matrix(1,0,0,-1,207,487)" stroke-width="2.5" stroke-linecap="butt" stroke-miterlimit="10" stroke-linejoin="miter" fill="none" stroke="#1c5b8b" d="M0 0H1026"/>
-<path transform="matrix(1,0,0,-1,720,487)" stroke-width="2.5" stroke-linecap="butt" stroke-miterlimit="10" stroke-linejoin="miter" fill="none" stroke="#0f6f64" d="M0 0V-25"/>
-<path transform="matrix(1,0,0,-1,720,512)" d="M0 0 4.169 9.09H-4.169Z" fill="#0f6f64"/>
-</g>
-<g inkscape:groupmode="layer" inkscape:label="Panels">
-<g clip-path="url(#clip_2)">
-<path transform="matrix(1,0,0,-1,460,184)" d="M0 0V56C0 60.4 3.6 64 8 64H512C516.4 64 520 60.4 520 56V0C520-4.4 516.4-8 512-8H8C3.6-8 0-4.4 0 0" fill="#edf4fa"/>
-<path transform="matrix(1,0,0,-1,460,184)" stroke-width="1.6" stroke-linecap="butt" stroke-miterlimit="10" stroke-linejoin="miter" fill="none" stroke="#1c5b8b" d="M0 0V56C0 60.4 3.6 64 8 64H512C516.4 64 520 60.4 520 56V0C520-4.4 516.4-8 512-8H8C3.6-8 0-4.4 0 0Z"/>
-<path transform="matrix(1,0,0,-1,380,564)" d="M0 0V44C0 48.4 3.6 52 8 52H672C676.4 52 680 48.4 680 44V0C680-4.4 676.4-8 672-8H8C3.6-8 0-4.4 0 0" fill="#e7f4ee"/>
-<path transform="matrix(1,0,0,-1,380,564)" stroke-width="1.6" stroke-linecap="butt" stroke-miterlimit="10" stroke-linejoin="miter" fill="none" stroke="#0f6f64" d="M0 0V44C0 48.4 3.6 52 8 52H672C676.4 52 680 48.4 680 44V0C680-4.4 676.4-8 672-8H8C3.6-8 0-4.4 0 0Z"/>
-</g>
-</g>
-<g font-family="Arial, Helvetica, sans-serif">
-<text x="48.00" y="57.17" font-size="34" font-weight="bold" fill="#163048">From task failure to testable hypotheses</text>
-<text x="517.40" y="161.54" font-size="23" font-weight="bold" fill="#1c5b8b">Observed failure or unexpected state</text>
-<text x="140.55" y="283.53" font-size="23" font-weight="bold" fill="#ffffff">Model / plan</text>
-<text x="116.81" y="351.87" font-size="22" fill="#163048">Input + constraints</text>
-<text x="106.71" y="379.37" font-size="22" fill="#163048">Missing dependency</text>
-<text x="133.64" y="406.87" font-size="22" fill="#163048">Goal mismatch</text>
-<text x="466.55" y="283.54" font-size="23" font-weight="bold" fill="#ffffff">State / memory</text>
-<text x="443.98" y="351.87" font-size="22" fill="#163048">Version + event order</text>
-<text x="498.71" y="379.37" font-size="22" fill="#163048">Stale read</text>
-<text x="471.21" y="406.87" font-size="22" fill="#163048">Conflicting write</text>
-<text x="790.90" y="283.54" font-size="23" font-weight="bold" fill="#ffffff">Tool / dependency</text>
-<text x="804.48" y="351.87" font-size="22" fill="#163048">Request + receipt</text>
-<text x="851.67" y="379.37" font-size="22" fill="#163048">Timeout</text>
-<text x="821.31" y="406.87" font-size="22" fill="#163048">Partial commit</text>
-<text x="1142.92" y="283.54" font-size="23" font-weight="bold" fill="#ffffff">Runtime / config</text>
-<text x="1147.08" y="351.87" font-size="22" fill="#163048">Queue + capacity</text>
-<text x="1146.78" y="379.37" font-size="22" fill="#163048">Quota exhaustion</text>
-<text x="1171.26" y="406.87" font-size="22" fill="#163048">Release drift</text>
-<text x="462.17" y="548.13" font-size="23" fill="#0f6f64">Timeline  &gt;  first divergence  &gt;  independent replay</text>
-</g>
+<svg xmlns="http://www.w3.org/2000/svg" width="760" height="524" viewBox="0 0 760 524" xml:space="preserve" role="img" aria-labelledby="title desc" font-family="Arial, Helvetica, sans-serif">
+  <title id="title">Cross-layer fault diagnosis</title>
+  <desc id="desc">An observed failure leads to alternative explanations in planning, state, tool dependencies and runtime configuration. Compare their evidence to locate the first divergence.</desc>
+  <rect x="0" y="0" width="760" height="524" rx="0" fill="#FFFFFF" stroke="none" stroke-width="1.6"/>
+  <rect x="9" y="9" width="742" height="79" rx="6" fill="#EDF4FA" stroke="#205985" stroke-width="1.6"/>
+  <text x="380.0" y="43.0" font-size="19" font-weight="700" fill="#205985" text-anchor="middle">Observed task failure or unexpected state</text>
+  <text x="380.0" y="68.0" font-size="17" font-weight="400" fill="#152D40" text-anchor="middle">Reconstruct the timeline before attributing the cause.</text>
+  <polyline points="380,88 380,116" stroke="#123654" stroke-width="2.4" fill="none"/>
+  <polygon points="380,116 385,105 375,105" fill="#123654"/>
+  <rect x="5" y="116" width="750" height="299" rx="5" fill="#EDF4FA" stroke="#9BB1C0" stroke-width="1.6"/>
+  <rect x="9" y="129" width="360" height="121" rx="6" fill="#FFFFFF" stroke="#205985" stroke-width="1.6"/>
+  <text x="189.0" y="161.0" font-size="19" font-weight="700" fill="#205985" text-anchor="middle">Model or plan</text>
+  <text x="189.0" y="186.0" font-size="17" font-weight="400" fill="#152D40" text-anchor="middle">Inspect inputs and constraints.</text>
+  <text x="189.0" y="209.0" font-size="17" font-weight="400" fill="#152D40" text-anchor="middle">Look for a missing dependency</text>
+  <text x="189.0" y="232.0" font-size="17" font-weight="400" fill="#152D40" text-anchor="middle">or a mismatch with the goal.</text>
+  <rect x="391" y="129" width="360" height="121" rx="6" fill="#FFFFFF" stroke="#205985" stroke-width="1.6"/>
+  <text x="571.0" y="161.0" font-size="19" font-weight="700" fill="#205985" text-anchor="middle">State or memory</text>
+  <text x="571.0" y="186.0" font-size="17" font-weight="400" fill="#152D40" text-anchor="middle">Compare versions and event order.</text>
+  <text x="571.0" y="209.0" font-size="17" font-weight="400" fill="#152D40" text-anchor="middle">Check for a stale read or</text>
+  <text x="571.0" y="232.0" font-size="17" font-weight="400" fill="#152D40" text-anchor="middle">conflicting writes.</text>
+  <rect x="9" y="280" width="360" height="121" rx="6" fill="#FFFFFF" stroke="#205985" stroke-width="1.6"/>
+  <text x="189.0" y="312.0" font-size="19" font-weight="700" fill="#205985" text-anchor="middle">Tool or dependency</text>
+  <text x="189.0" y="337.0" font-size="17" font-weight="400" fill="#152D40" text-anchor="middle">Match the request and receipt.</text>
+  <text x="189.0" y="360.0" font-size="17" font-weight="400" fill="#152D40" text-anchor="middle">Distinguish a timeout from</text>
+  <text x="189.0" y="383.0" font-size="17" font-weight="400" fill="#152D40" text-anchor="middle">a partial commit.</text>
+  <rect x="391" y="280" width="360" height="121" rx="6" fill="#FFFFFF" stroke="#205985" stroke-width="1.6"/>
+  <text x="571.0" y="312.0" font-size="19" font-weight="700" fill="#205985" text-anchor="middle">Runtime or configuration</text>
+  <text x="571.0" y="337.0" font-size="17" font-weight="400" fill="#152D40" text-anchor="middle">Check the queue and capacity.</text>
+  <text x="571.0" y="360.0" font-size="17" font-weight="400" fill="#152D40" text-anchor="middle">Test for exhausted quotas</text>
+  <text x="571.0" y="383.0" font-size="17" font-weight="400" fill="#152D40" text-anchor="middle">or release drift.</text>
+  <polyline points="380,415 380,438" stroke="#006455" stroke-width="2.4" fill="none"/>
+  <polygon points="380,438 385,427 375,427" fill="#006455"/>
+  <rect x="9" y="438" width="742" height="76" rx="6" fill="#E5F4F0" stroke="#006455" stroke-width="1.6"/>
+  <text x="380.0" y="470.5" font-size="19" font-weight="700" fill="#006455" text-anchor="middle">Independent replay</text>
+  <text x="380.0" y="495.5" font-size="17" font-weight="400" fill="#152D40" text-anchor="middle">Locate the first divergence and test competing explanations against the same evidence.</text>
 </svg>

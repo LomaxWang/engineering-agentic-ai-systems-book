@@ -1,40 +1,49 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="560" viewBox="0 0 1000 560" role="img" aria-labelledby="title desc">
-  <title id="title">Task state, working memory, and model context</title>
-  <desc id="desc">Information flows from task state to working memory and model context. Before execution, the gate checks current authority and budget directly in state.</desc>
-  <defs>
-    <marker id="arrow" markerWidth="9" markerHeight="9" refX="8" refY="4.5" orient="auto"><path d="M0 0L9 4.5L0 9" fill="#334155"/></marker>
-    <marker id="authority" markerWidth="9" markerHeight="9" refX="8" refY="4.5" orient="auto"><path d="M0 0L9 4.5L0 9" fill="#0072B2"/></marker>
-    <style>text{font-family:"PingFang SC","Noto Sans CJK SC","Microsoft YaHei",sans-serif;fill:#17212b;font-size:21px}.head{font-size:25px;font-weight:600}.small{font-size:18px}.muted{fill:#536171}.box{fill:#fff;stroke:#64748b;stroke-width:1.7}.flow{fill:none;stroke:#334155;stroke-width:2;marker-end:url(#arrow)}.control{fill:none;stroke:#0072B2;stroke-width:3;marker-end:url(#authority)}</style>
-  </defs>
-  <rect width="1000" height="560" fill="white"/>
-  <g id="authoritative-state">
-    <rect x="35" y="70" width="270" height="250" rx="5" fill="#eff6fb" stroke="#0072B2" stroke-width="2"/>
-    <text x="170" y="112" text-anchor="middle" class="head">Task state</text>
-    <path d="M55 132H285" stroke="#b8cfe0"/>
-    <text x="56" y="166">Goal and task revision</text><text x="56" y="203">Budget and approval</text>
-    <text x="56" y="240">Source, version, expiry</text><text x="56" y="285" class="small muted">Controlled fact writes</text>
-  </g>
-  <g id="working-memory">
-    <rect class="box" x="365" y="70" width="270" height="250" rx="5"/>
-    <text x="500" y="112" text-anchor="middle" class="head">Working memory</text>
-    <path d="M385 132H615" stroke="#d3dbe3"/>
-    <text x="387" y="166">Facts and evidence</text><text x="387" y="203">Open issues and plans</text>
-    <rect x="385" y="225" width="230" height="73" fill="#f8fafc" stroke="#94a3b8" stroke-dasharray="6 4"/>
-    <text x="500" y="254" text-anchor="middle">Derived summary</text><text x="500" y="281" text-anchor="middle" class="small muted">Sourced and regenerable</text>
-  </g>
-  <g id="call-context">
-    <rect class="box" x="695" y="70" width="270" height="250" rx="5"/>
-    <text x="830" y="112" text-anchor="middle" class="head">Model context</text>
-    <path d="M715 132H945" stroke="#d3dbe3"/>
-    <text x="717" y="166">Policy and user request</text><text x="717" y="203">Selected memory</text>
-    <text x="717" y="240">Tool and output schemas</text><text x="717" y="285" class="small muted">One call within budget</text>
-  </g>
-  <path class="flow" d="M305 190H365"/><text x="335" y="49" text-anchor="middle" class="small">Select</text>
-  <path class="flow" d="M635 190H695"/><text x="665" y="49" text-anchor="middle" class="small">Assemble</text>
-  <g id="model"><rect class="box" x="695" y="390" width="270" height="80" rx="5"/><text x="830" y="438" text-anchor="middle" class="head">Proposed action</text></g>
-  <path class="flow" d="M830 320V390"/>
-  <g id="action-check"><rect x="365" y="390" width="270" height="80" rx="5" fill="#eff6fb" stroke="#0072B2" stroke-width="2"/><text x="500" y="425" text-anchor="middle" class="head">Execution gate</text><text x="500" y="454" text-anchor="middle" class="small">Rights, revision, expiry, amount</text></g>
-  <path class="flow" d="M695 430H635"/><text x="664" y="491" text-anchor="middle" class="small">Proposal</text>
-  <path class="control" d="M170 320V430H365"/><text x="190" y="375" class="small">Reread current state</text>
-  <text x="500" y="535" text-anchor="middle" class="small muted">Solid lines show reads and computation. Dashed box marks derived content. The gate checks proposed actions.</text>
+<svg xmlns="http://www.w3.org/2000/svg" width="760" height="463" viewBox="0 0 760 463" xml:space="preserve" role="img" aria-labelledby="title desc" font-family="Arial, Helvetica, sans-serif">
+  <title id="title">Task state, working memory and model context</title>
+  <desc id="desc">Working memory supplies a filtered view for a single call. The execution gate independently reads current task state to check the proposed action.</desc>
+  <rect x="0" y="0" width="760" height="463" rx="0" fill="#FFFFFF" stroke="none" stroke-width="1.6"/>
+  <rect x="9" y="52" width="230" height="148" rx="6" fill="#EDF4FA" stroke="#205985" stroke-width="1.6"/>
+  <text x="124.0" y="97.5" font-size="19" font-weight="700" fill="#205985" text-anchor="middle">Task state</text>
+  <text x="124.0" y="122.5" font-size="17" font-weight="400" fill="#152D40" text-anchor="middle">Goal and revision</text>
+  <text x="124.0" y="145.5" font-size="17" font-weight="400" fill="#152D40" text-anchor="middle">Budget and approval</text>
+  <text x="124.0" y="168.5" font-size="17" font-weight="400" fill="#152D40" text-anchor="middle">Source and expiry</text>
+  <polyline points="239,125 265,125" stroke="#123654" stroke-width="2.4" fill="none"/>
+  <polygon points="265,125 254,120 254,130" fill="#123654"/>
+  <rect x="265" y="52" width="230" height="148" rx="6" fill="#EDF4FA" stroke="#205985" stroke-width="1.6"/>
+  <text x="380.0" y="97.5" font-size="19" font-weight="700" fill="#205985" text-anchor="middle">Working memory</text>
+  <text x="380.0" y="122.5" font-size="17" font-weight="400" fill="#152D40" text-anchor="middle">Relevant facts</text>
+  <text x="380.0" y="145.5" font-size="17" font-weight="400" fill="#152D40" text-anchor="middle">Evidence and gaps</text>
+  <text x="380.0" y="168.5" font-size="17" font-weight="400" fill="#152D40" text-anchor="middle">Current plan</text>
+  <polyline points="495,125 521,125" stroke="#123654" stroke-width="2.4" fill="none"/>
+  <polygon points="521,125 510,120 510,130" fill="#123654"/>
+  <rect x="521" y="52" width="230" height="148" rx="6" fill="#EDF4FA" stroke="#205985" stroke-width="1.6"/>
+  <text x="636.0" y="97.5" font-size="19" font-weight="700" fill="#205985" text-anchor="middle">Model context</text>
+  <text x="636.0" y="122.5" font-size="17" font-weight="400" fill="#152D40" text-anchor="middle">Policy and request</text>
+  <text x="636.0" y="145.5" font-size="17" font-weight="400" fill="#152D40" text-anchor="middle">Selected memory</text>
+  <text x="636.0" y="168.5" font-size="17" font-weight="400" fill="#152D40" text-anchor="middle">Tool and output schemas</text>
+  <text x="252" y="34" font-size="17" font-weight="700" fill="#123654" text-anchor="middle">Select</text>
+  <text x="508" y="34" font-size="17" font-weight="700" fill="#123654" text-anchor="middle">Assemble</text>
+  <rect x="266" y="219" width="228" height="62" rx="0" fill="#FFFFFF" stroke="none" stroke-width="1.6"/>
+  <polyline points="266,219 494,219 494,281 266,281 266,219" stroke="#006455" stroke-width="2" fill="none" stroke-dasharray="7 5"/>
+  <text x="380" y="244" font-size="18" font-weight="700" fill="#006455" text-anchor="middle">Derived summary</text>
+  <text x="380" y="267" font-size="17" font-weight="400" fill="#152D40" text-anchor="middle">Retain source references.</text>
+  <polyline points="380,200 380,219" stroke="#006455" stroke-width="2.4" fill="none" stroke-dasharray="7 5"/>
+  <polygon points="380,219 385,208 375,208" fill="#006455"/>
+  <rect x="521" y="306" width="230" height="84" rx="6" fill="#EDF4FA" stroke="#205985" stroke-width="1.6"/>
+  <text x="636.0" y="342.5" font-size="19" font-weight="700" fill="#205985" text-anchor="middle">Proposed action</text>
+  <text x="636.0" y="367.5" font-size="17" font-weight="400" fill="#152D40" text-anchor="middle">One model call</text>
+  <polyline points="636,200 636,306" stroke="#123654" stroke-width="2.4" fill="none"/>
+  <polygon points="636,306 641,295 631,295" fill="#123654"/>
+  <rect x="9" y="306" width="485" height="84" rx="6" fill="#E5F4F0" stroke="#006455" stroke-width="1.6"/>
+  <text x="251.5" y="342.5" font-size="19" font-weight="700" fill="#006455" text-anchor="middle">Execution gate</text>
+  <text x="251.5" y="367.5" font-size="17" font-weight="400" fill="#152D40" text-anchor="middle">Check scope, amount, revision and expiry.</text>
+  <polyline points="521,348 494,348" stroke="#123654" stroke-width="2.4" fill="none"/>
+  <polygon points="494,348 505,353 505,343" fill="#123654"/>
+  <polyline points="124,200 124,306" stroke="#205985" stroke-width="4" fill="none"/>
+  <polygon points="124,306 129,295 119,295" fill="#205985"/>
+  <text x="138" y="239" font-size="17" font-weight="700" fill="#205985" text-anchor="start">Read current</text>
+  <text x="138" y="261" font-size="17" font-weight="700" fill="#205985" text-anchor="start">state directly</text>
+  <rect x="8" y="410" width="744" height="43" rx="0" fill="#EDF4FA" stroke="none" stroke-width="1.6"/>
+  <rect x="8" y="410" width="5" height="43" rx="0" fill="#205985" stroke="none" stroke-width="1.6"/>
+  <text x="26" y="437" font-size="17" font-weight="400" fill="#152D40" text-anchor="start">A generated summary cannot change the spending limit or grant approval.</text>
 </svg>

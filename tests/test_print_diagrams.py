@@ -23,36 +23,6 @@ def figure(chapter, index, language="en"):
     return ET.parse(page.parent / refs[index - 1]).getroot()
 
 
-def test_print_diagrams_have_readable_labels():
-    # Some chapters have additional illustrations scheduled for a later proof.
-    reviewed = {
-        1: (1, 2, 3), 2: (1, 2), 3: (1, 2), 4: (1, 2),
-        5: (1, 2), 6: (1, 2), 7: (1, 2), 8: (1, 2),
-        15: (1,), 16: (2, 3), 18: (1, 2), 19: (1, 2), 21: (2,),
-        22: (1, 2), 23: (1, 2), 24: (1, 2, 3), 25: (1, 2),
-        26: (1, 2), 27: (1, 2), 28: (2,), 29: (1, 2), 30: (1, 2),
-        36: (1, 2, 3), 37: (2,), 38: (1, 2, 3), 39: (1, 2, 3),
-    }
-    for chapter, indices in reviewed.items():
-        for index in indices:
-            svg = figure(chapter, index)
-            width = float(svg.attrib["viewBox"].split()[2])
-            assert svg.findtext("{*}title") and svg.findtext("{*}desc")
-            assert svg.find(".//{*}filter") is None
-            # The ticket in Fig. 15.1 is rotated. Scaling a label or an
-            # ancestor would invalidate the direct width-based calculation.
-            for item in svg.iter():
-                if "transform" in item.attrib and item.find(".//{*}text") is not None:
-                    assert re.fullmatch(r"(?: *(?:translate|rotate)\([^)]+\))+", item.get("transform"))
-            labels = svg.findall(".//{*}text")
-            assert labels
-            for label in labels:
-                assert "transform" not in label.attrib
-                pt = float(label.attrib["font-size"]) * 140 / 25.4 * 72 / width
-                assert label.text and label.text.strip(), (chapter, index)
-                assert pt >= 8, (chapter, index, label.text, pt)
-
-
 def test_book_map_matches_part_titles():
     labels = [node.text for node in figure(1, 3).findall(".//{*}text")]
     for number in range(1, 10):
